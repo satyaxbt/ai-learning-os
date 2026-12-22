@@ -10,3 +10,8 @@ out
 
 # QA screenshot artifacts (local only)
 reports/screenshots/
+
+.review/
+content/drafts/
+playwright-report/
+test-results/
