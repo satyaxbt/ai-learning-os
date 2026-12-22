@@ -53,11 +53,12 @@ export function search(cards: Card[], q: string) {
       );
       return {
         c,
-        score: scores.includes(0) ? -1 : scores.reduce<number>((a, b) => a + b, 0),
+        score: scores.includes(0)
+          ? -1
+          : scores.reduce<number>((a, b) => a + b, 0),
       };
     })
     .filter((x) => x.score >= 0)
     .sort((a, b) => b.score - a.score)
     .map((x) => x.c);
 }
-

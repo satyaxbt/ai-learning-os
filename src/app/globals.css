@@ -1,5 +1,5 @@
 @import "../studio/tokens.css";
-@tailwind base;
+@import "../studio/pages.css"; @tailwind base;
 @tailwind components;
 @tailwind utilities;
 body {
@@ -624,3 +624,4 @@ dialog::backdrop {
   }
 }
 @media(min-width:411px) and (max-width:760px){.home{height:clamp(610px,125vw,680px)}}
+
