@@ -1,0 +1,97 @@
+[
+  {
+    "id": "kenalan",
+    "type": "Tutorial",
+    "title": "Kenalan dengan AI",
+    "tags": "pemula belajar dari nol mulai ai dasar chatbot",
+    "home": 1,
+    "lesson": "m01-l01"
+  },
+  {
+    "id": "gerak",
+    "type": "Tutorial",
+    "title": "Bikin video dari satu foto",
+    "tags": "image to video animasi gerak",
+    "home": 2,
+    "lesson": "m05-l03"
+  },
+  {
+    "id": "podcast",
+    "type": "Workflow",
+    "title": "Ubah catatan jadi podcast",
+    "tags": "audio suara belajar",
+    "home": 3,
+    "steps": [
+      "Siapkan catatan tanpa data pribadi.",
+      "Minta naskah percakapan dua orang berdasarkan catatan saja.",
+      "Cocokkan tiap fakta dengan catatan dan potong pengulangan.",
+      "Rekam dua suara berizin atau bacakan sendiri, lalu ekspor audio."
+    ],
+    "example": "Catatan tentang pelangi menjadi tanya jawab singkat tentang cahaya dan tetes air."
+  },
+  {
+    "id": "kucing",
+    "type": "Prompt",
+    "title": "Ubah foto jadi karakter 3D",
+    "tags": "kucing astronaut gambar foto prompt",
+    "home": 4,
+    "template": "Pakai foto hewan yang aku unggah. Pertahankan pola bulu dan warna matanya. Jadikan dia karakter miniatur 3D dengan kostum [kostum] di [lokasi]. Gunakan cahaya samping lembut dan tekstur tanah liat. Tanpa tulisan.",
+    "values": { "kostum": "astronaut", "lokasi": "bulan" }
+  },
+  {
+    "id": "peta",
+    "type": "Tools",
+    "title": "Bikin peta pikiran dari PDF",
+    "tags": "notebooklm mind map catatan",
+    "home": 5,
+    "url": "https://notebooklm.google.com/",
+    "guide": "Gunakan PDF yang boleh dibagikan. Susun topik utama dan cabang pendukung. Cek satu cabang ke sumber aslinya."
+  },
+  {
+    "id": "pulau",
+    "type": "Prompt",
+    "title": "Belajar lewat ilustrasi",
+    "tags": "pulau sains gambar pelajaran",
+    "home": 6,
+    "template": "Buat ilustrasi buku pop-up tentang [topik] untuk pemula. Fokus pada satu proses. Gunakan model miniatur dengan detail yang membedakan tiap tahap. Pisahkan keterangan dari gambar dan tandai penyederhanaan.",
+    "values": { "topik": "terbentuknya pulau vulkanik" }
+  },
+  {
+    "id": "ugc",
+    "type": "Prompt",
+    "title": "Bikin iklan dari foto produk",
+    "tags": "ugc foto jualan jadi video iklan produk",
+    "template": "Dari foto dan fakta produk [fakta], buat tiga shot video vertikal 15 detik. Bagi durasi menjadi 3, 8 dan 4 detik. Beri dialog, gerak kamera dan detail produk untuk tiap shot. Pertahankan kemasan asli. Jangan mengarang testimoni.",
+    "values": { "fakta": "tas kanvas dengan dua kantong depan" }
+  },
+  {
+    "id": "jurnal",
+    "type": "Prompt",
+    "title": "Bandingkan jurnal untuk skripsi",
+    "tags": "jurnal buat bab 2 mahasiswa paper riset",
+    "template": "Bandingkan PDF terlampir tentang [topik]. Buat tabel sampel, metode, temuan dan halaman bukti. Bila tidak ditemukan, tandai kosong. Jangan menebak nomor halaman.",
+    "values": { "topik": "kebiasaan membaca" }
+  },
+  {
+    "id": "edit",
+    "type": "Workflow",
+    "title": "Edit video pakai AI dari HP",
+    "tags": "editing video hp subtitle reels",
+    "steps": [
+      "Pilih klip milik sendiri dan buat transkrip otomatis di editor yang mendukungnya.",
+      "Tandai jeda yang ingin dipotong, lalu dengarkan kembali sambungan kata.",
+      "Koreksi subtitle terutama nama dan angka.",
+      "Ekspor dan cek keterbacaan di HP."
+    ],
+    "example": "Klip 30 detik dengan subtitle dua baris dan jeda yang lebih singkat."
+  },
+  {
+    "id": "cek",
+    "type": "Skills",
+    "title": "Cek fakta dari catatan sendiri",
+    "tags": "agent skill sumber kutipan",
+    "file": "skills/cek-catatan/SKILL.md",
+    "permissions": "Hanya teks masukan. Tanpa internet dan tanpa aksi tulis.",
+    "guide": "Buka instruksi dan gunakan bersama catatan serta ringkasan. Tampilkan sumber NuraiLabs, izin, cara memasang sesuai aplikasi dan cara menghapus folder skill."
+  }
+]
