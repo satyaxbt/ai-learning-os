@@ -40,16 +40,29 @@ export const units: Unit[] = review.length
       })),
     }))
   : legacy.filter((m) => beginner.some((b) => b.slug === m.id));
-export const articles: Card[] = blogPosts.map((b) => ({
-  id: "blog/" + b.slug,
-  title: b.title,
-  type: "Blog",
-  category: b.category,
-  href: "/blog/" + b.slug,
-  art: artFor(b.title),
-  tags: b.tags.join(" "),
-  summary: b.summary,
-}));
+import { posts } from "./posts";
+export const articles: Card[] = [
+  ...posts().map((p) => ({
+    id: "blog/" + p.slug,
+    title: p.judul,
+    type: "Blog",
+    category: p.kategori,
+    href: "/blog/" + p.slug,
+    art: p.cover || artFor(p.judul),
+    draft: p.status === "draft",
+    summary: p.deskripsi,
+  })),
+  ...blogPosts.map((b) => ({
+    id: "blog/" + b.slug,
+    title: b.title,
+    type: "Blog",
+    category: b.category,
+    href: "/blog/" + b.slug,
+    art: artFor(b.title),
+    tags: b.tags.join(" "),
+    summary: b.summary,
+  })),
+];
 export const terms: Card[] = glossaryTerms.map((g) => ({
   id: "term/" + g.slug,
   title: g.term,
