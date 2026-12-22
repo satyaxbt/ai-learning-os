@@ -1,5 +1,6 @@
 @import "../studio/tokens.css";
-@import "../studio/pages.css"; @tailwind base;
+@import "../studio/pages.css";
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 body {
@@ -623,5 +624,124 @@ dialog::backdrop {
     gap: 8px 14px;
   }
 }
-@media(min-width:411px) and (max-width:760px){.home{height:clamp(610px,125vw,680px)}}
+@media (min-width: 411px) and (max-width: 760px) {
+  .home {
+    height: clamp(610px, 125vw, 680px);
+  }
+}
 
+.sky.learn,
+.sky.mini {
+  background: url(/studio/sky.webp) center/cover;
+}
+.learn progress {
+  appearance: none;
+  border: 3px solid white;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #93b6dd;
+}
+.learn progress::-webkit-progress-bar {
+  background: #93b6dd;
+}
+.learn progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.tools,
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 22px 0;
+}
+.tools input {
+  margin: 0;
+  min-width: 0;
+}
+.tools select {
+  background: none;
+  min-height: 44px;
+  font-weight: 900;
+}
+.count {
+  margin: 16px 0;
+}
+.term {
+  max-width: 760px;
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 24px 0;
+}
+.term h2,
+.feature h2 {
+  font-size: 32px;
+}
+.feature img {
+  width: 45%;
+  border-radius: 18px;
+}
+.panel {
+  background: var(--bg-paper);
+  width: min(1080px, 95%);
+  max-height: 92dvh;
+  overflow: auto;
+  margin: auto;
+  border-radius: 24px;
+}
+.panel > div {
+  padding: 16px;
+}
+.panel > div > .icon {
+  float: right;
+}
+.panel .section {
+  padding: 0;
+}
+.split figure img {
+  width: 100%;
+  border-radius: 18px;
+}
+.split .prose {
+  min-width: 0;
+}
+.split .prose h1 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+.panel:modal {
+  overscroll-behavior: contain;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .feature {
+    display: block;
+  }
+  .feature img {
+    width: 100%;
+  }
+  .panel {
+    width: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .panel > div {
+    padding: 10px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools select {
+    max-width: 115px;
+  }
+  .tabs {
+    column-gap: 12px;
+  }
+  .learn img {
+    max-width: 29%;
+  }
+  .sky.learn {
+    background-size: auto 100%;
+  }
+}

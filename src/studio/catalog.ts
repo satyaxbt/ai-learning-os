@@ -108,9 +108,9 @@ export const library: Card[] = [
     art: artFor(p.category + " " + p.title),
   })),
   ...workflowPlaybooks.map((w) => ({
-    id: w.slug,
+    id: "workflow-" + w.slug,
     title: w.title,
-    href: "/pustaka/" + w.slug,
+    href: "/pustaka/workflow-" + w.slug,
     type: "Workflow",
     tags: w.category,
     art: artFor(w.title),

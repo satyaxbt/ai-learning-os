@@ -45,14 +45,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  panel,
 }: {
   children: React.ReactNode;
+  panel: React.ReactNode;
 }) {
   return (
     <html lang="id">
       <body>
-        <Shell cards={catalog.map(({ summary, ...card }) => card)}>
+        <Shell cards={catalog.map((card) => ({ ...card, summary: undefined }))}>
           {children}
+          {panel}
         </Shell>
       </body>
     </html>
