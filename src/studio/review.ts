@@ -11,6 +11,7 @@ const lesson = z.object({
   check: z.string(),
   prompt: z.string(),
   reply: z.string().optional(),
+  heading: z.string().optional(),
 });
 const schema = z
   .array(
@@ -23,13 +24,16 @@ const schema = z
   .length(6);
 export const local =
   process.env.NODE_ENV === "development" && process.env.NURAI_REVIEW === "1";
+export const reviewRoot = local ? process.env.NURAI_REVIEW_DIR : undefined;
 export function drafts(): z.infer<typeof schema> {
-  if (!local || !fs.existsSync(".review/modules.json")) return [];
+  if (!reviewRoot || !fs.existsSync(path.join(reviewRoot, "modules.json")))
+    return [];
   const read = (f: string) =>
-    fs.readFileSync(path.resolve(".review", f), "utf8");
+    fs.readFileSync(path.resolve(reviewRoot!, f), "utf8");
   const data = JSON.parse(read("modules.json"));
   const lines = read("first-lesson.md").split(/\r?\n/);
   Object.assign(data[0].lessons[0], {
+    heading: lines[4].slice(3),
     explanation: lines[2],
     input: lines[8],
     prompt: lines[12],

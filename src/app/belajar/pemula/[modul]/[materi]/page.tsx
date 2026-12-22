@@ -31,7 +31,16 @@ export default async function Page({
         </small>
         <h1>{lesson.title}</h1>
         <p>{lesson.explanation}</p>
-        <Demo id={materi} input={lesson.input} example={lesson.example} />
+        <Demo
+          heading={lesson.heading}
+          poster={review[3].lessons[0].input
+            .split("“")[1]
+            ?.split("”")[0]
+            .split(" • ")}
+          id={materi}
+          input={lesson.input}
+          example={lesson.example}
+        />
         <Prompt text={lesson.prompt} />
         {(lesson.reply || modul === "m05") && (
           <p className="box">

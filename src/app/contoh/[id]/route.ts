@@ -1,4 +1,4 @@
-import { local } from "@/studio/review";
+import { reviewRoot } from "@/studio/review";
 import fs from "node:fs";
 export async function GET(
   _req: Request,
@@ -7,9 +7,9 @@ export async function GET(
   const { id } = await params;
   const filename =
     id === "m04-l01" ? "poster.png" : id === "m04-l02" ? "contoh.pdf" : null;
-  if (!local || !filename || !fs.existsSync(".review/" + filename))
+  if (!reviewRoot || !filename || !fs.existsSync(reviewRoot + "/" + filename))
     return new Response(null, { status: 404 });
-  return new Response(fs.readFileSync(".review/" + filename), {
+  return new Response(fs.readFileSync(reviewRoot + "/" + filename), {
     headers: {
       "Content-Type": filename.endsWith("png")
         ? "image/png"

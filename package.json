@@ -9,7 +9,11 @@
     "lint": "eslint .",
     "review": "node scripts/review.mjs",
     "typecheck": "tsc --noEmit --incremental false",
-    "preview": "next start"
+    "preview": "next start",
+    "test": "tsx scripts/check.ts",
+    "screens": "node scripts/screens.mjs",
+    "browser": "node scripts/browser.mjs",
+    "audit:build": "node scripts/audit-build.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

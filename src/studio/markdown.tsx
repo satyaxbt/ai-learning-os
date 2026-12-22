@@ -8,7 +8,7 @@ export function ArticleBody({ text }: { text: string }) {
         .split(/(^```(?:prompt|video)\s*\n[\s\S]*?^```\s*$)/gm)
         .map((part, i) => {
           if (part.startsWith("```prompt"))
-            return <Prompt key={i} text={part.slice(9, -3).trim()} />;
+            return <Prompt key={i} text={part.trim().slice(9, -3).trim()} />;
           if (part.startsWith("```video")) {
             const [src, track, ...transcript] = part
               .trim()

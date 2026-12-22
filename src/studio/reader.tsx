@@ -58,9 +58,8 @@ export function Prompt({
     [fields, edit] = useState<Record<string, string>>({});
   const names = Object.keys(values),
     complete = names.every((n) => fields[n]?.trim());
-  const filled = text.replace(
-    /\[([^\]]+)\]/g,
-    (all, n) => fields[n]?.trim() || all,
+  const filled = text.replace(/\[([^\]]+)\]/g, (all, n) =>
+    Object.hasOwn(fields, n) ? fields[n].trim() || all : all,
   );
   return (
     <div className="box">
@@ -244,17 +243,20 @@ export function Reading({
     } catch {}
     function start() {
       active = true;
-      previous = scrollY;
     }
     function scroll() {
-      if (!active) return;
+      if (!active) {
+        previous = scrollY;
+        return;
+      }
       try {
         localStorage.setItem(key, String(scrollY));
       } catch {}
       if (
         !marked &&
         scrollY > previous &&
-        end.current!.getBoundingClientRect().top < innerHeight - 15
+        end.current &&
+        end.current.getBoundingClientRect().top < innerHeight - 15
       ) {
         marked = true;
         if (!isDone(card.id)) toggleLesson(card.id);
@@ -289,20 +291,29 @@ export function Reading({
     </div>
   );
 }
+function highlight(text: string) {
+  return text
+    .split(/(\d{2}\.\d{2}|\d+ [A-Z][a-z]+|\b\d+\b|“[^”]+”)/g)
+    .map((s, i) => (i % 2 ? <mark key={i}>{s}</mark> : s));
+}
 export function Demo({
   id,
   input,
   example,
+  heading,
+  poster,
 }: {
   id: string;
   input: string;
   example: string;
+  heading?: string;
+  poster?: string[];
 }) {
   const [after, set] = useState(false);
   if (id === "m01-l01")
     return (
       <>
-        <h2>Dari bahan ke ide masakan</h2>
+        <h2>{heading}</h2>
         <div className="pair">
           {["before", "after"].map((a, i) => (
             <figure key={a}>
@@ -321,12 +332,55 @@ export function Demo({
         <p>{input}</p>
       </>
     );
+  if (poster && (id.startsWith("m06") || id === "m04-l01")) {
+    const sketch = id.endsWith("01") && id.startsWith("m06");
+    const changed = id.endsWith("03");
+    const [title, date, time, place, door] = poster;
+    return (
+      <>
+        <p>{input}</p>
+        <div className={"poster " + (sketch ? "sketch" : "")}>
+          {(id !== "m06-l02" || after) && (
+            <>
+              <strong>{title}</strong>
+              <b>{date}</b>
+              <b>{changed && !after ? door.split(" ").pop() + " WIB" : time}</b>
+              <span>{place}</span>
+              {id === "m04-l01" && <small>{door}</small>}
+            </>
+          )}
+        </div>
+        {id === "m04-l01" ? (
+          <a className="line" download href="/contoh/m04-l01">
+            Unduh poster
+          </a>
+        ) : (
+          !sketch && (
+            <button className="line" onClick={() => set(!after)}>
+              {changed
+                ? after
+                  ? "Sebelum koreksi"
+                  : "Setelah koreksi"
+                : after
+                  ? "Lihat latar"
+                  : "Pasang teks"}
+            </button>
+          )
+        )}
+        <p>{example}</p>
+      </>
+    );
+  }
   if (id.startsWith("m05"))
     return (
       <figure className="demo">
         <div className={"pair " + (id.endsWith("03") ? "frames" : "single")}>
           <div
-            style={{ filter: after ? "brightness(.65) hue-rotate(25deg)" : "" }}
+            style={{
+              filter: after
+                ? "brightness(.7) sepia(.6) hue-rotate(184deg) saturate(1.6)"
+                : "",
+            }}
           >
             <Photo art="kucing" alt={input} />
           </div>
@@ -352,11 +406,11 @@ export function Demo({
       <div className="pair sample">
         <div>
           <b>Bahan awal</b>
-          <p>{input}</p>
+          <p>{highlight(input)}</p>
         </div>
         <div>
           <b>Hasil contoh</b>
-          <p>{example}</p>
+          <p>{highlight(example)}</p>
         </div>
       </div>
       {["m04-l01", "m04-l02"].includes(id) && (

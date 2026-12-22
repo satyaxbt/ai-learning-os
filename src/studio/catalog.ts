@@ -68,6 +68,7 @@ export const terms: Card[] = glossaryTerms.map((g) => ({
   title: g.term,
   type: "Glosarium",
   category: g.category,
+  tags: g.slug.replaceAll("-", " "),
   href: "/glosarium?q=" + encodeURIComponent(g.term) + "#" + g.slug,
   art: artFor(g.term),
   summary: g.definition,

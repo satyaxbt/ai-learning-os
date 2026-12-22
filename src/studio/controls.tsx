@@ -81,7 +81,11 @@ export function Shell({
         e.preventDefault();
         open();
       }
-      if (e.key === "Escape") setMenu(false);
+      if (e.key === "Escape") {
+        setMenu(false);
+        if (document.querySelector(".links.expanded"))
+          document.querySelector<HTMLButtonElement>(".hamburger")?.focus();
+      }
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);

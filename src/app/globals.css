@@ -745,3 +745,80 @@ html:has(dialog[open]) {
     background-size: auto 100%;
   }
 }
+.unit small {
+  white-space: nowrap;
+}
+.box {
+  white-space: pre-line;
+}
+.box textarea::placeholder {
+  color: #52627f;
+}
+.prose td,
+.prose th {
+  border: 1px solid #94a3be;
+  padding: 8px 12px;
+}
+.prose th {
+  background: #dceaff;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  text-wrap: balance;
+}
+.sky.learn {
+  background-position: 65% center;
+}
+.panel figure img,
+.prose > img {
+  height: auto;
+}
+.gallery small {
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+summary {
+  cursor: pointer;
+}
+.editor :read-only {
+  overflow-wrap: anywhere;
+}
+
+.poster {
+  margin: 20px auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  max-width: 340px;
+  aspect-ratio: 4/5;
+  background: #bde2ff url(/studio/kenalan.webp) right bottom/58% auto no-repeat;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #17264622;
+}
+.poster strong {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 1000;
+  margin-bottom: 18px;
+}
+.poster b {
+  font-size: 24px;
+}
+.poster.sketch {
+  filter: grayscale(1);
+  background: white;
+  border: 2px dashed;
+}
+.sample mark {
+  background: #fff;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.editor label {
+  text-transform: capitalize;
+}
+.editor input,
+.editor textarea {
+  text-transform: none;
+}

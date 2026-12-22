@@ -35,7 +35,7 @@ export function Browse({
         target = cards.find(
           (c) => c.id === (path === "/prompts" ? "" : "workflow-") + slug,
         );
-      if (slug && target) router.replace(target.href);
+      if (slug && target) location.replace(target.href);
     }
   }, [cards, old, path, router]);
   const list = book
