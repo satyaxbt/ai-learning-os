@@ -1,0 +1,19 @@
+:root {
+  --bg-paper: #fff;
+  --text-primary: #07163e;
+  --accent: #1345d8;
+  --accent-hover: #0838b9;
+  --accent-tint: #dceaff;
+  --sky: #aed8f7;
+  --lamp: #fc842d;
+  --font-sans: "Jakarta", system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --text-secondary: #405072;
+  --border-hairline: #bcc8d9;
+  --border-strong: #627394;
+  --bg-surface: #fffdf9;
+  --bg-surface-hover: #eef4ff;
+  --width: 1232px;
+  --round: 18px;
+  --gap: 24px;
+}

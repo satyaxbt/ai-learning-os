@@ -1,0 +1,382 @@
+[
+  {
+    "path": "/studio/after-sm.webp",
+    "width": 217,
+    "height": 121,
+    "description": "Nasi dengan telur",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/after.webp",
+    "width": 361,
+    "height": 201,
+    "description": "Nasi dengan telur",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/before-sm.webp",
+    "width": 217,
+    "height": 120,
+    "description": "Bahan makanan",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/before.webp",
+    "width": 362,
+    "height": 201,
+    "description": "Bahan makanan",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/camera-sm.webp",
+    "width": 307,
+    "height": 315,
+    "description": "Kamera dan papan film",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/camera.webp",
+    "width": 512,
+    "height": 525,
+    "description": "Kamera dan papan film",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/cek-sm.webp",
+    "width": 195,
+    "height": 106,
+    "description": "Komputer dan roda gigi",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/cek.webp",
+    "width": 325,
+    "height": 177,
+    "description": "Komputer dan roda gigi",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/chat-sm.webp",
+    "width": 285,
+    "height": 144,
+    "description": "Robot dan laptop",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/chat.webp",
+    "width": 475,
+    "height": 240,
+    "description": "Robot dan laptop",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/computer-sm.webp",
+    "width": 378,
+    "height": 257,
+    "description": "Komputer retro",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/computer.webp",
+    "width": 630,
+    "height": 428,
+    "description": "Komputer retro",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/edit-sm.webp",
+    "width": 200,
+    "height": 106,
+    "description": "Papan penyunting video",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/edit.webp",
+    "width": 333,
+    "height": 177,
+    "description": "Papan penyunting video",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/gerak-sm.webp",
+    "width": 200,
+    "height": 128,
+    "description": "Pemandangan sawah dan bulan",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/gerak.webp",
+    "width": 334,
+    "height": 213,
+    "description": "Pemandangan sawah dan bulan",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/kenalan-sm.webp",
+    "width": 204,
+    "height": 137,
+    "description": "Buku dan lampu ide",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/kenalan.webp",
+    "width": 340,
+    "height": 228,
+    "description": "Buku dan lampu ide",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/kucing-sm.webp",
+    "width": 204,
+    "height": 137,
+    "description": "Kucing astronaut",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/kucing.webp",
+    "width": 340,
+    "height": 228,
+    "description": "Kucing astronaut",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/lamp-sm.webp",
+    "width": 240,
+    "height": 347,
+    "description": "Lampu meja",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/lamp.webp",
+    "width": 400,
+    "height": 578,
+    "description": "Lampu meja",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/people-sm.webp",
+    "width": 197,
+    "height": 106,
+    "description": "Tim robot",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/people.webp",
+    "width": 329,
+    "height": 177,
+    "description": "Tim robot",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/peta-sm.webp",
+    "width": 200,
+    "height": 119,
+    "description": "Peta pikiran",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/peta.webp",
+    "width": 334,
+    "height": 198,
+    "description": "Peta pikiran",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/podcast-sm.webp",
+    "width": 204,
+    "height": 136,
+    "description": "Headphone",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/podcast.webp",
+    "width": 340,
+    "height": 227,
+    "description": "Headphone",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/pulau-sm.webp",
+    "width": 204,
+    "height": 137,
+    "description": "Pulau vulkanik di buku",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/pulau.webp",
+    "width": 340,
+    "height": 228,
+    "description": "Pulau vulkanik di buku",
+    "origin": "Individual artwork from supplied NuraiLabs mockups",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/robot-sm.webp",
+    "width": 281,
+    "height": 347,
+    "description": "Robot membaca",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/robot.webp",
+    "width": 468,
+    "height": 578,
+    "description": "Robot membaca",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/sky-sm.webp",
+    "width": 1303,
+    "height": 434,
+    "description": "Dinding dan meja biru",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/sky.webp",
+    "width": 2172,
+    "height": 724,
+    "description": "Dinding dan meja biru",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/study-sm.webp",
+    "width": 444,
+    "height": 450,
+    "description": "Robot dengan pensil",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/study.webp",
+    "width": 740,
+    "height": 750,
+    "description": "Robot dengan pensil",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/wave-sm.webp",
+    "width": 348,
+    "height": 300,
+    "description": "Robot menyapa",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  },
+  {
+    "path": "/studio/wave.webp",
+    "width": 580,
+    "height": 500,
+    "description": "Robot menyapa",
+    "origin": "Image generation using supplied references",
+    "rights": "For owner review. Confirm publication rights before release.",
+    "fallback": "Text label or heading remains in HTML. Decorative art has empty alt.",
+    "status": "review"
+  }
+]

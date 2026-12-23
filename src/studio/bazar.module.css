@@ -1,0 +1,265 @@
+.lesson {
+  padding: clamp(24px, 3vw, 44px) 0 72px;
+}
+.path,
+.meter,
+.stage figcaption,
+.motion,
+.retry,
+.recap div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.path,
+.stage figcaption {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.path a,
+.meter,
+.retry {
+  color: var(--accent);
+}
+.lesson h1 {
+  margin: 28px 0 12px;
+  font-size: clamp(36px, 4vw, 58px);
+}
+.intro {
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.stage {
+  display: grid;
+  grid-template-columns: 53fr 41fr;
+  gap: 6%;
+  align-items: start;
+  margin: 36px 0 46px;
+  scroll-margin-top: 100px;
+}
+.stage canvas {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #81ccff;
+  clip-path: polygon(
+    0 18px,
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%
+  );
+}
+.stage figcaption {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.motion {
+  gap: 5px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.panel {
+  align-self: center;
+  min-width: 0;
+  padding-bottom: 32px;
+}
+.meter {
+  font-size: 15px;
+  font-weight: 850;
+}
+.meter div {
+  display: flex;
+  gap: 4px;
+  width: 49%;
+}
+.meter i {
+  height: 5px;
+  background: #dee6fa;
+  flex: 1;
+}
+.meter i[data-active="true"] {
+  background: var(--accent);
+}
+.panel h2 {
+  margin: 21px 0 13px;
+  font-size: clamp(27px, 2.4vw, 38px);
+  outline: none;
+  line-height: 1.15;
+}
+.panel p {
+  font-size: clamp(16px, 1.26vw, 19px);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 23px;
+}
+.answers button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #beccec;
+  padding: 0 20px;
+  min-height: 60px;
+  font-size: 17px;
+  border-radius: 9px;
+  text-align: left;
+}
+.answers svg:first-child {
+  color: var(--accent);
+}
+.answers svg:last-child {
+  margin-left: auto;
+}
+.answers button:hover,
+.answers button:focus-visible {
+  background: #eff5ff;
+  border-color: var(--accent);
+}
+.answers button[aria-pressed="true"] {
+  background: #fff5e5;
+  border-color: #ecaa51;
+  color: #773c06;
+}
+.hint:not(:empty) {
+  font-size: 16px;
+  margin-top: 14px;
+  color: #794403;
+}
+.correct {
+  display: inline-flex;
+  color: white;
+  background: #08734e;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 12px 4px 0;
+}
+.example,
+.recap {
+  margin: 18px 0;
+  font-size: 16px;
+}
+.example {
+  border-left: 3px solid var(--accent);
+  padding: 0 0 0 16px;
+}
+.example div {
+  font-weight: 850;
+}
+.example button {
+  padding: 5px 12px;
+  font-size: 14px;
+  color: var(--accent);
+  border: 1px solid #bccdfa;
+  border-radius: 6px;
+  margin: 8px 6px 8px 0;
+}
+.example button[aria-pressed="true"],
+.example button:hover {
+  background: var(--accent);
+  color: white;
+}
+.example output {
+  display: block;
+  line-height: 1.55;
+}
+.recap div {
+  border-bottom: 1px solid #dde6fb;
+  padding: 5px 0;
+}
+.recap dd {
+  text-align: right;
+  font-weight: 850;
+}
+.more {
+  margin: auto;
+}
+.more details {
+  border-top: 1px solid #ccd7ef;
+  padding: 18px 0;
+}
+.more summary {
+  font-weight: 900;
+  cursor: pointer;
+  font-size: 19px;
+}
+.more summary:hover {
+  color: var(--accent);
+}
+@media (max-width: 1000px) {
+  .stage {
+    gap: 4%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .answers button {
+    min-height: 52px;
+  }
+  .stage figure {
+    align-self: center;
+  }
+}
+@media (max-width: 800px) {
+  .lesson {
+    max-width: 590px;
+  }
+  .lesson h1 {
+    margin-top: 20px;
+    font-size: clamp(29px, 7.4vw, 40px);
+  }
+  .stage {
+    display: block;
+    margin: 22px 0 28px;
+    scroll-margin-top: 72px;
+  }
+  .panel {
+    padding: 0;
+    margin-top: 6px;
+  }
+  .panel h2 {
+    margin: 12px 0 8px;
+    font-size: 26px;
+  }
+  .answers {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .answers button {
+    font-size: 16px;
+  }
+  .stage figcaption {
+    font-size: 12px;
+  }
+  .path {
+    font-size: 14px;
+  }
+  .more summary {
+    font-size: 17px;
+  }
+}
+@media (max-width: 380px) {
+  .stage figcaption {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .recap {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none;
+  }
+  .stage figcaption {
+    padding-top: 6px;
+  }
+}

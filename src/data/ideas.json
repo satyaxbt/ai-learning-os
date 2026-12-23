@@ -1,0 +1,115 @@
+[
+  {
+    "id": "slide",
+    "kind": "Prompt",
+    "title": "Bikin slide dari catatan",
+    "desc": "Siapkan catatan kuliah atau ringkasan bacaan. Hapus nama dan nomor mahasiswa sebelum menempelkan catatan.",
+    "template": "Susun presentasi untuk kelas [mata kuliah] dari catatan di bawah. Waktu presentasinya [durasi] menit. Buka dengan pertanyaan yang dekat dengan pengalaman teman sekelas. Untuk setiap slide, tulis judul, satu gagasan utama, saran visual, dan catatan pembicara singkat. Akhiri dengan satu pertanyaan diskusi. Pakai hanya informasi dari catatan. Tandai bagian yang belum punya sumber.\n\nCatatan\n[catatan]",
+    "hints": [
+      "Ekonomi mikro",
+      "7",
+      "Tempel catatan yang boleh dibagikan"
+    ],
+    "tags": "Kuliah mahasiswa powerpoint ppt skripsi tugas presentasi kampus",
+    "cat": "Kuliah"
+  },
+  {
+    "id": "excel",
+    "kind": "Prompt",
+    "title": "Susun laporan Excel",
+    "desc": "Pakai nama kolom dan beberapa baris contoh yang sudah disamarkan. Kamu bisa mulai tanpa mengunggah file kantor.",
+    "template": "Bantu aku membuat laporan [jenis laporan] di Excel untuk [periode]. Kolom yang tersedia adalah [nama kolom]. Sebutkan data yang masih kurang. Jika datanya cukup, susun tabel ringkasan dan rumus Excel untuk tiap angka utama. Jelaskan posisi sel dan cara memeriksa hasilnya dengan hitungan manual. Jangan mengarang angka. Tandai data kosong atau duplikat sebelum menghitung.\n\nContoh baris\n[contoh data]",
+    "hints": [
+      "Penjualan per cabang",
+      "November",
+      "Tanggal, cabang, produk, jumlah, harga",
+      "3 Nov, A, Tas, 2, 150000"
+    ],
+    "tags": "Kerja kerja kantoran spreadsheet rumus laporan bulanan data",
+    "cat": "Kerja"
+  },
+  {
+    "id": "video",
+    "kind": "Prompt",
+    "title": "Ubah foto jadi video",
+    "desc": "Pilih foto produk milikmu. Isi gerakan yang kamu inginkan lalu salin prompt ke alat pembuat video yang menerima foto.",
+    "template": "Gunakan foto [produk] yang kuunggah sebagai frame pertama video vertikal 9:16 berdurasi [durasi] detik. Buat satu pengambilan gambar tanpa potongan. Kamera [gerak kamera]. Pertahankan bentuk produk, warna kemasan, tulisan label, dan arah cahaya asli. Gerakan mulai perlahan dan berhenti pada detail [fokus]. Jangan tambahkan teks, logo, tangan, atau objek lain.",
+    "hints": [
+      "Tas kanvas biru",
+      "5",
+      "Mendekat perlahan dari depan",
+      "Jahitan kantong depan"
+    ],
+    "tags": "Kreatif foto animasi gerakan kamera video ai reels produk kreator",
+    "cat": "Kreatif"
+  },
+  {
+    "id": "seminar",
+    "kind": "Prompt",
+    "title": "Latihan tanya jawab sidang",
+    "desc": "Mulai dari abstrak yang sudah boleh dibagikan.",
+    "template": "Jadilah dosen penguji untuk penelitian tentang [topik]. Berdasarkan abstrak ini, ajukan satu pertanyaan tentang metode. Tunggu jawabanku sebelum bertanya lagi. Setelah aku menjawab, tunjukkan bagian yang jelas dan bagian yang perlu bukti. Jangan membuat sitasi baru.\n\n[abstrak]",
+    "hints": [
+      "Pola baca mahasiswa",
+      "Tempel abstrak"
+    ],
+    "tags": "Kuliah mahasiswa skripsi kuliah sidang",
+    "cat": "Kuliah"
+  },
+  {
+    "id": "pitch",
+    "kind": "Prompt",
+    "title": "Bikin slide penawaran untuk klien",
+    "desc": "Mulai dari kebutuhan klien, hasil yang bisa kamu buktikan, dan batas pekerjaan.",
+    "template": "Bantu susun lima slide untuk [jenis klien] yang sedang menghadapi [masalah]. Susun alurnya dari masalah, dampak, solusi, bukti, lalu langkah berikutnya. Pakai bahan ini saja. Tandai klaim yang perlu bukti tambahan. Tulis satu judul singkat dan dua poin untuk tiap slide.\n\n[bahan]",
+    "hints": [
+      "Pemilik kedai kopi",
+      "Pesanan sering tertukar",
+      "Catatan solusi yang ditawarkan"
+    ],
+    "tags": "Kerja kerja bisnis powerpoint presentasi pitch deck proposal",
+    "cat": "Kerja"
+  },
+  {
+    "id": "game",
+    "kind": "Prompt",
+    "title": "Rancang mekanik game pertama",
+    "desc": "Coba mulai dari satu aksi yang bisa diulang pemain.",
+    "template": "Aku ingin membuat game [genre] untuk [perangkat]. Rancang satu mekanik inti yang bisa dicoba dengan [kontrol]. Beri contoh sesi bermain 30 detik, kondisi menang dan kalah, dan tiga hal yang perlu diuji. Batasi prototipe pada satu arena.",
+    "hints": [
+      "Puzzle",
+      "HP",
+      "Satu sentuhan"
+    ],
+    "tags": "Game gaming unity desain game developer permainan",
+    "cat": "Game"
+  },
+  {
+    "id": "bug",
+    "kind": "Prompt",
+    "title": "Rangkum bug untuk tim developer",
+    "desc": "Kumpulkan gejala dan langkah yang bisa diulang. Samarkan log yang memuat data pribadi atau token.",
+    "template": "Susun laporan bug untuk [aplikasi] di [perangkat]. Dari catatan ini, pisahkan langkah reproduksi, hasil aktual, hasil yang diharapkan, dan informasi yang belum ada. Jangan menyimpulkan penyebab tanpa bukti.\n\n[catatan]",
+    "hints": [
+      "Aplikasi kasir",
+      "Android",
+      "Gejala dan langkah yang sudah dicoba"
+    ],
+    "tags": "Engineering coding engineering debug program",
+    "cat": "Engineering"
+  },
+  {
+    "id": "clip",
+    "kind": "Prompt",
+    "title": "Pilih potongan video dari transkrip",
+    "desc": "Pakai transkrip yang sudah punya penanda waktu.",
+    "template": "Pilih tiga cuplikan untuk video pendek tentang [topik] berdasarkan transkrip di bawah. Tiap cuplikan maksimal [durasi] detik. Tulis waktu mulai, waktu selesai, kutipan pembuka, dan alasan pemilihan. Pertahankan konteks pembicara. Kalau penanda waktunya kurang, tandai untuk dicek di video asli.\n\n[transkrip]",
+    "hints": [
+      "Cara bikin kopi",
+      "30",
+      "Tempel transkrip dengan penanda waktu"
+    ],
+    "tags": "Video editing cuplikan transkrip editor ai reels shorts",
+    "cat": "Video"
+  }
+]

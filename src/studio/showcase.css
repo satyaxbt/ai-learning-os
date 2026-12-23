@@ -1,0 +1,399 @@
+.showcase {
+  display: grid;
+  grid-template-columns: 41fr 53fr;
+  align-items: start;
+  gap: 6%;
+  padding: clamp(40px, 4.3vw, 70px) 0 10px;
+}
+.sampleCopy {
+  padding-top: 2%;
+  min-width: 0;
+}
+.sampleTabs,
+.sampleActions,
+.sampleActions a,
+.sampleVisual figcaption,
+.sampleVisual figcaption div,
+.sampleVisual button {
+  display: flex;
+  align-items: center;
+}
+.sampleTabs {
+  gap: clamp(20px, 2.3vw, 36px);
+  border-bottom: 1px solid #dce2ef;
+}
+.sampleTabs button {
+  color: #55647c;
+  font-size: 15px;
+  font-weight: 650;
+  padding: 0 1px 13px;
+  position: relative;
+  min-height: 40px;
+}
+.sampleTabs button:hover,
+.sampleTabs button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.sampleTabs button[aria-pressed="true"]:after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  content: "";
+}
+.sampleCopy h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  margin: clamp(18px, 2.2vw, 34px) 0 16px;
+  letter-spacing: -0.045em;
+}
+.sampleCopy p {
+  font-size: clamp(16px, 1.22vw, 18px);
+  color: #485974;
+  max-width: 42ch;
+  line-height: 1.66;
+}
+.sampleActions {
+  gap: clamp(18px, 2vw, 30px);
+  margin-top: clamp(22px, 2.2vw, 34px);
+  font-size: 15px;
+}
+.sampleActions a {
+  min-height: 46px;
+  gap: 12px;
+}
+.sampleActions a:first-child {
+  background: #164be4;
+  color: white;
+  border-radius: 10px;
+  padding: 0 21px;
+}
+.sampleActions a:first-child:hover {
+  background: #0b309f;
+}
+.sampleActions a:last-child {
+  color: #1645ce;
+}
+.sampleActions a:last-child:hover {
+  text-decoration: underline;
+}
+.sampleVisual {
+  min-width: 0;
+  container-type: inline-size;
+}
+.sampleVisual figcaption {
+  justify-content: space-between;
+  color: #465875;
+  font-size: 14px;
+  margin-top: 7px;
+  min-height: 44px;
+}
+.sampleVisual figcaption div {
+  gap: 7px;
+}
+.sampleVisual button {
+  min-width: 42px;
+  min-height: 40px;
+  gap: 6px;
+  color: #122750;
+  font-size: 14px;
+  justify-content: center;
+}
+.sampleVisual button svg {
+  width: 19px;
+}
+.sampleVisual button:hover {
+  color: var(--accent);
+}
+.sampleVisual figcaption div button {
+  border-radius: 50%;
+  border: 1px solid #d9e0ef;
+}
+.sampleVisual figcaption div button:hover {
+  background: #edf4ff;
+}
+.exampleFrame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 160/84;
+  border-radius: 14px;
+  background: linear-gradient(#ffbc76, #ffe4ae 53%, #ffc774);
+  animation: revealExample 0.26s ease-out;
+}
+.coffeeArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.steam {
+  animation: steam 3s steps(6) 1;
+  opacity: 0.82;
+}
+.slideText {
+  position: absolute;
+  left: 7%;
+  width: 47%;
+  top: 50%;
+  transform: translateY(-54%);
+  color: #362139;
+}
+.slideText small {
+  font-size: 2.3cqw;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.slideText strong {
+  display: block;
+  margin-top: 2.1cqw;
+  font-size: 6.4cqw;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+.slideText:has(p) strong {
+  font-size: 5.4cqw;
+}
+.slideText p {
+  font-size: 2.7cqw;
+  line-height: 1.38;
+  margin-top: 1.8cqw;
+  font-weight: 600;
+}
+.sheetPreview {
+  display: grid;
+  place-items: center;
+  background: #d6f3e6;
+  color: #133c36;
+}
+.sheetPreview table {
+  width: 86%;
+  font-size: 2.4cqw;
+  background: white;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  border-collapse: collapse;
+}
+.sheetPreview table caption {
+  text-align: left;
+  font-size: 3.3cqw;
+  font-weight: 750;
+  padding-bottom: 2cqw;
+}
+.sheetPreview th,
+.sheetPreview td {
+  text-align: inherit;
+  padding: 1.25cqw 1.6cqw;
+  border: 1px solid #b3d2ca;
+}
+.sheetPreview tr > :first-child {
+  text-align: left;
+}
+.sheetPreview thead {
+  background: #136154;
+  color: white;
+}
+.sheetPreview tfoot {
+  background: #f5fff9;
+  font-weight: 750;
+}
+.sheetPreview tr > :last-child {
+  width: 26%;
+}
+.filmFrame .cupZoom {
+  transform-origin: center;
+}
+.filmFrame:is(.playing, .paused) .cupZoom {
+  animation: zoomCup 5s ease-in-out forwards;
+}
+.filmFrame:is(.playing, .paused) .steam {
+  animation: steam 2.5s steps(6) 2;
+}
+.filmFrame.done .cupZoom {
+  transform: scale(1.19);
+}
+.filmFrame .timeTrack {
+  position: absolute;
+  bottom: 3%;
+  height: 4px;
+  background: #ffffff96;
+  left: 4%;
+  width: 92%;
+}
+.timeTrack:before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.filmFrame:is(.playing, .paused) .timeTrack:before {
+  animation: track 5s linear forwards;
+}
+.filmFrame.done .timeTrack:before {
+  transform: scaleX(1);
+}
+.filmFrame.paused .cupZoom,
+.filmFrame.paused .steam,
+.filmFrame.paused .timeTrack:before {
+  animation-play-state: paused;
+}
+.fillSample {
+  margin-top: 13px;
+  display: block;
+  font-weight: 650;
+  color: var(--accent);
+  min-height: 42px;
+  font-size: 15px;
+}
+@keyframes track {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes zoomCup {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.19);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes revealExample {
+  from {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  .showcase {
+    gap: 4%;
+    grid-template-columns: 44fr 52fr;
+  }
+  .sampleVisual {
+    align-self: center;
+  }
+  .sampleActions {
+    font-size: 14px;
+    gap: 17px;
+  }
+  .sampleActions a:first-child {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 780px) {
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    padding-top: 32px;
+    gap: 20px;
+  }
+  .sampleCopy {
+    display: contents;
+  }
+  .sampleTabs,
+  .sampleVisual {
+    width: 100%;
+  }
+  .sampleTabs {
+    gap: 28px;
+  }
+  .sampleTabs button {
+    font-size: 14px;
+    min-height: 39px;
+    padding-bottom: 10px;
+  }
+  .sampleCopy h2 {
+    margin: 0 0 10px;
+    font-size: clamp(27px, 6.5vw, 36px);
+  }
+  .sampleCopy p {
+    max-width: 60ch;
+    line-height: 1.56;
+  }
+  .sampleActions {
+    order: 4;
+    margin: 0;
+    gap: 22px;
+  }
+  .sampleVisual figcaption,
+  .sampleVisual button {
+    font-size: 13px;
+  }
+  .exampleFrame {
+    border-radius: 10px;
+  }
+  .slideText small {
+    font-size: 2.75cqw;
+  }
+  .slideText p {
+    font-size: 3cqw;
+  }
+}
+@container (max-width:480px) {
+  .sheetPreview {
+    aspect-ratio: auto;
+    min-height: 210px;
+    padding: 14px 0;
+  }
+  .sheetPreview table {
+    width: 94%;
+    font-size: clamp(11px, 3.6cqw, 14px);
+    line-height: 1.45;
+  }
+  .sheetPreview table caption {
+    font-size: clamp(14px, 4.2cqw, 18px);
+  }
+  .sheetPreview td,
+  .sheetPreview th {
+    padding: 1.65cqw 1.1cqw;
+  }
+  .sheetPreview tfoot td {
+    white-space: nowrap;
+  }
+  .slideText {
+    left: 5%;
+    width: 49%;
+  }
+  .slideText small {
+    font-size: 3.1cqw;
+  }
+  .slideText:has(p) {
+    top: 46%;
+  }
+  .slideText p {
+    font-size: 3.55cqw;
+    line-height: 1.26;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exampleFrame,
+  .coffeePage .steam,
+  .filmFrame.idle .steam {
+    animation: none;
+  }
+}
