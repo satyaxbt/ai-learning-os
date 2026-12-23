@@ -20,7 +20,7 @@ export const m00MulaiDariNol: CourseModule = {
       slug: "peta-ekosistem-ai-2026",
       title: "Peta Lanskap AI 2026 untuk Pemula Total",
       summary:
-        "Di akhir 2026, AI tidak lagi sebatas kotak chat teks. Kenali 6 kategori utama AI hari ini · dari Chatbot, Voice/Live, Deep Research, GenAI Kreatif, Coding Agent, sampai Always-On Cloud Agent.",
+        "Ikuti simulasi buka kedai kopi di bazar kampus. Coba enam jenis AI, dari menulis pengumuman sampai memantau stok gelas.",
       level: "Pemula",
       readMinutes: 7,
       takeaways: [
@@ -82,7 +82,7 @@ Tiga tugas rutin yang paling menyita waktu saya minggu ini:
 Batasan privasi data saya: [BATAS_PRIVASI]
 
 Untuk setiap tugas, buat tabel sederhana berisi:
-1. Kategori AI yang paling cocok (Chatbot biasa / Voice Live / Deep Research / Creative GenAI / Always-On Agent / Tidak perlu AI)
+1. Kategori AI yang paling cocok (Chatbot biasa / Voice Live / Deep Research / Creative GenAI / Coding Agent / Always-On Agent / Tidak perlu AI)
 2. Alasan singkat (1 kalimat)
 3. Risiko utama yang harus saya awasi secara manual
 4. Satu langkah uji coba 5 menit yang bisa saya lakukan hari ini`,

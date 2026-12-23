@@ -1,3 +1,5 @@
+import { Bazar } from "@/studio/bazar";
+import styles from "@/studio/bazar.module.css";
 import { Banner } from "@/studio/banner";
 import { courseModules } from "@/data/curriculum";
 import { legacy, heading, meta, beginner } from "@/studio/catalog";
@@ -34,6 +36,48 @@ export default async function Page(p: Props) {
     all = legacy
       .filter((m) => !basic || beginner.some((b) => b.slug === m.id))
       .flatMap((m) => m.lessons);
+  const reading = (
+    <Reading
+      unit={{ id: u.id, title: u.title }}
+      card={card}
+      next={all[all.indexOf(card) + 1]}
+      back={basic ? "/belajar/pemula" : "/course"}
+    />
+  );
+  if (card.id === "mulai-dari-nol/peta-ekosistem-ai-2026")
+    return (
+      <article className={"wrap " + styles.lesson}>
+        <div className={styles.path}>
+          <Link href="/belajar/pemula">← Belajar dari nol</Link>
+          <span>
+            Materi {i + 1} dari {u.lessons.length}
+          </span>
+        </div>
+        <h1>{card.title}</h1>
+        <p className={styles.intro}>
+          Bantu Nurai buka kedai kopi di bazar kampus. Pilih AI yang pas untuk
+          tiap tugas.
+        </p>
+        <Bazar />
+        <div className={"prose " + styles.more}>
+          <details>
+            <summary>Kenali enam jenis AI dan kapan memakainya</summary>
+            <Sections list={l.sections.slice(0, 2)} />
+            <h2>Ingat lagi</h2>
+            <ul>
+              {l.takeaways.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </details>
+          <details>
+            <summary>Coba pilih AI untuk tugasmu sendiri</summary>
+            <Sections list={l.sections.slice(2)} />
+          </details>
+          {reading}
+        </div>
+      </article>
+    );
   return (
     <article className="wrap section prose">
       <Link href={"/course/" + m.slug}>← {u.title}</Link>
@@ -50,12 +94,7 @@ export default async function Page(p: Props) {
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <Reading
-        unit={{ id: u.id, title: u.title }}
-        card={card}
-        next={all[all.indexOf(card) + 1]}
-        back={basic ? "/belajar/pemula" : "/course"}
-      />
+      {reading}
     </article>
   );
 }
