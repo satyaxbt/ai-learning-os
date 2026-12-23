@@ -11,7 +11,8 @@ Pengujian lokal memakai Windows, Node 24, Next 15.5.19 dan Chrome headless melal
 | Rute | npm run audit:build | Lolos untuk 181 rute dan 94 tujuan tautan internal di HTML. Admin dan draf yang diuji mengembalikan 404, POST admin ditolak. Draf lokal tidak muncul di berkas atau manifest yang diuji. |
 | Interaksi | npm run browser | Lolos untuk interaksi slide, rumus, simulasi kamera, isian contoh, filter Belajar dan Tools, delapan bagian Pustaka, artikel, prompt, salin, pencarian, kembali, bookmark setelah muat ulang, urungkan hapus, progres baca, navigasi seluler dan penyimpanan yang diblokir. |
 | Tata letak | npm run screens | Dua belas tampilan pada lebar 360, 390, 768 dan 1440 piksel tanpa luapan horizontal. Bukti lokal di reports/screenshots/build. |
-| Footer | node scripts/orchard.mjs | Pemeriksaan alamat Telegram dan X, area klik, gerakan robot, reaksi pohon dan pengurangan gerak pada lebar 320, 390, 768, 1024 dan 1440 piksel. Tes ini tidak mengirim pesan. |
+| Simulasi kedai | node scripts/bazar.mjs | Materi pertama Belajar dari nol. Lolos untuk enam tugas, petunjuk saat jawaban kurang pas, perubahan poster, hitungan kasir, jeda, pengurangan gerak, lanjut setelah muat ulang, penyimpanan yang diblokir, baca materi asli dan pindah materi. |
+| Footer | node scripts/orchard.mjs | Pemeriksaan kredit Built by Satya tanpa ikon hati, alamat Telegram dan X, area klik, gerakan robot, reaksi pohon dan pengurangan gerak pada lebar 320, 390, 768, 1024 dan 1440 piksel. Tes ini tidak mengirim pesan. |
 | Cek tambahan | Dua tab di profil Chrome yang sama | Penghapusan bookmark muncul di tab lain. Contoh teks yang dimasukkan ke prompt slide tidak muncul di status penyimpanan Playwright. Tautan lama dengan fragmen prompt dan workflow menuju artikel atau formulir yang sesuai. |
 
 ## Cakupan

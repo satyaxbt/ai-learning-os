@@ -101,8 +101,14 @@ try {
         .locator('a[href="https://www.blender.org/lab/mcp-server/"]')
         .waitFor();
     if (path === "workflow" || path === "tutorial") {
-      await p.locator(".shelf h3 a").first().click();
-      await p.locator("article.prose").waitFor();
+      const first = p.locator(".shelf h3 a").first();
+      const href = await first.getAttribute("href");
+      await first.click();
+      await p.waitForURL(href);
+      if (href === "/course/mulai-dari-nol/peta-ekosistem-ai-2026") {
+        await p.locator("article [data-bazar] canvas").waitFor();
+        await p.locator("article .prose summary").first().waitFor();
+      } else await p.locator("article.prose").waitFor();
       await p.goBack();
     }
   }
