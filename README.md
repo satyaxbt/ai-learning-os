@@ -1,6 +1,14 @@
 # NuraiLabs
 
-Situs belajar AI berbahasa Indonesia. Aplikasi memakai Next.js App Router, TypeScript, Nunito lokal dan npm. Tidak perlu akun atau layanan AI untuk membacanya.
+Situs belajar AI berbahasa Indonesia. Aplikasi memakai Next.js App Router, TypeScript, Plus Jakarta Sans lokal dan npm. Tidak perlu akun atau layanan AI untuk membacanya.
+
+## Navigasi
+
+- Beranda memakai ilustrasi Canvas yang mengikuti gerakan pointer dan preferensi pengurangan gerak.
+- /belajar menampilkan modul. /belajar/pemula menyimpan progres membaca di browser ini.
+- /pustaka membuka katalog per jenis. Perbarui tautan penerbit di src/data/directory.json setelah memeriksa sumbernya.
+- /prompt-lab membuka isian dan pratinjau lewat dialog. Tautan langsung membuka halaman penuh. Isi form hanya ada dalam memori selama form terbuka. Templat lama ada di src/data/prompts.ts, contoh tambahan di src/data/ideas.json, dan panduan penyusunan di src/studio/prompt-book.ts.
+- /blog berisi artikel. /tersimpan membaca ID pilihan dari localStorage tanpa akun dan tanpa sinkronisasi lintas perangkat.
 
 ## Menjalankan
 
