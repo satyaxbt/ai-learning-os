@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/nunito";
 import "./globals.css";
+import "../studio/theme.css";
+
 import { Shell } from "@/studio/controls";
 import { catalog } from "@/studio/catalog";
 const description =
-  "Panduan praktis belajar AI dalam Bahasa Indonesia: Context Engineering, Always-On Agents, MCP, Agent Workflow, Vibe Coding, dan Eval. Ringkas, rapi, langsung dipakai kerja.";
+  "Belajar AI dari nol, cari arti istilah, dan temukan prompt, tools, skill, MCP, serta alur kerja untuk proyekmu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

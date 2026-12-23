@@ -1,0 +1,382 @@
+@font-face {
+  font-family: Jakarta;
+  src: url("/fonts/jakarta.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+body {
+  font: 480 17px/1.68 var(--font-sans);
+  color: #0a1731;
+}
+a,
+button {
+  font-weight: 650;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+}
+.wrap {
+  width: min(86%, 1232px);
+}
+.bar {
+  min-height: 82px;
+  font-size: 15px;
+}
+.top {
+  background: white;
+  border-bottom: 1px solid #e9edf2;
+}
+.brand {
+  font-size: 25px;
+  gap: 9px;
+  font-weight: 800;
+}
+.brand svg {
+  width: 32px;
+}
+.actions,
+.saved {
+  gap: 8px;
+}
+.actions svg {
+  width: 21px;
+}
+.links a[aria-current] {
+  color: var(--accent);
+  box-shadow: none;
+}
+footer {
+  background: #f4f7fc;
+  border-top: 1px solid #dae2ef;
+  margin-top: 50px;
+}
+footer .bar {
+  min-height: 126px;
+}
+footer small {
+  font-size: 14px;
+}
+.horizon {
+  position: relative;
+  background: linear-gradient(145deg, #102c9b, #428ee0);
+  color: white;
+}
+.horizon canvas {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.robotButton {
+  position: absolute;
+  right: 12%;
+  top: 16%;
+  height: 66%;
+  width: 26%;
+  border-radius: 50%;
+  z-index: 2;
+}
+.heroContent {
+  position: relative;
+  height: clamp(490px, 39.5vw, 645px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.heroContent > * {
+  pointer-events: auto;
+}
+.heroContent h1 {
+  font-weight: 720;
+  font-size: clamp(52px, 5.25vw, 87px);
+  letter-spacing: -0.044em;
+  line-height: 1.075;
+  word-spacing: 0.035em;
+}
+.heroContent p {
+  font-weight: 450;
+  font-size: clamp(17px, 1.35vw, 21px);
+  margin: 21px 0 30px;
+  line-height: 1.55;
+  color: #f0f6ff;
+}
+.finder {
+  background: white;
+  color: #122750;
+  border-radius: 14px;
+  min-height: 64px;
+  padding: 7px 11px;
+  gap: 6px;
+  box-shadow: 0 4px 12px #031f6a24;
+}
+.finder:focus-within {
+  outline: 3px solid #a6d7ff;
+}
+.finder button svg {
+  width: 23px;
+}
+.finder input {
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.014em;
+}
+.finder kbd {
+  background: #eff3f8;
+  color: #4d6077;
+  font-size: 13px;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+.submitQuery {
+  display: grid;
+  min-height: 44px;
+  min-width: 44px;
+  place-items: center;
+}
+.heroContent .finder {
+  width: min(48%, 566px);
+}
+.start,
+.start a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 15px;
+  min-height: 44px;
+}
+.start {
+  margin-top: 12px;
+}
+.start a {
+  font-weight: 750;
+  color: white;
+}
+.start a:hover {
+  text-decoration: underline;
+}
+.quick {
+  padding: clamp(36px, 3.5vw, 64px) 0;
+}
+.quick h2 {
+  font-size: clamp(26px, 2.35vw, 38px);
+}
+.quick .row a {
+  color: var(--accent);
+  font-size: 15px;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 23px;
+}
+.examples a {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  padding: 19px 0;
+  border-top: 1px solid #cdd6e5;
+  font-weight: 710;
+  font-size: clamp(17px, 1.29vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.examples small {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #53647c;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+.examples svg:first-child {
+  fill: #ffcb7f;
+  stroke: #13284f;
+  flex-shrink: 0;
+}
+.examples a:nth-child(2) svg:first-child {
+  fill: #abefcf;
+}
+.examples a:nth-child(3) svg:first-child {
+  fill: #9ab6ff;
+}
+.examples svg:last-child {
+  margin-left: auto;
+  color: #60759a;
+}
+@media (max-width: 1060px) {
+  .wrap {
+    width: 89%;
+  }
+  .heroContent .finder {
+    width: 54%;
+    padding: 5px 8px 5px 6px;
+    min-height: 56px;
+  }
+  .heroContent p {
+    font-size: 16px;
+  }
+  .bar {
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .links {
+    gap: 20px;
+  }
+  .examples svg:last-child {
+    display: none;
+  }
+  .examples a {
+    gap: 10px;
+  }
+  .finder kbd {
+    display: inline;
+  }
+}
+@media (max-width: 820px) {
+  .bar {
+    min-height: 68px;
+  }
+  .links:not(.expanded) {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .links.expanded {
+    display: grid;
+    position: absolute;
+    top: 60px;
+    right: 18px;
+    background: white;
+    box-shadow: 0 8px 22px #07163e30;
+    padding: 10px 30px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+  .heroContent h1 {
+    font-size: 48px;
+  }
+  .heroContent .finder {
+    width: 56%;
+  }
+  .examples {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .examples svg:last-child {
+    display: block;
+  }
+  .examples a {
+    gap: 16px;
+  }
+}
+@media (max-width: 710px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .heroContent {
+    padding-top: 40px;
+    height: clamp(590px, 122vw, 730px);
+    justify-content: start;
+  }
+  .heroContent h1 {
+    font-size: clamp(39px, 10vw, 58px);
+  }
+  .heroContent p {
+    margin: 16px 0 20px;
+    line-height: 1.48;
+  }
+  .heroContent .finder {
+    width: min(100%, 475px);
+    border-radius: 11px;
+    padding: 5px 4px;
+    gap: 0;
+  }
+  .start {
+    margin-top: 6px;
+  }
+  .start,
+  .start a {
+    font-size: 14px;
+  }
+  .robotButton {
+    height: 42%;
+    width: 58%;
+    right: 8%;
+    top: auto;
+    bottom: 2%;
+  }
+  .quick {
+    padding-top: 28px;
+  }
+  .quick h2 {
+    font-size: 22px;
+  }
+  .quick .row a {
+    font-size: 14px;
+  }
+  .examples {
+    margin-top: 14px;
+  }
+  .bar .actions {
+    gap: 0;
+  }
+  .saved {
+    min-width: 44px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .actions {
+    margin-right: -8px;
+  }
+}
+@media (max-width: 480px) {
+  .quick .row a span {
+    display: none;
+  }
+  .quick .row a:before {
+    content: "Semua";
+  }
+  .heroContent {
+    height: 590px;
+  }
+  .actions span {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .heroContent {
+    padding-top: 33px;
+  }
+  .heroContent h1 {
+    font-size: 36px;
+  }
+  .heroContent p {
+    font-size: 15px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .bar .actions .icon:first-child {
+    display: none;
+  }
+}

@@ -148,97 +148,6 @@ main {
   border-radius: 4px;
   z-index: 2;
 }
-.home {
-  height: clamp(480px, 39vw, 620px);
-  text-align: center;
-  isolation: isolate;
-}
-.stage,
-.back {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: -1;
-}
-.stage {
-  max-width: 1720px;
-  margin: auto;
-}
-.back {
-  inset: -4px;
-  background: url("/studio/sky.webp") center/100% 100%;
-  --depth: 2;
-}
-.stage img,
-.note {
-  position: absolute;
-  height: auto;
-  filter: drop-shadow(-7px 8px 4px #17264644);
-  transform-origin: bottom;
-  --depth: 5;
-}
-.lamp {
-  left: -2%;
-  width: 18%;
-  bottom: 17%;
-}
-.computer {
-  right: -2%;
-  width: 30%;
-  bottom: 16%;
-}
-.stage .robot {
-  left: 7.4%;
-  bottom: 7%;
-  width: 20%;
-  --depth: 8;
-}
-.stage .camera {
-  right: 1%;
-  width: 15%;
-  bottom: 6%;
-  --depth: 9;
-}
-.stage .note {
-  --depth: 9;
-  left: 3%;
-  bottom: 6%;
-  width: 7%;
-  height: 5%;
-  background: #fff4c9;
-  box-shadow: 0 6px #efcd8c;
-  rotate: -11deg;
-  skew: 10deg;
-}
-@media (prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 761px) {
-  .stage > * {
-    transform: translate(
-      calc(var(--dx, 0px) * var(--depth)),
-      calc(var(--dy, 0px) * var(--depth))
-    );
-    transition: transform 0.18s ease-out;
-  }
-}
-.welcome {
-  width: 46%;
-  max-width: 690px;
-  margin: auto;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 36px;
-}
-.welcome h1 {
-  font-size: clamp(44px, 5.15vw, 82px);
-  line-height: 0.99;
-}
-.welcome p {
-  font-size: clamp(17px, 1.6vw, 24px);
-  margin: 12px 0 22px;
-  line-height: 1.35;
-}
 .finder {
   width: 100%;
   border-radius: 60px;
@@ -288,11 +197,6 @@ kbd {
 .primary:hover {
   background: #082999;
   color: white;
-}
-.welcome .primary {
-  margin-top: clamp(24px, 2.4vw, 38px);
-  font-size: clamp(17px, 1.75vw, 26px);
-  padding: 14px 34px;
 }
 .section {
   padding: 44px 0 54px;

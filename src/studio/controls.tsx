@@ -9,16 +9,8 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  Bookmark,
-  Search,
-  Menu,
-  X,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-} from "lucide-react";
-import { kinds, search, type Card } from "./model";
+import { Bookmark, Search, Menu, X, ArrowRight } from "lucide-react";
+import { search, type Card } from "./model";
 import { Analytics } from "@vercel/analytics/react";
 export const Index = createContext<Card[]>([]);
 export const Saved = createContext({
@@ -28,23 +20,27 @@ export const Saved = createContext({
   },
   available: true,
 });
-const links = ["Jelajah", "Belajar", "Pustaka", "Blog"];
+const links = [
+  ["Belajar", "/belajar"],
+  ["Pustaka", "/pustaka"],
+  ["Prompt Lab", "/prompt-lab"],
+  ["Blog", "/blog"],
+];
 function Logo() {
   return (
     <Link className="brand" href="/">
-      <svg viewBox="0 0 46 38" width="46" height="38" aria-hidden>
-        <path
-          fill="currentColor"
-          d="M20 0h6v6h-2v4h12v4h5v4h4v12h-5v4h-5v3H10v-3H6v-4H1V18h5v-4h4v-4h12V6h-2z"
-        />
-        <rect x="10" y="14" width="26" height="19" rx="3" fill="#fff4df" />
-        <path
-          stroke="#07163e"
-          strokeWidth="3"
-          strokeLinecap="round"
-          d="M17 20v6m12-6v6"
-        />
-        <path stroke="#164fdc" strokeWidth="4" d="M6 20v8m34-8v8" />
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 12 12"
+        fill="#0a1731"
+        shapeRendering="crispEdges"
+        aria-hidden
+      >
+        <path d="M0 0h12v12H0z" />
+        <path d="M1 1h10v10H1z" fill="white" />
+        <path d="M2 3h2v1h1v1h1v1h1V3h2v7H7V8H6V7H5V6H4v4H2z" />
+        <path fill="#2554ec" d="M9 1h2v2H9z" />
       </svg>
       NuraiLabs
     </Link>
@@ -109,24 +105,20 @@ export function Shell({
         <a href="#main-content" className="skip">
           Ke isi halaman
         </a>
-        <header
-          className={
-            "top " +
-            (path === "/" || path.startsWith("/belajar/pemula")
-              ? "overlay"
-              : "")
-          }
-        >
+        <header className="top">
           <nav className="wrap bar" aria-label="Utama">
             <Logo />
             <div className={"links " + (menu ? "expanded" : "")} id="menu">
-              {links.map((l) => (
+              {links.map(([l, href]) => (
                 <Link
                   key={l}
-                  href={"/" + l.toLowerCase()}
+                  href={href}
                   onClick={() => setMenu(false)}
                   aria-current={
-                    path.startsWith("/" + l.toLowerCase()) ? "page" : undefined
+                    path.startsWith(href) ||
+                    (href === "/belajar" && path.startsWith("/course"))
+                      ? "page"
+                      : undefined
                   }
                 >
                   {l}
@@ -176,12 +168,11 @@ export function Shell({
           <div className="wrap bar">
             <div>
               <Logo />
-              <small>Tempat belajar AI untuk semua.</small>
+              <small>Tempat belajar AI untuk semua</small>
             </div>
             <Link href="/tentang">Tentang</Link>
             <Link href="/glosarium">Glosarium</Link>
             <small>© {new Date().getFullYear()}</small>
-            <img src="/studio/wave-sm.webp" width="174" height="150" alt="" />
           </div>
         </footer>
         <Analytics
@@ -204,6 +195,14 @@ export function Finder({
     router = useRouter(),
     cards = useContext(Index),
     id = useId();
+  const [short, isShort] = useState(false);
+  useEffect(() => {
+    const media = matchMedia("(max-width: 930px)");
+    const sync = () => isShort(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const hits = q.trim() ? search(cards, q).slice(0, 5) : [];
   function go(href: string) {
     show(false);
@@ -232,7 +231,11 @@ export function Finder({
         aria-controls={id}
         aria-activedescendant={active >= 0 ? id + active : undefined}
         aria-label="Cari tutorial, prompt, tools, atau skill"
-        placeholder="Cari tutorial, prompt, tools, atau skill"
+        placeholder={
+          short
+            ? "Cari ide, tools, prompt"
+            : "Cari tutorial, prompt, tools, atau istilah AI"
+        }
         autoFocus={modal}
         value={q}
         onFocus={() => show(true)}
@@ -259,7 +262,9 @@ export function Finder({
           }
         }}
       />
-      <kbd>⌘ K</kbd>
+      <button className="submitQuery" aria-label="Telusuri">
+        {short ? <ArrowRight size={20} /> : <kbd>Ctrl K</kbd>}
+      </button>
       {focus && q && (
         <div role="listbox" id={id} className="suggest">
           {hits.map((c, i) => (
@@ -294,7 +299,7 @@ export function Save({ id }: { id: string }) {
       aria-pressed={on}
       onClick={() => toggle(id)}
     >
-      {on ? <Check /> : <Bookmark />}
+      {on ? <Bookmark fill="currentColor" /> : <Bookmark />}
     </button>
   );
 }
@@ -345,87 +350,5 @@ export function Tabs({
         </button>
       ))}
     </div>
-  );
-}
-export function Home() {
-  const [tab, change] = useState("Semua"),
-    cards = useContext(Index),
-    scene = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = scene.current!,
-      mq = matchMedia(
-        "(prefers-reduced-motion: no-preference) and (pointer:fine) and (min-width:761px)",
-      );
-    let frame = 0;
-    function move(e: PointerEvent) {
-      if (!mq.matches || e.pointerType !== "mouse") return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const b = el.getBoundingClientRect();
-        el.style.setProperty(
-          "--dx",
-          ((e.clientX - b.left) / b.width) * 2 - 1 + "px",
-        );
-        el.style.setProperty(
-          "--dy",
-          ((e.clientY - b.top) / b.height) * 2 - 1 + "px",
-        );
-      });
-    }
-    el.addEventListener("pointermove", move);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("pointermove", move);
-    };
-  }, []);
-  return (
-    <>
-      <div className="sky home" ref={scene}>
-        <div className="stage" aria-hidden>
-          <div className="back" />
-          {["lamp", "computer", "robot", "camera"].map((a, i) => (
-            <img
-              key={a}
-              className={a}
-              width={[400, 630, 468, 512][i]}
-              height={[578, 428, 578, 525][i]}
-              fetchPriority={a === "robot" ? "high" : "auto"}
-              srcSet={
-                "/studio/" + a + "-sm.webp 0.6x, /studio/" + a + ".webp 1x"
-              }
-              src={"/studio/" + a + ".webp"}
-              alt=""
-            />
-          ))}
-          <i className="note" />
-        </div>
-        <div className="welcome">
-          <h1>
-            Mau belajar apa
-            <br />
-            hari ini?
-          </h1>
-          <p>Belajar AI dari nol atau langsung coba ide kamu.</p>
-          <Finder />
-          <Link className="primary" href="/belajar/pemula">
-            Baru kenal AI? Mulai di sini <ArrowRight />
-          </Link>
-        </div>
-      </div>
-      <section className="wrap section">
-        <div className="row">
-          <h2>Coba sendiri</h2>
-          <Link href="/pustaka">
-            Lihat semua <ArrowUpRight />
-          </Link>
-        </div>
-        <Tabs options={kinds} selected={tab} change={change} />
-        <Grid
-          items={cards
-            .filter((c) => (tab === "Semua" ? c.home : c.type === tab))
-            .slice(0, 6)}
-        />
-      </section>
-    </>
   );
 }

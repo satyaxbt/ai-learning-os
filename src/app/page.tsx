@@ -1,3 +1,2 @@
-import { Home } from "@/studio/controls";
+export { default } from "@/studio/home";
 export const metadata = { alternates: { canonical: "/" } };
-export default Home;
