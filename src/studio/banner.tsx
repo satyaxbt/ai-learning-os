@@ -9,6 +9,11 @@ const ink = "#101d46",
   aqua = "#4adcce",
   shade = "#afceff";
 const sprites: Record<string, string[][]> = {
+  bookmark: [
+    [paper, "M5 2h14v20h-2v-2h-2v-2h-2v-2h-2v2H9v2H7v2H5z"],
+    [shade, "M6 3h12v10H6z"],
+    [blue, "M8 6h8v2H8zm0 4h5v1H8z"],
+  ],
   bot: [
     [gold, "M11 3h2v5h-2zM10 1h4v3h-4zM1 12h22v5H1z"],
     [paper, "M5 7h14v1h2v2h1v9h-2v2H4v-2H2v-9h1V8h2z"],
@@ -127,6 +132,20 @@ const moduleIcons: Record<string, string> = {
   "ai-untuk-bisnis": "chart",
   "portfolio-case-study": "case",
 };
+const articleIcons: Record<string, string> = {
+  "blog/teknik-feynman-buat-belajar-pakai-ai": "clock",
+  "blog/artikel-jadi-enam-slide-presentasi": "chart",
+  "blog/poster-ai-yang-nggak-generik": "spark",
+  "blog/satu-naskah-tiga-gaya-animasi-reels": "video",
+  "blog/landing-page-umkm-pakai-ai": "code",
+  "blog/menulis-pakai-ai-dengan-gaya-sendiri": "book",
+  "blog/dari-20-referensi-ke-satu-ide-konten": "search",
+  "blog/cek-isi-pdf-yang-dibaca-ai": "folder",
+  "blog/tiga-file-untuk-ai-agent": "bot",
+  "blog/satu-kreator-enam-bot": "network",
+  "blog/rapikan-bookmark-x-pakai-ai": "bookmark",
+  "blog/kenapa-prompt-panjang-masih-meleset": "chat",
+};
 const tones = [
   ["#2450d8", "#70ceff"],
   ["#ff9a41", "#ffe59b"],
@@ -135,7 +154,7 @@ const tones = [
   ["#f96860", "#ffc390"],
   ["#172995", "#5374f6"],
 ];
-const icons = Object.keys(sprites);
+const icons = Object.keys(sprites).filter((name) => name !== "bookmark");
 export function Banner({
   card,
 }: {
@@ -147,6 +166,7 @@ export function Banner({
     0,
   );
   const name =
+    articleIcons[card.id] ||
     moduleIcons[card.id.replace("course/", "")] ||
     (/video|film/i.test(card.title)
       ? "video"
