@@ -1,17 +1,19 @@
 // Artwork drawn on a 160 x 84 pixel grid for the three Prompt Lab examples.
 export function Coffee({ film = false }: { film?: boolean }) {
+  const center = film ? "translate(-28 0)" : undefined;
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 160 84"
+      viewBox={film ? "23 13 133 70" : "0 0 160 84"}
+      preserveAspectRatio="xMidYMid slice"
       shapeRendering="crispEdges"
-      className="coffeeArt"
+      className={film ? "coffeeArt cupZoom" : "coffeeArt"}
     >
       <g fill="#fff5d6">
         <path d="M0 19h9v-2h4v-2h6v2h4v2h7v2H0zM64 12h6v-2h5V8h8v2h5v2h4v2H64zM137 21h6v-3h6v-2h7v2h4v5h-23z" />
         <path d="M52 57h6v-2h7v-2h4v2h4v2h6v1H52zM88 30h6v1h-6zM3 46h5v1H3z" />
       </g>
-      <g fill="#fff9ce">
+      <g fill="#fff9ce" transform={center}>
         <path d="M111 7h17v1h4v2h3v2h3v3h2v4h2v5h1v12h-1v5h-2v4h-2v3h-3v2h-4v2h-4v1h-16v-1h-5v-2h-3v-2h-3v-3h-2v-4h-2v-5h-1V24h1v-5h2v-4h2v-3h3v-2h3V8h5z" />
       </g>
       <path
@@ -30,7 +32,7 @@ export function Coffee({ film = false }: { film?: boolean }) {
         fill="#382f53"
         d="M0 78h11v1h10v3h34v-2h9v-1h7v-2h7v-2h10v-2h9v-2h40v2h10v-4h8v-3h5v18H0z"
       />
-      <g className={film ? "cupZoom" : ""}>
+      <g transform={center}>
         <g transform="translate(91 24)">
           <path fill="#211f42" d="M0 46h7v-2h37v1h5v2h5v2h-5v1h-7v1H6v-1H0z" />
           <path
@@ -73,6 +75,7 @@ export function Coffee({ film = false }: { film?: boolean }) {
       </g>
       <path
         fill="#fff9ec"
+        transform={center}
         d="M87 31h1v2h2v1h-2v2h-1v-2h-2v-1h2zM150 30h1v3h2v1h-2v3h-1v-3h-2v-1h2zM79 47h2v2h-2zM141 12h2v2h-2z"
       />
     </svg>

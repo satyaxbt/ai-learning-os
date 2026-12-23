@@ -6,16 +6,16 @@ Pengujian lokal memakai Windows, Node 24, Next 15.5.19 dan Chrome headless melal
 
 | Area | Pemeriksaan | Hasil |
 | --- | --- | --- |
-| Data | npm test | Lolos untuk 377 entri unik dan 175 URL kanonis. Setiap prompt memiliki peran, instruksi dan kolom yang cocok dengan template. |
+| Data | npm test | Lolos untuk 396 entri unik dan 175 URL kanonis. Setiap prompt memiliki peran, instruksi dan kolom yang cocok dengan template. |
 | Kompilasi | npm run typecheck, npm run lint, npm run build | Lolos. Next menghasilkan 189 halaman statis. Ada peringatan data Browserslist lama. |
-| Rute | npm run audit:build | Lolos untuk 180 rute dan 95 tujuan tautan internal di HTML. Admin dan draf yang diuji mengembalikan 404, POST admin ditolak. Draf lokal tidak muncul di berkas atau manifest yang diuji. |
-| Interaksi | npm run browser | Lolos untuk filter Belajar dan Tools, delapan bagian Pustaka, artikel, prompt, salin, pencarian, kembali, bookmark setelah muat ulang, urungkan hapus, progres baca, navigasi seluler dan penyimpanan yang diblokir. |
+| Rute | npm run audit:build | Lolos untuk 180 rute dan 93 tujuan tautan internal di HTML. Admin dan draf yang diuji mengembalikan 404, POST admin ditolak. Draf lokal tidak muncul di berkas atau manifest yang diuji. |
+| Interaksi | npm run browser | Lolos untuk interaksi slide, rumus, simulasi kamera, isian contoh, filter Belajar dan Tools, delapan bagian Pustaka, artikel, prompt, salin, pencarian, kembali, bookmark setelah muat ulang, urungkan hapus, progres baca, navigasi seluler dan penyimpanan yang diblokir. |
 | Tata letak | npm run screens | Sebelas tampilan pada lebar 360, 390, 768 dan 1440 piksel tanpa luapan horizontal. Bukti lokal di reports/screenshots/build. |
 | Cek tambahan | Dua tab di profil Chrome yang sama | Penghapusan bookmark muncul di tab lain. Contoh teks yang dimasukkan ke prompt slide tidak muncul di status penyimpanan Playwright. Tautan lama dengan fragmen prompt dan workflow menuju artikel atau formulir yang sesuai. |
 
 ## Cakupan
 
-- Katalog memuat 16 modul, 56 tutorial dari materi yang sudah terbit, 52 prompt, 62 tools, 16 skill termasuk satu contoh lokal, 10 MCP, 24 workflow, 6 artikel blog, dan 135 istilah.
+- Katalog memuat 16 modul, 56 tutorial dari materi yang sudah terbit, 52 prompt, 80 tools, 16 skill termasuk satu contoh lokal, 11 MCP, 24 workflow, 6 artikel blog, dan 135 istilah.
 - Beranda digambar oleh Canvas. Sampul modul memakai SVG dan kontrol pemilihan materi memakai HTML. Aset editorial lama tetap tersedia untuk artikel dan contoh.
 - Direktori berisi tautan penerbit. Tidak ada skill atau server MCP yang dipasang. Pencantuman tautan tidak menjamin keamanan versi yang diunduh.
 - Bookmark memakai localStorage per origin. Halaman yang dibuka di alamat berbeda, termasuk pratinjau HTML terpisah, tidak berbagi data ini.

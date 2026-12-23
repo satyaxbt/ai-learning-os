@@ -206,13 +206,8 @@
 .sheetPreview tr > :last-child {
   width: 26%;
 }
-.filmFrame .coffeeArt {
-  width: 155%;
-  height: 155%;
-  inset: -27% auto auto -59%;
-}
 .filmFrame .cupZoom {
-  transform-origin: 115px 46px;
+  transform-origin: center;
 }
 .filmFrame:is(.playing, .paused) .cupZoom {
   animation: zoomCup 5s ease-in-out forwards;
@@ -221,7 +216,7 @@
   animation: steam 2.5s steps(6) 2;
 }
 .filmFrame.done .cupZoom {
-  transform: scale(1.26);
+  transform: scale(1.19);
 }
 .filmFrame .timeTrack {
   position: absolute;
@@ -268,7 +263,7 @@
     transform: scale(1);
   }
   to {
-    transform: scale(1.26);
+    transform: scale(1.19);
   }
 }
 @keyframes steam {
@@ -357,6 +352,42 @@
   }
   .slideText p {
     font-size: 3cqw;
+  }
+}
+@container (max-width:480px) {
+  .sheetPreview {
+    aspect-ratio: auto;
+    min-height: 210px;
+    padding: 14px 0;
+  }
+  .sheetPreview table {
+    width: 94%;
+    font-size: clamp(11px, 3.6cqw, 14px);
+    line-height: 1.45;
+  }
+  .sheetPreview table caption {
+    font-size: clamp(14px, 4.2cqw, 18px);
+  }
+  .sheetPreview td,
+  .sheetPreview th {
+    padding: 1.65cqw 1.1cqw;
+  }
+  .sheetPreview tfoot td {
+    white-space: nowrap;
+  }
+  .slideText {
+    left: 5%;
+    width: 49%;
+  }
+  .slideText small {
+    font-size: 3.1cqw;
+  }
+  .slideText:has(p) {
+    top: 46%;
+  }
+  .slideText p {
+    font-size: 3.55cqw;
+    line-height: 1.26;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -25,6 +25,40 @@ try {
   };
   await goto("/");
   await p.locator(".horizon canvas").waitFor();
+  await btn("Slide berikutnya").click();
+  await p.getByText("Saat panen berkurang").waitFor();
+  await btn("Slide sebelumnya").click();
+  for (const [tab, slug] of [
+    ["Presentasi", "slide"],
+    ["Excel", "excel"],
+    ["Video AI", "video"],
+  ]) {
+    await btn(tab).click();
+    if (slug === "excel") {
+      await p.getByText("1.592.000").waitFor();
+      await btn("Lihat rumus").click();
+      await p.getByText("=SUM(D2:D4)").waitFor();
+    }
+    if (slug === "video") {
+      await btn("Putar contoh").click();
+      await btn("Jeda").click();
+      await btn("Lanjutkan").click();
+      await btn("Putar ulang").waitFor();
+    }
+    await p
+      .locator('.sampleActions a[href="/prompt-lab/' + slug + '"]')
+      .click();
+    await btn("Isi dengan contoh").click();
+    assert(await btn("Salin versi terisi").isEnabled());
+    await btn("Hapus contoh").click();
+    assert(await btn("Salin versi terisi").isDisabled());
+    await p.keyboard.press("Escape");
+    await p.locator(".panel[open]").waitFor({ state: "detached" });
+    assert.equal(await btn(tab).getAttribute("aria-pressed"), "true");
+  }
+  console.log(
+    "Interactive slide, spreadsheet, animation and sample prompt fields OK",
+  );
   await p.locator('.links a[href="/belajar"]').click();
   await p.locator(".shelf article").first().waitFor();
   assert.equal(await p.locator(".shelf article").count(), 16);
@@ -47,10 +81,22 @@ try {
     await p.locator("main article").first().waitFor();
     assert.equal(await p.locator(".panel[open]").count(), 0);
     if (path === "tools") {
+      for (const [filter, name] of [
+        ["Personal agent", "Claude Duet"],
+        ["Editing dengan agent", "HyperFrames"],
+        ["Alat untuk agent", "MarkItDown"],
+      ]) {
+        await btn(filter).click();
+        await p.locator(".resources h3 a").filter({ hasText: name }).waitFor();
+      }
       await btn("Video AI").click();
       assert.equal(await p.locator(".resources article").count(), 7);
       await btn("Simpan").click();
     }
+    if (path === "mcp")
+      await p
+        .locator('a[href="https://www.blender.org/lab/mcp-server/"]')
+        .waitFor();
     if (path === "workflow" || path === "tutorial") {
       await p.locator(".shelf h3 a").first().click();
       await p.locator("article.prose").waitFor();

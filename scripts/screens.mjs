@@ -54,6 +54,29 @@ try {
         path: dir + "/" + width + "-" + name + ".png",
         fullPage: !["learn", "tools", "lab", "home"].includes(name),
       });
+      if (name === "home") {
+        const showcase = p.locator(".showcase");
+        for (const [tab, key] of [
+          ["Presentasi", "slide"],
+          ["Excel", "excel"],
+          ["Video AI", "video"],
+        ]) {
+          await showcase
+            .getByRole("button", { name: tab, exact: true })
+            .click();
+          await p.waitForTimeout(320);
+          if (
+            await p.evaluate(
+              () => document.documentElement.scrollWidth > innerWidth,
+            )
+          )
+            throw Error("Overflow " + tab);
+          await showcase.screenshot({
+            path: dir + "/" + width + "-sample-" + key + ".png",
+          });
+        }
+        await p.evaluate(() => window.scrollTo(0, 0));
+      }
       if (width === 1440 && name === "home")
         for (const x of [1, 1439]) {
           await p.mouse.move(x, 340);

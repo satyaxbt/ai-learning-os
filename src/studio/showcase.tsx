@@ -16,7 +16,7 @@ const examples = [
     id: "slide",
     tab: "Presentasi",
     title: "Dari catatan jadi slide",
-    body: "Lihat cara menjelaskan harga kopi dalam tiga slide. Coba contoh ini, lalu ganti catatannya dengan materi kuliahmu.",
+    body: "Lihat cara menjelaskan harga kopi dalam tiga slide. Lalu coba susun presentasi dari catatan kuliahmu sendiri.",
   },
   {
     id: "excel",
@@ -35,11 +35,11 @@ const slides = [
   ["Kenapa harga kopi naik?", "Ekonomi mikro"],
   [
     "Saat panen berkurang",
-    "Pasokan biji kopi turun. Kalau permintaan tetap, harga bisa naik.",
+    "Pasokan turun. Jika permintaan tetap, harga bisa naik.",
   ],
   [
     "Kamu pilih yang mana?",
-    "Kalau harga naik, kamu tetap beli kopi atau beralih ke minuman lain?",
+    "Kalau harga naik, tetap beli kopi atau pindah ke teh?",
   ],
 ];
 function Deck() {
