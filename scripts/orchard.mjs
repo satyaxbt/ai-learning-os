@@ -26,6 +26,7 @@ try {
     await p.waitForFunction(
       () => document.querySelector(".botPlay").style.left !== "",
     );
+    assert.equal(await p.locator(".endContent h2").innerHTML(),"Built by Satya");
     const image = p.locator(".orchard canvas"),
       bot = p.locator(".botPlay"),
       tree = p.locator(".treePlay");

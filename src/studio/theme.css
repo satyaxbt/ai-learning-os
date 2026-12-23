@@ -486,12 +486,6 @@ h3,
 .endContent h2 {
   font-size: clamp(36px, 3.05vw, 48px);
   letter-spacing: -0.045em;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-}
-.endContent h2 svg {
-  width: 0.7em;
 }
 .endContent p {
   margin: 15px 0 24px;
@@ -578,7 +572,6 @@ h3,
   }
   .endContent h2 {
     font-size: 33px;
-    gap: 12px;
   }
   .endContent p {
     margin: 12px 0 18px;

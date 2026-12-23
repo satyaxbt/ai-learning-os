@@ -14,16 +14,7 @@ export function Footer() {
         <canvas aria-hidden ref={view} />
         <div className="wrap endContent">
           <div>
-            <h2>
-              Built by Satya{" "}
-              <svg viewBox="0 0 13 11" shapeRendering="crispEdges" aria-hidden>
-                <path
-                  fill="#ff7597"
-                  d="M1 0h4v1h1v1h1V1h1V0h4v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V1h1z"
-                />
-                <path fill="#fff0ce" d="M2 1h2v1H2v2H1V2h1z" />
-              </svg>
-            </h2>
+            <h2>Built by Satya</h2>
             <p>
               Mau belajar AI 1-on-1 atau punya ide proyek bareng? Yuk, ngobrol
               dulu.
