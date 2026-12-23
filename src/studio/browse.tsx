@@ -14,6 +14,7 @@ import {
   Wrench,
   Plug,
   Workflow,
+  FolderGit2,
   BookA,
 } from "lucide-react";
 import { Grid, Index, Saved, Save } from "./controls";
@@ -29,6 +30,7 @@ const intros: Record<string, string> = {
     "Cari pekerjaan yang bisa dihemat waktunya dengan bantuan AI.",
   "Coding & Agent":
     "Pelajari cara menghubungkan AI ke data, aplikasi, dan kode.",
+  Repo: "Kumpulan proyek GitHub untuk dipelajari dan dicoba. Buka nama proyek untuk melihat kodenya. Cek lisensi, dependensi, dan izin akses sebelum menjalankannya.",
   Tools:
     "Cari alat yang cocok untuk pekerjaanmu. Klik nama alat untuk membuka situsnya.",
   Skills:
@@ -47,6 +49,7 @@ const icons = [
   Blocks,
   Plug,
   Workflow,
+  FolderGit2,
   BookA,
 ];
 function Rows({ items }: { items: Card[] }) {
@@ -105,7 +108,7 @@ export function Browse({
         ? "Modul"
         : title;
   const multi = all || book,
-    directory = ["Tools", "Skills", "MCP"].includes(kind);
+    directory = ["Tools", "Skills", "MCP", "Repo"].includes(kind);
   const [removed, undo] = useState(""),
     previous = useRef(saved.ids);
   useEffect(() => {
@@ -240,7 +243,9 @@ export function Browse({
     );
   const grouped = (directory || kind === "Modul") && !az && !q;
   const heading = lib
-    ? kind
+    ? kind === "Repo"
+      ? "Repo pilihan"
+      : kind
     : lab
       ? "Prompt Lab"
       : learn
@@ -263,7 +268,7 @@ export function Browse({
                     href={"/pustaka/" + t.toLowerCase()}
                   >
                     <Icon size={18} />
-                    {t}
+                    {t === "Repo" ? "Repo pilihan" : t}
                   </Link>
                 );
               })}

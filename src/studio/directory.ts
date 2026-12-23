@@ -31,7 +31,14 @@ export const directory: Card[] = Object.entries(sources).flatMap(
           category,
           summary,
           publisher,
-          tags: [summary, publisher, keywords[category] || ""].join(" "),
+          tags: [
+            summary,
+            publisher,
+            keywords[category] || "",
+            type === "Repo"
+              ? "github repositori repository pilihan " + source.pathname
+              : "",
+          ].join(" "),
           art: artFor(category),
           href:
             "/pustaka/" +

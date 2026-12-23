@@ -22,6 +22,7 @@ export const kinds = [
   "Skills",
   "MCP",
   "Workflow",
+  "Repo",
 ];
 export const sections = ["Modul", ...kinds, "Glosarium"];
 export const artFor = (s: string) =>

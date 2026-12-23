@@ -76,6 +76,7 @@ try {
     "skills",
     "mcp",
     "workflow",
+    "repo",
     "modul",
     "glosarium",
   ]) {
@@ -83,6 +84,14 @@ try {
     await p.waitForURL("**/pustaka/" + path);
     await p.locator("main article").first().waitFor();
     assert.equal(await p.locator(".panel[open]").count(), 0);
+    if (path === "repo") {
+      assert.equal(await p.locator(".resources article").count(), 15);
+      await btn("Video & animasi").click();
+      assert.equal(await p.locator(".resources article").count(), 3);
+      await p
+        .locator('a[href="https://github.com/remotion-dev/remotion"]')
+        .waitFor();
+    }
     if (path === "tools") {
       for (const [filter, name] of [
         ["Personal agent", "Claude Duet"],

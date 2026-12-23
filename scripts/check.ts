@@ -25,6 +25,8 @@ for (const c of catalog) {
   assert(!("template" in c || "prompt" in c));
 }
 for (const [query, name] of [
+  ["github video editly", "Editly"],
+  ["repo pilihan lokal", "Ollama"],
   ["mcp blender", "Blender MCP"],
   ["editing agent", "HyperFrames"],
   ["agent tools", "Repomix"],

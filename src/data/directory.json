@@ -581,5 +581,92 @@
         "Cari dokumentasi dan tinjau riwayat build proyek."
       ]
     ]
+  },
+  "Repo": {
+    "Belajar AI": [
+      [
+        "Generative AI for Beginners",
+        "https://github.com/microsoft/generative-ai-for-beginners",
+        "Mulai dari contoh aplikasi AI sederhana. Coba ubah instruksi di latihan prompt, lalu bandingkan jawabannya."
+      ],
+      [
+        "Smol Course",
+        "https://github.com/huggingface/smol-course",
+        "Pelajari cara menyesuaikan model bahasa kecil lewat latihan di notebook. Mulai dengan melihat bentuk data latihnya."
+      ],
+      [
+        "Neural Networks Zero to Hero",
+        "https://github.com/karpathy/nn-zero-to-hero",
+        "Ikuti Andrej Karpathy membangun jaringan saraf dari nol. Coba lihat bagaimana model belajar menebak huruf berikutnya."
+      ]
+    ],
+    "Membangun agen": [
+      [
+        "smolagents",
+        "https://github.com/huggingface/smolagents",
+        "Pelajari cara agen memakai alat lewat kode Python. Lihat contoh agen yang memilih fungsi untuk membantu menjawab pertanyaan."
+      ],
+      [
+        "OpenAI Agents SDK untuk Python",
+        "https://github.com/openai/openai-agents-python",
+        "Lihat bagaimana satu agen bisa meneruskan tugas ke agen lain. Contohnya, arahkan pertanyaan pelanggan ke tim yang tepat."
+      ],
+      [
+        "AI Agents for Beginners",
+        "https://github.com/microsoft/ai-agents-for-beginners",
+        "Pelajari pola kerja agen lewat contoh proyek. Mulai dengan menelusuri bagaimana agen merencanakan langkah dan memilih alat."
+      ]
+    ],
+    "Video & animasi": [
+      [
+        "Remotion",
+        "https://github.com/remotion-dev/remotion",
+        "Buat video lewat komponen React. Coba rancang satu animasi judul yang bisa dipakai lagi untuk episode berikutnya."
+      ],
+      [
+        "LosslessCut",
+        "https://github.com/mifi/lossless-cut",
+        "Potong rekaman panjang tanpa mengolah ulang seluruh video. Cocok untuk membuang jeda di awal rekaman layar."
+      ],
+      [
+        "Editly",
+        "https://github.com/mifi/editly",
+        "Susun potongan video, teks, dan gambar dari satu daftar instruksi. Coba buat video rangkuman dari tiga foto."
+      ]
+    ],
+    "Dokumen & pencarian": [
+      [
+        "PyMuPDF",
+        "https://github.com/pymupdf/PyMuPDF",
+        "Ambil teks, gambar, atau halaman tertentu dari PDF lewat Python. Misalnya, buat pratinjau halaman pertama tiap laporan."
+      ],
+      [
+        "Unstructured",
+        "https://github.com/Unstructured-IO/unstructured",
+        "Pisahkan isi dokumen menjadi judul, paragraf, dan tabel. Coba siapkan satu laporan untuk indeks pencarian."
+      ],
+      [
+        "Khoj",
+        "https://github.com/khoj-ai/khoj",
+        "Telusuri catatan pribadi lewat percakapan. Coba cari keputusan rapat dari koleksi dokumen contoh."
+      ]
+    ],
+    "AI lokal": [
+      [
+        "Ollama",
+        "https://github.com/ollama/ollama",
+        "Jalankan model bahasa di komputer sendiri. Bandingkan hasil dua model saat merangkum paragraf yang sama."
+      ],
+      [
+        "llama.cpp",
+        "https://github.com/ggml-org/llama.cpp",
+        "Jalankan model bahasa dengan C atau C++. Pelajari pengaruh pilihan ukuran model terhadap kebutuhan memori."
+      ],
+      [
+        "Open WebUI",
+        "https://github.com/open-webui/open-webui",
+        "Gunakan antarmuka chat untuk mencoba model dari layanan seperti Ollama. Mulai dengan satu percakapan lewat browser."
+      ]
+    ]
   }
 }
