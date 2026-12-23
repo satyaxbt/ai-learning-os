@@ -1,24 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useRef, useEffect } from "react";
-import { ArrowRight, Presentation, Sheet, Clapperboard } from "lucide-react";
+import { Showcase } from "./showcase";
+import { ArrowRight } from "lucide-react";
 import { Finder } from "@/studio/controls";
 import { mountSky } from "@/studio/sky";
-const ideas = [
-  {
-    slug: "slide",
-    title: "Bikin slide dari catatan",
-    label: "Kuliah",
-    Art: Presentation,
-  },
-  { slug: "excel", title: "Susun laporan Excel", label: "Kerja", Art: Sheet },
-  {
-    slug: "video",
-    title: "Ubah foto jadi video",
-    label: "Video AI",
-    Art: Clapperboard,
-  },
-];
 export default function Home() {
   const canvas = useRef<HTMLCanvasElement>(null),
     button = useRef<HTMLButtonElement>(null);
@@ -52,27 +38,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="wrap quick">
-        <div className="row">
-          <h2>Prompt siap pakai</h2>
-          <Link href="/prompt-lab">
-            <span>Buka Prompt Lab</span>
-            <ArrowRight size={19} />
-          </Link>
-        </div>
-        <div className="examples">
-          {ideas.map(({ slug, title, label, Art }) => (
-            <Link key={slug} href={"/prompt-lab/" + slug}>
-              <Art size={43} strokeWidth={1.6} />
-              <span>
-                <small>{label}</small>
-                {title}
-              </span>
-              <ArrowRight size={17} />
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Showcase />
     </>
   );
 }

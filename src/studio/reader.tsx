@@ -52,16 +52,20 @@ export function Prompt({
   values = {},
   label = "Buka prompt",
   expanded = false,
+  sample,
 }: {
   text: string;
   values?: Record<string, string>;
   label?: string;
   expanded?: boolean;
+  sample?: Record<string, string>;
 }) {
   const [open, set] = useState(expanded),
     [fields, edit] = useState<Record<string, string>>({});
   const names = Object.keys(values),
     complete = names.every((n) => fields[n]?.trim());
+  const untouched = names.every((n) => !fields[n]);
+  const exampleUsed = sample && names.every((n) => fields[n] === sample[n]);
   const filled = text.replace(/\[([^\]]+)\]/g, (all, n) =>
     Object.hasOwn(fields, n) ? fields[n].trim() || all : all,
   );
@@ -74,6 +78,15 @@ export function Prompt({
       )}
       {open && (
         <>
+          {sample && (untouched || exampleUsed) && (
+            <button
+              type="button"
+              className="fillSample"
+              onClick={() => edit(exampleUsed ? {} : sample)}
+            >
+              {exampleUsed ? "Hapus contoh" : "Isi dengan contoh"}
+            </button>
+          )}
           {names.map((n) => (
             <label key={n}>
               {n.toLowerCase().replaceAll("_", " ")}

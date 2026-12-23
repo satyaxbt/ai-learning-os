@@ -1,3 +1,4 @@
+import { samples } from "./samples";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import fs from "node:fs";
@@ -57,7 +58,7 @@ export function Detail({
                 ? " Lampirkan foto di aplikasi AI tujuan."
                 : ""}
           </small>
-          <Prompt {...p} expanded />
+          <Prompt {...p} expanded sample={samples[id]} />
         </>
       )}
       {r?.url && (

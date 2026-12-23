@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "../studio/theme.css";
 import "../studio/discover.css";
+import "../studio/showcase.css";
 
 import { Shell } from "@/studio/controls";
 import { catalog } from "@/studio/catalog";

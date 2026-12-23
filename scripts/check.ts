@@ -1,3 +1,4 @@
+import { samples } from "../src/studio/samples";
 import { promptFor } from "../src/studio/prompt-book";
 import { directory } from "../src/studio/directory";
 import assert from "node:assert/strict";
@@ -53,6 +54,11 @@ for (const c of library.filter((c) => c.type === "Prompt")) {
   for (const v of Object.keys(prompt.values))
     assert(prompt.text.includes("[" + v + "]"), c.id + " " + v);
 }
+for (const [id, fields] of Object.entries(samples))
+  assert.deepEqual(
+    Object.keys(fields).sort(),
+    Object.keys(promptFor(id)!.values).sort(),
+  );
 for (const k of kinds) assert(library.some((c) => c.type === k));
 for (const r of seed) {
   if (r.template)
