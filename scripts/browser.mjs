@@ -24,32 +24,60 @@ try {
     await p.waitForTimeout(350);
   };
   await goto("/");
-  for (const t of [
-    "Prompt",
-    "Tools",
-    "Workflow",
-    "Skills",
-    "Tutorial",
-    "Semua",
+  await p.locator(".horizon canvas").waitFor();
+  await p.locator('.links a[href="/belajar"]').click();
+  await p.locator(".shelf article").first().waitFor();
+  assert.equal(await p.locator(".shelf article").count(), 16);
+  await btn("Pemula").click();
+  assert.equal(await p.locator(".shelf article").count(), 7);
+  await btn("Simpan").click();
+  await p.locator('.links a[href="/pustaka"]').click();
+  for (const path of [
+    "tutorial",
+    "prompt",
+    "tools",
+    "skills",
+    "mcp",
+    "workflow",
+    "modul",
+    "glosarium",
   ]) {
-    await btn(t).click();
-    assert(await p.locator(".gallery article").count());
+    await p.locator('.rail a[href="/pustaka/' + path + '"]').click();
+    await p.waitForURL("**/pustaka/" + path);
+    await p.locator("main article").first().waitFor();
+    assert.equal(await p.locator(".panel[open]").count(), 0);
+    if (path === "tools") {
+      await btn("Video AI").click();
+      assert.equal(await p.locator(".resources article").count(), 7);
+      await btn("Simpan").click();
+    }
+    if (path === "workflow" || path === "tutorial") {
+      await p.locator(".shelf h3 a").first().click();
+      await p.locator("article.prose").waitFor();
+      await p.goBack();
+    }
   }
-  await btn("Simpan").click();
-  await btn("Prompt").click();
-  await btn("Simpan").click();
+  await goto("/prompt-lab");
+  await p.getByRole("button", { name: /Kerja Harian/ }).click();
+  await p.locator('.resources a[href="/prompt-lab/excel"]').click();
+  await p.locator(".panel[open] .builder").waitFor();
+  await p.keyboard.press("Escape");
+  await p.locator(".panel[open]").waitFor({ state: "detached" });
+  assert.equal(new URL(p.url()).searchParams.get("topik"), "Kerja Harian");
   await goto("/tersimpan");
-  assert.equal(await p.locator(".gallery article").count(), 2);
+  await p.reload();
+  await p.locator(".resources article").nth(1).waitFor();
+  assert.equal(await p.locator(".resources article").count(), 2);
   await btn("Hapus dari tersimpan").click();
   await btn("Urungkan hapus").click();
-  assert.equal(await p.locator(".gallery article").count(), 2);
+  assert.equal(await p.locator(".resources article").count(), 2);
   console.log("filters and bookmarks OK");
   await p.keyboard.press("Control+k");
   const search = p.locator("dialog[open] input");
   await search.fill("UGC");
   await p.keyboard.press("ArrowDown");
   await p.keyboard.press("Enter");
-  await p.waitForURL("**/pustaka/ugc");
+  await p.waitForURL("**/prompt-lab/ugc");
   await p.waitForTimeout(350);
   console.log("search to resource", await p.locator("dialog[open]").count());
   if (await p.locator(".panel[open]").count()) {
@@ -57,10 +85,9 @@ try {
     await p.waitForURL("**/tersimpan");
   }
   await goto("/pustaka?jenis=Prompt");
-  await p.locator('a[href="/pustaka/kucing"]').first().click();
+  await p.locator('a[href="/prompt-lab/kucing"]').first().click();
   await p.locator(".panel[open]").waitFor();
-  assert.equal(await p.locator(".panel pre").count(), 0);
-  await btn("Buka prompt").click();
+  assert.match(await p.locator(".panel pre").innerText(), /^Kamu adalah/);
   const copy = btn("Salin versi terisi");
   assert(await copy.isDisabled());
   await p.getByLabel("kostum", { exact: true }).fill("pelaut");
@@ -74,11 +101,13 @@ try {
   await p.keyboard.press("Escape");
   await p.waitForURL("**/pustaka?jenis=Prompt");
   console.log("detail, clipboard and back OK");
+  await goto("/pustaka/kucing");
+  await p.locator("article .builder").waitFor();
   await goto("/jelajah?q=zzxy");
   await btn("Hapus filter").click();
-  await p.locator(".gallery article").first().waitFor();
+  await p.locator(".resources article").first().waitFor();
   await goto("/");
-  await p.getByText("Baru kenal AI? Mulai di sini").click();
+  await p.locator(".start a").click();
   await p.locator(".widePreview .primary").click();
   await p.locator(".finish").waitFor();
   assert.equal(await p.getByText(/Sudah dibaca/).count(), 0);
@@ -110,10 +139,15 @@ try {
   );
   await goto("/");
   assert.equal(
-    await p.locator(".robot").evaluate((el) => getComputedStyle(el).transform),
+    await p
+      .locator(".horizon canvas")
+      .evaluate((el) => getComputedStyle(el).transform),
     "none",
   );
+  await goto("/belajar");
   await btn("Simpan").click();
+  await p.locator(".actions .saved").click();
+  await p.getByText(/Penyimpanan diblokir/).waitFor();
   await btn("Menu").click();
   await p.getByRole("link", { name: "Blog", exact: true }).click();
   await p.waitForURL("**/blog");

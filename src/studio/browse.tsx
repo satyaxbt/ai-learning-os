@@ -30,7 +30,7 @@ const intros: Record<string, string> = {
   "Coding & Agent":
     "Pelajari cara menghubungkan AI ke data, aplikasi, dan kode.",
   Tools:
-    "Cari alat yang cocok untuk pekerjaanmu. Klik namanya untuk melihat cara pakainya di situs resmi.",
+    "Cari alat yang cocok untuk pekerjaanmu. Klik nama alat untuk membuka situsnya.",
   Skills:
     "Skill berisi petunjuk kerja untuk agen AI. Cek isi file, skrip, dan izin yang diminta sebelum memasang.",
   MCP: "Hubungkan asisten AI ke aplikasi lewat MCP. Buka dokumentasi penyedia dan pilih akses paling terbatas yang kamu butuhkan.",
@@ -62,11 +62,11 @@ function Rows({ items }: { items: Card[] }) {
             <h3>
               {c.url ? (
                 <a href={c.url} target="_blank" rel="noopener noreferrer">
-                  {c.title} <ArrowUpRight />
+                  {c.title} <ArrowUpRight />
                 </a>
               ) : (
                 <Link href={c.href}>
-                  {c.title} <ArrowRight />
+                  {c.title} <ArrowRight />
                 </Link>
               )}
             </h3>
@@ -133,15 +133,35 @@ export function Browse({
     az = query.get("urut") === "az";
   const group = (c: Card) => (multi ? c.type : c.category) || c.type;
   const options = [...new Set(list.map(group))];
-  if (directory || kind === "Prompt")
+  if (kind === "Prompt") {
+    const order = [
+      "Kerja Harian",
+      "Kuliah",
+      "Riset & Konten",
+      "GenAI Kreatif",
+      "Context & Skills",
+      "Coding & Review",
+      "Agent, Bisnis & Eval",
+    ];
+    options.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  }
+  if (directory)
     options.sort(
       (a, b) =>
-        Number(["Riset", "Dokumen", "GenAI Kreatif", "Kuliah"].includes(a)) -
-        Number(["Riset", "Dokumen", "GenAI Kreatif", "Kuliah"].includes(b)),
+        Number(["Riset", "Dokumen"].includes(a)) -
+        Number(["Riset", "Dokumen"].includes(b)),
     );
   const found = search(list, q).filter(
     (c) => level === "Semua" || level === c.level,
   );
+  if (kind === "Prompt" && !q) {
+    const featured = ["slide", "excel", "video"];
+    found.sort(
+      (a, b) =>
+        (featured.includes(a.id) ? featured.indexOf(a.id) : 3) -
+        (featured.includes(b.id) ? featured.indexOf(b.id) : 3),
+    );
+  }
   const result = found.filter((c) => topic === "Semua" || group(c) === topic);
   if (az) result.sort((a, b) => a.title.localeCompare(b.title, "id"));
   function change(key: string, value: string) {
@@ -159,9 +179,13 @@ export function Browse({
         aria-label="Cari"
         value={q}
         placeholder={
-          lab
-            ? "Cari prompt untuk slide, laporan Excel, video…"
-            : "Cari " + (kind === "Modul" ? "modul" : kind.toLowerCase())
+          multi
+            ? book
+              ? "Cari simpanan"
+              : "Cari di NuraiLabs"
+            : lab
+              ? "Cari prompt untuk slide, laporan Excel, video…"
+              : "Cari " + (kind === "Modul" ? "modul" : kind.toLowerCase())
         }
         onChange={(e) => change("q", e.target.value)}
       />
@@ -370,7 +394,7 @@ export function Panel({ children }: { children: React.ReactNode }) {
   }, []);
   return (
     <dialog
-      aria-label="Detail pustaka"
+      aria-label="Isi prompt"
       className="panel"
       ref={ref}
       onCancel={(e) => {

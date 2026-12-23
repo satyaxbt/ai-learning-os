@@ -351,22 +351,3 @@ export function Grid({ items }: { items: Card[] }) {
     </div>
   );
 }
-export function Tabs({
-  options,
-  selected,
-  change,
-}: {
-  options: string[];
-  selected: string;
-  change: (v: string) => void;
-}) {
-  return (
-    <div className="tabs">
-      {["Semua", ...options].map((t) => (
-        <button aria-pressed={selected === t} key={t} onClick={() => change(t)}>
-          {t}
-        </button>
-      ))}
-    </div>
-  );
-}

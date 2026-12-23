@@ -472,6 +472,8 @@ export function mountSky(c: HTMLCanvasElement, bot: HTMLButtonElement) {
   }
   function update() {
     cancelAnimationFrame(frame);
+    // A route transition can hide the canvas before observers disconnect.
+    if (!c.isConnected || !c.clientWidth || !c.clientHeight) return;
     make();
     paint(1500);
     if (visible && !less.matches) frame = requestAnimationFrame(loop);
@@ -486,6 +488,7 @@ export function mountSky(c: HTMLCanvasElement, bot: HTMLButtonElement) {
   function move(e: PointerEvent) {
     if (less.matches || e.pointerType === "touch") return;
     const bounds = c.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
     mx = Math.max(-5, Math.min(5, (e.clientX / bounds.width - cx / w) * 20));
     my = Math.max(
       -3,

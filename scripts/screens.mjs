@@ -16,13 +16,16 @@ try {
     p.on("pageerror", (e) => console.error("error", e.message.slice(0, 160)));
     for (const [name, path] of Object.entries({
       home: "/",
-      learn: "/belajar/pemula",
+      learn: "/belajar",
+      beginner: "/belajar/pemula",
+      tools: "/pustaka/tools",
+      lab: "/prompt-lab",
       lesson: process.env.BASE_URL
         ? "/course/mulai-dari-nol/peta-ekosistem-ai-2026"
         : "/belajar/pemula/m01/m01-l01",
       results: "/jelajah?q=UGC",
       prompt: "/pustaka/kucing",
-      opened: "/pustaka/kucing",
+      opened: "/prompt-lab/slide",
       blog: "/blog",
       article: process.env.BASE_URL
         ? "/blog/tutorial-bikin-ai-video-konsisten-2026"
@@ -32,8 +35,7 @@ try {
       if (!res.ok()) throw Error(path + " " + res.status());
       await p.addStyleTag({ content: "nextjs-portal{display:none}" });
       await p.waitForTimeout(350);
-      if (name === "opened")
-        await p.getByText("Buka prompt", { exact: true }).click();
+
       await p.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all(
@@ -47,9 +49,10 @@ try {
         () => document.documentElement.scrollWidth - innerWidth,
       );
       console.log(width, name, overflow);
+      if (overflow > 1) throw Error("Horizontal overflow " + name);
       await p.screenshot({
         path: dir + "/" + width + "-" + name + ".png",
-        fullPage: true,
+        fullPage: !["learn", "tools", "lab", "home"].includes(name),
       });
       if (width === 1440 && name === "home")
         for (const x of [1, 1439]) {

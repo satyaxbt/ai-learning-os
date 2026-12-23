@@ -77,8 +77,12 @@ export function Prompt({
           {names.map((n) => (
             <label key={n}>
               {n.toLowerCase().replaceAll("_", " ")}
+              {n === "durasi" &&
+                (text.includes("] menit") ? " (menit)" : " (detik)")}
               <textarea
-                rows={2}
+                rows={
+                  /catatan|transkrip|abstrak|bahan|contoh data/.test(n) ? 4 : 2
+                }
                 placeholder={values[n]}
                 value={fields[n] || ""}
                 onChange={(e) => edit({ ...fields, [n]: e.target.value })}

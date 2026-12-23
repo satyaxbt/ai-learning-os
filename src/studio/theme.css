@@ -376,7 +376,4 @@ footer small {
   .brand {
     font-size: 19px;
   }
-  .bar .actions .icon:first-child {
-    display: none;
-  }
 }

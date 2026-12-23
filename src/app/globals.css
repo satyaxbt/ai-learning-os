@@ -66,7 +66,6 @@ main {
 .icon,
 .saved,
 .finder,
-.tabs,
 .searchDialog,
 .suggest button {
   display: flex;
@@ -206,72 +205,9 @@ kbd {
   font-size: 21px;
   min-height: 44px;
 }
-.tabs {
-  flex-wrap: wrap;
-  gap: 4px 28px;
-  margin: 12px 0 24px;
-}
-.tabs button {
-  min-height: 46px;
-  border-bottom: 4px solid transparent;
-  padding: 0 6px;
-  font-size: 20px;
-}
-.tabs [aria-pressed="true"] {
-  border-bottom-color: currentColor;
-}
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px 18px;
-  align-items: start;
-}
-.gallery article {
-  position: relative;
-}
-.gallery a {
-  display: block;
-}
-.gallery img {
-  width: 100%;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  border-radius: var(--round);
-  margin-bottom: 10px;
-  transition: filter 0.18s;
-}
-.gallery a:hover img {
-  filter: brightness(1.08);
-}
-.gallery small,
-.gallery h3 {
-  display: block;
-  margin: 0 44px 0 12px;
-}
-.gallery small,
 .blue {
   color: var(--accent);
   font-weight: 900;
-}
-.gallery button {
-  position: absolute;
-  top: calc((100cqw / 1.5) + 3px);
-  right: 0;
-}
-.gallery article {
-  container-type: inline-size;
-}
-@media (min-width: 981px) {
-  .gallery article:nth-child(3n + 2) img {
-    aspect-ratio: 1.32;
-  }
-  .gallery article:nth-child(3n + 2) button {
-    top: calc(100cqw / 1.32 + 3px);
-  }
-  .gallery article:nth-child(3n + 4),
-  .gallery article:nth-child(3n + 6) {
-    margin-top: -26px;
-  }
 }
 footer {
   margin-top: 52px;
@@ -344,9 +280,7 @@ dialog::backdrop {
   .links {
     gap: 18px;
   }
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
   kbd {
     display: none;
   }
@@ -462,19 +396,11 @@ dialog::backdrop {
   .row a svg {
     width: 18px;
   }
-  .tabs {
-    gap: 0 14px;
-  }
-  .tabs button {
-    font-size: 17px;
-    padding: 0 3px;
-  }
+
   .section {
     padding-bottom: 22px;
   }
-  .gallery {
-    gap: 24px 12px;
-  }
+
   footer .bar {
     padding: 20px 0;
     justify-content: flex-start;
@@ -499,18 +425,7 @@ dialog::backdrop {
     font-size: 16px;
   }
 }
-@media (max-width: 560px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-  .gallery h3 {
-    font-size: 24px;
-  }
-  .gallery small,
-  .gallery h3 {
-    margin-left: 6px;
-  }
-}
+
 @media (max-width: 370px) {
   .bar {
     gap: 0;
@@ -639,9 +554,7 @@ html:has(dialog[open]) {
   .tools select {
     max-width: 115px;
   }
-  .tabs {
-    column-gap: 12px;
-  }
+
   .learn img {
     max-width: 29%;
   }
@@ -678,10 +591,7 @@ html:has(dialog[open]) {
 .prose > img {
   height: auto;
 }
-.gallery small {
-  line-height: 1.35;
-  margin-bottom: 3px;
-}
+
 summary {
   cursor: pointer;
 }

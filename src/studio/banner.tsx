@@ -154,7 +154,19 @@ export function Banner({
         ? "plug"
         : /riset|jurnal/.test(card.title)
           ? "search"
-          : icons[hash % icons.length]);
+          : /kode|coding|bug|aplikasi/i.test(card.title)
+            ? "code"
+            : /data|bisnis|excel/i.test(card.title)
+              ? "chart"
+              : /aman|privasi|izin/i.test(card.title)
+                ? "shield"
+                : /agen|agent/i.test(card.title)
+                  ? "bot"
+                  : /dokumen|folder|pdf/i.test(card.title)
+                    ? "folder"
+                    : /chat|prompt/i.test(card.title)
+                      ? "chat"
+                      : icons[hash % icons.length]);
   const i = card.type === "Modul" ? icons.indexOf(name) : hash;
   const [a, b] = tones[i % tones.length],
     layers = sprites[name];

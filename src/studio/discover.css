@@ -491,3 +491,36 @@ aside .seek svg {
     transition: none;
   }
 }
+
+.resources h3 a {
+  text-wrap: balance;
+}
+.resources h3 svg {
+  vertical-align: middle;
+}
+.resources article {
+  position: relative;
+}
+.resources h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.resources article .icon {
+  position: relative;
+}
+.builder label textarea::placeholder {
+  color: #66748a;
+}
+.builder .inline > span:empty {
+  display: none;
+}
+.panel .prose .row {
+  padding-right: 24px;
+}
+.prose .builder label {
+  text-transform: none;
+}
+.prose .builder label::first-letter {
+  text-transform: uppercase;
+}
