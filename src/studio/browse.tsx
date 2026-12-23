@@ -70,7 +70,7 @@ function Rows({ items }: { items: Card[] }) {
                 </Link>
               )}
             </h3>
-            <p>{c.summary}</p>
+            <p className={c.url ? "sourceSummary" : undefined}>{c.summary}</p>
           </div>
           <Save id={c.id} />
         </article>

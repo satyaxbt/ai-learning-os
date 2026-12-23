@@ -23,6 +23,20 @@ for (const c of catalog) {
   );
   assert(!("template" in c || "prompt" in c));
 }
+for (const [query, name] of [
+  ["mcp blender", "Blender MCP"],
+  ["editing agent", "HyperFrames"],
+  ["agent tools", "Repomix"],
+  ["personal agent dot", "OpenAI dots"],
+  ["personal agent duet", "Claude Duet"],
+  ["grok bot", "Grok Bot"],
+  ["muse", "Meta Muse"],
+]) {
+  assert(
+    search(directory, query).some((c) => c.title === name),
+    query,
+  );
+}
 for (const c of directory) {
   assert(c.url && new URL(c.url).protocol === "https:");
   assert(!c.url.includes("skills.sh"));

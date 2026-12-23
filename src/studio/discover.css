@@ -524,3 +524,8 @@ aside .seek svg {
 .prose .builder label::first-letter {
   text-transform: uppercase;
 }
+
+.resources p.sourceSummary {
+  display: block;
+  overflow: visible;
+}

@@ -1,5 +1,101 @@
 {
   "Tools": {
+    "Personal agent": [
+      [
+        "Meta Muse",
+        "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+        "Ubah target pribadi jadi rencana mingguan dan minta Muse membantu mengerjakan langkahnya."
+      ],
+      [
+        "OpenAI dots",
+        "https://openai.com/index/introducing-dots/",
+        "Minta dot memantau harga barang dan memberi kabar saat ada perubahan."
+      ],
+      [
+        "Grok Bot",
+        "https://grok.com/help/grok-bot",
+        "Beri bot tugas riset berkala dan minta ringkasan dari komputer cloud-nya."
+      ],
+      [
+        "Claude Duet",
+        "https://claude.com/resources/articles/claude-duet",
+        "Mulai pagi dengan rangkuman agenda dan pesan penting dari aplikasi yang kamu hubungkan."
+      ],
+      [
+        "Tasks in Gemini",
+        "https://support.google.com/gemini/answer/17094507?hl=en",
+        "Jadwalkan tugas lewat percakapan di Gemini, lalu tinjau hasilnya saat sudah siap."
+      ]
+    ],
+    "Editing dengan agent": [
+      [
+        "HyperFrames",
+        "https://hyperframes.heygen.com/",
+        "Minta agen coding menyunting rekaman dan membuat motion graphics dengan HTML."
+      ],
+      [
+        "Remotion",
+        "https://www.remotion.dev/docs/agents/skills",
+        "Pandu agen coding membuat animasi React dan atur waktu tiap adegan lewat kode."
+      ],
+      [
+        "Descript Underlord",
+        "https://www.descript.com/underlord",
+        "Minta asisten Descript merapikan potongan wawancara dan menghapus jeda panjang."
+      ],
+      [
+        "HeyGen Video Agent",
+        "https://www.heygen.com/agent",
+        "Ubah naskah menjadi video presenter dengan narasi, visual, dan potongan adegan."
+      ],
+      [
+        "MakeMyClip",
+        "https://github.com/MakeMyClip/editor",
+        "Potong rekaman lewat transkrip lokal dan buang pengambilan ulang dengan bantuan agen."
+      ]
+    ],
+    "Alat untuk agent": [
+      [
+        "MarkItDown",
+        "https://github.com/microsoft/markitdown",
+        "Ubah berkas Office dan PDF jadi Markdown agar mudah dibaca agen."
+      ],
+      [
+        "Repomix",
+        "https://github.com/yamadashy/repomix",
+        "Gabungkan file proyek pilihan ke satu dokumen untuk membantu agen memahami kode."
+      ],
+      [
+        "agent-browser",
+        "https://github.com/vercel-labs/agent-browser",
+        "Minta agen membuka halaman dan menguji alur formulir di browser lewat terminal."
+      ],
+      [
+        "Firecrawl CLI",
+        "https://github.com/firecrawl/cli",
+        "Cari dokumentasi publik dan ambil teks halaman sebagai bahan riset agen."
+      ],
+      [
+        "Docling",
+        "https://github.com/docling-project/docling",
+        "Baca struktur PDF, termasuk tabel dan urutan teks, untuk menyiapkan bahan tanya jawab."
+      ],
+      [
+        "Summarize",
+        "https://github.com/steipete/summarize",
+        "Siapkan ringkasan artikel, podcast, atau video dari terminal untuk riset lanjutan."
+      ],
+      [
+        "GitHub Agentic Workflows",
+        "https://github.com/github/gh-aw",
+        "Tulis alur kerja di Markdown untuk membantu agen memilah issue di GitHub Actions."
+      ],
+      [
+        "Portless",
+        "https://github.com/vercel-labs/portless",
+        "Beri tiap aplikasi lokal alamat yang mudah diingat agar agen bisa membedakan beberapa proyek."
+      ]
+    ],
     "Video AI": [
       [
         "Runway",
@@ -422,6 +518,13 @@
     ]
   },
   "MCP": {
+    "Desain & 3D": [
+      [
+        "Blender MCP",
+        "https://www.blender.org/lab/mcp-server/",
+        "Jelajahi objek 3D dan struktur adegan lewat Python. Kode AI bisa menghapus atau mengirim data. Gunakan mesin virtual tanpa file sensitif."
+      ]
+    ],
     "Desain & kolaborasi": [
       [
         "Figma MCP",
