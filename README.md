@@ -4,7 +4,7 @@ Situs belajar AI berbahasa Indonesia. Aplikasi memakai Next.js App Router, TypeS
 
 ## Navigasi
 
-- Beranda memakai ilustrasi Canvas yang mengikuti gerakan pointer dan preferensi pengurangan gerak.
+- Beranda memakai ilustrasi Canvas yang mengikuti gerakan pointer dan preferensi pengurangan gerak. Tiga kartu mengarah ke /belajar/pemula, /contoh-prompt dan /pustaka/tools. Footer memuat tautan Telegram dan X di src/studio/footer.tsx. Jalankan `node scripts/orchard.mjs` saat pratinjau lokal aktif untuk menguji interaksi dan alamat kontak.
 - /belajar menampilkan modul. /belajar/pemula menyimpan progres membaca di browser ini.
 - /pustaka membuka katalog per jenis. Perbarui tautan penerbit di src/data/directory.json setelah memeriksa sumbernya.
 - /prompt-lab membuka isian dan pratinjau lewat dialog. Tautan langsung membuka halaman penuh. Isi form hanya ada dalam memori selama form terbuka. Templat lama ada di src/data/prompts.ts, contoh tambahan di src/data/ideas.json, dan panduan penyusunan di src/studio/prompt-book.ts.

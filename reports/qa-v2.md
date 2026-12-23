@@ -6,11 +6,12 @@ Pengujian lokal memakai Windows, Node 24, Next 15.5.19 dan Chrome headless melal
 
 | Area | Pemeriksaan | Hasil |
 | --- | --- | --- |
-| Data | npm test | Lolos untuk 396 entri unik dan 175 URL kanonis. Setiap prompt memiliki peran, instruksi dan kolom yang cocok dengan template. |
-| Kompilasi | npm run typecheck, npm run lint, npm run build | Lolos. Next menghasilkan 189 halaman statis. Ada peringatan data Browserslist lama. |
-| Rute | npm run audit:build | Lolos untuk 180 rute dan 93 tujuan tautan internal di HTML. Admin dan draf yang diuji mengembalikan 404, POST admin ditolak. Draf lokal tidak muncul di berkas atau manifest yang diuji. |
+| Data | npm test | Lolos untuk 396 entri unik dan 176 URL kanonis. Setiap prompt memiliki peran, instruksi dan kolom yang cocok dengan template. |
+| Kompilasi | npm run typecheck, npm run lint, npm run build | Lolos. Next menghasilkan 190 halaman statis. Ada peringatan data Browserslist lama. |
+| Rute | npm run audit:build | Lolos untuk 181 rute dan 94 tujuan tautan internal di HTML. Admin dan draf yang diuji mengembalikan 404, POST admin ditolak. Draf lokal tidak muncul di berkas atau manifest yang diuji. |
 | Interaksi | npm run browser | Lolos untuk interaksi slide, rumus, simulasi kamera, isian contoh, filter Belajar dan Tools, delapan bagian Pustaka, artikel, prompt, salin, pencarian, kembali, bookmark setelah muat ulang, urungkan hapus, progres baca, navigasi seluler dan penyimpanan yang diblokir. |
-| Tata letak | npm run screens | Sebelas tampilan pada lebar 360, 390, 768 dan 1440 piksel tanpa luapan horizontal. Bukti lokal di reports/screenshots/build. |
+| Tata letak | npm run screens | Dua belas tampilan pada lebar 360, 390, 768 dan 1440 piksel tanpa luapan horizontal. Bukti lokal di reports/screenshots/build. |
+| Footer | node scripts/orchard.mjs | Pemeriksaan alamat Telegram dan X, area klik, gerakan robot, reaksi pohon dan pengurangan gerak pada lebar 320, 390, 768, 1024 dan 1440 piksel. Tes ini tidak mengirim pesan. |
 | Cek tambahan | Dua tab di profil Chrome yang sama | Penghapusan bookmark muncul di tab lain. Contoh teks yang dimasukkan ke prompt slide tidak muncul di status penyimpanan Playwright. Tautan lama dengan fragmen prompt dan workflow menuju artikel atau formulir yang sesuai. |
 
 ## Cakupan
