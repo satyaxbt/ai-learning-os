@@ -65,7 +65,7 @@ export function search(cards: Card[], q: string) {
         title.includes(w)
           ? 4
           : tags.includes(w)
-            ? c.home && words.length > 1
+            ? c.home && c.type === "Tutorial" && words.length > 1
               ? 4
               : 2
             : 0,
