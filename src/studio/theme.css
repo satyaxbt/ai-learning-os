@@ -50,17 +50,6 @@ h3,
   color: var(--accent);
   box-shadow: none;
 }
-footer {
-  background: #f4f7fc;
-  border-top: 1px solid #dae2ef;
-  margin-top: 50px;
-}
-footer .bar {
-  min-height: 126px;
-}
-footer small {
-  font-size: 14px;
-}
 .horizon {
   position: relative;
   background: linear-gradient(145deg, #102c9b, #428ee0);
@@ -439,5 +428,213 @@ footer small {
   }
   .exampleTitle {
     padding-top: 34px;
+  }
+}
+
+.siteEnd {
+  background: #061233;
+  color: #fff;
+  margin-top: clamp(36px, 4.5vw, 76px);
+}
+.orchard {
+  position: relative;
+  height: clamp(350px, 28vw, 462px);
+  isolation: isolate;
+  overflow: hidden;
+  background: #091952;
+}
+.orchard canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.orchard > button {
+  position: absolute;
+  transform: translateX(-50%);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 35%;
+  -webkit-tap-highlight-color: transparent;
+}
+.orchard > button:active {
+  cursor: grabbing;
+}
+.orchard .botPlay {
+  border-radius: 12%;
+}
+.siteEnd :focus-visible {
+  outline-color: #ffdb86;
+}
+.endContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-bottom: 3%;
+  pointer-events: none;
+}
+.endContent > div {
+  width: 48%;
+}
+.endContent h2 {
+  font-size: clamp(36px, 3.05vw, 48px);
+  letter-spacing: -0.045em;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.endContent h2 svg {
+  width: 0.7em;
+}
+.endContent p {
+  margin: 15px 0 24px;
+  font-weight: 480;
+  font-size: clamp(16px, 1.25vw, 19px);
+  max-width: 38ch;
+  line-height: 1.55;
+  color: #edf4ff;
+}
+.reach,
+.reach a,
+.endBar,
+.endBar a {
+  display: flex;
+  align-items: center;
+}
+.reach {
+  gap: 23px;
+  flex-wrap: wrap;
+}
+.reach a {
+  pointer-events: auto;
+  gap: 8px;
+  min-height: 46px;
+  font-size: 15px;
+}
+.reach a:first-child {
+  background: #fff;
+  color: #0a2466;
+  border-radius: 9px;
+  padding: 0 17px;
+  font-weight: 730;
+}
+.reach a:first-child:hover {
+  background: #fff2bc;
+}
+.siteEnd a:not(.reach a:first-child):hover {
+  color: #ffecaa;
+}
+.endBar {
+  font-size: 14px;
+  gap: 32px;
+  min-height: 82px;
+}
+.endBar small {
+  margin-right: auto;
+  color: #becff6;
+  font-size: 14px;
+}
+.endBar a {
+  min-height: 44px;
+}
+.endBar a:last-child {
+  width: 42px;
+  min-height: 42px;
+  border: 1px solid #41578a;
+  border-radius: 50%;
+  justify-content: center;
+}
+@media (max-width: 980px) {
+  .reach {
+    gap: 16px;
+  }
+  .reach a {
+    font-size: 14px;
+  }
+  .reach a:first-child {
+    padding: 0 12px;
+  }
+  .endContent > div {
+    width: 51%;
+  }
+}
+@media (max-width: 740px) {
+  .orchard {
+    height: 500px;
+  }
+  .endContent {
+    padding: 40px 0 0;
+    align-items: start;
+  }
+  .endContent > div {
+    width: 100%;
+  }
+  .endContent h2 {
+    font-size: 33px;
+    gap: 12px;
+  }
+  .endContent p {
+    margin: 12px 0 18px;
+    font-size: 16px;
+  }
+  .reach {
+    gap: 14px;
+  }
+  .reach a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .endBar {
+    min-height: 76px;
+    gap: 16px;
+  }
+  .endBar small,
+  .endBar a {
+    font-size: 13px;
+  }
+  .endBar a:last-child {
+    width: 36px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 400px) {
+  .reach a {
+    font-size: 13px;
+  }
+  .reach a:first-child {
+    padding: 0 10px;
+  }
+  .reach {
+    gap: 10px;
+  }
+  .reach a:last-child svg:last-child {
+    display: none;
+  }
+  .endBar {
+    gap: 12px;
+  }
+  .endBar small,
+  .endBar a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 340px) {
+  .orchard {
+    height: 552px;
+  }
+  .endBar {
+    flex-wrap: wrap;
+    gap: 0 24px;
+    padding: 12px 0;
+  }
+  .endBar small {
+    width: 100%;
   }
 }

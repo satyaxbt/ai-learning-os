@@ -10,6 +10,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Bookmark, Search, Menu, X, ArrowRight } from "lucide-react";
+import { Footer } from "./footer";
 import { Banner } from "./banner";
 import { search, type Card } from "./model";
 import { Analytics } from "@vercel/analytics/react";
@@ -116,7 +117,7 @@ export function Shell({
         <a href="#main-content" className="skip">
           Ke isi halaman
         </a>
-        <header className="top">
+        <header className="top" id="atas">
           <nav className="wrap bar" aria-label="Utama">
             <Logo />
             <div className={"links " + (menu ? "expanded" : "")} id="menu">
@@ -176,17 +177,7 @@ export function Shell({
           </div>
         </dialog>
         <main id="main-content">{children}</main>
-        <footer>
-          <div className="wrap bar">
-            <div>
-              <Logo />
-              <small>Tempat belajar AI untuk semua</small>
-            </div>
-            <Link href="/tentang">Tentang</Link>
-            <Link href="/glosarium">Glosarium</Link>
-            <small>© {new Date().getFullYear()}</small>
-          </div>
-        </footer>
+        <Footer />
         <Analytics
           beforeSend={(e) => ({ ...e, url: e.url.split(/[?#]/)[0] })}
         />

@@ -159,10 +159,10 @@ export function mountSky(c: HTMLCanvasElement, bot: HTMLButtonElement) {
     }
   }
   function make() {
-    const { width, height } = c.getBoundingClientRect();
+    const { clientWidth: width, clientHeight: height } = c;
     phone = width <= 710;
     h = phone ? Math.round((255 * 590) / Math.min(height, 675)) : 196;
-    w = Math.round((width / height) * h);
+    w = Math.max(1, Math.round((width / height) * h));
     s = phone ? 0.73 : Math.min(1, w / 365);
     cx = Math.round(w * (phone ? 0.65 : 0.754));
     cy = Math.round(h * (phone ? 0.934 : 0.805));
@@ -473,7 +473,7 @@ export function mountSky(c: HTMLCanvasElement, bot: HTMLButtonElement) {
   function update() {
     cancelAnimationFrame(frame);
     // A route transition can hide the canvas before observers disconnect.
-    if (!c.isConnected || !c.clientWidth || !c.clientHeight) return;
+    if (!c.isConnected || c.clientWidth < 4 || c.clientHeight < 4) return;
     make();
     paint(1500);
     if (visible && !less.matches) frame = requestAnimationFrame(loop);
