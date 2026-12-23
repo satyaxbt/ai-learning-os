@@ -1,3 +1,5 @@
+import { Practice } from "@/studio/practice/practice";
+import { simulate } from "@/studio/practice/activities";
 import { Bazar } from "@/studio/bazar";
 import styles from "@/studio/bazar.module.css";
 import { Banner } from "@/studio/banner";
@@ -44,7 +46,9 @@ export default async function Page(p: Props) {
       back={basic ? "/belajar/pemula" : "/course"}
     />
   );
-  if (card.id === "mulai-dari-nol/peta-ekosistem-ai-2026")
+  if (basic) {
+    const intro = l.code === "M1.1";
+    const exercise = intro ? null : simulate(l.code, []);
     return (
       <article className={"wrap " + styles.lesson}>
         <div className={styles.path}>
@@ -55,14 +59,19 @@ export default async function Page(p: Props) {
         </div>
         <h1>{card.title}</h1>
         <p className={styles.intro}>
-          Bantu Nurai buka kedai kopi di bazar kampus. Pilih AI yang pas untuk
-          tiap tugas.
+          {exercise?.goal ??
+            "Bantu Nurai buka kedai kopi di bazar kampus. Pilih AI yang pas untuk tiap tugas."}
         </p>
-        <Bazar />
+        {intro ? <Bazar /> : <Practice key={l.code} code={l.code} />}
         <div className={"prose " + styles.more}>
           <details>
-            <summary>Kenali enam jenis AI dan kapan memakainya</summary>
-            <Sections list={l.sections.slice(0, 2)} />
+            <summary>
+              {intro
+                ? "Kenali enam jenis AI dan kapan memakainya"
+                : "Baca penjelasan lengkap"}
+            </summary>
+            {!intro && <p>{l.summary}</p>}
+            <Sections list={l.sections.slice(0, -1)} />
             <h2>Ingat lagi</h2>
             <ul>
               {l.takeaways.map((t) => (
@@ -71,13 +80,18 @@ export default async function Page(p: Props) {
             </ul>
           </details>
           <details>
-            <summary>Coba pilih AI untuk tugasmu sendiri</summary>
-            <Sections list={l.sections.slice(2)} />
+            <summary>
+              {intro
+                ? "Coba pilih AI untuk tugasmu sendiri"
+                : "Latihan lanjutan"}
+            </summary>
+            <Sections list={l.sections.slice(-1)} />
           </details>
           {reading}
         </div>
       </article>
     );
+  }
   return (
     <article className="wrap section prose">
       <Link href={"/course/" + m.slug}>← {u.title}</Link>

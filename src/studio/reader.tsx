@@ -151,7 +151,7 @@ export function Road({ units }: { units: Unit[] }) {
         <small className="blue">
           {c.draft ? "DRAF · " : ""}MODUL {number(index + 1)}　/　MATERI{" "}
           {number(pos + 1)}
-          {c.id === "mulai-dari-nol/peta-ekosistem-ai-2026" && " · INTERAKTIF"}
+          {!c.draft && " · INTERAKTIF"}
         </small>
         <h3>{c.title}</h3>
         <p>{c.summary}</p>
