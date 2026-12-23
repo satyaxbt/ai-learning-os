@@ -168,8 +168,7 @@ export function Banner({
                       ? "chat"
                       : icons[hash % icons.length]);
   const i = card.type === "Modul" ? icons.indexOf(name) : hash;
-  const [a, b] = tones[i % tones.length],
-    layers = sprites[name];
+  const [a, b] = tones[i % tones.length];
   return (
     <svg
       className="pixelCover"
@@ -195,21 +194,31 @@ export function Banner({
         <path d="M18 8h1v2h2v1h-2v2h-1v-2h-2v-1h2zM60 26h1v2h2v1h-2v2h-1v-2h-2v-1h2zM53 6h1v1h-1zM9 18h1v1H9zM71 22h1v1h-1zM24 34h1v1h-1z" />
       </g>
       <g transform="translate(28 8)" className="sprite">
-        {[true, false].map((shadow) => (
-          <g key={String(shadow)} transform={shadow ? "translate(1 2)" : ""}>
-            {layers.map(([color, d], j) => (
-              <path
-                d={d}
-                key={j}
-                fill={shadow ? ink : color}
-                stroke={shadow || j === 0 ? ink : "none"}
-                strokeWidth={2}
-                paintOrder="stroke"
-              />
-            ))}
-          </g>
-        ))}
+        <Sprite name={name} />
       </g>
     </svg>
+  );
+}
+
+export function Sprite({ name }: { name: string }) {
+  const layers = sprites[name];
+  return (
+    <>
+      {" "}
+      {[true, false].map((shadow) => (
+        <g key={String(shadow)} transform={shadow ? "translate(1 2)" : ""}>
+          {layers.map(([color, d], j) => (
+            <path
+              d={d}
+              key={j}
+              fill={shadow ? ink : color}
+              stroke={shadow || j === 0 ? ink : "none"}
+              strokeWidth={2}
+              paintOrder="stroke"
+            />
+          ))}
+        </g>
+      ))}
+    </>
   );
 }

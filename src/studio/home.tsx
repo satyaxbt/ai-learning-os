@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useEffect } from "react";
-import { Showcase } from "./showcase";
+import { Paths } from "./paths";
 import { ArrowRight } from "lucide-react";
 import { Finder } from "@/studio/controls";
 import { mountSky } from "@/studio/sky";
@@ -38,7 +38,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <Showcase />
+      <Paths />
     </>
   );
 }

@@ -25,6 +25,9 @@ try {
   };
   await goto("/");
   await p.locator(".horizon canvas").waitFor();
+  assert.equal(await p.locator(".homePaths a").count(), 3);
+  await p.locator('.homePaths a[href="/contoh-prompt"]').click();
+  await p.waitForURL("**/contoh-prompt");
   await btn("Slide berikutnya").click();
   await p.getByText("Saat panen berkurang").waitFor();
   await btn("Slide sebelumnya").click();

@@ -11,6 +11,7 @@ export default function sitemap() {
       "/glosarium",
       "/pustaka",
       "/prompt-lab",
+      "/contoh-prompt",
       ...sections.map((k) => "/pustaka/" + k.toLowerCase()),
       "/jelajah",
       "/tentang",

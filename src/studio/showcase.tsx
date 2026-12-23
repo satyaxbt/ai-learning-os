@@ -163,7 +163,7 @@ export function Showcase() {
     <section
       className="wrap showcase"
       aria-label="Contoh Prompt Lab"
-      id="contoh-prompt"
+      id="contoh"
     >
       <div className="sampleCopy">
         <div role="group" aria-label="Pilih contoh" className="sampleTabs">

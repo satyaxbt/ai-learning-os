@@ -16,6 +16,7 @@ try {
     p.on("pageerror", (e) => console.error("error", e.message.slice(0, 160)));
     for (const [name, path] of Object.entries({
       home: "/",
+      examples: "/contoh-prompt",
       learn: "/belajar",
       beginner: "/belajar/pemula",
       tools: "/pustaka/tools",
@@ -52,9 +53,9 @@ try {
       if (overflow > 1) throw Error("Horizontal overflow " + name);
       await p.screenshot({
         path: dir + "/" + width + "-" + name + ".png",
-        fullPage: !["learn", "tools", "lab", "home"].includes(name),
+        fullPage: !["learn", "tools", "lab"].includes(name),
       });
-      if (name === "home") {
+      if (name === "examples") {
         const showcase = p.locator(".showcase");
         for (const [tab, key] of [
           ["Presentasi", "slide"],

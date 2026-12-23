@@ -293,3 +293,151 @@ footer small {
     font-size: 19px;
   }
 }
+
+.homePaths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 2.4vw, 36px);
+  padding: clamp(44px, 4.6vw, 76px) 0 18px;
+}
+.homePaths a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.homePaths svg {
+  width: 100%;
+  display: block;
+  aspect-ratio: 6/5;
+  background: #21388a;
+}
+.homePaths h2 {
+  margin: 20px 0 12px;
+  font-size: clamp(24px, 2.25vw, 35px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.homePaths p {
+  color: #455974;
+  font-size: clamp(15px, 1.1vw, 17px);
+  font-weight: 480;
+  line-height: 1.6;
+  margin: 0 0 23px;
+  max-width: 42ch;
+}
+.homePaths span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: auto;
+  font-size: 15px;
+  color: #132749;
+  font-weight: 700;
+}
+.homePaths span:before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #2256ed;
+  box-shadow: 2px 2px #b2d2ff;
+}
+.homePaths a:is(:hover, :focus-visible) span {
+  color: var(--accent);
+}
+.homePaths a:is(:hover, :focus-visible) span:before {
+  width: 12px;
+  height: 11px;
+  box-shadow: none;
+  clip-path: polygon(
+    42% 0,
+    65% 0,
+    65% 18%,
+    82% 18%,
+    82% 36%,
+    100% 36%,
+    100% 64%,
+    82% 64%,
+    82% 82%,
+    65% 82%,
+    65% 100%,
+    42% 100%,
+    42% 80%,
+    60% 80%,
+    60% 62%,
+    0 62%,
+    0 38%,
+    60% 38%,
+    60% 20%,
+    42% 20%
+  );
+}
+.exampleTitle {
+  padding-top: 60px;
+}
+.exampleTitle p {
+  margin-top: 18px;
+  color: var(--text-secondary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .homePaths a:is(:hover, :focus-visible) .openBook {
+    transform: translateY(-4px);
+  }
+  .homePaths a:is(:hover, :focus-visible) .bookStar {
+    animation: bookPulse 1.4s steps(5) infinite;
+  }
+  .homePaths .toolRow,
+  .pointerArt,
+  .openBook {
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .homePaths a:is(:hover, :focus-visible) .r0 {
+    transform: translateX(-28px);
+  }
+  .homePaths a:is(:hover, :focus-visible) .r1 {
+    transform: translateX(28px);
+  }
+  .homePaths a:is(:hover, :focus-visible) .typing {
+    animation: blinkType 0.9s steps(1) infinite;
+  }
+  .homePaths a:is(:hover, :focus-visible) .pointerArt {
+    transform: translate(-6px, -7px);
+  }
+  .homePaths a:is(:hover, :focus-visible) .twinkles {
+    animation: bookPulse 2s steps(5) infinite;
+  }
+  @keyframes bookPulse {
+    50% {
+      transform: translateY(-3px);
+      opacity: 0.7;
+    }
+  }
+  @keyframes blinkType {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 740px) {
+  .homePaths {
+    grid-template-columns: 1fr;
+    gap: 39px;
+    padding-top: 32px;
+  }
+  .homePaths h2 {
+    font-size: 28px;
+    margin: 18px 0 10px;
+  }
+  .homePaths p {
+    margin: 0 0 15px;
+    max-width: 52ch;
+  }
+  .homePaths a {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+  }
+  .exampleTitle {
+    padding-top: 34px;
+  }
+}

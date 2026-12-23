@@ -127,6 +127,7 @@ export function Shell({
                   onClick={() => setMenu(false)}
                   aria-current={
                     path.startsWith(href) ||
+                    (href === "/prompt-lab" && path === "/contoh-prompt") ||
                     (href === "/belajar" && path.startsWith("/course"))
                       ? "page"
                       : undefined
