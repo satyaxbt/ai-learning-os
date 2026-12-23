@@ -20,6 +20,7 @@ try {
       learn: "/belajar",
       beginner: "/belajar/pemula",
       tools: "/pustaka/tools",
+      repo: "/pustaka/repo",
       lab: "/prompt-lab",
       lesson: process.env.BASE_URL
         ? "/course/mulai-dari-nol/peta-ekosistem-ai-2026"
@@ -53,7 +54,7 @@ try {
       if (overflow > 1) throw Error("Horizontal overflow " + name);
       await p.screenshot({
         path: dir + "/" + width + "-" + name + ".png",
-        fullPage: !["learn", "tools", "lab"].includes(name),
+        fullPage: !["learn", "tools", "repo", "lab"].includes(name),
       });
       if (name === "examples") {
         const showcase = p.locator(".showcase");

@@ -1,9 +1,16 @@
+import { simulate } from "../src/studio/practice/activities";
 import { samples } from "../src/studio/samples";
 import { promptFor } from "../src/studio/prompt-book";
 import { directory } from "../src/studio/directory";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { catalog, articles, units, library } from "../src/studio/catalog";
+import {
+  beginner,
+  catalog,
+  articles,
+  units,
+  library,
+} from "../src/studio/catalog";
 import { search, kinds } from "../src/studio/model";
 import { blogPosts } from "../src/data/blog";
 import { courseModules } from "../src/data/curriculum";
@@ -11,6 +18,35 @@ import { schema, encode, decode } from "../src/studio/posts";
 import seed from "../src/studio/resources.json";
 import sitemap from "../src/app/sitemap";
 assert.equal(units.length, 6);
+const lessons = beginner.flatMap((m) => m.lessons);
+assert.equal(lessons.length, 23);
+assert.equal(new Set(lessons.map((l) => l.code)).size, lessons.length);
+let combinations = 0;
+for (const lesson of lessons.filter((l) => l.code !== "M1.1")) {
+  const { code } = lesson,
+    init = simulate(code, []);
+  assert(!init.solved);
+  const choices = init.controls.reduce<number[][]>(
+    (states, { max }) =>
+      states.flatMap((state) =>
+        Array.from({ length: max + 1 }, (_, n) => [...state, n]),
+      ),
+    [[]],
+  );
+  let solutions = 0;
+  for (const choice of choices) {
+    const result = simulate(code, choice);
+    assert.deepEqual(result.positions, choice);
+    assert(result.output && !/undefined|NaN/.test(result.output), code);
+    if (result.solved) solutions++;
+  }
+  assert(solutions > 0, code);
+  combinations += choices.length;
+}
+console.log(combinations, "interactive states");
+const repos = directory.filter((c) => c.type === "Repo");
+assert.equal(new Set(repos.map((c) => c.url)).size, 15);
+assert(repos.every((c) => new URL(c.url!).hostname === "github.com"));
 assert.equal(new Set(catalog.map((c) => c.id)).size, catalog.length);
 assert.equal(new Set(catalog.map((c) => c.href)).size, catalog.length);
 assert.equal(catalog.filter((c) => c.home).length, 6);

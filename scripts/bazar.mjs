@@ -112,6 +112,7 @@ try {
   await p.locator(".finish .primary").click();
   await p.waitForURL((u) => u.pathname !== url);
   assert.equal(await root.count(), 0);
+  await p.locator('[data-practice="M1.2"]').waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "Bazar OK: six tasks, retry, samples, reload, replay, pause, reduced motion, unavailable storage, original prompt and next lesson",
