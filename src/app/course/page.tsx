@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { courseModules, courseTracks } from "@/data/curriculum";
-import { meta } from "@/studio/catalog";
+import { meta, heading } from "@/studio/catalog";
 export const metadata = meta("Semua modul", "/course");
 export default function Page() {
   return (
@@ -13,7 +13,7 @@ export default function Page() {
             .filter((m) => m.track === t)
             .map((m) => (
               <Link className="line" key={m.slug} href={"/course/" + m.slug}>
-                {m.title}
+                {heading("modul/" + m.slug, m.title)}
               </Link>
             ))}
         </section>

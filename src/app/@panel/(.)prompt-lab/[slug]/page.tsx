@@ -7,7 +7,7 @@ export default async function Page({
 }) {
   return (
     <Panel>
-      <Detail id={(await params).slug} />
+      <Detail promptOnly id={(await params).slug} />
     </Panel>
   );
 }

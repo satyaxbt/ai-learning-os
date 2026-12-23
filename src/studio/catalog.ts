@@ -131,15 +131,15 @@ export const tutorials = legacy
   .flatMap((m) => m.lessons)
   .concat(review.length ? units.flatMap((m) => m.lessons) : []);
 const resources: Card[] = seed.map((r) => {
-  const lesson =
-    !r.lesson? undefined :
-    (review.length
+  const lesson = !r.lesson
+    ? undefined
+    : review.length
       ? tutorials.find((c) => c.id === r.lesson)
       : legacy.find(
           (m) =>
             m.id ===
             (r.id === "kenalan" ? "mulai-dari-nol" : "genai-visual-audio"),
-        )?.lessons[0]);
+        )?.lessons[0];
   return {
     id: lesson ? lesson.id : r.id,
     title: lesson?.title || (r.id === "peta" ? "NotebookLM" : r.title),
@@ -180,7 +180,7 @@ const resources: Card[] = seed.map((r) => {
       ? lesson.href
       : (r.type === "Prompt" ? "/prompt-lab/" : "/pustaka/") + r.id,
     home: r.home,
-    tags: r.tags + " "+r.title + (lesson ? " " + lesson.title : ""),
+    tags: r.tags + " " + r.title + (lesson ? " " + lesson.title : ""),
     draft: !!lesson && lesson.draft,
   };
 });

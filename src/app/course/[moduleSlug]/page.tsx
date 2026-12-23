@@ -1,5 +1,6 @@
+import { Banner } from "@/studio/banner";
 import { courseModules } from "@/data/curriculum";
-import { legacy, meta } from "@/studio/catalog";
+import { legacy, meta, modules, heading } from "@/studio/catalog";
 import { Save } from "@/studio/controls";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -12,17 +13,22 @@ async function get({ params }: Props) {
 }
 export async function generateMetadata(p: Props) {
   const m = await get(p);
-  return meta(m.title, "/course/" + m.slug, m.description);
+  return meta(
+    heading("modul/" + m.slug, m.title),
+    "/course/" + m.slug,
+    m.description,
+  );
 }
 export default async function Page(p: Props) {
   const m = await get(p);
   return (
     <article className="wrap section prose">
       <div className="row">
-        <Link href="/course">← Semua modul</Link>
+        <Link href="/belajar">← Semua modul</Link>
         <Save id={"course/" + m.slug} />
       </div>
-      <h1>{m.title}</h1>
+      <h1>{heading("modul/" + m.slug, m.title)}</h1>
+      <Banner card={modules.find((c) => c.id === "course/" + m.slug)!} />
       <p>{m.description}</p>
       <ul>
         {m.outcomes.map((o) => (
@@ -36,7 +42,7 @@ export default async function Page(p: Props) {
           href={"/course/" + m.slug + "/" + l.slug}
           key={l.slug}
         >
-          {l.title}
+          {heading("baca/" + m.slug + "/" + l.slug, l.title)}
         </Link>
       ))}
     </article>

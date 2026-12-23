@@ -7,9 +7,20 @@ import { Prompt, CopyButton } from "./reader";
 import seed from "./resources.json";
 import { promptTemplates } from "@/data/prompts";
 import { workflowPlaybooks } from "@/data/workflows";
-export const details = library.filter((c) => c.href.startsWith("/pustaka/"));
-export function Detail({ id }: { id: string }) {
-  const c = details.find((c) => c.id === id) || notFound(),
+export const details = library.filter(
+  (c) => !c.url && (c.href.startsWith("/pustaka/") || c.type === "Prompt"),
+);
+export function Detail({
+  id,
+  promptOnly = false,
+}: {
+  id: string;
+  promptOnly?: boolean;
+}) {
+  const c =
+      details.find(
+        (c) => c.id === id && (!promptOnly || c.type === "Prompt"),
+      ) || notFound(),
     r = seed.find((s) => s.id === id),
     p = promptTemplates.find((s) => s.slug === id),
     w = workflowPlaybooks.find((s) => "workflow-" + s.slug === id);

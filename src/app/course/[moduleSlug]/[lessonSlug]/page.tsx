@@ -1,5 +1,6 @@
+import { Banner } from "@/studio/banner";
 import { courseModules } from "@/data/curriculum";
-import { legacy, meta, beginner } from "@/studio/catalog";
+import { legacy, heading, meta, beginner } from "@/studio/catalog";
 import { Sections } from "@/studio/sections";
 import { Reading } from "@/studio/reader";
 import Link from "next/link";
@@ -18,7 +19,11 @@ async function get({ params }: Props) {
 }
 export async function generateMetadata(p: Props) {
   const { m, l } = await get(p);
-  return meta(l.title, "/course/" + m.slug + "/" + l.slug, l.summary);
+  return meta(
+    heading("baca/" + m.slug + "/" + l.slug, l.title),
+    "/course/" + m.slug + "/" + l.slug,
+    l.summary,
+  );
 }
 export default async function Page(p: Props) {
   const { m, l } = await get(p),
@@ -31,11 +36,12 @@ export default async function Page(p: Props) {
       .flatMap((m) => m.lessons);
   return (
     <article className="wrap section prose">
-      <Link href={"/course/" + m.slug}>← {m.title}</Link>
+      <Link href={"/course/" + m.slug}>← {u.title}</Link>
       <p className="blue">
         Materi {i + 1} dari {u.lessons.length}
       </p>
-      <h1>{l.title}</h1>
+      <h1>{card.title}</h1>
+      <Banner card={card} />
       <p>{l.summary}</p>
       <Sections list={l.sections} />
       <h2>Ingat lagi</h2>

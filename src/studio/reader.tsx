@@ -1,4 +1,5 @@
 "use client";
+import { Banner } from "./banner";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, ChevronDown, Check, Copy, Circle } from "lucide-react";
@@ -122,7 +123,7 @@ export function Road({ units }: { units: Unit[] }) {
   }, [units, lastVisited]);
   const preview = (
     <div className="preview">
-      <Photo art={c.art} />
+      <Banner card={{ id: "course/" + m.id, title: m.title, type: "Modul" }} />
       <div>
         <small className="blue">
           {c.draft ? "DRAF · " : ""}MODUL {number(index + 1)}　/　MATERI{" "}
@@ -156,7 +157,6 @@ export function Road({ units }: { units: Unit[] }) {
             value={done}
             aria-label="Progres modul"
           />
-          <img src="/studio/study.webp" alt="" width={740} height={750} />
         </div>
       </div>
       <section className="wrap section">

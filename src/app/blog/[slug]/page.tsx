@@ -1,3 +1,4 @@
+import { Banner } from "@/studio/banner";
 import { articles, library, meta } from "@/studio/catalog";
 import { blogPosts } from "@/data/blog";
 import { posts } from "@/studio/posts";
@@ -57,7 +58,11 @@ export default async function Page({ params }: Props) {
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <Photo art={c.art} alt={post?.alt || ""} />
+        {post?.cover ? (
+          <Photo art={c.art} alt={post?.alt || ""} />
+        ) : (
+          <Banner card={c} />
+        )}
         <p>{c.summary}</p>
         {toc.length >= 3 && (
           <nav aria-label="Isi artikel">

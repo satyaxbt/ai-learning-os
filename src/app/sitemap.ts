@@ -1,3 +1,4 @@
+import { sections } from "@/studio/model";
 import { catalog, siteURL } from "@/studio/catalog";
 export default function sitemap() {
   return Array.from(
@@ -9,6 +10,8 @@ export default function sitemap() {
       "/belajar/pemula",
       "/glosarium",
       "/pustaka",
+      "/prompt-lab",
+      ...sections.map((k) => "/pustaka/" + k.toLowerCase()),
       "/jelajah",
       "/tentang",
       "/skill-check",

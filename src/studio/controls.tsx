@@ -10,6 +10,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Bookmark, Search, Menu, X, ArrowRight } from "lucide-react";
+import { Banner } from "./banner";
 import { search, type Card } from "./model";
 import { Analytics } from "@vercel/analytics/react";
 export const Index = createContext<Card[]>([]);
@@ -66,12 +67,19 @@ export function Shell({
     dialog.current?.querySelector("input")?.focus();
   }
   useEffect(() => {
-    try {
-      const a = JSON.parse(localStorage.getItem("nurai:saved") || "[]");
-      if (Array.isArray(a)) setIds(a);
-    } catch {
-      setAvailable(false);
+    function sync() {
+      try {
+        const a = JSON.parse(localStorage.getItem("nurai:saved") || "[]");
+        if (Array.isArray(a)) setIds(a);
+      } catch {
+        setAvailable(false);
+      }
     }
+    sync();
+    function storage(e: StorageEvent) {
+      if (e.key === null || e.key === "nurai:saved") sync();
+    }
+    window.addEventListener("storage", storage);
     function key(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -84,7 +92,10 @@ export function Shell({
       }
     }
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("keydown", key);
+    };
   }, []);
   useEffect(() => {
     setMenu(false);
@@ -316,18 +327,25 @@ export function Photo({ art, alt = "" }: { art: string; alt?: string }) {
 }
 export function Grid({ items }: { items: Card[] }) {
   return (
-    <div className="gallery">
+    <div className="shelf">
       {items.map((c) => (
         <article key={c.id}>
-          <Link href={c.href}>
-            <Photo art={c.art} />
-            <small>
-              {c.draft ? "Draf · " : ""}
-              {c.category || c.type}
-            </small>
-            <h3>{c.title}</h3>
+          <Link tabIndex={-1} aria-label={c.title} href={c.href}>
+            {c.art.startsWith("/") ? (
+              <Photo art={c.art} />
+            ) : (
+              <Banner card={c} />
+            )}
           </Link>
-          <Save id={c.id} />
+          <div className="byline">
+            <span>{c.draft ? "Draf" : c.level || c.category || c.type}</span>
+            {c.count ? c.count + " materi" : c.level ? c.category : c.type}
+            <Save id={c.id} />
+          </div>
+          <h3>
+            <Link href={c.href}>{c.title}</Link>
+          </h3>
+          <p>{c.summary}</p>
         </article>
       ))}
     </div>
