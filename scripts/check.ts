@@ -1,3 +1,5 @@
+import { promptFor } from "../src/studio/prompt-book";
+import { directory } from "../src/studio/directory";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { catalog, articles, units, library } from "../src/studio/catalog";
@@ -20,6 +22,22 @@ for (const c of catalog) {
     c.id,
   );
   assert(!("template" in c || "prompt" in c));
+}
+for (const c of directory) {
+  assert(c.url && new URL(c.url).protocol === "https:");
+  assert(!c.url.includes("skills.sh"));
+  assert(c.category && c.publisher && c.summary);
+}
+for (const c of library.filter((c) => c.type === "Prompt")) {
+  const prompt = promptFor(c.id);
+  assert(prompt, c.id);
+  assert(
+    prompt.text.startsWith("Kamu adalah ") && prompt.text.length > 750,
+    c.id,
+  );
+  assert(Object.keys(prompt.values).length > 0);
+  for (const v of Object.keys(prompt.values))
+    assert(prompt.text.includes("[" + v + "]"), c.id + " " + v);
 }
 for (const k of kinds) assert(library.some((c) => c.type === k));
 for (const r of seed) {

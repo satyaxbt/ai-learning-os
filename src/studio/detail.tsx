@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import fs from "node:fs";
-import { library } from "./catalog";
-import { Photo, Save } from "./controls";
+import { library, modules } from "./catalog";
+import { Save } from "./controls";
 import { Prompt, CopyButton } from "./reader";
+import { Banner } from "./banner";
+import { promptFor } from "./prompt-book";
 import seed from "./resources.json";
-import { promptTemplates } from "@/data/prompts";
 import { workflowPlaybooks } from "@/data/workflows";
 export const details = library.filter(
   (c) => !c.url && (c.href.startsWith("/pustaka/") || c.type === "Prompt"),
@@ -22,110 +23,120 @@ export function Detail({
         (c) => c.id === id && (!promptOnly || c.type === "Prompt"),
       ) || notFound(),
     r = seed.find((s) => s.id === id),
-    p = promptTemplates.find((s) => s.slug === id),
-    w = workflowPlaybooks.find((s) => "workflow-" + s.slug === id);
-  const text = r?.template || p?.template || w?.testPrompt;
-  const values: Record<string, string> = p
-    ? Object.fromEntries(
-        p.variables.map((v) => [
-          v,
-          "Isi " + v.toLowerCase().replaceAll("_", " "),
-        ]),
-      )
-    : r?.values
-      ? Object.fromEntries(Object.entries(r.values).filter(([, v]) => v))
-      : {};
-  const steps = r?.steps || w?.steps.map((s) => s.title + " — " + s.detail);
+    p = promptFor(id),
+    w = workflowPlaybooks.find((s) => "workflow-" + s.slug === id),
+    moduleCard =
+      w && modules.find((m) => m.id === "course/" + w.relatedModuleSlug);
   const file = r?.file
     ? fs.readFileSync("content/cek-catatan/SKILL.md", "utf8")
     : "";
   return (
-    <section className="wrap section">
+    <article className="wrap section prose">
       <div className="row">
-        <Link href="/pustaka">← Pustaka</Link>
+        <Link href={p ? "/prompt-lab" : "/pustaka/" + c.type.toLowerCase()}>
+          ← {p ? "Prompt Lab" : c.type}
+        </Link>
         <Save id={c.id} />
       </div>
-      <div className="split">
-        <figure>
-          <Photo art={c.art} alt={c.title} />
-          <figcaption>Ilustrasi · {c.type}</figcaption>
-        </figure>
-        <article className="prose">
-          <small className="blue">{c.type}</small>
-          <h1>{c.title}</h1>
-          {r?.url && (
-            <>
-              <p>{r.guide}</p>
-              <a className="primary" href={r.url}>
-                Buka NotebookLM ↗
-              </a>
-            </>
+      <small className="blue">
+        {[c.category, c.level, w && w.estimatedMinutes + " menit"]
+          .filter(Boolean)
+          .join(" · ")}
+      </small>
+      <h1>{c.title}</h1>
+      {!p && <Banner card={c} />}
+      <p>{c.summary}</p>
+      {p && (
+        <>
+          <small>
+            Isian tetap di halaman ini. Samarkan data pribadi sebelum menyalin
+            prompt.
+            {id === "jurnal"
+              ? " Lampirkan PDF di aplikasi AI tujuan."
+              : ["ugc", "kucing", "video"].includes(id)
+                ? " Lampirkan foto di aplikasi AI tujuan."
+                : ""}
+          </small>
+          <Prompt {...p} expanded />
+        </>
+      )}
+      {r?.url && (
+        <a className="primary" href={r.url}>
+          Buka NotebookLM ↗
+        </a>
+      )}
+      {file && (
+        <>
+          <p>
+            Skill dari NuraiLabs ini membantu memeriksa ringkasan terhadap
+            catatanmu.
+          </p>
+          <p>
+            <b>Izin</b> · {r?.permissions}
+          </p>
+          <p>
+            Baca instruksinya dulu. Simpan sebagai cek-catatan/SKILL.md di
+            direktori skill aplikasi yang mendukungnya. Pilih cek-catatan dan
+            berikan catatan serta ringkasan. Hapus folder itu untuk mencabutnya.
+          </p>
+          <pre>{file}</pre>
+          <CopyButton text={file} label="Salin SKILL.md" />
+        </>
+      )}
+      {w && (
+        <>
+          <h2>Siapkan dulu</h2>
+          <ul>
+            {w.inputsNeeded.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          {w.steps.map((s) => (
+            <section key={s.step}>
+              <h2>
+                {s.step}. {s.title}
+              </h2>
+              <p>{s.detail}</p>
+              {s.toolHint && <small>Alat bantu · {s.toolHint}</small>}
+            </section>
+          ))}
+          <h2>{w.promptTitle}</h2>
+          <Prompt text={w.testPrompt} />
+          <h2>Hasil yang diharapkan</h2>
+          <p>{w.expectedOutput}</p>
+          <h2>Cek sebelum dipakai</h2>
+          <ul>
+            {w.testChecklist.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          {moduleCard && (
+            <Link href={moduleCard.href}>Buka modul {moduleCard.title} →</Link>
           )}
-          {file && (
-            <>
-              <p>
-                Skill agent ini berisi petunjuk untuk memeriksa ringkasan
-                terhadap catatanmu. Sumber NuraiLabs.
-              </p>
-              <p>
-                <b>Izin</b> · {r?.permissions}
-              </p>
-              <p>
-                Baca instruksinya dulu. Simpan sebagai cek-catatan/SKILL.md di
-                direktori skill aplikasi yang mendukungnya. Pilih cek-catatan
-                dan berikan catatan serta ringkasan. Hapus folder itu untuk
-                mencabutnya.
-              </p>
-              <pre>{file}</pre>
-              <CopyButton text={file} label="Salin SKILL.md" />
-            </>
-          )}
-          {steps && (
-            <>
-              <p>{w?.summary}</p>
-              {w && <p>Bahan · {w.inputsNeeded.join(", ")}</p>}
-              <ol>
-                {steps.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ol>
-              <h2>Contoh hasil</h2>
-              <p>{r?.example || w?.expectedOutput}</p>
-              {w && (
-                <ul>
-                  {w.testChecklist.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-          {p && (
-            <>
-              <p>{p.whenToUse}</p>
-              <p>{p.goodOutputSign}</p>
-            </>
-          )}
-          {text && (
-            <>
-              {!!Object.keys(values).length && (
-                <p>
-                  Bahan yang perlu kamu siapkan ·{" "}
-                  {Object.keys(values).join(", ").replaceAll("_", " ")}
-                  {id === "jurnal"
-                    ? " dan PDF jurnal"
-                    : id === "kucing" || id === "ugc"
-                      ? " dan foto milikmu"
-                      : ""}
-                  .
-                </p>
-              )}
-              <Prompt text={text} values={values} />
-              <small>Isi hanya di perangkat ini. Hindari data pribadi.</small>
-            </>
-          )}
-        </article>
-      </div>
-    </section>
+        </>
+      )}
+      {r?.steps && (
+        <>
+          <h2>Langkah kerja</h2>
+          <ol>
+            {r.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+          <h2>Contoh hasil</h2>
+          <p>{r.example}</p>
+          <Link
+            href={
+              id === "edit" ? "/prompt-lab/clip" : "/pustaka/tools?topik=Audio"
+            }
+          >
+            {id === "edit"
+              ? "Pilih cuplikan dari transkrip"
+              : "Cari alat untuk mengolah audio"}{" "}
+            →
+          </Link>
+        </>
+      )}
+    </article>
   );
 }

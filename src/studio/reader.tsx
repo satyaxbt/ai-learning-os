@@ -16,6 +16,7 @@ export function CopyButton({
   disabled?: boolean;
 }) {
   const [status, set] = useState("");
+  useEffect(() => set(""), [text]);
   return (
     <>
       <button
@@ -50,12 +51,14 @@ export function Prompt({
   text,
   values = {},
   label = "Buka prompt",
+  expanded = false,
 }: {
   text: string;
   values?: Record<string, string>;
   label?: string;
+  expanded?: boolean;
 }) {
-  const [open, set] = useState(false),
+  const [open, set] = useState(expanded),
     [fields, edit] = useState<Record<string, string>>({});
   const names = Object.keys(values),
     complete = names.every((n) => fields[n]?.trim());
@@ -63,16 +66,17 @@ export function Prompt({
     Object.hasOwn(fields, n) ? fields[n].trim() || all : all,
   );
   return (
-    <div className="box">
-      <button aria-expanded={open} onClick={() => set(!open)}>
-        {open ? "Tutup prompt" : label}
-      </button>
+    <div className={expanded ? "builder" : "box builder"}>
+      {!expanded && (
+        <button aria-expanded={open} onClick={() => set(!open)}>
+          {open ? "Tutup prompt" : label}
+        </button>
+      )}
       {open && (
         <>
-          <pre>{text}</pre>
           {names.map((n) => (
             <label key={n}>
-              {n.replaceAll("_", " ")}
+              {n.toLowerCase().replaceAll("_", " ")}
               <textarea
                 rows={2}
                 placeholder={values[n]}
@@ -81,6 +85,8 @@ export function Prompt({
               />
             </label>
           ))}
+          {expanded && <h2>Pratinjau prompt</h2>}
+          <pre>{filled}</pre>
           <div className="inline">
             <CopyButton text={text} label="Salin template" />
             {!!names.length && (
