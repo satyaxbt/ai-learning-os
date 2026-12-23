@@ -1,3 +1,5 @@
+import { directory } from "./directory";
+import ideas from "@/data/ideas.json";
 import fs from "node:fs";
 import { parse, stringify } from "yaml";
 import { z } from "zod";
@@ -10,6 +12,7 @@ export const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const date = z.iso.date().nullish();
 const url = z.url({ protocol: /^https?$/ });
 const ids = new Set([
+  ...[...ideas, ...directory].map((c) => c.id),
   ...seed.filter((c) => !c.lesson).map((c) => c.id),
   ...workflowPlaybooks.map((w) => "workflow-" + w.slug),
   ...promptTemplates.map((p) => p.slug),

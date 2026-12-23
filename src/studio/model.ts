@@ -6,12 +6,24 @@ export type Card = {
   art: string;
   tags?: string;
   category?: string;
+  level?: string;
+  count?: number;
+  url?: string;
+  publisher?: string;
   home?: number;
   draft?: boolean;
   summary?: string;
 };
 export type Unit = { id: string; title: string; lessons: Card[] };
-export const kinds = ["Tutorial", "Prompt", "Tools", "Skills", "Workflow"];
+export const kinds = [
+  "Tutorial",
+  "Prompt",
+  "Tools",
+  "Skills",
+  "MCP",
+  "Workflow",
+];
+export const sections = ["Modul", ...kinds, "Glosarium"];
 export const artFor = (s: string) =>
   /video|film/i.test(s)
     ? "edit"

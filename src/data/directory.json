@@ -1,0 +1,482 @@
+{
+  "Tools": {
+    "Video AI": [
+      [
+        "Runway",
+        "https://runway.com/product",
+        "Buat adegan dari teks atau gambar, lalu atur gerakan kamera."
+      ],
+      [
+        "Google Flow",
+        "https://labs.google/fx/tools/flow",
+        "Susun beberapa adegan dengan referensi karakter yang sama."
+      ],
+      [
+        "Pika",
+        "https://pika.art/",
+        "Coba efek gerak pada foto produk atau karakter."
+      ],
+      [
+        "Dream Machine",
+        "https://lumalabs.ai/dream-machine",
+        "Kembangkan gambar diam menjadi klip pendek."
+      ],
+      [
+        "Firefly Video",
+        "https://www.adobe.com/products/firefly/features/ai-video-generator.html",
+        "Bikin klip tambahan untuk mengisi transisi antaradegan."
+      ],
+      [
+        "HeyGen",
+        "https://www.heygen.com/",
+        "Buat video presenter dari naskah."
+      ],
+      [
+        "Synthesia",
+        "https://www.synthesia.io/",
+        "Ubah materi pelatihan menjadi video dengan presenter virtual."
+      ]
+    ],
+    "Editing video": [
+      [
+        "Premiere Pro",
+        "https://www.adobe.com/products/premiere/ai-video-editing.html",
+        "Cari klip dan potong wawancara lewat transkrip."
+      ],
+      [
+        "CapCut",
+        "https://www.capcut.com/tools/ai-video-editor",
+        "Edit video pendek dan tambahkan takarir otomatis."
+      ],
+      [
+        "Descript",
+        "https://www.descript.com/",
+        "Potong rekaman dengan menghapus kalimat di transkrip."
+      ],
+      [
+        "OpusClip",
+        "https://www.opus.pro/",
+        "Temukan cuplikan pendek dari video panjang."
+      ],
+      [
+        "DaVinci Resolve",
+        "https://www.blackmagicdesign.com/products/davinciresolve",
+        "Edit gambar, koreksi warna, dan bersihkan suara dalam satu proyek."
+      ]
+    ],
+    "Engineering": [
+      [
+        "Cursor",
+        "https://cursor.com/",
+        "Telusuri hubungan antarfile dan ubah kode di editor."
+      ],
+      [
+        "GitHub Copilot",
+        "https://code.visualstudio.com/docs/copilot/overview",
+        "Tulis fungsi dan pengujian langsung di VS Code."
+      ],
+      [
+        "Codex",
+        "https://openai.com/codex/",
+        "Delegasikan perbaikan bug dan periksa perubahan kodenya."
+      ],
+      [
+        "Claude Code",
+        "https://claude.com/product/claude-code",
+        "Pelajari struktur proyek dan kerjakan perubahan dari terminal."
+      ],
+      [
+        "Devin",
+        "https://www.devin.ai/",
+        "Berikan tugas pengembangan dengan kriteria penerimaan yang jelas."
+      ]
+    ],
+    "AI agent": [
+      [
+        "n8n",
+        "https://n8n.io/ai/",
+        "Rangkai langkah otomatis dengan akses ke layanan pilihanmu."
+      ],
+      [
+        "Zapier Agents",
+        "https://zapier.com/agents",
+        "Buat agen yang menindaklanjuti data dari aplikasi kerja."
+      ],
+      [
+        "Make AI Agents",
+        "https://www.make.com/en/ai-agents",
+        "Hubungkan agen dengan skenario otomatisasi visual."
+      ],
+      [
+        "Dify",
+        "https://dify.ai/",
+        "Rancang aplikasi percakapan dengan sumber pengetahuan sendiri."
+      ],
+      [
+        "LangChain",
+        "https://www.langchain.com/",
+        "Bangun agen dalam kode dan pantau langkah yang dijalankannya."
+      ],
+      [
+        "CrewAI",
+        "https://www.crewai.com/",
+        "Bagi pekerjaan antaragen berdasarkan peran."
+      ]
+    ],
+    "Game & 3D": [
+      [
+        "Unity AI",
+        "https://unity.com/features/ai",
+        "Cari bantuan untuk skrip dan adegan di Unity Editor."
+      ],
+      [
+        "Roblox Assistant",
+        "https://create.roblox.com/docs/assistant/guide",
+        "Buat objek atau pahami skrip di Roblox Studio."
+      ],
+      [
+        "Scenario",
+        "https://www.scenario.com/",
+        "Kembangkan aset game dengan gaya visual yang konsisten."
+      ],
+      [
+        "Meshy",
+        "https://www.meshy.ai/",
+        "Buat model 3D dari gambar referensi atau deskripsi."
+      ]
+    ],
+    "Aplikasi web": [
+      [
+        "Replit",
+        "https://replit.com/",
+        "Buat dan uji aplikasi kecil langsung di browser."
+      ],
+      [
+        "v0",
+        "https://v0.app/",
+        "Ubah sketsa atau deskripsi menjadi antarmuka web."
+      ],
+      [
+        "Bolt",
+        "https://bolt.new/",
+        "Coba alur aplikasi dari instruksi tertulis."
+      ],
+      [
+        "Lovable",
+        "https://lovable.dev/",
+        "Bangun prototipe produk dan revisi lewat percakapan."
+      ]
+    ],
+    "Gambar & desain": [
+      [
+        "Figma AI",
+        "https://www.figma.com/ai/",
+        "Mulai rancangan layar dan rapikan komponen desain."
+      ],
+      [
+        "Midjourney",
+        "https://www.midjourney.com/",
+        "Eksplorasi gaya ilustrasi lewat deskripsi visual."
+      ],
+      [
+        "Ideogram",
+        "https://ideogram.ai/",
+        "Coba desain poster yang memadukan gambar dan tulisan."
+      ],
+      [
+        "Recraft",
+        "https://www.recraft.ai/",
+        "Bikin ilustrasi vektor dan ikon untuk satu set desain."
+      ],
+      [
+        "Photoshop",
+        "https://www.adobe.com/products/photoshop/ai.html",
+        "Perluas bingkai atau isi bagian gambar yang diseleksi."
+      ],
+      [
+        "Photoroom",
+        "https://www.photoroom.com/",
+        "Siapkan foto produk dengan latar seragam."
+      ],
+      [
+        "remove.bg",
+        "https://www.remove.bg/",
+        "Pisahkan objek foto dari latar belakang."
+      ]
+    ],
+    "Audio": [
+      [
+        "ElevenLabs",
+        "https://elevenlabs.io/",
+        "Buat narasi berdasarkan naskah dan pilihan suara."
+      ],
+      [
+        "Adobe Podcast",
+        "https://podcast.adobe.com/",
+        "Perjelas suara percakapan dari rekaman yang bising."
+      ]
+    ],
+    "Presentasi": [
+      [
+        "Gamma",
+        "https://gamma.app/",
+        "Ubah kerangka tulisan menjadi draf slide."
+      ],
+      [
+        "Canva",
+        "https://www.canva.com/magic/",
+        "Susun desain presentasi, poster, dan konten sosial."
+      ],
+      [
+        "Beautiful.ai",
+        "https://www.beautiful.ai/",
+        "Rapikan tata letak slide saat isi berubah."
+      ]
+    ],
+    "Riset": [
+      [
+        "Perplexity",
+        "https://www.perplexity.ai/",
+        "Cari titik awal riset dan buka tautan sumbernya."
+      ],
+      [
+        "Elicit",
+        "https://elicit.com/",
+        "Bandingkan metode dan temuan dari beberapa artikel ilmiah."
+      ],
+      [
+        "Consensus",
+        "https://consensus.app/",
+        "Telusuri jawaban atas pertanyaan riset dari publikasi ilmiah."
+      ]
+    ],
+    "Data & Excel": [
+      [
+        "Copilot di Excel",
+        "https://support.microsoft.com/id-id/excel/copilot/data-insights-with-copilot-in-excel",
+        "Cari pola dan bandingkan angka dalam tabel."
+      ],
+      [
+        "Julius AI",
+        "https://www.julius.ai/",
+        "Jelajahi berkas data lewat pertanyaan dan grafik."
+      ]
+    ],
+    "Menulis": [
+      [
+        "Notion AI",
+        "https://www.notion.com/product/ai",
+        "Cari dan rangkum informasi dari ruang kerja."
+      ],
+      [
+        "Grammarly",
+        "https://www.grammarly.com/",
+        "Periksa tata bahasa dan nada tulisan bahasa Inggris."
+      ],
+      [
+        "DeepL Write",
+        "https://www.deepl.com/en/write",
+        "Bandingkan pilihan kata dan susunan kalimat."
+      ],
+      [
+        "QuillBot",
+        "https://quillbot.com/",
+        "Coba beberapa variasi kalimat lalu cek kembali artinya."
+      ]
+    ],
+    "Rapat": [
+      [
+        "Otter",
+        "https://otter.ai/",
+        "Cari kembali bagian penting dari transkrip rapat."
+      ],
+      [
+        "Fireflies",
+        "https://fireflies.ai/",
+        "Susun catatan dan daftar tindak lanjut dari percakapan."
+      ],
+      [
+        "Fathom",
+        "https://fathom.video/",
+        "Tandai momen penting dan bagikan rangkuman rapat."
+      ]
+    ],
+    "Asisten AI": [
+      [
+        "ChatGPT",
+        "https://chatgpt.com/overview/",
+        "Bahas ide, pelajari dokumen, atau coba analisis data."
+      ],
+      [
+        "Claude",
+        "https://claude.com/product/overview",
+        "Telaah dokumen panjang dan perbaiki draf tulisan."
+      ],
+      [
+        "Gemini",
+        "https://gemini.google.com/",
+        "Ajukan pertanyaan tentang teks atau gambar."
+      ]
+    ],
+    "Model & eksperimen": [
+      [
+        "Ollama",
+        "https://ollama.com/",
+        "Jalankan model lokal lewat terminal."
+      ],
+      [
+        "LM Studio",
+        "https://lmstudio.ai/",
+        "Pilih dan uji model di komputer lewat antarmuka grafis."
+      ],
+      [
+        "Hugging Face",
+        "https://huggingface.co/",
+        "Bandingkan model dan baca catatan penggunaan dari pembuatnya."
+      ]
+    ]
+  },
+  "Skills": {
+    "Video & motion": [
+      [
+        "remotion-best-practices",
+        "https://github.com/remotion-dev/skills#remotion-best-practices",
+        "Bikin animasi video dengan React, termasuk timing dan transisi."
+      ],
+      [
+        "remotion-create",
+        "https://github.com/remotion-dev/skills#remotion-create",
+        "Susun klip dan aset ke dalam timeline video."
+      ],
+      [
+        "remotion-captions",
+        "https://github.com/remotion-dev/skills#remotion-captions",
+        "Atur waktu dan tampilan subtitle."
+      ],
+      [
+        "remotion-maps",
+        "https://github.com/remotion-dev/skills#remotion-maps",
+        "Animasikan peta dan rute perjalanan."
+      ],
+      [
+        "remotion-interactivity",
+        "https://github.com/remotion-dev/skills#remotion-interactivity",
+        "Tambahkan interaksi pada pemutar video."
+      ]
+    ],
+    "Animasi web": [
+      [
+        "gsap-core",
+        "https://github.com/greensock/gsap-skills#skills",
+        "Atur kecepatan dan ritme gerak elemen."
+      ],
+      [
+        "gsap-timeline",
+        "https://github.com/greensock/gsap-skills#skills",
+        "Gabungkan animasi dalam satu urutan."
+      ],
+      [
+        "gsap-scrolltrigger",
+        "https://github.com/greensock/gsap-skills#skills",
+        "Hubungkan animasi ke posisi gulir halaman."
+      ]
+    ],
+    "Dokumen": [
+      [
+        "pptx",
+        "https://github.com/anthropics/skills/tree/main/skills/pptx",
+        "Susun dan perbaiki slide PowerPoint."
+      ],
+      [
+        "xlsx",
+        "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+        "Buat tabel dan rumus di berkas Excel."
+      ],
+      [
+        "docx",
+        "https://github.com/anthropics/skills/tree/main/skills/docx",
+        "Tata isi dan format dokumen Word."
+      ],
+      [
+        "pdf",
+        "https://github.com/anthropics/skills/tree/main/skills/pdf",
+        "Ambil teks dan tabel atau gabungkan dokumen PDF."
+      ]
+    ],
+    "Desain & kode": [
+      [
+        "react-best-practices",
+        "https://github.com/vercel-labs/agent-skills#react-best-practices",
+        "Periksa performa aplikasi React dan Next.js."
+      ],
+      [
+        "web-design-guidelines",
+        "https://github.com/vercel-labs/agent-skills#web-design-guidelines",
+        "Tinjau aksesibilitas dan interaksi halaman web."
+      ],
+      [
+        "composition-patterns",
+        "https://github.com/vercel-labs/agent-skills#composition-patterns",
+        "Rapikan komponen React yang sulit dipakai ulang."
+      ]
+    ]
+  },
+  "MCP": {
+    "Desain & kolaborasi": [
+      [
+        "Figma MCP",
+        "https://github.com/figma/mcp-server-guide",
+        "Ambil konteks desain dari frame Figma untuk menulis kode."
+      ],
+      [
+        "Notion MCP",
+        "https://www.notion.com/help/notion-mcp",
+        "Cari halaman dan susun catatan di ruang kerja."
+      ],
+      [
+        "Linear MCP",
+        "https://linear.app/docs/mcp",
+        "Telusuri dan perbarui tugas tim."
+      ]
+    ],
+    "Kode & pengujian": [
+      [
+        "GitHub MCP",
+        "https://github.com/github/github-mcp-server",
+        "Periksa issue, kode, dan pull request."
+      ],
+      [
+        "Playwright MCP",
+        "https://github.com/microsoft/playwright-mcp",
+        "Uji alur pengguna lewat interaksi di browser."
+      ],
+      [
+        "Chrome DevTools MCP",
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "Periksa performa, permintaan jaringan, dan pesan konsol."
+      ]
+    ],
+    "Data & infrastruktur": [
+      [
+        "Supabase MCP",
+        "https://supabase.com/docs/guides/getting-started/mcp",
+        "Periksa struktur tabel dan telusuri data proyek."
+      ],
+      [
+        "Sentry MCP",
+        "https://docs.sentry.io/product/sentry-mcp/",
+        "Telusuri penyebab error dari data aplikasi."
+      ],
+      [
+        "Cloudflare MCP",
+        "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+        "Pilih server untuk dokumentasi atau layanan Cloudflare."
+      ],
+      [
+        "Vercel MCP",
+        "https://vercel.com/docs/agent-resources/vercel-mcp",
+        "Cari dokumentasi dan tinjau riwayat build proyek."
+      ]
+    ]
+  }
+}

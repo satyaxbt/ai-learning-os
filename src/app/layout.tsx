@@ -54,7 +54,12 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
-        <Shell cards={catalog.map((card) => ({ ...card, summary: undefined }))}>
+        <Shell
+          cards={catalog.map((card) => ({
+            ...card,
+            summary: card.type === "Glosarium" ? undefined : card.summary,
+          }))}
+        >
           {children}
           {panel}
         </Shell>
