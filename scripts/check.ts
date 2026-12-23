@@ -121,6 +121,7 @@ for (const [q, id] of Object.entries({
   "edit video di hp": "edit",
   "belajar dari nol": library[0].id,
   "cara belajar ai": library[0].id,
+  "teknik feynman": "blog/teknik-feynman-buat-belajar-pakai-ai",
 }))
   assert.equal(search(catalog, q)[0]?.id, id, q);
 assert(search(catalog, "promt").length > 4);

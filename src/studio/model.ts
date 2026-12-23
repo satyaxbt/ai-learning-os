@@ -62,7 +62,13 @@ export function search(cards: Card[], q: string) {
       const title = normalize(c.title),
         tags = normalize([c.tags, c.type, c.category].join(" "));
       const scores = words.map((w) =>
-        title.includes(w) ? 4 : tags.includes(w) ? 2 : 0,
+        title.includes(w)
+          ? 4
+          : tags.includes(w)
+            ? c.home && words.length > 1
+              ? 4
+              : 2
+            : 0,
       );
       return {
         c,
