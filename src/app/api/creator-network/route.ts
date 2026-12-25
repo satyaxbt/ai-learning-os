@@ -7,10 +7,19 @@ export async function POST(req: Request) {
   const reject = (status: number) =>
     Response.json({ saved: false }, { status });
   const origin = req.headers.get("origin");
+  const url = new URL(req.url);
+  const host = req.headers.get("host");
+  // Next.js normalizes 127.0.0.1 to localhost in the request URL.
+  const localPreview =
+    url.hostname === "localhost" &&
+    url.protocol === "http:" &&
+    host === url.host.replace("localhost", "127.0.0.1") &&
+    origin === "http://" + host;
   if (
     origin &&
-    origin !== new URL(req.url).origin &&
-    origin !== "https://" + req.headers.get("host")
+    origin !== url.origin &&
+    origin !== "https://" + host &&
+    !localPreview
   )
     return reject(403);
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json")

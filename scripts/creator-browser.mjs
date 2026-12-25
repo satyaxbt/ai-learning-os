@@ -162,9 +162,19 @@ try {
   assert.equal(requests[0].offers[1].quote, true);
   await shot("done");
   assert.equal(
-    (await p.request.post("/api/creator-network", { data: {} })).status(),
+    (await p.request.post("/api/creator-network", {
+      headers: { Origin: baseURL },
+      data: {},
+    })).status(),
     422,
   );
+  for (const origin of ["http://127.0.0.1:9999", "https://example.org"]) {
+    const response = await p.request.post("/api/creator-network", {
+      headers: { Origin: origin },
+      data: {},
+    });
+    assert.equal(response.status(), 403);
+  }
   if (process.env.CHECK_UNCONFIGURED === "1") {
     assert.equal(
       (
