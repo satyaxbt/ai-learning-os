@@ -197,6 +197,8 @@ try {
   await field("social.example").fill("https://example.org/posts/guide");
   await tap("Continue");
   await field("offers.0.custom").fill("Newsletter feature");
+  await tap("Submit application");
+  await field("offers.0.prices.Custom-deliverable-error").waitFor();
   await field("offers.0.prices.Custom-deliverable").fill("75,50");
   await field("consent").check();
   assert(

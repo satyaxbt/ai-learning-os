@@ -98,6 +98,25 @@ async function main() {
     );
     assert.equal(response.status, 422, mutate.toString());
   }
+  const custom = structuredClone(draft);
+  custom.social.accounts[1].platform = "Other";
+  custom.social.accounts[1].platformOther = "Newsletter";
+  custom.offers[1] = { quote: false, custom: "Newsletter feature", prices: {} };
+  const missingPrice = applicationSchema.safeParse(custom);
+  assert(!missingPrice.success);
+  assert.deepEqual(missingPrice.error.issues[0].path, [
+    "offers",
+    1,
+    "prices",
+    "Custom deliverable",
+  ]);
+  custom.offers[1].prices["Custom deliverable"] = "45.50";
+  const customRows = buildRows(applicationSchema.parse(custom), id, new Date());
+  assert.deepEqual(customRows.Rates[2].slice(6), [
+    "Newsletter feature",
+    45.5,
+    "Fixed rate",
+  ]);
   assert.equal(Object.values(formats).flat().length, 15);
   let writes = 0;
   await writeApplication(data, id, async (path, body) => {

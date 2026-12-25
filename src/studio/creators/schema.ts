@@ -304,7 +304,12 @@ export const applicationSchema = z
         bad("Add a primary account rate or select Quote after brief.");
       if (a.platform === "Other" && !o.quote) {
         if (keys.length && !o.custom) bad("Name your deliverable.", "custom");
-        if (!keys.length && o.custom) bad("Enter a rate for this deliverable.");
+        if (!keys.length && o.custom)
+          ctx.addIssue({
+            code: "custom",
+            path: ["offers", i, "prices", "Custom deliverable"],
+            message: "Enter a rate for this deliverable.",
+          });
       }
     });
   });
