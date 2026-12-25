@@ -72,7 +72,7 @@ const link = text(2048).refine((s) => {
     const u = new URL(s);
     return (
       /^https?:\/\//i.test(s) &&
-      !!u.hostname.includes(".") &&
+      u.hostname.includes(".") &&
       !u.username &&
       !u.password &&
       !/\s/.test(s)

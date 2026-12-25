@@ -1,4 +1,8 @@
-export function mountSky(c: HTMLCanvasElement, bot: HTMLButtonElement) {
+export function mountSky(
+  c: HTMLCanvasElement,
+  bot: HTMLButtonElement,
+  portrait = false,
+) {
   const ctx = c.getContext("2d")!;
   const bg = document.createElement("canvas"),
     front = document.createElement("canvas"),
@@ -160,11 +164,15 @@ export function mountSky(c: HTMLCanvasElement, bot: HTMLButtonElement) {
   }
   function make() {
     const { clientWidth: width, clientHeight: height } = c;
-    phone = width <= 710;
-    h = phone ? Math.round((255 * 590) / Math.min(height, 675)) : 196;
+    phone = portrait || width <= 710;
+    h = portrait
+      ? 338
+      : phone
+        ? Math.round((255 * 590) / Math.min(height, 675))
+        : 196;
     w = Math.max(1, Math.round((width / height) * h));
-    s = phone ? 0.73 : Math.min(1, w / 365);
-    cx = Math.round(w * (phone ? 0.65 : 0.754));
+    s = portrait ? Math.min(1, w / 160) : phone ? 0.73 : Math.min(1, w / 365);
+    cx = Math.round(w * (portrait ? 0.5 : phone ? 0.65 : 0.754));
     cy = Math.round(h * (phone ? 0.934 : 0.805));
     if (!phone && w > 590) cx = Math.round(w / 2 + 148);
     for (const el of [bg, front, c]) {

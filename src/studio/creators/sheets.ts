@@ -61,7 +61,7 @@ export async function writeApplication(
       (s: Sheet) => s.properties.title === tab,
     );
     if (
-      !sheet ||
+      !Number.isInteger(sheet?.properties.sheetId) ||
       headers[tab].some(
         (column, i) => column !== values.valueRanges[index].values?.[0]?.[i],
       )
