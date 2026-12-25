@@ -4,6 +4,8 @@ Situs belajar AI berbahasa Indonesia. Aplikasi memakai Next.js App Router, TypeS
 
 ## Navigasi
 
+- /creator-network adalah formulir berbahasa Inggris untuk kreator yang tertarik dengan kampanye berbayar. Ikuti [panduan Google Sheets](CREATOR_NETWORK.md) sebelum membuka pendaftaran.
+
 - Beranda memakai ilustrasi Canvas yang mengikuti gerakan pointer dan preferensi pengurangan gerak. Tiga kartu mengarah ke /belajar/pemula, /contoh-prompt dan /pustaka/tools. Footer memuat tautan Telegram dan X di src/studio/footer.tsx. Jalankan `node scripts/orchard.mjs` saat pratinjau lokal aktif untuk menguji interaksi dan alamat kontak.
 - /belajar menampilkan modul. /belajar/pemula menyimpan progres membaca di browser ini.
 - /pustaka membuka katalog per jenis. Perbarui tautan penerbit di src/data/directory.json setelah memeriksa sumbernya.
