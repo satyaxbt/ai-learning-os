@@ -28,7 +28,7 @@ const links = [
   ["Prompt Lab", "/prompt-lab"],
   ["Blog", "/blog"],
 ];
-function Logo() {
+export function Logo() {
   return (
     <Link className="brand" href="/">
       <svg
@@ -102,6 +102,16 @@ export function Shell({
     setMenu(false);
     dialog.current?.close();
   }, [path]);
+  if (path === "/creator-network") {
+    return (
+      <div lang="en">
+        <a href="#main-content" className="skip sr-only focus:not-sr-only">
+          Skip to application
+        </a>
+        <main id="main-content">{children}</main>
+      </div>
+    );
+  }
   function toggle(id: string) {
     const next = ids.includes(id) ? ids.filter((i) => i !== id) : [id, ...ids];
     setIds(next);

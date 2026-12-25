@@ -10,7 +10,8 @@
     "review": "node scripts/review.mjs",
     "typecheck": "tsc --noEmit --incremental false",
     "preview": "next start",
-    "test": "tsx scripts/check.ts",
+    "test": "tsx scripts/check.ts && tsx scripts/creator-network.ts",
+    "test:creators": "node scripts/creator-browser.mjs",
     "screens": "node scripts/screens.mjs",
     "browser": "node scripts/browser.mjs",
     "audit:build": "node scripts/audit-build.mjs"
@@ -18,6 +19,7 @@
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
+    "google-auth-library": "^11.4.1",
     "lucide-react": "^1.95.0",
     "next": "^15.3.3",
     "react": "^19.1.0",
