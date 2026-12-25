@@ -1,0 +1,43 @@
+{
+  "Creators": [
+    "Submission ID",
+    "Display name",
+    "Submitted (UTC)",
+    "Telegram",
+    "Email",
+    "AI niches",
+    "Content languages",
+    "Audience countries",
+    "Primary platform",
+    "Primary handle",
+    "Example post",
+    "Second example",
+    "Past campaigns",
+    "Rate card or media kit",
+    "Turnaround time",
+    "Packages and add-ons",
+    "Contact consent"
+  ],
+  "Accounts": [
+    "Submission ID",
+    "Display name",
+    "Platform",
+    "Handle",
+    "Profile URL",
+    "Primary account",
+    "Followers or subscribers",
+    "Typical minimum",
+    "Typical maximum"
+  ],
+  "Rates": [
+    "Submission ID",
+    "Display name",
+    "AI niches",
+    "Audience countries",
+    "Platform",
+    "Handle",
+    "Deliverable",
+    "Rate (USD)",
+    "Quote status"
+  ]
+}
