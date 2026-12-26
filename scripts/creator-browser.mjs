@@ -199,6 +199,20 @@ try {
   await tap("AI Tools & Tutorials");
   await tap("English");
   await tap("Continue");
+  await field("social.accounts.0.platform").selectOption("TikTok");
+  await field("social.accounts.0.handle").fill("@rosterqa");
+  await field("social.accounts.0.url").fill("https://www.tiktok.com/@rosterqa");
+  await field("social.accounts.0.followers").fill("12500");
+  await field("social.example").fill("https://vt.tiktok.com/ZTestABC1/");
+  await field("social.second").fill("https://vm.tiktok.com/ZTestABC2/?share=1");
+  await tap("Continue");
+  await field("offers.0.prices.Video").waitFor();
+  await tap("Back");
+  assert.equal(
+    await field("social.example").inputValue(),
+    "https://vt.tiktok.com/ZTestABC1/",
+  );
+  await field("social.second").fill("");
   await field("social.accounts.0.platform").selectOption("Other");
   await field("social.accounts.0.platformOther").fill("Newsletter");
   await field("social.accounts.0.handle").fill("writer");
