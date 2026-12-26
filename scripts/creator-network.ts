@@ -5,6 +5,8 @@ import {
   blankAccount,
   emptyForm,
   formats,
+  type Platform,
+  socialSchema,
 } from "../src/studio/creators/schema";
 import { headers, buildRows, tabs } from "../src/studio/creators/rows";
 import { writeApplication } from "../src/studio/creators/sheets";
@@ -53,7 +55,131 @@ draft.offers = [
 ];
 draft.consent = true;
 
+function checkSocialLinks() {
+  // Profile, equivalent profile copied via Share, and accepted post formats.
+  const fixtures: Record<Platform, [string, string, ...string[]]> = {
+    X: [
+      "x.com/rosterqa",
+      "twitter.com/RosterQA/?s=21",
+      "x.com/rosterqa/status/123?s=46",
+      "mobile.twitter.com/rosterqa/status/123",
+      "x.com/i/status/123",
+      "x.com/i/web/status/123",
+      "t.co/AbCd1234",
+    ],
+    Instagram: [
+      "instagram.com/rosterqa",
+      "www.instagram.com/rosterqa/?igsh=example",
+      "instagram.com/p/AbCd/",
+      "instagram.com/reel/AbCd/?igsh=example",
+      "instagram.com/share/reel/AbCd/",
+      "instagr.am/p/AbCd/",
+    ],
+    TikTok: [
+      "tiktok.com/@rosterqa",
+      "www.tiktok.com/@rosterqa/?lang=en",
+      "vt.tiktok.com/ZTestABC1/",
+      "www.tiktok.com/@rosterqa/video/123",
+    ],
+    YouTube: [
+      "youtube.com/@rosterqa",
+      "m.youtube.com/@rosterqa?si=example",
+      "youtu.be/abc-123?si=test",
+      "youtube.com/shorts/ABC",
+      "youtube.com/watch?v=ABC",
+    ],
+    LinkedIn: [
+      "linkedin.com/in/rosterqa",
+      "www.linkedin.com/in/rosterqa/?trk=test",
+      "linkedin.com/posts/rosterqa_activity-123",
+      "linkedin.com/feed/update/urn:li:activity:123/",
+      "lnkd.in/e-x_AbCd",
+    ],
+    Facebook: [
+      "facebook.com/rosterqa",
+      "m.facebook.com/rosterqa?ref=share",
+      "fb.watch/abc-123/",
+      "facebook.com/share/p/AbCd/",
+      "fb.com/rosterqa/posts/123",
+      "m.facebook.com/share/r/AbCd/",
+      "facebook.com/permalink.php?story_fbid=123&id=456",
+    ],
+    Threads: [
+      "threads.com/@rosterqa",
+      "www.threads.net/@rosterqa/?xmt=abc",
+      "threads.net/t/AbC_123/",
+      "threads.com/@RosterQA/post/AbCd",
+      "www.threads.com/share/AbCd-123/?xmt=test",
+      "threads.net/share/AbCd/",
+    ],
+    Other: [
+      "example.org/writer",
+      "example.org/writer#bio",
+      "example.org/writer?post=123",
+      "example.org/post/abc",
+    ],
+  };
+  for (const platform of Object.keys(fixtures) as Platform[]) {
+    const [profile, duplicate, ...posts] = fixtures[platform];
+    const social = {
+      ...draft.social,
+      accounts: [
+        {
+          ...draft.social.accounts[0],
+          platform,
+          url: "https://" + profile,
+          platformOther: platform === "Other" ? "Newsletter" : "",
+        },
+      ],
+      example: "https://" + posts[0],
+    };
+    for (const field of ["example", "second"] as const) {
+      for (const post of posts) {
+        const url = "https://" + post;
+        const parsed = socialSchema.parse({ ...social, [field]: url });
+        assert.equal(parsed[field], url);
+      }
+      for (const bad of [
+        profile,
+        duplicate,
+        ...(platform === "Other" ? [] : ["example.org/post/123"]),
+      ]) {
+        assert(
+          !socialSchema.safeParse({ ...social, [field]: "https://" + bad })
+            .success,
+          bad,
+        );
+      }
+    }
+  }
+  for (const [platform, url] of [
+    ["X", "t.co.example.org/abc"],
+    ["X", "t.co/abc/extra"],
+    ["LinkedIn", "lnkd.in.example.org/abc"],
+    ["LinkedIn", "lnkd.in/"],
+    ["Threads", "threads.com/@another/post/123"],
+    ["Threads", "threads.net/@t/post/123"],
+    ["Threads", "threads.com/share/"],
+    ["Threads", "threads.com.example.org/share/abc"],
+  ] as const) {
+    const account = {
+      ...draft.social.accounts[0],
+      platform,
+      url: "https://" + fixtures[platform][0],
+    };
+    assert(
+      !socialSchema.safeParse({
+        ...draft.social,
+        accounts: [account],
+        example: "https://" + url,
+      }).success,
+      url,
+    );
+  }
+}
+
 async function main() {
+  checkSocialLinks();
   const data = applicationSchema.parse(draft);
   const id = "QA-" + randomUUID(),
     rows = buildRows(data, id, new Date());

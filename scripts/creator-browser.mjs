@@ -162,10 +162,12 @@ try {
   assert.equal(requests[0].offers[1].quote, true);
   await shot("done");
   assert.equal(
-    (await p.request.post("/api/creator-network", {
-      headers: { Origin: baseURL },
-      data: {},
-    })).status(),
+    (
+      await p.request.post("/api/creator-network", {
+        headers: { Origin: baseURL },
+        data: {},
+      })
+    ).status(),
     422,
   );
   for (const origin of ["http://127.0.0.1:9999", "https://example.org"]) {
@@ -199,19 +201,63 @@ try {
   await tap("AI Tools & Tutorials");
   await tap("English");
   await tap("Continue");
-  await field("social.accounts.0.platform").selectOption("TikTok");
   await field("social.accounts.0.handle").fill("@rosterqa");
-  await field("social.accounts.0.url").fill("https://www.tiktok.com/@rosterqa");
   await field("social.accounts.0.followers").fill("12500");
-  await field("social.example").fill("https://vt.tiktok.com/ZTestABC1/");
-  await field("social.second").fill("https://vm.tiktok.com/ZTestABC2/?share=1");
-  await tap("Continue");
-  await field("offers.0.prices.Video").waitFor();
-  await tap("Back");
-  assert.equal(
-    await field("social.example").inputValue(),
-    "https://vt.tiktok.com/ZTestABC1/",
-  );
+  for (const [platform, profile, example, second] of [
+    [
+      "TikTok",
+      "www.tiktok.com/@rosterqa",
+      "vt.tiktok.com/ZTestABC1/",
+      "vm.tiktok.com/ZTestABC2/?share=1",
+    ],
+    [
+      "Threads",
+      "threads.com/@rosterqa",
+      "www.threads.com/share/AbCd/?xmt=test",
+      "threads.net/t/AbCd/",
+    ],
+    ["X", "x.com/rosterqa", "x.com/i/status/123", "t.co/AbCd1234"],
+    [
+      "Instagram",
+      "instagram.com/rosterqa",
+      "instagr.am/p/ABC/",
+      "instagram.com/share/reel/AbCd/",
+    ],
+    [
+      "YouTube",
+      "youtube.com/@rosterqa",
+      "youtu.be/AbCd?si=test",
+      "youtube.com/shorts/AbCd",
+    ],
+    [
+      "LinkedIn",
+      "linkedin.com/in/rosterqa",
+      "lnkd.in/e-x_AbCd",
+      "linkedin.com/posts/rosterqa_activity-123",
+    ],
+    [
+      "Facebook",
+      "facebook.com/rosterqa",
+      "fb.watch/abc-123/",
+      "facebook.com/share/r/AbCd/",
+    ],
+  ]) {
+    await field("social.accounts.0.platform").selectOption(platform);
+    await field("social.accounts.0.url").fill("https://" + profile);
+    await field("social.example").fill("https://" + example);
+    await field("social.second").fill("https://" + second);
+    await tap("Continue");
+    await field("offers.0.quote").waitFor();
+    await tap("Back");
+    assert.equal(
+      await field("social.example").inputValue(),
+      "https://" + example,
+    );
+    assert.equal(
+      await field("social.second").inputValue(),
+      "https://" + second,
+    );
+  }
   await field("social.second").fill("");
   await field("social.accounts.0.platform").selectOption("Other");
   await field("social.accounts.0.platformOther").fill("Newsletter");
