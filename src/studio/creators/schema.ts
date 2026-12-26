@@ -56,13 +56,19 @@ export type Platform = keyof typeof formats;
 export const platforms = Object.keys(formats) as [Platform, ...Platform[]];
 const domains: Record<Platform, string[]> = {
   X: ["x.com", "twitter.com"],
-  Instagram: ["instagram.com"],
+  Instagram: ["instagram.com", "instagr.am"],
   TikTok: ["tiktok.com"],
   YouTube: ["youtube.com", "youtu.be"],
   LinkedIn: ["linkedin.com"],
   Facebook: ["facebook.com", "fb.com", "fb.watch"],
   Threads: ["threads.net", "threads.com"],
   Other: [],
+};
+const shortHosts: Partial<Record<Platform, string>> = {
+  X: "t.co",
+  LinkedIn: "lnkd.in",
+  YouTube: "youtu.be",
+  Facebook: "fb.watch",
 };
 const text = (max = 100) =>
   z.string().trim().max(max, "Please shorten this field.");
@@ -143,29 +149,63 @@ const count = z
   .regex(/^\d{1,15}$/, "Enter a whole number of 0 or more.")
   .transform(Number);
 const maybeCount = z.union([z.literal(""), count]);
-function match(platform: Platform, raw: string) {
-  if (platform === "Other") return true;
+function platformURL(platform: Platform, raw: string, example = false) {
   try {
     const u = new URL(raw);
-    return (
-      u.pathname !== "/" &&
+    if (platform === "Other") return u;
+    if (!/[^/]/.test(u.pathname)) return null;
+    if (
       domains[platform].some(
         (d) => u.hostname === d || u.hostname.endsWith("." + d),
       )
-    );
+    )
+      return u;
+    return example &&
+      shortHosts[platform] === u.hostname &&
+      shareCode.test(u.pathname)
+      ? u
+      : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-// TikTok's share links contain an opaque code, not the creator's handle.
-function isTikTokShareLink({ hostname, pathname }: URL) {
+// Opaque share codes have no handle to compare. Never follow a submitted URL.
+const shareCode = /^\/[A-Za-z0-9_-]+\/?$/;
+function hasNoHandle(platform: Platform, { hostname, pathname }: URL) {
+  if (platform === "X")
+    return (
+      hostname === "t.co" ||
+      /^\/i\/(?:web\/)?(?:status|article|spaces)\/[\w-]+(?:\/|$)/.test(pathname)
+    );
+  if (platform === "Threads")
+    return (
+      /^(?:www\.|m\.)?threads\.(?:com|net)$/.test(hostname) &&
+      /^\/(?:t|share)\/[A-Za-z0-9_-]+\/?$/.test(pathname)
+    );
+  if (platform !== "TikTok") return false;
   if (hostname === "vt.tiktok.com" || hostname === "vm.tiktok.com")
-    return /^\/[A-Za-z0-9_-]+\/?$/.test(pathname);
+    return shareCode.test(pathname);
   return (
-    ["tiktok.com", "www.tiktok.com", "m.tiktok.com"].includes(hostname) &&
+    /^(?:www\.|m\.)?tiktok\.com$/.test(hostname) &&
     /^\/t\/[A-Za-z0-9_-]+\/?$/.test(pathname)
   );
+}
+
+function sameProfile(platform: Platform, profile: URL, post: URL) {
+  const path = (u: URL) => u.pathname.replace(/\/+$/, "");
+  if (platform === "Other")
+    return (
+      profile.host === post.host &&
+      path(profile) === path(post) &&
+      profile.search === post.search
+    );
+  if (
+    profile.hostname !== post.hostname &&
+    shortHosts[platform] === post.hostname
+  )
+    return false;
+  return path(profile).toLowerCase() === path(post).toLowerCase();
 }
 
 const account = z
@@ -183,7 +223,7 @@ const account = z
       ctx.addIssue({ code: "custom", path: [field], message });
     if (a.platform === "Other" && !a.platformOther)
       bad("platformOther", "Name the platform.");
-    if (!match(a.platform, a.url))
+    if (!platformURL(a.platform, a.url))
       bad("url", "Enter your " + a.platform + " profile URL.");
     if (a.low === "" && a.high !== "")
       bad("low", "Enter the lower end of the range.");
@@ -231,12 +271,15 @@ export const socialSchema = z
         });
       seen.add(key);
     });
+    const { platform, handle } = primaryAccount;
+    const profile = platformURL(platform, primaryAccount.url);
     for (const [field, url] of [
       ["example", example],
       ["second", second],
     ]) {
       if (!url) continue;
-      if (!match(primaryAccount.platform, url) || url === primaryAccount.url)
+      const post = platformURL(platform, url, true);
+      if (!post || (profile && sameProfile(platform, profile, post)))
         ctx.addIssue({
           code: "custom",
           path: [field],
@@ -245,16 +288,12 @@ export const socialSchema = z
             platformName(primaryAccount) +
             " account.",
         });
-      else if (["X", "TikTok", "Threads"].includes(primaryAccount.platform)) {
-        const post = new URL(url);
-        const tiktok = primaryAccount.platform === "TikTok";
-        if (tiktok && isTikTokShareLink(post)) continue;
-        const owner = post.pathname.split("/")[1]?.replace(/^@/, "");
+      else if (["X", "TikTok", "Threads"].includes(platform)) {
+        if (hasNoHandle(platform, post)) continue;
+        const owner = post.pathname.split("/")[1]?.replace(/^(?:@|%40)/, "");
         if (
           owner &&
-          (tiktok || !["i", "t"].includes(owner)) &&
-          owner.toLowerCase() !==
-            primaryAccount.handle.replace(/^@/, "").toLowerCase()
+          owner.toLowerCase() !== handle.replace(/^@/, "").toLowerCase()
         )
           ctx.addIssue({
             code: "custom",
