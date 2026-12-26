@@ -157,6 +157,17 @@ function match(platform: Platform, raw: string) {
     return false;
   }
 }
+
+// TikTok's share links contain an opaque code, not the creator's handle.
+function isTikTokShareLink({ hostname, pathname }: URL) {
+  if (hostname === "vt.tiktok.com" || hostname === "vm.tiktok.com")
+    return /^\/[A-Za-z0-9_-]+\/?$/.test(pathname);
+  return (
+    ["tiktok.com", "www.tiktok.com", "m.tiktok.com"].includes(hostname) &&
+    /^\/t\/[A-Za-z0-9_-]+\/?$/.test(pathname)
+  );
+}
+
 const account = z
   .strictObject({
     platform: z.enum(platforms),
@@ -235,10 +246,13 @@ export const socialSchema = z
             " account.",
         });
       else if (["X", "TikTok", "Threads"].includes(primaryAccount.platform)) {
-        const owner = new URL(url).pathname.split("/")[1]?.replace(/^@/, "");
+        const post = new URL(url);
+        const tiktok = primaryAccount.platform === "TikTok";
+        if (tiktok && isTikTokShareLink(post)) continue;
+        const owner = post.pathname.split("/")[1]?.replace(/^@/, "");
         if (
           owner &&
-          !["i", "t"].includes(owner) &&
+          (tiktok || !["i", "t"].includes(owner)) &&
           owner.toLowerCase() !==
             primaryAccount.handle.replace(/^@/, "").toLowerCase()
         )

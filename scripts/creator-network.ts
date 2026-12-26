@@ -64,6 +64,46 @@ async function main() {
   assert.equal(rows.Rates[2][7], "");
   assert.equal(rows.Rates[2][8], "Quote after brief");
   assert.equal(rows.Accounts[0][6], 12300);
+  const tiktok = structuredClone(draft);
+  tiktok.social.accounts[0].platform = "TikTok";
+  tiktok.social.accounts[0].url = "https://www.tiktok.com/@rosterqa";
+  tiktok.offers[0].prices = { Video: "125" };
+  tiktok.social.example = "https://vt.tiktok.com/ZTestABC1/";
+  tiktok.social.second = "https://vm.tiktok.com/ZTestABC2/?share=1";
+  const shared = applicationSchema.parse(tiktok);
+  assert.deepEqual(
+    buildRows(shared, id, new Date()).Creators[0].slice(10, 12),
+    [tiktok.social.example, tiktok.social.second],
+  );
+  for (const url of [
+    "https://www.tiktok.com/t/ZTestABC3/",
+    "https://www.tiktok.com/@RosterQA/video/123456789?lang=en",
+    "https://www.tiktok.com/@rosterqa/photo/123456789",
+  ]) {
+    assert(
+      applicationSchema.safeParse({
+        ...tiktok,
+        social: { ...tiktok.social, example: url },
+      }).success,
+    );
+  }
+  for (const url of [
+    "https://vt.tiktok.com/",
+    "https://vt.tiktok.com/ZTestABC1/extra",
+    "https://vt.tiktok.com.example.org/ZTestABC1/",
+    "https://www.tiktok.com/@wrong/video/123456789",
+    "https://www.tiktok.com/@t/video/123456789",
+    tiktok.social.accounts[0].url,
+  ]) {
+    for (const field of ["example", "second"]) {
+      const result = applicationSchema.safeParse({
+        ...tiktok,
+        social: { ...tiktok.social, [field]: url },
+      });
+      assert(!result.success, url);
+      assert.deepEqual(result.error.issues[0].path, ["social", field]);
+    }
+  }
   for (const tab of tabs)
     for (const row of rows[tab]) {
       assert.equal(row[0], id);
