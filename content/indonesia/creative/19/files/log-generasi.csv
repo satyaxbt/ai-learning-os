@@ -1,0 +1,5 @@
+versi,tujuan,layanan,model_di_layar,masukan_berizin,prompt,keluaran,palet_0_2,bayangan_0_2,tekstur_0_2,siluet_0_2,keputusan,biaya
+A1,Kontrol lampu,,,A-palet.png + B-cahaya.png + C-tekstur.png,Kontrol,,,,,,,
+A2,Revisi area tertentu,,,Master A1 + acuan diperlukan,Perbaiki satu hal,,,,,,,
+B1,Subjek botol,,,Master terpilih + tiga acuan,Uji transfer,,,,,,,
+C1,Subjek mangkuk,,,Master terpilih + tiga acuan,Uji transfer,,,,,,,

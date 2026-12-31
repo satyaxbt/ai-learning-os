@@ -144,6 +144,315 @@
     "checked": "2026-12-31"
   },
   {
+    "name": "X API",
+    "url": "https://docs.x.com/x-api/posts/search/introduction",
+    "version": "API v2 · recent search dan lookup satu post",
+    "capabilities": "Mencari post publik tujuh hari terakhir atau membuka satu ID. Paket membatasi pencarian ke halaman pertama.",
+    "pricing": "Daftar tarif mencantumkan US$0,005 per post yang dibaca. Sepuluh post baru tanpa ekspansi sekitar US$0,05. Periksa kredit dan tarif saat menjalankan.",
+    "api": "Kredit prabayar di Developer Console, terpisah dari akun X biasa. Token baca Bearer diperlukan. Periksa batas dan jangan menaruh token di sumber.",
+    "export": "Simpan rujukan ID dan waktu untuk verifikasi. Tinjau kebijakan X sebelum menyimpan atau meneruskan isi.",
+    "commercial": "Penggunaan dan distribusi mengikuti Developer Agreement dan kebijakan X. Akses baca tidak memberikan hak menerbitkan ulang.",
+    "regions": "Akses bergantung lokasi, aplikasi pengembang dan status akun.",
+    "hardware": "Komputer dengan jaringan HTTPS dan klien HTTP seperti Node.js.",
+    "sources": [
+      "https://docs.x.com/x-api/getting-started/pricing",
+      "https://docs.x.com/x-api/posts/search-recent-posts",
+      "https://docs.x.com/x-api/posts/search/introduction",
+      "https://docs.x.com/x-api/posts/search/integrate/build-a-query",
+      "https://docs.x.com/developer-terms/policy"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "faster-whisper",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "version": "1.2.1 pada komputer uji · Whisper small multilingual",
+    "capabilities": "Transkripsi lokal memakai CTranslate2 dan waktu per kata untuk menyusun subtitle.",
+    "pricing": "Pustaka terbuka dan inferensi lokal tanpa kredit API. Anggarkan penyimpanan, jaringan awal dan daya.",
+    "api": "Python WhisperModel.transcribe. Model diunduh saat pertama dipakai atau dibaca dari cache.",
+    "export": "Objek segmen dan kata dapat diolah menjadi JSON dan SRT. Periksa teks hasil transkripsi sebelum publikasi.",
+    "commercial": "Periksa lisensi MIT proyek, lisensi bobot model dan izin rekaman narasumber.",
+    "regions": "Eksekusi lokal. Ketersediaan awal repositori dan model bergantung jaringan.",
+    "hardware": "Python 3.11 untuk contoh. CPU int8 didukung, GPU tidak wajib. Bobot small pada mesin uji sekitar 484 MB.",
+    "sources": [
+      "https://github.com/SYSTRAN/faster-whisper",
+      "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE",
+      "https://github.com/openai/whisper"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "MediaPipe Face Landmarker",
+    "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js",
+    "version": "Paket web @mediapipe/tasks-vision 0.10.22-rc.20250304 dan model float16 versi 1 pada contoh",
+    "capabilities": "Menghitung titik wajah dan bobot ekspresi dari gambar atau video untuk mengendalikan avatar.",
+    "pricing": "Inferensi di browser perangkat sendiri tanpa tagihan per frame. Kode dan model perlu diunduh.",
+    "api": "WebAssembly dan JavaScript. detectForVideo menghasilkan landmark dan blendshape bila diaktifkan.",
+    "export": "Koordinat dan bobot perlu dipetakan ke avatar. Contoh menyimpan pose robot sebagai SVG.",
+    "commercial": "Tinjau lisensi pustaka, model, aset dan persetujuan subjek sebelum memakai wajah untuk tujuan komersial.",
+    "regions": "Dukungan tergantung browser serta akses ke sumber pustaka dan model.",
+    "hardware": "Browser dengan WebAssembly, WebGL dan webcam. Contoh meminta izin hanya di alamat lokal saat tombol ditekan.",
+    "sources": [
+      "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js",
+      "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia",
+      "https://github.com/google-ai-edge/mediapipe",
+      "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Higgsfield",
+    "version": "Video · Kling 4.0 dan Lipsync Studio",
+    "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling",
+    "capabilities": "Pilih References untuk acuan karakter, Frames untuk mengatur pose awal dan akhir, atau Edit video untuk klip yang sudah ada. Periksa jenis input tiap model lip sync.",
+    "pricing": "Biaya tergantung model, resolusi dan durasi. Periksa saldo serta tarif setiap percobaan.",
+    "api": "Cek penagihan terpisah jika mengintegrasikan API.",
+    "export": "Unduh tiap take tanpa menimpa sumber. Cek penanda dan izin pemakaian.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [
+      "https://higgsfield.ai/pricing",
+      "https://higgsfield.ai/lipsync-studio"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Gemini",
+    "version": "Gemini Omni 1.2 Flash di Google AI Studio",
+    "url": "https://aistudio.google.com/docs/omni",
+    "capabilities": "Mengolah beberapa referensi menjadi klip, termasuk audio. Coba satu adegan dengan paling banyak enam gambar acuan.",
+    "pricing": "Periksa akses model dan tarif proyek. Langganan aplikasi dan penagihan API terpisah.",
+    "api": "Cek penagihan terpisah jika mengintegrasikan API.",
+    "export": "Unduh klip dan cek sinkronisasi audio serta penanda konten AI.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Veo",
+    "version": "Veo 3.1 di Google Cloud",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate",
+    "capabilities": "Alternatif image-to-video jika tim memiliki proyek cloud dengan akses ke model ini.",
+    "pricing": "Periksa ketersediaan wilayah, penagihan proyek dan tarif generasi.",
+    "api": "Cek penagihan terpisah jika mengintegrasikan API.",
+    "export": "Simpan file video dan periksa format serta penanda asal.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "GPT Image",
+    "version": "OpenAI Image API",
+    "url": "https://developers.openai.com/api/docs/guides/image-generation/",
+    "capabilities": "Membuat variasi gambar atau mengedit bagian tertentu dalam pipeline yang membutuhkan otomatisasi. Untuk langkah manual gunakan ChatGPT Images.",
+    "pricing": "API ditagih terpisah sesuai model dan opsi gambar.",
+    "api": "Gunakan kunci API di server. Jangan simpan kunci di proyek publik.",
+    "export": "Simpan gambar yang dikembalikan sebelum melanjutkan ke tahap video.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [
+      "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "ComfyUI",
+    "version": "Wan 2.2 · TI2V 5B dan first/last frame 14B",
+    "url": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+    "capabilities": "Graf node yang bisa disimpan untuk membandingkan generasi lokal dari frame awal atau pasangan frame.",
+    "pricing": "Tanpa tarif per generasi saat seluruh node dan bobot berjalan lokal. Perangkat, listrik atau sewa GPU tetap perlu dihitung.",
+    "api": "Alur ini bisa dijalankan tanpa API.",
+    "export": "Simpan hasil dan workflow JSON. Catat versi model.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "GPU yang kompatibel, ruang untuk bobot, RAM dan VRAM sesuai model.",
+    "sources": [
+      "https://github.com/Wan-Video/Wan2.2"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "DaVinci Resolve",
+    "version": "Edit, Fusion, Color, Fairlight, Deliver",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+    "capabilities": "Menyusun klip, melacak mask, mencocokkan warna, mencampur suara dan mengekspor hasil.",
+    "pricing": "Edisi gratis untuk editing dasar. Sejumlah fitur, codec dan akselerasi memerlukan Studio atau dukungan sistem.",
+    "api": "Alur ini bisa dijalankan tanpa API.",
+    "export": "Uji MP4 H.264 dan audio AAC pada perangkat tujuan. Hindari efek khusus Studio pada versi gratis.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Komputer dengan GPU dan driver yang didukung, penyimpanan cache dan media.",
+    "sources": [
+      "https://www.blackmagicdesign.com/products/davinciresolve"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Python",
+    "url": "https://www.python.org/downloads/",
+    "version": "Proyek diuji dengan CPython 3.11.9. Gunakan lingkungan virtual untuk setiap proyek.",
+    "capabilities": "Menjalankan scene Manim atau mengolah frame dengan NumPy dan Pillow.",
+    "pricing": "Gratis. Biaya komputasi mengikuti perangkat atau layanan yang kamu pilih.",
+    "api": "Interpreter lokal. Tidak perlu akun maupun token.",
+    "export": "Format keluaran bergantung pada paket, termasuk CSV, PNG dan MP4.",
+    "commercial": "Python memakai PSF License. Periksa lisensi tiap pustaka tambahan, data, font dan materi pelanggan.",
+    "hardware": "Komputer Windows, macOS atau Linux dengan Python 3 dan pip. Render ini dapat memakai CPU.",
+    "sources": [
+      "https://www.python.org/downloads/",
+      "https://docs.python.org/3/library/venv.html",
+      "https://docs.python.org/3/license.html"
+    ],
+    "regions": "Instalasi lokal dari distribusi yang mendukung perangkatmu.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Manim Community",
+    "url": "https://docs.manim.community/en/stable/",
+    "version": "0.22.1, versi yang diuji dengan Python 3.11.9",
+    "capabilities": "Menganimasikan objek matematika dengan Python dan menyusun video berdasarkan durasi play serta wait.",
+    "pricing": "Gratis untuk render di perangkat sendiri.",
+    "api": "Modul Python dan CLI lokal. Tidak ada kredit render.",
+    "export": "MP4 dan gambar diam. Contoh memakai Cairo, 720p dan 30 fps.",
+    "commercial": "Kode Manim Community berlisensi MIT. Pastikan font dan bahan belajar yang disertakan bisa digunakan.",
+    "hardware": "Komputer dengan Python dan dependensi Manim. Contoh memakai Text tanpa LaTeX. Instalasi di OS lain bisa memerlukan paket sistem Cairo atau Pango.",
+    "sources": [
+      "https://docs.manim.community/en/stable/installation.html",
+      "https://docs.manim.community/en/stable/tutorials/quickstart.html",
+      "https://github.com/ManimCommunity/manim/blob/main/LICENSE"
+    ],
+    "regions": "CLI lokal dan paket Python, tanpa akun layanan cloud.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Remotion",
+    "url": "https://www.remotion.dev/",
+    "version": "4.0.553 untuk seluruh paket Remotion yang digunakan di proyek",
+    "capabilities": "Menyusun video per frame dengan React, melihat timeline di Studio, merender MP4 dan mengatur media dari data.",
+    "pricing": "Lisensi gratis untuk individu atau organisasi hingga tiga orang. Organisasi lebih besar perlu memeriksa lisensi perusahaan. Pemakaian agen AI dihitung terpisah.",
+    "api": "CLI lokal dan pustaka React. Render lokal tidak perlu kredit cloud. Ketersediaan fitur mengikuti lisensi.",
+    "export": "MP4 H.264 dan still PNG lewat CLI. Proyek menyertakan source yang bisa diedit.",
+    "commercial": "Periksa jumlah personel organisasi dan ketentuan lisensi sebelum menerima pekerjaan. Periksa hak aset dan font terpisah.",
+    "hardware": "Komputer dengan Node.js, npm dan browser kompatibel Chromium. Komposisi contoh dapat dirender tanpa GPU diskret.",
+    "sources": [
+      "https://www.remotion.dev/docs/cli/render",
+      "https://www.remotion.dev/docs/license/faq",
+      "https://www.remotion.dev/docs/agents/skills",
+      "https://www.remotion.dev/docs/interpolate"
+    ],
+    "regions": "Produksi lokal. Pengunduhan paket, Chromium, dan layanan agen memerlukan akses jaringan masing-masing.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Figma",
+    "url": "https://www.figma.com/pricing/",
+    "version": "Figma Design · aplikasi web",
+    "capabilities": "Menyusun referensi, variabel warna, komponen dan frame desktop serta ponsel sebelum implementasi.",
+    "pricing": "Starter gratis untuk latihan dengan akses terbatas. Periksa jenis seat dan periode tagihan sebelum memilih paket tim.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Ekspor aset SVG, PNG atau JPG. Pastikan hak font dan aset sumber.",
+    "commercial": "Periksa izin kolaborator dan lisensi aset sebelum menyerahkan file klien.",
+    "hardware": "Browser modern dan koneksi internet.",
+    "sources": [
+      "https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma-Design",
+      "https://www.figma.com/pricing/"
+    ],
+    "regions": "Periksa layanan dan paket di wilayah akun sebelum mendaftar.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "GSAP",
+    "url": "https://gsap.com/docs/v3/",
+    "version": "GSAP 3 dengan ScrollTrigger",
+    "capabilities": "Menyusun timeline, durasi, pinning dan progres yang mengikuti guliran.",
+    "pricing": "Standard No Charge untuk pemakaian biasa seperti situs portofolio.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Kode JavaScript di proyek. Plugin perlu dimuat dan didaftarkan.",
+    "commercial": "Lisensi membatasi produk pembuat animasi yang bersaing. Baca klausulnya bila membuat editor.",
+    "hardware": "Browser modern. Modul lokal untuk penggunaan tanpa jaringan.",
+    "sources": [
+      "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+      "https://gsap.com/community/standard-license/"
+    ],
+    "regions": "Pustaka dijalankan di perangkat sendiri.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Cloudflare Pages",
+    "url": "https://developers.cloudflare.com/pages/",
+    "version": "Pages · Direct Upload",
+    "capabilities": "Mengunggah hasil build statis dan menghubungkan subdomain milik sendiri.",
+    "pricing": "Free tersedia dalam batas platform. Domain kustom dibeli terpisah. Kuota unggah dashboard berbeda dari batas build Git.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Situs publik dengan alamat pages.dev. Pertahankan salinan folder build secara lokal.",
+    "commercial": "Pastikan izin publikasi karya, data kontak dan domain.",
+    "hardware": "Akun Cloudflare, browser dan koneksi internet untuk publikasi.",
+    "sources": [
+      "https://developers.cloudflare.com/pages/get-started/direct-upload/",
+      "https://developers.cloudflare.com/pages/configuration/custom-domains/",
+      "https://developers.cloudflare.com/pages/platform/limits/"
+    ],
+    "regions": "Periksa layanan dan paket di wilayah akun sebelum mendaftar.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Meshy",
+    "url": "https://www.meshy.ai/pricing",
+    "version": "Meshy · Text to 3D dan rigging",
+    "capabilities": "Menguji bentuk prop, membuat model 3D dari deskripsi dan mengecek kecocokan rangka karakter sebelum masuk Blender.",
+    "pricing": "Free mencantumkan 100 kredit bulanan. Model yang dapat diunduh, biaya tekstur dan percobaan bergantung fitur. Lihat estimasi setiap job.",
+    "api": "Akses dan kredit API mengikuti platform developer. Contoh tidak memanggil API.",
+    "export": "Periksa opsi GLB atau FBX dan lisensi unduhan pada akun. Simpan sumber dan atribusi.",
+    "commercial": "Aset Free berlisensi CC BY 4.0 sesuai halaman paket. Sertakan atribusi, sumber, lisensi dan perubahan. Jangan unggah desain rahasia ke proyek publik.",
+    "hardware": "Koneksi internet untuk generasi cloud. Gunakan perangkat 3D untuk membersihkan mesh.",
+    "sources": [
+      "https://docs.meshy.ai/en/api/text-to-3d",
+      "https://docs.meshy.ai/en/api/rigging-and-animation",
+      "https://www.meshy.ai/pricing"
+    ],
+    "regions": "Periksa layanan dan paket di wilayah akun sebelum mendaftar.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Rapier",
+    "url": "https://rapier.rs/docs/user_guides/javascript/getting_started_js/",
+    "version": "Rapier 3D untuk JavaScript dan WebAssembly",
+    "capabilities": "Menghitung pergerakan karakter kinematik, kontak dan tumbukan di dunia 3D.",
+    "pricing": "Gratis, pustaka sumber terbuka.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Data transformasi untuk sinkronisasi mesh. Tidak mengekspor model grafis.",
+    "commercial": "Repositori rapier.js berlisensi Apache 2.0. Periksa kewajiban distribusi.",
+    "hardware": "Browser yang mendukung WebAssembly. Butuh hosting modul atau bundler yang sesuai.",
+    "sources": [
+      "https://rapier.rs/docs/user_guides/javascript/character_controller/",
+      "https://github.com/dimforge/rapier.js"
+    ],
+    "regions": "Pustaka dijalankan di perangkat sendiri.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "React Three Fiber",
+    "url": "https://r3f.docs.pmnd.rs/getting-started/installation",
+    "version": "Fiber 9 untuk React 19 atau Fiber 8 untuk React 18",
+    "capabilities": "Mengelola komponen adegan Three.js dan siklus render dalam aplikasi React.",
+    "pricing": "Gratis, pustaka sumber terbuka.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Komponen kode dan build aplikasi web.",
+    "commercial": "MIT untuk pustaka, lisensi aset permainan terpisah.",
+    "hardware": "Toolchain React dan perangkat dengan dukungan WebGL.",
+    "sources": [
+      "https://r3f.docs.pmnd.rs/advanced/scaling-performance",
+      "https://github.com/pmndrs/react-three-fiber"
+    ],
+    "regions": "Pustaka dijalankan di perangkat sendiri.",
+    "checked": "2026-12-31"
+  },
+  {
     "name": "Browser",
     "version": "Chrome desktop 159 di Windows untuk uji lokal.",
     "url": "https://www.chromium.org/Home/",
@@ -276,9 +585,9 @@
   },
   {
     "name": "ElevenLabs",
-    "version": "Instant Voice Cloning di ElevenCreative.",
+    "version": "ElevenCreative · Voice Cloning, Text to Speech dan Sound Effects.",
     "url": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning",
-    "capabilities": "Membuat suara dari rekaman sendiri dan memeriksa hasil pelafalan.",
+    "capabilities": "Menguji suara sendiri, menghasilkan dialog Indonesia dan membuat efek terpisah dari deskripsi. Music API mendukung rencana komposisi untuk materi orisinal.",
     "pricing": "Pembuatan klon instan perlu paket yang mendukungnya, seperti Starter. Cek harga dan kredit saat masuk.",
     "api": "Periksa kuota API di akun ElevenLabs. Tidak ada panggilan otomatis dari contoh.",
     "export": "Periksa format dan batas unduhan pada paket yang aktif.",
@@ -286,7 +595,10 @@
     "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
     "hardware": "Mikrofon, browser dan akses internet.",
     "sources": [
-      "https://elevenlabs.io/pricing"
+      "https://elevenlabs.io/pricing",
+      "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+      "https://elevenlabs.io/docs/eleven-creative/playground/sound-effects",
+      "https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans"
     ],
     "checked": "2026-12-31"
   },
@@ -308,25 +620,27 @@
   },
   {
     "name": "Runway",
-    "version": "Gen-4.5 di web.",
+    "version": "Gen-4 Image References, Gen-4.5 dan Edit Studio.",
     "url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
-    "capabilities": "Mengubah gambar awal dan instruksi gerak atau deskripsi adegan menjadi klip pendek.",
-    "pricing": "Dokumentasi mencantumkan Standard ke atas dan 12 kredit per detik. Periksa tarif di akun sebelum mencoba.",
+    "capabilities": "Membuat still dari beberapa acuan, menganimasikan satu gambar awal atau menyunting klip lewat Edit Studio.",
+    "pricing": "Untuk Gen-4.5, dokumentasi mencantumkan Standard ke atas dan 12 kredit per detik. Periksa tarif di akun sebelum mencoba.",
     "api": "Jalur web. Contoh lokal tidak memanggil API.",
-    "export": "Klip 2–10 detik, 720p, 24 atau 25 fps. Periksa hasil sebelum mengolah klip berikutnya.",
+    "export": "Gen-4.5 menghasilkan klip 2–10 detik, 720p, 24 atau 25 fps. Periksa hasil sebelum mengolah klip berikutnya.",
     "commercial": "Gunakan gambar berizin. Cek ketentuan paket sebelum menyerahkan video komersial.",
     "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
     "hardware": "Browser desktop, koneksi internet, akun dengan akses model.",
     "sources": [
-      "https://runwayml.com/pricing"
+      "https://runwayml.com/pricing",
+      "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References",
+      "https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio"
     ],
     "checked": "2026-12-31"
   },
   {
     "name": "Kling AI",
-    "version": "Video Generation di web sesuai pilihan akun.",
-    "url": "https://app.klingai.com/",
-    "capabilities": "Membuat gerak dari deskripsi atau gambar referensi untuk dipakai sebagai latar.",
+    "version": "Kling 4.0 melalui Higgsfield atau versi yang tersedia di akun langsung.",
+    "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling",
+    "capabilities": "Membuat gerak dari deskripsi atau gambar referensi untuk mengarahkan satu shot. Mode dan tarif bergantung pada platform.",
     "pricing": "Cek Billing Rules dan kredit sebelum memulai. Tarif bergantung pilihan model.",
     "api": "Contoh lokal tidak memakai API Kling.",
     "export": "Unduh klip jika tersedia di akun dan cek durasi, format serta watermark sebelum impor.",
@@ -334,7 +648,8 @@
     "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
     "hardware": "Browser dan internet. Siapkan gambar berizin dan ruang penyimpanan video.",
     "sources": [
-      "https://app.klingai.com/llms.txt"
+      "https://higgsfield.ai/pricing",
+      "https://app.klingai.com/"
     ],
     "checked": "2026-12-31"
   }

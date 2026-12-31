@@ -1,0 +1,485 @@
+[
+  {
+    "id": 36,
+    "kind": "motion",
+    "heading": "Gerak kamera dan klik dalam 15 detik",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–55",
+        "Masalah dan formulir",
+        "Judul masuk 12 frame setelah panel",
+        "Sapuan f16"
+      ],
+      [
+        "f56–109",
+        "Tombol contoh",
+        "Kursor melambat, tekan f99",
+        "Ketuk f99"
+      ],
+      [
+        "f110–221",
+        "Catatan terisi",
+        "Sorotan memanjang f157–206",
+        "Aksen f160"
+      ],
+      [
+        "f222–339",
+        "Kriteria prompt",
+        "Wipe f222–269 diikuti judul",
+        "Sapu f237, aksen f266"
+      ],
+      [
+        "f340–449",
+        "Janji penutup",
+        "Nama muncul dulu, baris kedua menyusul",
+        "Ketuk f383"
+      ]
+    ],
+    "resources": [
+      "src/index.jsx",
+      "layar.json",
+      "siapkan.mjs",
+      "ARAH-GERAK.md",
+      "timeline.csv",
+      "skills/rekam-prompt-lab-peluncuran/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Trailer SaaS"
+  },
+  {
+    "id": 38,
+    "kind": "motion",
+    "heading": "Peringkat bulanan dan waktu baca",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–29",
+        "Lima menu dan skala",
+        "Stagger tiga frame per baris",
+        "Sapuan f12"
+      ],
+      [
+        "f30–149",
+        "Kopi dan Teh berganti posisi",
+        "Hold empat frame, lalu Bézier simetris",
+        "Ketukan saat Maret"
+      ],
+      [
+        "f150–239",
+        "Nilai seri lalu Jus naik",
+        "Baris meredup ketika berpotongan",
+        "Penanda Mei dan Agustus"
+      ],
+      [
+        "f240–359",
+        "Akhir tahun",
+        "Gerak lanjut tiap 30 frame",
+        "Aksen sebelum Oktober"
+      ],
+      [
+        "f360–419",
+        "Simpulan Desember",
+        "Spring hanya pada kartu hasil",
+        "Hantam ringan f362"
+      ]
+    ],
+    "resources": [
+      "menu.csv",
+      "siapkan.mjs",
+      "peringkat.csv",
+      "src/index.jsx",
+      "timeline.csv",
+      "skills/balapan-grafik-penjualan/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Grafik dari CSV"
+  },
+  {
+    "id": 40,
+    "kind": "motion",
+    "heading": "Enam kata dan arah geraknya",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–59",
+        "Pulang",
+        "Tunggu f15 lalu huruf memantul",
+        "Ketuk f15"
+      ],
+      [
+        "f60–101",
+        "Lewat",
+        "Rotasi mendekati nol",
+        "Sapu f60"
+      ],
+      [
+        "f102–203",
+        "Jembatan",
+        "Stagger per huruf lalu tahan",
+        "Hantam f102"
+      ],
+      [
+        "f204–308",
+        "Kecil lalu saat",
+        "Skala turun lalu wipe singkat",
+        "Ketuk f204 dan sapu f252"
+      ],
+      [
+        "f309–449",
+        "Senja",
+        "Matahari turun setelah judul masuk",
+        "Aksen f309 lalu sapuan akhir"
+      ]
+    ],
+    "resources": [
+      "waktu.csv",
+      "src/index.jsx",
+      "siapkan.mjs",
+      "suara.mjs",
+      "timeline.csv",
+      "skills/lirik-ikuti-vokal/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Kinetic typography"
+  },
+  {
+    "id": 64,
+    "kind": "motion",
+    "heading": "Dari titik ke identitas ARUS",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–25",
+        "Delapan titik merapat",
+        "Antisipasi f4–16, lepas ke luar",
+        "Ketuk f17"
+      ],
+      [
+        "f26–74",
+        "Pita tumbuh melingkar",
+        "Stagger 0,68 frame per keping",
+        "Sapu f33 lalu hantam f53"
+      ],
+      [
+        "f75–137",
+        "Pusaran membelok",
+        "Rotasi bertahap menuju kurva balik",
+        "Sapu f76 dan ketuk f102"
+      ],
+      [
+        "f138–178",
+        "Bidang warna menyapu",
+        "Bézier simetris, wipe miring",
+        "Sapu f145"
+      ],
+      [
+        "f179–299",
+        "ARUS dan titik hijau",
+        "Huruf berjarak 5 frame, damping titik 14",
+        "Aksen f179 lalu ketukan bertahap"
+      ]
+    ],
+    "resources": [
+      "src/index.jsx",
+      "bunyi.mjs",
+      "package.json",
+      "ARAH-GERAK.md",
+      "timeline.csv",
+      "skills/motion-graphics-claude-remotion/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "subscription",
+      "api",
+      "noGPU",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Hasil Remotion"
+  },
+  {
+    "id": 65,
+    "kind": "motion",
+    "heading": "Satu sumbu untuk empat komponen",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–47",
+        "Kipas utuh",
+        "Pelindung sedikit mundur pada f39",
+        "Sapuan awal"
+      ],
+      [
+        "f48–107",
+        "Empat bagian terpisah",
+        "Motor lebih dulu, pelindung f54 dan f58",
+        "Aksen f53 dan f85"
+      ],
+      [
+        "f108–179",
+        "Bilah dan panah udara",
+        "Label bertahap dan panah bergerak ke kanan",
+        "Sapuan f101 lalu f172"
+      ],
+      [
+        "f180–239",
+        "Perakitan kembali",
+        "Smoothstep hingga f221, tanpa spring poros",
+        "Sapu f198"
+      ]
+    ],
+    "resources": [
+      "kipas.mjs",
+      "studio.mjs",
+      "render.mjs",
+      "ARAH-GERAK.md",
+      "timeline.csv",
+      "skills/explainer-3d-threejs/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Render Three.js"
+  },
+  {
+    "id": 66,
+    "kind": "motion",
+    "heading": "Bagaimana satu persamaan terungkap",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–59",
+        "Lingkaran dan jari-jari",
+        "Tulis pertanyaan, munculkan radius",
+        "Ketuk f23"
+      ],
+      [
+        "f60–149",
+        "Dua kelompok warna",
+        "Ganti radius dengan 20 juring",
+        "Aksen f73"
+      ],
+      [
+        "f150–254",
+        "Juring tersusun bergantian",
+        "Stagger 20 persen dan kurva kubik",
+        "Sapuan f150"
+      ],
+      [
+        "f255–359",
+        "Busur dan tinggi",
+        "Sorotan muncul sesudah bentuk diam",
+        "Aksen f253 lalu sapu f305"
+      ],
+      [
+        "f360–449",
+        "Persamaan akhir",
+        "Tulisan terakhir masuk selama 1,2 detik",
+        "Ketuk f394 lalu jeda"
+      ]
+    ],
+    "resources": [
+      "juring.py",
+      "requirements.txt",
+      "BUKTI.md",
+      "ARAH-GERAK.md",
+      "timeline.csv",
+      "skills/animasi-edukasi-manim/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Hasil Manim"
+  },
+  {
+    "id": 67,
+    "kind": "motion",
+    "heading": "Blocking dan ritme pengambilan gambar KALA",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f1–48",
+        "Detail embun dan nama",
+        "Putar −54° menuju −8° dengan perlambatan",
+        "Desis ringan di awal"
+      ],
+      [
+        "f49–95",
+        "Kaleng berputar di udara",
+        "Ancang-ancang f54, jeruk kedua tertinggal 5 frame",
+        "Benturan f49 dan desis"
+      ],
+      [
+        "f96–136",
+        "Jeruk turun di dua sisi",
+        "Kurva Bézier menahan akhir putaran",
+        "Sapuan menjelang cut"
+      ],
+      [
+        "f137–185",
+        "Tiba di meja",
+        "Pantulan pendek f165–172–185",
+        "Kontak pada f165 Blender"
+      ],
+      [
+        "f186–216",
+        "Packshot akhir",
+        "Tidak ada rotasi logo, tahan 31 frame",
+        "Biarkan desis mereda"
+      ]
+    ],
+    "resources": [
+      "kala.blend",
+      "iklan.py",
+      "STUDIO.md",
+      "ARAH-GERAK.md",
+      "timeline.csv",
+      "skills/iklan-produk-cinematic-blender/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Render Blender"
+  },
+  {
+    "id": 68,
+    "kind": "motion",
+    "heading": "Bukti waktu dari 144 frame",
+    "columns": [
+      "Frame",
+      "Aksi di layar",
+      "Kurva dan ritme",
+      "Cue suara"
+    ],
+    "rows": [
+      [
+        "f0–20",
+        "Gerak mundur",
+        "Progres negatif, minimum f20",
+        "Ketuk f6"
+      ],
+      [
+        "f21–42",
+        "Laju meningkat",
+        "Progres melewati 0,5 pada f42",
+        "Sapu f22"
+      ],
+      [
+        "f43–67",
+        "Melewati target",
+        "Puncak f67 mencapai sekitar 1,0716",
+        "Aksen f51 dan f63"
+      ],
+      [
+        "f68–143",
+        "Pantulan mengecil",
+        "Panah menyusul tiap dua indeks",
+        "Ketuk f78 lalu sapu f99"
+      ]
+    ],
+    "resources": [
+      "acuan.mp4",
+      "bedah.py",
+      "banding.py",
+      "hasil/kurva.csv",
+      "timeline.csv",
+      "skills/bedah-kurva-motion-design/SKILL.md"
+    ],
+    "models": [
+      "Claude"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source",
+      "skill"
+    ],
+    "label": "Kurva dari video"
+  }
+]

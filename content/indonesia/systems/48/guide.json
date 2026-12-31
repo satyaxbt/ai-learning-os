@@ -1,55 +1,62 @@
 {
   "id": 48,
   "slug": "tur-warkop-3d",
-  "title": "Tur 3D Warung Kopi di Browser",
-  "description": "Buka mesh OBJ dari lokasi berizin, atur tiga sudut lewat penggeser lalu kirim satu tur HTML yang sudah memuat modelnya.",
+  "title": "Cara Bikin Tur 3D Warung Kopi dari Hasil Scan HP",
+  "description": "Pindai ruangan berizin, bersihkan mesh dan tekstur, lalu buat tur GLB dengan kontrol sentuh, orbit bebas serta tiga posisi kamera yang bisa disimpan.",
   "category": "creative",
-  "minutes": 75,
+  "minutes": 140,
   "related": [
     11,
     16,
     32
   ],
   "tags": [
+    "photogrammetry",
     "Scaniverse",
-    "OBJ",
-    "warkop",
-    "pemindaian 3D"
+    "Three.js",
+    "GLB",
+    "tur ruang"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
+    "Scaniverse Classic",
+    "Blender",
+    "Three.js",
+    "Node.js",
     "Browser"
   ],
   "optionalTools": [
-    "Scaniverse Classic",
     "Codex"
   ],
-  "setup": 5,
-  "processing": "Pemrosesan pemindaian bergantung perangkat dan luas area.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "setup": 30,
+  "processing": "Waktu pemindaian, pembersihan dan ekspor bergantung luas, detail serta perangkat. Ukur waktu muat pada ponsel sasaran.",
+  "cost": "Mode Classic mendukung satu sesi pemindaian lokal tanpa biaya per scan. Blender dan Three.js gratis. Biaya hosting dan layanan Scaniverse untuk banyak pemindaian terpisah.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
-  "hardware": "HP kompatibel dengan ruang untuk scan dan komputer dengan browser modern. Penampil membatasi OBJ hingga 6 MB, 50.000 titik dan 20.000 bidang.",
-  "coding": false,
+  "subscriptions": "Alur memakai satu mesh dari perangkat, tanpa layanan multi-scan atau pemrosesan cloud. Periksa lisensi aplikasi dan izin pemilik sebelum proyek klien.",
+  "hardware": "Ponsel kompatibel dengan Scaniverse Classic dan ruang penyimpanan untuk pemindaian. Gunakan desktop dengan Blender, Node.js 24 dan browser WebGL 2. Penampil mengunduh Three.js 0.180.0 dari jsDelivr.",
+  "coding": true,
   "inputs": [
-    "warkop.obj untuk latihan atau mesh pemindaian berizin"
+    "Izin lokasi, daftar-lokasi.md dan hasil pindai Mesh atau warkop.glb latihan",
+    "Folder dengan tur-glb.html, tur.mjs dan sudut.json"
   ],
   "outputs": [
-    "OBJ",
-    "HTML"
+    "GLB",
+    "HTML",
+    "JSON",
+    "MJS"
   ],
-  "preview": "Diorama 3D orisinal dari bidang sederhana. Ini bukan pemindaian lokasi nyata. Penampil latihan tidak membaca tekstur.",
+  "preview": "Penampil Three.js menjalankan GLB asli dari diorama latihan 888 segitiga. Contoh sengaja menggunakan ruang rekaan tanpa pemindaian pelanggan.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan. Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang.",
+  "tested": "GLB 888 segitiga dimuat di Chrome. Transisi, unduhan tiga posisi dan lebar 360 piksel diuji. Diorama latihan bukan hasil scan. Pemindaian lokasi nyata, ponsel fisik dan hosting belum diuji.",
   "prerequisites": [
-    "Minta izin pemilik. Pilih waktu tanpa pengunjung dan singkirkan dokumen, layar, wajah serta nomor kendaraan. Untuk jalur lapangan gunakan ponsel yang mendukung Scaniverse Classic.",
-    "Ekstrak ZIP dan buka index.html. Pilih objek sederhana lebih dulu. Browser membaca model di memori, lalu tombol Simpan tur HTML membuat berkas dengan geometri yang tertanam.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Untuk pemindaian sungguhan, sepakati area, hak distribusi dan kapan bahan mentah dihapus. Kosongkan ruangan dan singkirkan data sensitif.",
+    "Ekstrak ZIP. Uji node tur.mjs di folder ekstraksi sebelum membawa peralatan ke lokasi. Hentikan dengan Ctrl+C.",
+    "Siapkan salinan terpisah dari folder paket untuk model pelanggan. Gunakan GLB mandiri dari sumber tepercaya agar penampil tidak mengambil tekstur melalui URL asing."
   ],
   "paths": [
-    "Tanpa ponsel, pakai warkop.obj dan jalankan langkah 1, 3 dan 4.",
-    "Untuk ruangan asli, gunakan mode Mesh di ponsel yang mendukungnya. Simpan model lokal dan periksa izin berbagi sebelum mengekspor tur."
+    "Ikuti tahap lapangan hingga penyerahan untuk tur hasil scan. Gunakan ponsel untuk pengambilan, desktop untuk pengolahan dan pengaturan kamera.",
+    "Untuk mencoba penampil lebih dulu, lanjut ke tahap 4 dengan warkop.glb. index.html dan warkop.obj adalah opsi ringan tanpa tekstur untuk menguji proporsi secara offline."
   ],
   "variables": {
     "LOKASI": "warkop ujung gang",
@@ -57,89 +64,120 @@
   },
   "steps": [
     {
-      "title": "Rancang tiga pandangan",
-      "purpose": "Tiap sudut perlu punya penanda yang jelas.",
-      "tool": "Browser",
-      "input": "warkop.obj untuk latihan atau mesh pemindaian berizin",
-      "actions": [
-        "Di index.html klik Pintu, Kasir dan Meja. Kembali ke Pintu. Pilih warkop.obj lewat Coba model lain dan pastikan jumlah bidang muncul.",
-        "Tentukan satu objek acuan per sudut. Jika menggunakan ruang contoh, lewati langkah pemindaian dan lanjutkan ke uji OBJ."
-      ],
-      "prompt": "Buat daftar pengambilan bentuk {{LOKASI}} untuk {{TITIK}}. Tandai bagian yang harus disamarkan dan satu objek acuan ukuran.",
-      "output": "Rencana pengambilan",
-      "check": "Tiga titik punya objek acuan.",
-      "fix": "Tukar posisi bila dua titik terlihat sama."
-    },
-    {
-      "title": "Pindai ruangan",
-      "purpose": "Mesh menjaga hubungan lantai dan benda.",
+      "title": "Tentukan rute dan objek ukur",
+      "purpose": "Satu loop yang direncanakan lebih mudah diperiksa daripada kumpulan sudut yang terputus.",
       "tool": "Scaniverse Classic",
-      "input": "Rencana pengambilan",
+      "input": "Izin lokasi, daftar-lokasi.md dan hasil pindai Mesh atau warkop.glb latihan",
       "actions": [
-        "Di mode Classic pilih tambah pemindaian, Mesh dan rentang Large Object atau Area. Bergerak perlahan dengan pandangan saling bertumpuk. Hindari pantulan kaca.",
-        "Pilih pemrosesan Area. Gunakan Crop untuk memotong luar ruangan. Bandingkan ukuran satu meja lewat Measure."
+        "Lengkapi daftar-lokasi.md. Pilih Pintu, Kasir dan Meja sebagai titik berhenti. Ukur satu sisi meja untuk verifikasi.",
+        "Periksa pantulan kaca, layar kasir, alamat dan orang di latar. Pilih waktu sepi dengan cahaya stabil."
       ],
-      "prompt": "Audit daftar area {{LOKASI}}. Catat bagian tertutup, permukaan reflektif dan risiko identitas. Jangan menyimpulkan ukuran tanpa pengukuran.",
-      "output": "Mesh hasil pemindaian",
-      "check": "Lantai tersambung dan kaki meja menyentuh lantai.",
-      "fix": "Ulangi bagian berlubang dari arah lain."
+      "prompt": "Rancang rute pindai {{LOKASI}} dari {{TITIK}}. Cantumkan permukaan reflektif, objek yang harus dikeluarkan dan satu pengukuran pembanding. Jangan menyimpulkan izin dari foto.",
+      "output": "Daftar titik pengambilan dan izin",
+      "check": "Ada satu ukuran nyata dan batas area yang disetujui.",
+      "fix": "Bila izin belum lengkap, gunakan GLB latihan sampai mendapatkan izin."
     },
     {
-      "title": "Uji OBJ ringan",
-      "purpose": "Model ponsel bisa terlalu berat untuk perender latihan.",
+      "title": "Pindai satu area sebagai mesh",
+      "purpose": "Kontrol kamera bebas memerlukan permukaan 3D yang bisa dilihat dari berbagai arah.",
+      "tool": "Scaniverse Classic",
+      "input": "Daftar titik pengambilan dan izin",
+      "actions": [
+        "Di Classic pilih + lalu Mesh. Untuk interior gunakan pengaturan area yang tersedia dan proses dengan Area. Bergerak perlahan dari pintu ke kasir dengan bagian gambar yang saling bertumpuk.",
+        "Kembali melalui sisi lain. Periksa bawah meja dan sudut kasir dari tinggi berbeda. Hentikan scan sebelum keluar area izin. Lakukan Crop dan Measure, lalu Share, Export Model dan GLB."
+      ],
+      "prompt": "Tinjau daftar titik {{TITIK}} dari catatan operator. Tandai area tersembunyi atau tekstur bermasalah yang memerlukan pengambilan ulang. Jangan mengarang hasil pindai.",
+      "output": "GLB sumber dari satu pemindaian",
+      "check": "Kaki meja menyentuh lantai dan ukuran meja mendekati ukuran yang dicatat.",
+      "fix": "Jika permukaan menyatu karena pantulan atau blur, pindai ulang dengan langkah lebih lambat."
+    },
+    {
+      "title": "Bersihkan model untuk web",
+      "purpose": "Mengurangi berat berkas harus mempertahankan garis penting dan keterbacaan tekstur.",
+      "tool": "Blender",
+      "input": "GLB sumber dari satu pemindaian",
+      "actions": [
+        "Impor lewat File, Import, glTF 2.0. Simpan BLEND baru. Buang fragmen melayang dan area privat dengan Edit Mode. Periksa UV serta orientasi lantai.",
+        "Duplikat mesh, uji Decimate dengan rasio 0,7 dan bandingkan siluet. Perkecil tekstur yang berlebihan pada salinan. Ekspor GLB dari objek yang dipilih lalu impor ulang ke scene kosong.",
+        "Salin GLB yang disetujui sebagai warkop.glb di salinan folder paket. Penampil menormalkan dimensi terbesar menjadi enam unit. Jangan gunakan penampil sebagai alat ukur."
+      ],
+      "prompt": "Buat tabel evaluasi {{LOKASI}} sebelum dan sesudah optimasi. Bandingkan ukuran file, jumlah segitiga, tepi meja, UV, garis lurus dan detail yang perlu dikembalikan.",
+      "output": "warkop.glb mandiri dalam folder salinan",
+      "check": "Model dapat dibuka kembali tanpa file tekstur tambahan.",
+      "fix": "Jika garis kasir runtuh, naikkan rasio atau kecualikan objek tersebut dari penyederhanaan."
+    },
+    {
+      "title": "Pasang tiga posisi kamera",
+      "purpose": "Tombol membantu pengunjung menemukan tempat penting tanpa mengunci arah pandangnya.",
+      "tool": "Three.js dan Node.js",
+      "input": "warkop.glb mandiri dalam folder salinan",
+      "actions": [
+        "Ubah judul, catatan dan nama titik di sudut.json agar sesuai lokasi. Jalankan server lalu buka http://127.0.0.1:4188/?edit=1.",
+        "Klik Pintu. Putar dengan drag, geser dengan tombol kanan dan atur jarak lewat roda. Klik Simpan posisi. Ulangi untuk Kasir dan Meja. Tunggu transisi selesai sebelum menyimpan.",
+        "Pilih Unduh sudut. Bandingkan JSON yang diunduh dengan sumber, simpan salinan lama lalu gunakan yang baru sebagai sudut.json. Buka alamat tanpa ?edit=1 dan uji ulang."
+      ],
+      "prompt": "Audit koordinat mata dan arah pada {{TITIK}}. Pertahankan OrbitControls dan transisi 850 ms di tur-glb.html. Laporkan posisi yang terlalu dekat atau melewati dinding berdasarkan rekaman yang diberikan.",
+      "output": "Tiga posisi tersimpan pada sudut.json",
+      "check": "Setelah dimuat ulang, semua tombol menuju titik yang ditentukan dan drag tetap berfungsi.",
+      "fix": "Jika perubahan hilang, periksa bahwa berkas unduhan terakhir ada pada folder server yang sedang aktif.",
+      "command": "node tur.mjs"
+    },
+    {
+      "title": "Uji versi mobil dan siapkan serah terima",
+      "purpose": "Kualitas tur dinilai dari waktu muat serta kelancaran di perangkat sasaran.",
       "tool": "Browser",
-      "input": "Mesh hasil pemindaian",
+      "input": "Tiga posisi tersimpan pada sudut.json",
       "actions": [
-        "Untuk hasil pindai, buka Share, Export Model dan OBJ. Simpan berkas lokal, ekstrak bila perlu. Di index.html pilih berkas OBJ saja. Untuk latihan pakai warkop.obj.",
-        "Pastikan indeks bidang positif dengan titik v dan bidang f. Jika melebihi 6 MB, 50.000 titik atau 20.000 bidang, pangkas area dari aplikasi pemindai. MTL dan tekstur tidak dibaca."
+        "Uji lebar 360 piksel dan ponsel asli melalui lingkungan pengujian tepercaya. Periksa akses tombol, rotasi layar, pan, zoom dan muat ulang. Server tur.mjs dibatasi ke komputer lokal.",
+        "Untuk hosting yang disetujui, gunakan salinan tur-glb.html bernama index.html, warkop.glb dan sudut.json di lokasi sama pada server HTTPS. Periksa jalur jsDelivr. Jangan ikut menerbitkan data asli atau daftar izin."
       ],
-      "prompt": "Periksa berkas {{LOKASI}} untuk batas jumlah titik, bidang dan ukuran. Jangan menimpa sumber. Laporkan bagian yang tidak terbaca.",
-      "output": "Model terbuka",
-      "check": "Jumlah bidang muncul tanpa pesan gagal.",
-      "fix": "Coba OBJ bawaan untuk membedakan masalah file dan browser."
-    },
-    {
-      "title": "Sesuaikan kamera",
-      "purpose": "Tiap model punya orientasi berbeda.",
-      "tool": "Codex atau editor",
-      "input": "Model terbuka",
-      "actions": [
-        "Pilih Meja lalu geser Putar ke 97 atau posisi yang jelas. Ubah Tinggi pandang dan Perbesar. Pindah ke Pintu dan Kasir, atur masing-masing. Kembali ke Meja untuk memastikan sudut bertahan.",
-        "Klik Simpan tur HTML. Pindahkan tur.html ke folder baru, buka tanpa OBJ dan uji tiga tombol di HP. Bilah pada penampil adalah sudut proyeksi, bukan posisi berjalan."
-      ],
-      "prompt": "Tinjau tiga tangkapan layar {{TITIK}} untuk {{LOKASI}}. Usulkan perubahan Putar, Tinggi pandang atau Perbesar per sudut bila bagian penting tertutup. Jangan menyimpulkan kondisi lokasi di luar geometri yang terlihat.",
-      "output": "tur.html dengan geometri dan tiga sudut",
-      "check": "Saat dibuka ulang, status model tertanam terlihat dan sudut Meja tetap tersimpan.",
-      "fix": "Jika bidang saling menutup, gunakan model lebih sederhana."
+      "prompt": "Tinjau hasil uji desktop dan HP untuk {{LOKASI}}. Urutkan kegagalan menurut dampak pada navigasi. Pisahkan temuan nyata dari tes yang belum dilakukan.",
+      "output": "Paket tur siap diperiksa pemilik",
+      "check": "Model tampil setelah dipindahkan, kontrol sentuh tidak terhalang dan pemilik menyetujui cakupan.",
+      "fix": "Jika perangkat lambat, bandingkan GLB ringan dan turunkan batas pixel ratio pada salinan."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Salah format",
-      "cause": "Memilih Splat",
-      "fix": "Ekspor ulang sebagai Mesh OBJ.",
-      "fallback": "Mulai dengan diorama."
+      "symptom": "Hanya terlihat titik acak",
+      "cause": "Ekspor berupa Splat",
+      "fix": "Kembali ke mode Mesh dan ekspor GLB dari hasil yang sesuai.",
+      "fallback": "Mulai dari diorama latihan untuk menyetel kamera."
     },
     {
-      "symptom": "Warna hilang",
-      "cause": "MTL diabaikan",
-      "fix": "Uji bentuk dahulu.",
-      "fallback": "Buat versi bertekstur terpisah."
+      "symptom": "Layar kosong",
+      "cause": "WebGL, impor Three.js atau GLB gagal",
+      "fix": "Buka http://127.0.0.1:4188/ melalui server lokal. Periksa internet untuk jsDelivr dan pastikan warkop.glb utuh.",
+      "fallback": "Uji OBJ ringan di index.html untuk melihat geometri."
     },
     {
-      "symptom": "Tampilan miring",
-      "cause": "Sumbu model berbeda",
-      "fix": "Sesuaikan orientasi salinan.",
-      "fallback": "Gunakan preset latihan."
+      "symptom": "Kamera menembus dinding",
+      "cause": "Sudut awal mengarah ke luar hasil scan",
+      "fix": "Aktifkan mode edit dan pilih posisi di dalam ruangan dengan pandangan terbuka.",
+      "fallback": "Pangkas dinding luar dalam salinan presentasi setelah disetujui."
+    },
+    {
+      "symptom": "Tekstur hilang",
+      "cause": "Gambar belum tertanam atau material mengandalkan shader khusus",
+      "fix": "Ekspor glTF Binary dengan material sederhana dan gambar internal, lalu impor kembali ke scene kosong.",
+      "fallback": "Pakai versi material polos untuk persetujuan bentuk."
     }
   ],
   "delivery": [
-    "Kirim hanya tur.html setelah memeriksa izin. Salin ke folder terpisah dan buka ulang tanpa berkas OBJ. Geometri disertakan langsung di HTML. Penerima bisa menyalinnya, jadi simpan versi lokasi sensitif tetap privat."
+    "Serahkan tur-glb.html, warkop.glb, sudut.json, daftar persetujuan dan petunjuk menjalankan tur.mjs. Periksa berkas setelah dipindah ke komputer lain. Publikasikan hanya model yang sudah diizinkan."
   ],
   "advanced": [
-    "Untuk tur tekstur, bangun versi GLB terpisah dengan depth buffer dan kontrol sentuh. Periksa kembali izin sebelum berbagi."
+    "Buat GLB cadangan berukuran lebih kecil untuk jaringan lambat. Catat perbedaan detail pada tulisan menu dan garis meja sebelum memilih versi."
   ],
   "sources": [
+    {
+      "title": "GLTFLoader di Three.js",
+      "url": "https://threejs.org/docs/pages/GLTFLoader.html"
+    },
+    {
+      "title": "OrbitControls",
+      "url": "https://threejs.org/docs/pages/OrbitControls.html"
+    },
     {
       "title": "Panduan Scaniverse Classic",
       "url": "https://support.nianticspatial.com/hc/en-us/articles/59149506486683-Scaniverse-Classic-Guide-FAQ-Processing-Modes-Editing-Sharing-Exports"

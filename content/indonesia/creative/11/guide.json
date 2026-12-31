@@ -1,8 +1,8 @@
 {
   "id": 11,
   "slug": "kamera-analog-threejs",
-  "title": "Website 3D Interaktif dengan Three.js",
-  "description": "Rakit tur kamera 3D di Three.js. Ganti warna badan, atur sudut awal, pasang tiga foto sendiri, lalu simpan website yang bisa dibuka tanpa internet.",
+  "title": "Cara Bikin Website Kamera 3D Interaktif dengan Three.js",
+  "description": "Bangun tur kamera yang bisa diputar dan diklik. Pelajari raycasting, cara memasang foto sendiri dan kapan perlu mengganti bentuk dasar dengan model GLB.",
   "category": "web",
   "tags": [
     "WebGL",
@@ -16,20 +16,22 @@
     "Three.js"
   ],
   "optionalTools": [
+    "Codex",
     "ChatGPT",
-    "Codex"
+    "Blender"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 115,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
-  "coding": false,
+  "coding": true,
   "inputs": [
     "komponen.txt dan gambar acuan milikmu",
-    "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan."
+    "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan.",
+    "HOTSPOT.md"
   ],
   "outputs": [
     "HTML"
@@ -39,14 +41,12 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, tiga gambar uji berbeda dimasukkan dan dilihat ulang di HTML mandiri. Setiap tombol menampilkan gambar dan label yang tepat. Klik lensa pada kanvas juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP. Buka index.html dan cocokkan tiga bagian dengan komponen.txt. Gunakan foto sendiri, lalu cek penanda foto agar ilustrasi sementara tidak terbawa ke materi edukasi.",
+    "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan."
   ],
   "paths": [
-    "Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu. Pilih Lihat hasil lalu Unduh hasil. Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
-    "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2.",
-    "Three.js 0.188.0 sudah tertanam di HTML. Untuk mengubah geometri lewat kode, cari const T = THREE di salinan file. Pertahankan pemberitahuan lisensi dan THREE-LICENSE.txt."
+    "Untuk model bawaan, klik Ubah contoh. Untuk produk baru, selesaikan pemetaan hotspot di tahap 4 sebelum mengganti geometri. File HOTSPOT.md menjelaskan perbedaan dua jalur.",
+    "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2."
   ],
   "variables": {
     "OBJEK": "kamera saku",
@@ -96,10 +96,25 @@
       "fix": "Periksa rasio kanvas dan panggil intersectObject pada grup lengkap agar badan bisa menghalangi bagian belakang."
     },
     {
+      "title": "Buat kontrak hotspot untuk model produk",
+      "tool": "Codex",
+      "purpose": "Model produksi sering terdiri atas banyak mesh per komponen. Satu cincin lensa tetap harus memanggil fungsi yang sama dengan tombol Lensa.",
+      "actions": [
+        "Baca HOTSPOT.md dan cari fungsi tanda di bagian aplikasi. Setiap mesh terpilih menyimpan userData.bagian. Gunakan ID angka yang sama untuk semua anak lensa, serta pertahankan ID 0 saat memeriksa nilai kosong.",
+        "Untuk produk sendiri, beri nama node di Blender, rapikan origin, lalu ekspor GLB. Gunakan proyek modul Three.js terpisah, impor GLTFLoader dari three/addons/loaders/GLTFLoader.js dan muat aset melalui server HTTP. Versi mini yang tertanam di starter tidak memuat loader.",
+        "Minta agen menelusuri node induk dari hasil raycast terdekat. Jika permukaan pertama tidak punya ID, jangan mengambil permukaan yang tersembunyi di belakangnya. Ulangi di empat sudut dengan daftar tombol tetap tersedia."
+      ],
+      "prompt": "Baca HOTSPOT.md dan fungsi pilih, tanda serta sinar dalam tur {{OBJEK}}. Tulis adapter GLB yang memetakan {{BAGIAN}} ke ID numerik, menelusuri ancestor, menangani ID 0, menolak klik menembus badan dan memberi fallback tombol jika model gagal dimuat. Jelaskan modul yang harus ditambahkan. Jangan mengubah bundle vendor.",
+      "output": "Peta mesh, ID dan caption",
+      "check": "Klik kaca dan cincin tetap menuju Lensa. Klik belakang tidak menembus badan.",
+      "fix": "Periksa node yang dikembalikan raycaster dan nama parent saat diimpor. Pertahankan semua penghalang dalam grup uji.",
+      "input": "Titik interaksi"
+    },
+    {
       "title": "Bedakan ilustrasi dari foto",
       "purpose": "Ilustrasi harus jelas dibedakan dari bukti hasil pemotretan.",
       "tool": "Three.js",
-      "input": "Titik interaksi",
+      "input": "Peta mesh, ID dan caption",
       "actions": [
         "Klik Rana dan amati jejak lingkaran. Ini contoh grafis gerak. Beri nama ketiga fotomu sesuai fungsi, misalnya lensa.jpg, rana.jpg dan lampu.jpg.",
         "Buka ketiganya di luar browser. Pastikan foto cukup jelas saat dilihat kecil. Catat satu hal yang betul-betul bisa dilihat di tiap gambar."
@@ -111,7 +126,7 @@
     },
     {
       "title": "Pasang foto dan identitas tur",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Ubah judul, warna dan sudut. Tambahkan tiga foto milikmu. Biarkan kosong untuk memakai ilustrasi bawaan. Tiap foto maksimal 4 MB dalam format JPG, PNG atau WebP. Hapus data lokasi sebelum berbagi.",
+      "purpose": "Ubah judul, warna dan sudut. Tambahkan tiga foto milikmu. Biarkan kosong untuk memakai ilustrasi bawaan. Tiap foto maksimal 4 MB dalam format JPG, PNG atau WebP. Hapus data lokasi sebelum berbagi.",
       "tool": "Browser",
       "input": "Tur kamera lokal",
       "actions": [
@@ -127,20 +142,19 @@
       "fix": "Kalau gambar tidak muncul, pilih JPG di bawah 4 MB dan tunggu gambar mini. Periksa apakah file dipasang di bagian yang benar."
     },
     {
-      "title": "Ekspor dan buka tur-kamera.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Buka tur di luar folder proyek",
+      "purpose": "Foto dan geometri harus tetap tersedia di perangkat penerima.",
       "tool": "Browser",
       "input": "Pratinjau tur-kamera.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk tur-kamera-proyek.html. Tekan Unduh hasil untuk tur-kamera.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin tur-kamera.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Tekan Simpan proyek lalu Unduh hasil. Salin tur-kamera.html ke lokasi bersih. Pada jalur GLB, uji build melalui alamat HTTP dan pantau jaringan saat model diunduh.",
         "Tekan Lampu, setel Sudut ke 0° lalu klik kaca lensa. Gunakan Tab dan Enter untuk membuka Rana. Geser ke 180° dan kembali. Pastikan orbit tetap mulus dan gambar tetap terlihat.",
         "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk tur-kamera.html milik {{OBJEK}}. Fokus pada {{BAGIAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Setiap foto memunculkan label Foto pilihan. Kolom yang kosong menampilkan Ilustrasi konsep. Nama, warna dan pose berubah sesuai masukan.",
+      "prompt": "Audit tur {{OBJEK}}. Uji klik {{BAGIAN}} dari sisi depan dan melalui badan tertutup. Periksa isi foto, ukuran file, alt dan fallback saat WebGL gagal. Pisahkan tes model lokal dari tes GLB bila GLB belum tersedia.",
       "output": "tur-kamera.html",
-      "check": "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
-      "fix": "Buka tur-kamera-proyek.html lalu klik Ubah contoh. Kalau gambar tidak muncul, pilih JPG di bawah 4 MB dan tunggu gambar mini. Periksa apakah file dipasang di bagian yang benar. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan tur-kamera.html, lisensi Three.js dan catatan foto yang telah diizinkan. Jika memakai GLB, sertakan build beserta model dan poster statis untuk perangkat tanpa WebGL.",
+      "fix": "Jika foto tidak ikut terbawa, buka kembali tur-kamera-proyek.html dan cek gambar mini sebelum mengunduh. Untuk jalur GLB, periksa 404 model."
     }
   ],
   "troubleshooting": [
@@ -164,15 +178,21 @@
     }
   ],
   "delivery": [
-    "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
-    "Simpan tur-kamera-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2.",
+    "Serahkan tur-kamera.html, lisensi Three.js dan catatan foto yang telah diizinkan. Jika memakai GLB, sertakan build beserta model dan poster statis untuk perangkat tanpa WebGL.",
     "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
   ],
   "advanced": [
     "Simpan pose pilihan per bagian. Untuk objek lebih rumit, pisahkan mesh klik sederhana dan model detail. Uji tabrakan sinar terhadap sisi yang terhalang."
   ],
   "sources": [
+    {
+      "title": "Three.js · GLTFLoader",
+      "url": "https://threejs.org/docs/pages/GLTFLoader.html"
+    },
+    {
+      "title": "Blender · glTF",
+      "url": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    },
     {
       "title": "Three.js · Raycaster",
       "url": "https://threejs.org/docs/pages/Raycaster.html"

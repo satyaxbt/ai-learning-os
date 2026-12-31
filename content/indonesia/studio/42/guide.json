@@ -1,9 +1,9 @@
 {
   "id": 42,
   "slug": "mencari-klien-pertama",
-  "title": "Mencari Klien Pertama dengan Contoh Karya",
+  "title": "Cara Menawarkan Jasa ke Calon Klien dengan Contoh Karya",
   "description": "Coba fitur produk sebelum menawarkan jasa. Susun sketsa demo 15 detik dan pisahkan draf yang punya bukti dari calon yang masih perlu dicek.",
-  "minutes": 40,
+  "minutes": 50,
   "category": "business",
   "related": [
     41,
@@ -109,6 +109,20 @@
       "output": "Draf pesan yang bisa diperiksa satu per satu",
       "check": "Pada contoh hanya Rintik dan Laci mendapat draf. Sore masih ditahan.",
       "fix": "Hilangkan janji kenaikan penjualan dan klaim pernah memakai produk jika belum terbukti."
+    },
+    {
+      "title": "Rekam bukti sebelum menghubungi calon klien",
+      "tool": "Perekam layar",
+      "purpose": "Satu demonstrasi yang jelas lebih mudah dinilai calon klien.",
+      "actions": [
+        "Gunakan akun demo yang diizinkan. Matikan notifikasi. Rekam keadaan awal, satu aksi dan hasilnya mengikuti demo-15-detik.csv. Periksa frame pertama dan terakhir untuk data kontak.",
+        "Tunjukkan tanpa suara kepada orang lain. Minta ia menyebut manfaat yang terlihat. Ubah draf agar hanya menyebut hal itu dan minta izin berbagi klip lewat kanal yang sesuai."
+      ],
+      "prompt": "Dari transkrip demo {{PROYEK}}, susun pesan tiga kalimat. Sebut satu bukti dengan detik, satu manfaat yang terlihat dan satu pertanyaan izin. Hapus dugaan tentang omzet.",
+      "input": "Draf pesan yang bisa diperiksa satu per satu",
+      "output": "Klip privat dan pesan yang siap ditinjau",
+      "check": "Manfaat bisa ditunjuk di rekaman.",
+      "fix": "Jika perlu penjelasan panjang, pilih satu aksi lain dan potong ulang."
     }
   ],
   "troubleshooting": [

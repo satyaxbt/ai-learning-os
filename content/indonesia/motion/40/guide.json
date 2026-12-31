@@ -1,222 +1,236 @@
 {
   "id": 40,
   "slug": "lirik-ikuti-vokal",
-  "title": "Video Lirik dengan Animasi Huruf yang Mengikuti Vokal",
-  "description": "Susun dua animasi huruf untuk vokal orisinal 15 detik. Koreksi waktu awal dan akhir kata panjang sambil memutar rekamanmu sendiri.",
+  "title": "Cara Bikin Kinetic Typography yang Mengikuti Suara",
+  "description": "Susun enam kata menjadi animasi huruf 15 detik. Lengkung kata jembatan mengikuti bentuk jembatan, kecil menyusut dan senja menutup adegan dengan matahari turun.",
   "category": "video",
   "tags": [
-    "Lirik",
-    "Tipografi kinetik",
-    "Sinkronisasi vokal"
+    "Kinetic typography",
+    "Remotion",
+    "Voice-over",
+    "Motion design"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser",
     "Node.js",
-    "Playwright",
-    "FFmpeg"
+    "Remotion"
   ],
   "optionalTools": [
-    "ChatGPT"
+    "Claude Code",
+    "FFmpeg",
+    "Browser"
   ],
   "setup": 20,
-  "minutes": 50,
-  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
-  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "minutes": 100,
+  "processing": "450 frame. Sisihkan beberapa menit untuk ekspor 720p dan satu putaran koreksi timing.",
+  "cost": "Teks dan efek latihan disertakan. Rp0 untuk render lokal dalam cakupan lisensi gratis Remotion. Claude Code opsional.",
   "paid": false,
-  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
-  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "subscriptions": "Remotion gratis untuk individu atau organisasi sampai tiga orang. Tim lebih besar perlu mengecek lisensi perusahaan. Claude Code memakai kuota akun yang mendukungnya atau tagihan API terpisah.",
+  "hardware": "Laptop dengan Node.js 24 dan npm. FFmpeg dengan ffprobe di PATH hanya diperlukan saat mengganti suara dengan rekamanmu.",
   "coding": true,
   "inputs": [
-    "Rekaman vokal orisinal 15 detik",
-    "Teks dari pembuat lagu",
-    "Daftar waktu"
+    "Enam kata buatan sendiri di waktu.csv",
+    "Penanda waktu mulai dan selesai",
+    "Rekaman suara sendiri 15 detik bila ingin versi bernarasi"
   ],
   "outputs": [
     "MP4",
-    "HTML",
-    "PNG"
+    "Timing CSV",
+    "Data frame JSON",
+    "Efek WAV"
   ],
-  "preview": "Gerak kata latihan di atas latar senja. Cuplikan bisu ini tidak menguji kecocokan dengan vokal tertentu.",
-  "status": "Partially tested",
+  "preview": "Animasi tipografi dari React dan Remotion. Video menggunakan efek bunyi asli tanpa lagu atau vokal.",
+  "status": "End-to-end tested",
   "lastVerified": "2026-12-31",
-  "tested": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal. Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu.",
+  "tested": "450 frame dengan enam cue dirender dan diperiksa. Script memetakan jembatan ke f102–192 serta senja ke f309–429. Jalur penggantian audio diuji dengan efek lokal. Contoh berisi efek nonmusik. Rekaman manusia dan pemeriksaan pengucapan perlu dilakukan dengan suara kamu sendiri.",
   "prerequisites": [
-    "Gunakan lagu dan teks ciptaanmu sendiri. Pastikan kamu memiliki seluruh hak atas keduanya. Siapkan potongan WAV 15 detik. Paket hanya menyertakan kata latihan, waktu contoh dan grafik bisu. Tidak ada lagu atau suara bawaan.",
-    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
-    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
-    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka terminal di folder package.json dan cek Node.js 24 serta npm. Untuk versi bersuara siapkan FFmpeg dengan AAC dan ffprobe.",
+    "Gunakan naskah pendek orisinal. Pilih enam kata yang memiliki bentuk atau arah gerak jelas. Bila memakai ucapan, rekam sendiri sepanjang 15 detik dan pertahankan jeda di awal."
   ],
   "paths": [
-    "Jalankan contoh tanpa audio untuk mengecek ritme visual. Pilih file vokal lokal saat siap menguji sinkronisasi.",
-    "Gunakan ChatGPT untuk mengecek urutan dan format waktu dari catatan milikmu. Jangan minta model melengkapi lirik atau menebak melodi."
+    "Produksi utama memakai komposisi Kata di Remotion Studio. Gunakan script untuk menghubungkan tabel waktu ke gerak huruf.",
+    "Untuk membandingkan tempo dengan rekaman sendiri secara cepat, buka index.html dan muat waktu.csv serta audio. Pemutar latihan lama memakai 24 fps. Pindahkan waktu dalam detik ke proyek produksi 30 fps."
   ],
   "variables": {
-    "PROYEK": "Lewat jembatan",
-    "DETAIL": "kata jembatan ditahan dari detik 3,4 sampai 6,4"
+    "PROYEK": "Puisi perjalanan enam kata",
+    "DETAIL": "enam kata orisinal, lengkung jembatan, perubahan skala dan matahari yang tenggelam"
   },
   "steps": [
     {
-      "title": "Tandai serangan dan akhir bunyi",
-      "purpose": "Nama kata saja tidak menjelaskan berapa lama satu suku kata ditahan.",
-      "tool": "Browser dan ChatGPT opsional",
-      "input": "Rekaman vokal orisinal 15 detik",
+      "title": "Ukur serangan kata, jangan menebak durasi",
+      "purpose": "Simpan timing dalam detik agar bisa disalin ke komposisi lain.",
+      "tool": "Rekaman sendiri dan editor teks",
+      "input": "Enam kata buatan sendiri di waktu.csv",
       "actions": [
-        "Buka waktu.csv. Satu baris berisi kata, mulai dan selesai dalam detik. Dengarkan rekaman sendiri berulang kali. Catat awal konsonan dan saat vokal selesai. Pertahankan diam di depan.",
-        "Pertahankan tajuk kata,mulai,selesai. Beri satu kata hingga 14 huruf per baris. Contoh baris jembatan,3.40,6.40 memakai titik desimal. Urutkan waktu 0–15 detik tanpa tumpang tindih. Simpan CSV berformat UTF-8 di samping render.mjs."
+        "Baca teks latihan. Dengarkan satu kata berulang kali pada rekamanmu. Catat waktu konsonan pertama dan ujung vokal, bukan panjang spasi dalam tulisan. Gunakan titik desimal.",
+        "Dalam waktu.csv gunakan enam baris setelah judul. Maksimal 12 karakter per kata, minimal 18 frame atau 0,6 detik. Waktu harus meningkat dan tidak bertumpang tindih. Jeda di antaranya diperbolehkan."
       ],
-      "prompt": "Periksa tabel waktu {{PROYEK}} yang saya berikan. Tandai waktu terbalik atau tumpang tindih. Cek {{DETAIL}}. Jangan tambah kata, melodi atau waktu yang tidak ada di data.",
-      "output": "Daftar waktu per kata",
-      "check": "Jumlah kata, nilai awal dan akhir sama.",
-      "fix": "Hapus baris kosong dan periksa satuan milidetik.",
-      "command": "npm install --prefix . --no-save playwright@1.66.1"
+      "output": "Enam rentang kata",
+      "prompt": "Periksa struktur waktu.csv untuk {{PROYEK}}. Cocokkan urutan dengan {{DETAIL}}. Tandai rentang bertumpuk dan kata yang masuk terlalu dekat. Jangan menambah kata, lirik atau melodi.",
+      "check": "Baris jembatan,3.40,6.40 berarti huruf mulai setelah 3,4 detik.",
+      "fix": "Bila audio punya jeda awal, tambahkan jeda itu ke seluruh penanda. Jangan memotong konsonan awal."
     },
     {
-      "title": "Dengarkan bersama penggeser",
-      "purpose": "Satu offset berbeda dari durasi kata yang keliru.",
-      "tool": "Browser",
-      "input": "Daftar waktu per kata",
+      "title": "Ubah detik menjadi frame yang bisa diperiksa",
+      "purpose": "Temukan kesalahan sinkronisasi sebelum merender.",
+      "tool": "Node.js dan Claude Code opsional",
+      "input": "Enam rentang kata",
       "actions": [
-        "Klik Muat waktu.csv di index.html. Pilih file yang sudah kamu simpan. Setelah muncul Data siap, putar dari nol. Jika pesan merah atau teks Gagal membaca muncul, cek batas waktu dan jumlah kolom pada baris yang disebut.",
-        "Pilih rekaman lewat Vokal sendiri. Tekan Ulang lalu Putar. Pemutar mengikuti currentTime berkas audio. Hentikan sesudah serangan kata ketiga dan lihat nomor frame.",
-        "Bila semua kata terlambat empat frame, kurangi setiap nilai awal dan akhir sekitar 0,167 detik. Bila hanya satu kata salah, ubah baris itu saja. Simpan dan pilih ulang audio setelah muat ulang."
+        "Jalankan perintah berikut. siapkan.mjs menggunakan Math.round(detik × 30) untuk membangun src/kata.json. Cek tabel frame di terminal. Kata ketiga memakai rentang f102–192.",
+        "Jika ingin dibantu Claude Code, buka folder proyek dan arahkan ke skills/lirik-ikuti-vokal/SKILL.md. Minta audit angka sebelum perubahan desain. Tidak perlu memberikan rekaman suara pribadi."
       ],
-      "prompt": "Bandingkan waktu yang saya ukur dengan {{DETAIL}} pada 24 fps. Tulis selisih setiap batas dalam frame. Jangan menyatakan sinkron tanpa data dengar aktual.",
-      "output": "Daftar koreksi frame",
-      "check": "Kata awal dan akhir tidak terus menjauh dari suara.",
-      "fix": "Cek apakah versi audio sudah dipotong di bagian depan."
+      "output": "File kata.json yang tervalidasi",
+      "prompt": "Baca siapkan.mjs dan src/kata.json untuk {{PROYEK}}. Hitung offset dalam frame pada 30 fps. Laporkan tiga titik pemeriksaan dan apakah pembulatan memperpendek kata. Gunakan tabel yang diberikan saja.",
+      "check": "Tabel menampilkan enam kata. Tidak ada waktu akhir melebihi 450.",
+      "fix": "Jika validasi gagal, cek baris CSV yang disebut. Jangan menyunting JSON karena akan dibuat ulang.",
+      "command": "npm install\nnode siapkan.mjs"
     },
     {
-      "title": "Bandingkan dua gerak",
-      "purpose": "Kata panjang jangan langsung habis disorot saat suaranya masih terdengar.",
-      "tool": "Browser",
-      "input": "Daftar koreksi frame",
+      "title": "Beri makna pada lintasan tiap huruf",
+      "purpose": "Pisahkan hierarki kata dari variasi yang hanya bersifat dekoratif.",
+      "tool": "Remotion Studio",
+      "input": "File kata.json yang tervalidasi",
       "actions": [
-        "Klik Sapuan. Warna bergerak dari kiri ke kanan sesuai posisi di dalam rentang kata. Jeda di frame 120. Untuk jembatan, sorotan baru melewati kira-kira setengah lebar.",
-        "Klik Lompatan tanpa memindah waktu. Huruf naik bergantian. Cek huruf terakhir masih terlihat. Kurangi ketinggian 69 piksel bila gerak mengganggu pembacaan."
+        "Pilih Kata. Lihat lewat miring sementara jembatan melengkung. Di fungsi Gerak, offset vertikal untuk huruf ke-j memakai −0,52 × ukuran × sin(πj/(N−1)). Uji koefisien 0,35 dan 0,52. Sisakan lubang e dan a agar mudah dikenali.",
+        "Saat mengganti kata, sesuaikan kondisi i===2 dan i===3 dengan makna. Bentuk lengkung tetap dikendalikan posisi kata. Kamera diam karena huruf sudah bergerak sendiri."
       ],
-      "prompt": "Tinjau dua PNG {{PROYEK}} pada detik kelima. Bandingkan keterbacaan dan durasi gerak untuk {{DETAIL}}. Pilih pola dengan alasan visual, tanpa menyalin teks lain.",
-      "output": "Pilihan gerak",
-      "check": "Bagian yang ditahan masih mendapat gerakan sampai akhir bunyi.",
-      "fix": "Panjangkan rentang akhir kata itu sebelum memperbesar efek."
+      "output": "Baseline dan hierarki kata",
+      "prompt": "Evaluasi baseline kata ketiga {{PROYEK}} di f173. Cek apakah siluet kata masih terbaca dan lengkungan memberi makna. Sarankan satu perubahan pada tinggi baseline, bukan pada warna semua elemen.",
+      "check": "Di f173 semua huruf kata ketiga terlihat sebagai satu unit.",
+      "fix": "Jika baris terlalu lebar, turunkan 1450/N atau pilih kata lebih pendek. Hindari menekan spasi negatif lebih jauh.",
+      "command": "npm run studio"
     },
     {
-      "title": "Lakukan tes akhir dengan mata dan telinga",
-      "purpose": "Sinkron visual yang rapi belum tentu enak dibaca satu kali.",
-      "tool": "Browser",
-      "input": "Pilihan gerak",
+      "title": "Buat stagger yang mengikuti panjang ucapan",
+      "purpose": "Pastikan huruf terakhir sudah terlihat sebelum perhatian pindah.",
+      "tool": "Remotion",
+      "input": "Baseline dan hierarki kata",
       "actions": [
-        "Tonton tanpa audio, lalu dengan rekamanmu. Periksa kata di awal, tengah dan ujung. Lihat apakah kata terakhir tetap diam setelah suara selesai. Simpan satu PNG untuk tiap pola.",
-        "Simpan satu PNG per pola. Untuk tiap koreksi, ubah waktu.csv, simpan dan muat lagi di halaman. Simpan rekaman 15 detik dengan nama vokal.wav di samping index.html untuk tahap ekspor."
+        "Uji delay yang menyebarkan masuk huruf selama 37 persen dari durasi kata. Spring memakai mass 0,55, stiffness 160 dan damping 15. Batasi pantulan ke tinggi huruf agar baseline tidak ikut bergeser.",
+        "Lihat wipe diagonal empat frame sebelum kata baru. Sesuaikan isyarat di bunyi.mjs dengan awal kata. Jalankan npm run suara setelah mengubah isyarat. Hindari memasang semua bunyi dengan volume sama."
       ],
-      "prompt": "Buat lembar uji {{PROYEK}} berisi waktu, kata dari data saya, gerak, bukti lihat dan catatan dengar. Tandai bagian yang belum didengar. Jangan menghasilkan audio.",
-      "output": "Waktu final pilihan",
-      "check": "Teks yang tampil sama persis dengan teks pemilik dan klip cukup 15 detik.",
-      "fix": "Jika terlalu padat, pilih bagian yang lebih pendek dari lagu ciptaanmu."
+      "output": "Gerak huruf dan isyarat yang selaras",
+      "prompt": "Hitung waktu tunggu huruf terakhir pada {{PROYEK}}. Gunakan nilai delay aktual. Apakah akhir kata masih punya waktu baca diam setidaknya beberapa frame? Sarankan pengurangan stagger jika kurang.",
+      "check": "Satu huruf tidak tertinggal saat kata berikut mulai.",
+      "fix": "Bila kata terbaca terlalu lambat, kurangi faktor 0.37 menjadi 0.22."
     },
     {
-      "title": "Render dua pola dan pasang vokalmu",
-      "purpose": "Periksa gerak kata ketiga di detik kelima.",
-      "input": "Waktu final pilihan",
-      "tool": "Node.js, Playwright dan FFmpeg",
+      "title": "Render dan pasangkan suara milikmu",
+      "purpose": "Pisahkan uji keterbacaan dari uji sinkronisasi.",
+      "tool": "Remotion CLI dan FFmpeg opsional",
+      "input": "Gerak huruf dan isyarat yang selaras",
       "actions": [
-        "Jalankan dua perintah pertama satu per satu. Cek Memakai waktu.csv di terminal. Hasilnya dua video bisu yang memakai waktu kata sama. Buka contoh/versi-0.mp4 dan contoh/versi-1.mp4 jika ingin melihat pola bawaan.",
-        "Untuk versi bersuara jalankan perintah ketiga hanya setelah menyediakan vokal.wav sendiri. Skrip memeriksa durasi dan memasang vokal ke pola Sapuan. Untuk pola Lompatan ganti hasil.mp4 menjadi lompat.mp4 dan gunakan nama keluaran baru."
+        "Render film.mp4 lalu putar tanpa suara. Tanyakan kata mana yang melengkung dan menyusut. Jika sulit, tenangkan gerak latar dahulu.",
+        "Untuk versi bernarasi simpan rekaman 15 detik sebagai vokal.wav. Jalankan node suara.mjs film.mp4 vokal.wav vokal-final.mp4. Perintah mengganti seluruh audio efek dengan rekaman. Cek f15, f102 dan f309. Bila kata masuk dua frame terlambat, kurangi penanda terkait sekitar 0,067 detik, jalankan node siapkan.mjs lalu render ulang."
       ],
-      "command": "node render.mjs 0 hasil.mp4\nnode render.mjs 1 lompat.mp4\nnode suara.mjs hasil.mp4 vokal.wav vokal-final.mp4",
-      "prompt": "Validasi waktu.csv milik pembuat {{PROYEK}}. Periksa {{DETAIL}}. Hitung frame mulai setiap sorotan dengan membulatkan waktu mulai dikali 24 ke atas. Tandai rentang terbalik, tumpang tindih atau lebih dari 15 detik. Jangan menambah kata atau nada.",
-      "output": "Dua video bisu dan vokal-final.mp4 jika rekaman vokal tersedia",
-      "check": "Putar vokal-final.mp4. Pada 24 fps selisih satu frame sekitar 42 milidetik. Pastikan sorotan akhir kata tidak tertinggal dari suku kata terakhir.",
-      "fix": "Jika audio ditolak, pastikan durasi WAV tepat 15 detik dengan ffprobe -v error -show_entries format=duration vokal.wav. Pakai nama file baru untuk tiap render."
+      "output": "film.mp4 atau vokal-final.mp4",
+      "prompt": "Tinjau catatan koreksi {{PROYEK}}. Bedakan masalah tempo ucapan dari keterbacaan huruf. Beri satu koreksi waktu dengan konversi frame ke detik. Jangan menilai sinkronisasi suara dari still.",
+      "check": "Versi latihan memiliki enam gerak dan efek. Versi personal memperdengarkan rekaman kamu selama 15 detik.",
+      "fix": "Jika audio ditolak, pastikan panjang WAV sama dengan video lewat ffprobe -v error -show_entries format=duration vokal.wav.",
+      "command": "npm run render"
     }
   ],
   "shots": [
     {
-      "time": "0–3,4 dtk",
-      "visual": "Dua kata pembuka",
-      "camera": "Huruf pada satu garis",
-      "motion": "Sorot dari kiri",
-      "audio": "Vokal sendiri",
-      "prompt": "Buka {{PROYEK}} sesuai waktu awal dari tabel. Sisakan ruang untuk jeda."
+      "time": "f0–59",
+      "visual": "Pulang",
+      "camera": "Masuk dari baseline",
+      "motion": "Tunggu f15 lalu huruf memantul",
+      "audio": "Ketuk f15",
+      "prompt": "Buka {{PROYEK}} dengan ruang sebelum kata pertama."
     },
     {
-      "time": "3,4–6,4 dtk",
-      "visual": "Kata panjang",
-      "camera": "Bidang tetap",
-      "motion": "Sapuan tiga detik",
-      "audio": "Tahan sesuai rekaman",
-      "prompt": "Uji {{DETAIL}} dengan dua mode dan durasi identik."
+      "time": "f60–101",
+      "visual": "Lewat",
+      "camera": "Miring ke kanan",
+      "motion": "Rotasi mendekati nol",
+      "audio": "Sapu f60",
+      "prompt": "Rancang perubahan kemiringan kata kedua {{PROYEK}}."
     },
     {
-      "time": "6,4–10,3 dtk",
-      "visual": "Dua kata pendek",
-      "camera": "Tanpa zoom",
-      "motion": "Ganti per onset",
-      "audio": "Rekaman pemilik",
-      "prompt": "Ikuti tabel {{PROYEK}} dan tahan bentuk penuh saat ada jeda."
+      "time": "f102–203",
+      "visual": "Jembatan",
+      "camera": "Bentuk lengkung di tengah",
+      "motion": "Stagger per huruf lalu tahan",
+      "audio": "Hantam f102",
+      "prompt": "Cek tinggi puncak lengkung kata ketiga {{PROYEK}}."
     },
     {
-      "time": "10,3–15 dtk",
-      "visual": "Kata penutup",
-      "camera": "Latar senja tetap",
-      "motion": "Tahan akhir",
-      "audio": "Vokal berakhir",
-      "prompt": "Akhiri {{PROYEK}} pada kata terakhir tanpa menambahkan baris baru."
+      "time": "f204–308",
+      "visual": "Kecil lalu saat",
+      "camera": "Perkecil pusat kata",
+      "motion": "Skala turun lalu wipe singkat",
+      "audio": "Ketuk f204 dan sapu f252",
+      "prompt": "Pisahkan skala dan gerak antarhuruf {{PROYEK}}."
+    },
+    {
+      "time": "f309–449",
+      "visual": "Senja",
+      "camera": "Pertahankan posisi baca",
+      "motion": "Matahari turun setelah judul masuk",
+      "audio": "Aksen f309 lalu sapuan akhir",
+      "prompt": "Jaga kontras teks {{PROYEK}} ketika matahari terbenam."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Semua kata terlambat",
-      "cause": "Awal audio terpotong",
-      "fix": "Samakan titik nol dan koreksi semua batas.",
-      "fallback": "Gunakan file sumber semula."
+      "symptom": "Waktu tidak cocok",
+      "cause": "Angka frame dari demo lama",
+      "fix": "Salin detik, bukan frame.",
+      "fallback": "Konversi detik × 30."
     },
     {
-      "symptom": "Huruf terakhir tidak terbaca",
-      "cause": "Kata pengganti terlalu panjang",
-      "fix": "Kecilkan ukuran huruf dan jarak antarhuruf bersama.",
-      "fallback": "Pilih Sapuan."
+      "symptom": "Huruf terakhir menghilang",
+      "cause": "Stagger terlalu lebar",
+      "fix": "Turunkan persentase delay.",
+      "fallback": "Gunakan enam kata lebih pendek."
     },
     {
-      "symptom": "MP4 hasil render bisu",
-      "cause": "Audio lokal hanya dipakai untuk pengujian",
-      "fix": "Gabungkan file sendiri dengan FFmpeg setelah render.",
-      "fallback": "Simpan video bisu untuk peninjauan waktu."
+      "symptom": "Teks terbenam di lingkaran",
+      "cause": "Kontras latar kurang",
+      "fix": "Geser posisi matahari ke tepi kanan.",
+      "fallback": "Tambahkan bayangan halus."
     }
   ],
   "delivery": [
-    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
-    "Simpan waktu.csv versi terakhir bersama video final. Jika memakai vokal sendiri, MP4 final memuat AAC. Jangan ikut membagikan rekaman mentah tanpa izin."
+    "Simpan waktu.csv dan MP4 final. Sertakan teks dalam file terpisah. Jangan menyertakan rekaman mentah di paket publik tanpa izin."
   ],
   "advanced": [
-    "Sediakan versi minim gerak dengan tinggi lompatan nol dan sorotan warna saja. Simpan transkrip di samping video."
+    "Buat versi minim gerak dengan menurunkan tinggi masuk dari 113 ke 18 piksel serta menghapus putaran. Gunakan waktu yang sama untuk perbandingan."
   ],
   "sources": [
     {
-      "title": "MDN · Waktu pemutaran media",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime"
+      "title": "Remotion · Mengatur frame",
+      "url": "https://www.remotion.dev/docs/interpolate"
     },
     {
-      "title": "MDN · Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      "title": "Remotion · Spring",
+      "url": "https://www.remotion.dev/docs/spring"
     },
     {
-      "title": "ChatGPT · Membuat dan menyunting gambar",
-      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      "title": "Remotion · Video dan audio",
+      "url": "https://www.remotion.dev/docs/video-and-audio"
     },
     {
-      "title": "Playwright · Pilihan browser",
-      "url": "https://playwright.dev/docs/browsers"
-    },
-    {
-      "title": "FFmpeg · Opsi video dan audio",
+      "title": "FFmpeg · Pemilihan stream dan codec",
       "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    },
+    {
+      "title": "Remotion · Render CLI",
+      "url": "https://www.remotion.dev/docs/cli/render"
+    },
+    {
+      "title": "Remotion · Lisensi untuk tim",
+      "url": "https://www.remotion.dev/docs/license/faq"
     }
   ],
   "related": [
-    9,
-    37,
-    39
+    64,
+    39,
+    68
   ]
 }

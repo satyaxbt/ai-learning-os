@@ -1,0 +1,66 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dua agen, satu patch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#191a26;color:#ffffff}main{max-width:1440px;margin:auto;padding:40px 57px;background:radial-gradient(ellipse at 56% -54%,#473773,transparent 70%)}
+header,footer,.summary{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{font:600 19px Consolas,monospace;letter-spacing:1.3px}header b{display:flex;gap:.7em;align-items:center;color:#c7ffd1}header i{color:#c4bce0;font-style:normal}
+h1{font-size:72px;line-height:1;letter-spacing:-3px;margin:38px 0 20px}em{color:#c4b3ff;font-style:normal}
+section{position:relative;width:100%;height:309px}section>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;border:1.5px solid var(--edge,#776e8e);background:#242438;border-radius:20px;padding:19px 24px}
+.origin{left:0;top:90px;width:20%}.task{left:32%;width:34%;display:grid;grid-template-columns:52px auto;align-items:center;gap:15px;padding:22px}
+.task b,.origin b,.review b{font-size:29px;display:block;letter-spacing:-.5px}.task:nth-of-type(2){top:18px;--edge:#e66547}
+.task:nth-of-type(3){bottom:18px;--edge:#a895ef}.badge{display:grid;place-items:center;height:52px;width:52px;background:var(--edge);color:#181922;border-radius:14px;font:700 23px Consolas,monospace}
+.review{top:77px;right:0;width:22%;border-color:#8ed69f;background:#263736}
+.review b{font-size:36px;color:#cdffd0;margin-top:10px}
+small,code{display:block;font:20px Consolas,monospace;color:#ccc7e0}small{font-size:15px;letter-spacing:1px}.origin b{margin:8px 0}.review code,.task code{margin-top:6px}
+.summary{border-top:1px solid #505066;border-bottom:1px solid #505066;padding:26px 0}
+.summary div{flex:1}.summary b{font-size:21px}.summary small{color:#acffb7;margin-bottom:8px}
+footer{font-size:17px;color:#c4bce0;margin-top:24px}footer b{font-weight:600;color:#e6cd9b}
+@media(max-width:950px){main{padding:30px}h1{font-size:45px}section{height:auto;display:grid;gap:12px}section>svg{display:none}.node{position:static;width:100%;padding:16px}header,footer,.summary{flex-wrap:wrap}.summary{margin-top:18px}.summary div{flex:auto;width:100%}header{font-size:13px}.task b,.review b{font-size:23px}code{font-size:16px}}
+</style>
+<main>
+<header><b><svg width="30" height="30" viewBox="0 0 30 30" stroke="#b9ffc6" stroke-width="2.6" fill="none"><circle cx="7" cy="6" r="4"/><circle cx="7" cy="24" r="4"/><circle cx="23" cy="6" r="4"/><path d="M7 10V20M23 10Q23 15 16 15T7 19"/></svg> MENU-17 / GIT WORKTREE</b><i>TES LOKAL · NODE.JS 24</i></header>
+<h1>Dua agen, <em>satu patch.</em></h1>
+<section>
+<svg viewBox="0 0 1166 309" preserveAspectRatio="none" fill="none" stroke-width="4">
+<path stroke="#f18d65" d="M224 154H266Q296 154 296 124V104Q296 74 326 74H373 M770 74H806Q840 74 840 104V124Q840 154 870 154H913"/>
+<path stroke="#b69cff" d="M224 154H266Q296 154 296 184V205Q296 235 326 235H373 M770 235H806Q840 235 840 205V184Q840 154 870 154H913"/>
+<circle cx="296" cy="154" r="8" fill="#e2d8ff"/><circle cx="840" cy="154" r="8" fill="#acffb7"/>
+</svg>
+<div class="node origin"><small>BASIS GIT</small><b>menu-17</b><code id="base"></code></div>
+<div class="node task"><span class="badge">{ }</span><div><b>Claude Code</b><code>fitur / cari.mjs</code></div></div>
+<div class="node task"><span class="badge">✓</span><div><b>Codex</b><code>tes / cari.test.mjs</code></div></div>
+<div class="node review"><small>REVIEW TERPISAH</small><b id="tes"></b><code>usulan.patch</code></div></section>
+<div class="summary"></div>
+<footer><span>Rute untuk dua agen · Uji memakai berkas contoh</span><b>Menunggu review manusia</b></footer>
+</main>
+<script>const hasil={
+  "status": "Uji penggabungan lokal. Penulis diganti dua berkas contoh. Review manusia belum dilakukan.",
+  "base": "ac40d4e5",
+  "areas": [
+    {
+      "worktree": "fitur",
+      "changed": "?? cari.mjs"
+    },
+    {
+      "worktree": "tes",
+      "changed": "?? cari.test.mjs"
+    },
+    {
+      "worktree": "review",
+      "changed": "A cari.mjs\n A cari.test.mjs"
+    }
+  ],
+  "tap": [
+    "ok 1 - abaikan kapital dan spasi",
+    "ok 2 - tak ada kecocokan",
+    "ok 3 - semua menu saat kosong",
+    "# pass 3",
+    "# fail 0"
+  ],
+  "patch": "git apply --check lulus"
+};
+document.querySelector('#base').textContent=hasil.base;
+document.querySelector('#tes').textContent=hasil.tap.find(x=>x.startsWith('# pass')).split(' ').pop()+' tes lulus';
+for(const data of hasil.tap.filter(x=>x.startsWith('ok '))){
+const el=document.createElement('div');const [status,judul]=data.split(' - ');const b=document.createElement('b'),s=document.createElement('small');b.textContent=judul;s.textContent=status.toUpperCase()+'  /  LULUS';el.append(s,b);document.querySelector('.summary').append(el)}
+</script></html>

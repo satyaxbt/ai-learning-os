@@ -1,12 +1,12 @@
 # Koleksi workflow Indonesia 2027
 
-Halaman [Pustaka workflow](http://127.0.0.1:3211/pustaka/workflow) menyatukan 24 panduan sebelumnya dan [61 panduan edisi 2027](http://127.0.0.1:3211/pustaka/workflow/2027). Rilis berisi kurasi 50 topik utama, 10 panduan tambahan usaha solo, dan [presentasi Codex untuk bisnis dan pelajar](http://127.0.0.1:3211/pustaka/workflow/2027/presentasi-profesional-codex).
+[Pustaka](https://www.nurailabs.xyz/pustaka/workflow) memuat 24 panduan terdahulu dan [68 proyek edisi 2027](https://www.nurailabs.xyz/pustaka/workflow/2027). Seluruh 61 URL edisi sebelumnya dipertahankan. Tujuh tambahan mencakup kontinuitas video panjang, open world, Remotion, explainer 3D, Manim, iklan produk dan analisis gerak referensi.
 
-Setiap halaman dan ZIP menyertakan langkah awal, cara memeriksa hasil akhir, bukti uji serta batas pengujian. Sebanyak 24 alur lokal diuji hingga hasil akhir, 36 diuji sebagian dan satu memerlukan akses akun eksternal. Uji lokal tidak menjamin hasil generasi atau keberhasilan bisnis.
+Tiap halaman dan ZIP menyatakan hasil yang bisa diuji beserta batasannya. Tiga belas alur lokal diuji sampai ekspor, 43 diuji sebagian, 11 memerlukan akses eksternal dan satu diverifikasi melalui dokumentasi. Pembaca dapat memeriksa biaya, sumber, catatan pengujian, file produksi dan langkah koreksi sebelum memulai.
 
-- [Audit perubahan per panduan](research/id/AUDIT.md)
-- [Hasil pengujian dan keterbatasan](research/id/QA.md)
-- [Topik beserta rujukannya](research/id/selection.json)
-- [Menjalankan dan merawat koleksi](WORKFLOWS.md)
+- [Temuan dan revisi per panduan](research/id/AUDIT.md)
+- [Pengujian dan keterbatasan](research/id/QA.md)
+- [Daftar topik dan sumber](research/id/selection.json)
+- [Pemeliharaan koleksi](WORKFLOWS.md)
 
-Tautan localhost berlaku saat server pratinjau berjalan di port 3211. Paket ZIP, Markdown dan aset publik dihasilkan ulang saat menjalankan build. Proses pembuatan paket tidak menghubungi penyedia model.
+Paket proyek, aset publik, file terpisah dan Markdown dihasilkan ulang ketika build. Tidak ada panggilan model pada tahap pengemasan.

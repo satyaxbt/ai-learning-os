@@ -1,7 +1,7 @@
 {
   "id": 12,
   "slug": "desktop-warnet-retro",
-  "title": "Simulasi Desktop Retro di Browser",
+  "title": "Cara Bikin Desktop Retro di Browser",
   "description": "Buat desktop retro dengan catatan yang bisa diunduh dan rekaman sendiri yang ikut terbawa dalam satu HTML.",
   "category": "web",
   "tags": [
@@ -10,7 +10,7 @@
     "audio",
     "localStorage"
   ],
-  "difficulty": "Beginner",
+  "difficulty": "Intermediate",
   "requiredTools": [
     "Browser"
   ],
@@ -18,17 +18,18 @@
     "ChatGPT",
     "Codex"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 65,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
     "latihan.txt dan audio milik sendiri",
-    "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman."
+    "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman.",
+    "sesi-uji.csv"
   ],
   "outputs": [
     "HTML",
@@ -39,12 +40,11 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, catatan awal diubah dan WAV uji tanpa suara berdurasi satu detik terbaca di HTML baru. Simpan lokal, muat ulang dan unduhan TXT diuji terpisah. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Setelah ekstraksi buka index.html dan latihan.txt. Siapkan satu rekaman pendek buatanmu. Desktop ini berjalan dalam tab browser dan tidak mengakses sistem operasi.",
+    "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman."
   ],
   "paths": [
-    "Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh. Pilih Lihat hasil lalu Unduh hasil. Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
+    "Mulai dengan dua jendela di halaman awal. Gunakan sesi-uji.csv untuk membedakan isi sesi, penyimpanan browser dan salinan berkas.",
     "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser."
   ],
   "variables": {
@@ -67,10 +67,25 @@
       "fix": "Tekan Rapikan dan gunakan tombol bawah bila bilah judul tertutup."
     },
     {
+      "title": "Audit fokus dan batas jendela",
+      "tool": "Codex",
+      "purpose": "Jendela yang bisa dipindah harus tetap bisa diambil kembali saat tertutup atau ukuran layar berubah.",
+      "actions": [
+        "Di sesi-uji.csv jalankan urutan A sampai C. Tumpuk pemutar di atas catatan, kecilkan browser dan periksa apakah tombol di panel bawah masih terlihat.",
+        "Jika mengubah layout, minta Codex menyesuaikan batas posisi terhadap lebar aktual section dan tinggi panel bawah. Jalur tombol Catatan dan Pemutar harus bekerja tanpa drag.",
+        "Bila browser menolak localStorage, tampilkan peringatan dan pertahankan Unduh TXT. Uji di tab baru dan folder berbeda agar simpan lokal tidak dianggap sinkronisasi."
+      ],
+      "prompt": "Audit pengelola jendela {{DESKTOP}}. Cari kemungkinan kontrol terjebak di luar viewport saat resize, kehilangan fokus sesudah drag dan kebocoran object URL saat audio diganti. Beri patch kecil yang mempertahankan {{CATATAN}} saat Rapikan ditekan. Gunakan sesi-uji.csv sebagai tes.",
+      "output": "Catatan konflik fokus dan sesi",
+      "check": "Tombol bawah selalu dapat memanggil kedua jendela. Rapikan tidak menyentuh isi catatan.",
+      "fix": "Pisahkan reset koordinat dari fungsi inisialisasi isi.",
+      "input": "Desktop dua jendela"
+    },
+    {
       "title": "Periksa isi catatan",
       "purpose": "Catatan yang terlihat belum tentu tersimpan.",
       "tool": "Browser",
-      "input": "Desktop dua jendela",
+      "input": "Catatan konflik fokus dan sesi",
       "actions": [
         "Klik Catatan dan ketik Cek warnet 01. Jika browser mengizinkan penyimpanan lokal, isian disimpan berdasarkan judul dan catatan awal.",
         "Tekan Unduh TXT dan buka catatan.txt lewat editor teks. Periksa baris kosong dan perubahan terakhir sebelum memuat ulang."
@@ -110,7 +125,7 @@
     },
     {
       "title": "Rakit desktop untuk penerima",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Isi catatan awal. Untuk menyertakan audio di hasil unduhan, pilih file di editor ini. Pemutar di desktop hanya mengganti audio untuk sesi itu. Unduh TXT setelah mengetik.",
+      "purpose": "Isi catatan awal. Untuk menyertakan audio di hasil unduhan, pilih file di editor ini. Pemutar di desktop hanya mengganti audio untuk sesi itu. Unduh TXT setelah mengetik.",
       "tool": "Browser",
       "input": "Paket warnet portabel",
       "actions": [
@@ -125,19 +140,18 @@
       "fix": "Pastikan rekaman dipasang lewat editor. Jika isi lama menimpa catatan awal, simpan TXT lalu gunakan judul baru."
     },
     {
-      "title": "Ekspor dan buka warnet.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Buktikan apa saja yang ikut terkirim",
+      "purpose": "Catatan terakhir di browser dan catatan awal di HTML bisa berbeda.",
       "tool": "Browser",
       "input": "Pratinjau warnet.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk warnet-proyek.html. Tekan Unduh hasil untuk warnet.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin warnet.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Unduh warnet.html melalui editor. Masukkan rekaman dari bagian editor bila penerima perlu bisa memutarnya. Gunakan jendela Pemutar hanya untuk mengganti audio selama sesi.",
         "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk warnet.html milik {{DESKTOP}}. Fokus pada {{CATATAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Teks awal dan rekaman ada saat HTML dibuka tanpa memilih ulang file. Data catatan terbaru bisa diunduh terpisah.",
+      "prompt": "Bandingkan {{CATATAN}} yang tertulis di warnet.html, localStorage dan catatan.txt di {{DESKTOP}}. Jelaskan data mana yang bisa diterima orang lain tanpa menyinkronkan profil browser.",
       "output": "warnet.html dan catatan.txt",
-      "check": "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
-      "fix": "Buka warnet-proyek.html lalu klik Ubah contoh. Pastikan rekaman dipasang lewat editor. Jika isi lama menimpa catatan awal, simpan TXT lalu gunakan judul baru. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Buka warnet.html di luar folder sumber. Berikan catatan.txt sebagai cadangan terpisah apabila perlu. Jangan membagikan salinan proyek yang memuat catatan pribadi.",
+      "fix": "Buka Catatan dan tekan Unduh TXT setelah edit terakhir. Jangan mengandalkan profil browser penerima."
     }
   ],
   "troubleshooting": [
@@ -161,9 +175,7 @@
     }
   ],
   "delivery": [
-    "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
-    "Simpan warnet-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser."
+    "Buka warnet.html di luar folder sumber. Berikan catatan.txt sebagai cadangan terpisah apabila perlu. Jangan membagikan salinan proyek yang memuat catatan pribadi."
   ],
   "advanced": [
     "Tambahkan tombol impor TXT dengan konfirmasi sebelum mengganti isi. Simpan posisi jendela hanya setelah gerakan selesai agar tidak menulis ke penyimpanan setiap frame."

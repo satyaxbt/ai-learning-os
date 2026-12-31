@@ -54,7 +54,9 @@ try {
     const hasil = async (s) => fs.readFileSync(await unduh(s), "utf8");
     const buka = async (f) => p.goto(pathToFileURL(f).href);
     try {
-      await buka(path.join(dst, "index.html"));
+      await buka(
+        path.join(dst, id === 8 ? "latihan/meja-karya.html" : "index.html"),
+      );
       await p.click("#mulai");
       let judul = "Uji & Karya " + id;
       await p.fill("#judul", judul);

@@ -1,7 +1,7 @@
 {
   "id": 37,
   "slug": "roket-tiga-gaya",
-  "title": "Tiga Versi Motion Graphics dari Satu Naskah",
+  "title": "Cara Membandingkan Tiga Gaya Motion Graphics dari Satu Naskah",
   "description": "Uji satu penjelasan 12 detik dalam tiga gaya. Berhenti di detik kelima dan ganti tampilan tanpa menggeser waktu untuk melihat arah gerak yang paling jelas.",
   "category": "video",
   "tags": [
@@ -130,6 +130,20 @@
       "output": "hasil.mp4, diagram.mp4 dan kertas.mp4",
       "check": "Video berdurasi 12 detik. Cek arah gerak di frame 120 dan 275.",
       "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    },
+    {
+      "title": "Pilih versi lewat tes satu kali tonton",
+      "tool": "Pemutar video",
+      "purpose": "Ukuran keberhasilan adalah arah yang terbaca.",
+      "actions": [
+        "Putar satu versi tanpa audio kepada satu orang. Minta ia menggambar arah empat benda. Gunakan orang berbeda untuk versi lain agar jawabannya tidak dihafal.",
+        "Catat di uji-gaya.csv. Jika arah kursi salah, perlambat gerak sekunder dan beri jeda sebelum roket. Render ulang versi yang direvisi."
+      ],
+      "prompt": "Baca uji-gaya.csv dan cocokkan dengan {{DETAIL}}. Bedakan kesalahan arah dari kekurangan waktu baca. Usulkan satu perbaikan timing pada gaya terlemah.",
+      "input": "hasil.mp4, diagram.mp4 dan kertas.mp4",
+      "output": "Versi terpilih dengan bukti pemahaman",
+      "check": "Empat arah bisa dijelaskan tanpa menyalakan narasi.",
+      "fix": "Kurangi ornamen dan uji lagi dengan penonton baru."
     }
   ],
   "shots": [
@@ -216,8 +230,9 @@
     }
   ],
   "related": [
-    36,
-    38,
-    40
+    64,
+    65,
+    66,
+    68
   ]
 }

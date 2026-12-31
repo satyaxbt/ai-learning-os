@@ -1,114 +1,106 @@
 [
   {
     "id": 22,
-    "before": "Dua berkas harus disalin manual dan hasil tes tidak tersimpan.",
-    "start": "Pasang Node.js 24. Di terminal folder ekstraksi, baca fitur/cari.mjs dan uji/cari.test.mjs lalu jalankan node gabung.mjs.",
-    "finish": "Buka hasil/tes.txt dan cari tiga tes lulus. Jalankan node hasil/menu.mjs \" ES \" untuk melihat Es kopi dan Es jeruk.",
-    "proof": "Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu.",
-    "limit": "Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna."
+    "before": "Latihan lama berhenti setelah menggabungkan dua berkas contoh. Belum ada pengaturan akses, routing, worktree review atau memori tim.",
+    "start": "Dari folder ekstraksi baca operasi.md, siapkan repo proyek dan jalankan node ruang.mjs rute. Periksa jatah sebelum membuka CLI.",
+    "finish": "run-menu-17 berisi rute.json, usulan.patch, tes.tap dan serah-terima.md. Pemilik meninjau perubahan sebelum integrasi.",
+    "proof": "Git membuat dua worktree penulis dan satu review terpisah pada clone lokal. Patch lolos git apply --check dan tiga tes Node lulus. Jalur manual, konflik dan batas anggaran diuji.",
+    "limit": "Berkas penulis saat uji berasal dari paket. Versi dan opsi CLI diperiksa tanpa panggilan model. Tagihan aktual dan persetujuan manusia belum diuji."
   },
   {
     "id": 23,
-    "before": "Pengguna harus menyalin tiga bidang dan belum punya jalur memasang skill.",
-    "start": "Buka index.html dari hasil ekstraksi. Klik Pakai brief untuk memuat tiga baris Teh melati, lalu klik Simpan poster.",
-    "finish": "Buka poster.png 1080 × 1350 dan cek Rp12.500 serta 09.30. Simpan folder poster-kopi untuk dipakai lagi.",
-    "proof": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan.",
-    "limit": "Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief."
+    "before": "Instruksi skill awal terlalu bergantung pada tempelan chat dan belum menguji aktivasi kontrak.",
+    "start": "Dari folder ekstraksi baca poster-kopi/SKILL.md dan regresi.json. Pasang folder ke .agents/skills proyek Codex atau .claude/skills proyek Claude Code.",
+    "finish": "Panggil skill dan uji lima kasus. Untuk jawaban positif buka index.html dan ekspor poster.png 1080 × 1350.",
+    "proof": "Pemeriksa tiga baris lulus untuk brief B. Dua poster dibuat. Brief tanpa harga menahan unduhan.",
+    "limit": "Pemicu otomatis dan lima respons model belum dijalankan. Operator perlu memastikan harga dan jadwal."
   },
   {
     "id": 24,
-    "before": "Papan hanya membandingkan catatan yang sudah diketik.",
-    "start": "Pasang Node.js 24. Dari folder ekstraksi jalankan node pantau.mjs dua kali. Saat siap membaca feed publik, gunakan node pantau.mjs --web.",
-    "finish": "Buka laporan bertanggal. Dua contoh berubah dari Baru ke Sama. Tempel riwayat.txt hasil mode web di index.html lalu simpan kabar.txt.",
-    "proof": "Dua entri JSON Feed publik terbaca. Mode lokal membedakan Baru, Sama dan Berubah. Laporan TXT berhasil diunduh.",
-    "limit": "Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji."
+    "before": "Versi awal hanya memeriksa satu ID X dan catatan manual. Belum ada pencarian terbaru atau penilaian sumber.",
+    "start": "Dari folder ekstraksi periksa riset.json, lalu jalankan node riset.mjs web dua kali. Tinjau biaya sebelum mengaktifkan mode x.",
+    "finish": "Baca indeks.jsonl, jalankan node riset.mjs olah dan isi verifikasi.csv dari artikel primer. Catat cakupan X dan waktu pengamatan.",
+    "proof": "Feed publik mencatat dua URL pada uji pertama dan nol tambahan pada uji kedua. Mode x berhenti sebelum jaringan saat bacaX nonaktif.",
+    "limit": "X berbayar, jadwal sistem dan inferensi Ollama belum dijalankan. Hasil X dibatasi sepuluh post dari satu halaman."
   },
   {
     "id": 25,
-    "before": "Tulisan pembanding harus diganti di kode HTML dan tidak ada berkas panduan gaya.",
-    "start": "Buka index.html dari hasil ekstraksi. Isi tiga tulisan di kotak arsip dan satu fakta baru. Klik Unduh pedoman.",
-    "finish": "Pakai pedoman.txt untuk menulis dua versi. Tempel pilihan dan tulisan uji, lalu simpan draf.txt serta banding.txt.",
-    "proof": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan.",
-    "limit": "Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis."
+    "before": "Pembanding angka tidak menjelaskan cara mengekstrak gaya dan menguji transfer ke topik baru.",
+    "start": "Buka arsip.txt dari hasil ekstraksi. Pisahkan D. Berikan A–C ke sesi analisis ChatGPT dan isi kartu-gaya.md.",
+    "finish": "Buat dua versi di sesi baru. Nilai tanpa label di penilaian.csv dan simpan draf.txt yang disetujui.",
+    "proof": "Contoh sebelum dan sesudah ditulis manual. Pemeriksa lokal menguji teks yang diubah dan tiga unduhan TXT.",
+    "limit": "Draf model dan kesesuaian suara penulis asli belum dinilai. Hindari membagikan arsip mentah."
   },
   {
     "id": 31,
-    "before": "Setiap percobaan harus diulang manual dan respons hanya dicetak di terminal.",
-    "start": "Pasang Node.js 24 dan Ollama. Di folder ekstraksi, buka tugas.txt, jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.",
-    "finish": "Cari tiga respons dan median di uji-0.5b-*.json. Bila RAM cukup, ulangi untuk 1.5b dan ekspor uji-model.csv dari index.html.",
-    "proof": "Respons tiruan menguji enam permintaan, dua JSON dan median. Formulir CSV menolak kolom kosong.",
-    "limit": "Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur."
+    "before": "Formulir awal tidak membedakan waktu pemuatan model dari kecepatan menghasilkan token.",
+    "start": "Buka tugas.txt dan lembar-uji.csv dari folder ekstraksi. Jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.",
+    "finish": "Simpan JSON tiga respons per ukuran. Periksa tiga fakta lalu ekspor uji-model.csv bila kedua model selesai.",
+    "proof": "Respons tiruan menguji permintaan loopback, dua JSON dan median. Formulir CSV menolak isian kosong.",
+    "limit": "Belum menjalankan model pada Ollama asli. Tidak ada angka kinerja yang diklaim. Puncak RAM diukur manual."
   },
   {
     "id": 32,
-    "before": "Hanya ada sketsa dan pemeriksaan sintaks Python.",
-    "start": "Pasang Blender 5.2, buka terminal di folder ekstraksi dan jalankan blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut.",
-    "finish": "Buka studio-laut/hasil.png dan studio-laut/studio.blend. Ganti argumen laut dengan bata untuk folder kedua.",
-    "proof": "Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung.",
-    "limit": "Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan."
+    "before": "Dua render tersedia tetapi alur agen belum menjelaskan penyuntingan terbatas dan pemeriksaan scene.",
+    "start": "Dari folder ekstraksi buka arahan-agen.md. Salin studio.py dan cek-studio.py ke folder kerja baru lalu render dua kontrol.",
+    "finish": "Setujui diff warna ketiga, render dan jalankan cek-studio.py pada studio.blend tiap varian. Bandingkan PNG pada skala 100%.",
+    "proof": "Blender 5.2.3 merender laut dan bata 1080 × 1080. Kedua file BLEND dibuka ulang dan lulus pemeriksaan kamera, daya lampu, resolusi dan sampel.",
+    "limit": "Sesi Codex dan warna ketiga belum dijalankan. Pemeriksa tidak menilai kualitas visual."
   },
   {
     "id": 33,
-    "before": "Ketujuh slide harus diunduh satu per satu tanpa salinan naskah akhir.",
-    "start": "Buka index.html dari hasil ekstraksi. Tempel tujuh baris naskah.txt, ganti judul lalu klik Unduh 7 PNG + naskah.",
-    "finish": "Ekstrak carousel.zip. Cek slide-01.png sampai slide-07.png, judul.txt dan naskah.txt.",
-    "proof": "Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor.",
-    "limit": "Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP."
+    "before": "Template bisa mengekspor PNG tetapi agen belum mendapat brief desain dan batas revisi yang dapat diuji.",
+    "start": "Dari folder ekstraksi buka brief-seri.md dan naskah.txt. Jalankan claude atau codex pada salinan folder dan pilih arah layout.",
+    "finish": "Ekspor carousel.zip dengan tujuh gambar 1080 × 1350, naskah.txt dan judul.txt. Periksa urutan di HP.",
+    "proof": "Sembilan berkas ZIP lulus uji integritas dan dimensi. Judul berlebih memblokir ekspor.",
+    "limit": "Revisi agen dan unggahan Instagram belum dijalankan. Tujuh kartu merupakan contoh dari templat paket."
   },
   {
     "id": 34,
-    "before": "Pemilih klip hanya menerima dua rentang bawaan.",
-    "start": "Buka index.html dari hasil ekstraksi. Pilih 02 dan Simpan subtitle. Taruh pilihan.srt di samping sumber.mp4 lalu jalankan perintah FFmpeg yang tampil.",
-    "finish": "Putar hasil-2.mp4 selama enam detik. Untuk potongan lain, masukkan tiga waktu beserta dua kalimat lalu ekspor hasil-sendiri.mp4.",
-    "proof": "Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25.",
-    "limit": "Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin."
+    "before": "Alur sebelumnya membutuhkan waktu yang diisi manual dan dua kalimat. Belum ada transkripsi dari suara.",
+    "start": "Dari folder ekstraksi baca edit/brief-editor.md. Salin klip.py dan MP4 bersuara ke folder baru. Pasang faster-whisper sesuai tahap pertama.",
+    "finish": "Setelah memeriksa ucapan.json dan pilihan.json jalankan python klip.py potong. Bandingkan klip.mp4 dan klip.srt dengan sumber.",
+    "proof": "Whisper small lokal membaca suara sintetis Inggris menjadi enam cue. Empat cue pilihan menghasilkan MP4 H.264 dengan AAC selama delapan detik. Demo tanpa suara menghasilkan enam detik.",
+    "limit": "Uji suara menggunakan bahan sintetis internal. Akurasi percakapan Indonesia, framing wajah asli dan sesi Codex belum diuji."
   },
   {
     "id": 35,
-    "before": "Nama bagian ditanam dalam kode dan rekaman ulang perlu perekam layar.",
-    "start": "Buka index.html dari hasil ekstraksi. Isi empat nama dari bawah ke atas, misalnya Botol,Ring,Karet,Tutup. Klik Rekam WebM.",
-    "finish": "Buka lapisan.webm. Pastikan tutup mencapai posisi atas di tengah video lalu seluruh bagian kembali rapat.",
-    "proof": "Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai.",
-    "limit": "Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM."
-  },
-  {
-    "id": 38,
-    "before": "Video tetap menampilkan tahun dan sumber contoh ketika data diganti.",
-    "start": "Buka index.html dari hasil ekstraksi dan tempel menu.csv. Isi judul, tahun, unit dan sumber. Klik Simpan CSV lalu Rekam WebM.",
-    "finish": "Periksa menu-final.csv dan menu.webm. Pada data contoh, Mei menampilkan dua angka 92 dan Kopi mencapai 139 pada Desember.",
-    "proof": "Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran.",
-    "limit": "Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik."
+    "before": "Contoh sebelumnya menggeser empat gambar 2D. Tidak ada mesh, material, orbit atau animasi komponen 3D.",
+    "start": "Buka salinan kira.blend di Blender 5.2. Lihat frame 1 dan 75 dari kamera lalu baca timing.csv dan studio-3d.md.",
+    "finish": "Render 150 PNG dan susun menjadi kira.mp4. Periksa empat label, 37 lubang saringan dan sambungan awal serta akhir.",
+    "proof": "Blender 5.2.3 EEVEE merender 150 frame 3D. FFprobe memastikan H.264 1280 × 720, 25 fps dan enam detik.",
+    "limit": "Produk dirancang untuk demonstrasi visual. Geometri tidak diuji sebagai desain pabrik. Video tanpa audio."
   },
   {
     "id": 43,
-    "before": "Persetujuan hanya menyalin satu contoh tetap tanpa menjalankan peran.",
-    "start": "Pasang Node.js 24. Dari folder ekstraksi jalankan node tim.mjs ide.json dan buka folder redaksi yang tercetak.",
-    "finish": "Gunakan enam brief untuk menyusun konten. Tempel draf bertanda [R1] di index.html, isi peninjau dan periksa bukti sebelum menyimpan persetujuan.txt.",
-    "proof": "Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran.",
-    "limit": "Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten."
+    "before": "Peran sebelumnya lebih menyerupai daftar centang. Konteks yang diteruskan dan batas keputusan belum terlihat.",
+    "start": "Dari folder ekstraksi baca ide-carousel.json lalu jalankan node tim.mjs ide-carousel.json. Periksa enam brief sebelum menambahkan --model qwen2.5:1.5b.",
+    "finish": "Periksa enam jawaban terhadap R1 dan serahkan draf di index.html. Simpan persetujuan.txt berisi sumber, waktu dan nama peninjau.",
+    "proof": "Enam brief dibuat, operan model diuji dengan respons tiruan dan perubahan draf membatalkan centang pemeriksaan.",
+    "limit": "Belum ada inferensi Ollama nyata. Satu model menjalankan beberapa peran. Papan tidak menilai kebenaran otomatis dan tidak menerbitkan konten."
   },
   {
     "id": 45,
-    "before": "Hanya posisi gerobak dan cahaya yang bisa digeser, tanpa alat menggambar.",
-    "start": "Buka index.html dari hasil ekstraksi. Atur gerobak, pilih kuas Cahaya, lalu tarik garis pantulan di permukaan jalan.",
-    "finish": "Matikan Garis perspektif, klik Simpan SVG dan Simpan PNG. Buka gang.svg serta gang.png 1520 × 1300.",
-    "proof": "Goresan baru masuk ke ilustrasi. Ekspor SVG dan PNG serta pembatalan goresan berhasil diuji.",
-    "limit": "Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji."
+    "before": "Studi SVG sebelumnya mendominasi tutorial dan belum mengajarkan sesi Live yang sebenarnya.",
+    "start": "Di folder ekstraksi buka arahan-seni.md dan dua PNG. Di Krita cek versi, impor plugin dan pilih server serta model yang kompatibel.",
+    "finish": "Bandingkan tiga nilai Strength pada input yang sama. Pilih hasil Live, rapikan di layer terpisah dan simpan KRA serta PNG.",
+    "proof": "Dua input 760 × 650 dibuat dari ilustrasi asli. Prosedur instalasi, Live dan Strength diperiksa di dokumentasi pengembang.",
+    "limit": "Tidak ada inferensi Krita atau layanan cloud yang dijalankan. Pratinjau hanya menampilkan bahan awal."
   },
   {
     "id": 46,
-    "before": "Penggeser manual belum terhubung ke webcam dan memerlukan proyek VRM lain.",
-    "start": "Pasang Node.js 24. Di folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak, lalu Aktifkan kamera saat siap.",
-    "finish": "Miringkan kepala, kedip dan buka mulut. Klik Hentikan lalu Unduh pose SVG. Buka robot.svg dan bandingkan dengan pose terakhir.",
-    "proof": "MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil.",
-    "limit": "Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio."
+    "before": "Pelacakan telah tersedia tetapi kontrol bercampur dengan tampilan siaran. Pemetaan belum dijelaskan.",
+    "start": "Dari folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak lalu Aktifkan kamera hanya saat siap.",
+    "finish": "Uji tiga ekspresi dan Mode panggung. Kembali dengan Esc, hentikan kamera dan simpan robot.svg serta target.txt.",
+    "proof": "MediaPipe berhasil dimuat dan memproses video virtual. Data uji mengubah pose dan SVG berhasil diunduh.",
+    "limit": "Tidak ada wajah atau kamera fisik yang direkam. Pelacakan pengguna nyata, chroma key dan siaran langsung belum diuji."
   },
   {
     "id": 48,
-    "before": "Penerima harus memilih berkas OBJ lagi dan mengedit kode untuk mengubah sudut.",
-    "start": "Buka index.html dari hasil ekstraksi. Pilih warkop.obj atau hasil pindai berizin. Atur sudut Pintu, Kasir dan Meja lalu klik Simpan tur HTML.",
-    "finish": "Buka tur.html di folder lain. Ketiga sudut tersimpan dan model langsung tampil tanpa memilih berkas ulang.",
-    "proof": "OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan.",
-    "limit": "Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang."
+    "before": "Penampil OBJ awal hanya memakai proyeksi sederhana dan tiga sudut tetap.",
+    "start": "Dari folder ekstraksi jalankan node tur.mjs dan buka http://127.0.0.1:4188/?edit=1. Uji model latihan sebelum menggantinya dengan GLB berizin.",
+    "finish": "Simpan tiga posisi dan unduh sudut.json. Buka tur tanpa parameter edit. Coba ketiga tombol dan orbit bebas.",
+    "proof": "GLB 888 segitiga dimuat di Chrome. Transisi, unduhan tiga posisi dan lebar 360 piksel diuji.",
+    "limit": "Diorama latihan bukan hasil scan. Pemindaian lokasi nyata, ponsel fisik dan hosting belum diuji."
   }
 ]

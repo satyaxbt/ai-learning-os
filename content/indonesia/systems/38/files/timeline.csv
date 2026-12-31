@@ -1,0 +1,6 @@
+"masuk","keluar_eksklusif","fps","detik_masuk","detik_keluar","visual","kamera","gerak","audio"
+"0","30","30","0.000","1.000","Lima menu dan skala","Kamera tetap","Stagger tiga frame per baris","Sapuan f12"
+"30","150","30","1.000","5.000","Kopi dan Teh berganti posisi","Bulan di kanan","Hold empat frame, lalu Bézier simetris","Ketukan saat Maret"
+"150","240","30","5.000","8.000","Nilai seri lalu Jus naik","Pertahankan titik nol","Baris meredup ketika berpotongan","Penanda Mei dan Agustus"
+"240","360","30","8.000","12.000","Akhir tahun","Skala tidak berubah","Gerak lanjut tiap 30 frame","Aksen sebelum Oktober"
+"360","420","30","12.000","14.000","Simpulan Desember","Tahan kamera","Spring hanya pada kartu hasil","Hantam ringan f362"

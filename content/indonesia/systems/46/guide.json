@@ -1,8 +1,8 @@
 {
   "id": 46,
   "slug": "avatar-vtuber-webcam",
-  "title": "Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam",
-  "description": "Hubungkan webcam ke robot 2D lewat MediaPipe di browser. Uji kemiringan kepala, mata dan mulut, lalu simpan pose sebagai SVG tanpa video wajah.",
+  "title": "Cara Bikin Avatar VTuber 2D yang Mengikuti Ekspresi Wajah",
+  "description": "Hubungkan robot 2D ke webcam lewat MediaPipe. Atur kemiringan kepala, kedipan dan rahang, lalu tampilkan avatar saja di mode panggung.",
   "category": "experimental",
   "minutes": 55,
   "related": [
@@ -11,39 +11,41 @@
     32
   ],
   "tags": [
-    "VRM",
     "webcam",
-    "avatar",
-    "ekspresi"
+    "MediaPipe",
+    "VTuber",
+    "blendshape",
+    "avatar 2D"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
+    "MediaPipe Face Landmarker",
     "Browser",
     "Node.js"
   ],
   "optionalTools": [
-    "Browser VTuber",
-    "ChatGPT"
+    "Browser VTuber"
   ],
   "setup": 25,
   "processing": "Pelacak membutuhkan unduhan saat pertama kali dimuat. Laju respons tergantung kamera, CPU dan browser.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "cost": "Pelacakan di browser tidak mengenakan kredit per frame. Perlu koneksi untuk mengunduh kode dan model. Kamera serta perangkat disediakan sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
+  "subscriptions": "Tidak memerlukan akun streaming, layanan pembuatan avatar, atau izin mikrofon. Periksa lisensi aset dan model sebelum menawarkan jasa.",
   "hardware": "Laptop dengan WebGL, webcam dan internet untuk pengunduhan model pelacak pertama.",
   "coding": false,
   "inputs": [
-    "index.html, kamera.mjs, tes-kamera.csv dan webcam pribadi untuk mode langsung"
+    "index.html, kamera.mjs dan tes-kamera.csv",
+    "Webcam pribadi serta izin penggunaan gambar wajah"
   ],
   "outputs": [
     "SVG",
     "CSV",
     "TXT"
   ],
-  "preview": "Robot 2D dengan tiga kontrol manual dan tombol untuk memuat pelacak ekspresi. Kamera tetap mati sampai pengguna menyalakannya.",
+  "preview": "Tiga pose acuan dari rig robot 2D. Pose disetel manual untuk memperlihatkan pemetaan mata, kepala dan rahang.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil. Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio.",
+  "tested": "MediaPipe berhasil dimuat dan memproses video virtual. Data uji mengubah pose dan SVG berhasil diunduh. Tidak ada wajah atau kamera fisik yang direkam. Pelacakan pengguna nyata, chroma key dan siaran langsung belum diuji.",
   "prerequisites": [
     "Pasang Node.js 24 dan gunakan Chrome dengan WebGL serta WebAssembly. Ekstrak ZIP ke folder baru. Siapkan webcam pribadi hanya untuk pelacakan langsung.",
     "Muat pelacak mengunduh pustaka MediaPipe dari jsDelivr dan model Face Landmarker dari Google. Tinjau alamat di index.html sebelum melanjutkan. Gunakan perangkat dan jaringan yang tepercaya.",
@@ -55,14 +57,14 @@
   ],
   "variables": {
     "AVATAR": "robot panggung",
-    "TES": "dua kedipan, menoleh dan mengucap A"
+    "TES": "dua kedipan, kepala miring dan mulut membuka"
   },
   "steps": [
     {
       "title": "Tetapkan pose acuan",
       "purpose": "Pisahkan masalah model dari pembacaan wajah.",
       "tool": "Browser",
-      "input": "index.html dan tes-kamera.csv",
+      "input": "index.html, kamera.mjs dan tes-kamera.csv",
       "actions": [
         "Buka index.html dan klik Posisi netral. Geser Kepala, Kedip dan Mulut bergantian. Klik Simpan target dan periksa angka di target.txt.",
         "Klik Unduh pose SVG. Pastikan robot.svg bisa dibuka tanpa pelacak. Tutup tab ini sebelum menjalankan jalur kamera."
@@ -94,7 +96,8 @@
       "input": "Aplikasi lokal",
       "actions": [
         "Klik Aktifkan kamera dan izinkan hanya di 127.0.0.1:4176. Diam tiga detik, miringkan kepala, kedip dua kali lalu buka mulut seperti mengucap A. Mikrofon tidak dibutuhkan.",
-        "Isi bagian diamati di tes-kamera.csv. Jika kedipan sulit terbaca, ubah cahaya dari depan dan ulangi dengan jarak sama."
+        "Isi bagian diamati di tes-kamera.csv. Jika kedipan sulit terbaca, ubah cahaya dari depan dan ulangi dengan jarak sama.",
+        "Bandingkan amplitudo dengan panggung.md. Kedipan berasal dari rata-rata dua bobot mata. Mulut memakai jawOpen × 160 dengan batas slider 100. Perubahan kemiringan memakai dua titik mata."
       ],
       "prompt": "Baca catatan {{TES}} untuk {{AVATAR}}. Kelompokkan gejala menurut cahaya, orientasi dan pemetaan ekspresi. Sarankan satu perubahan per uji.",
       "output": "Hasil empat pose",
@@ -102,10 +105,24 @@
       "fix": "Geser lampu sebelum mengubah pengaturan avatar."
     },
     {
+      "title": "Siapkan tangkapan jendela",
+      "purpose": "Jendela siaran harus menampilkan avatar tanpa panel dan data kamera.",
+      "tool": "Browser",
+      "input": "Hasil empat pose",
+      "actions": [
+        "Klik Mode panggung. Pastikan hanya avatar dan latar hijau yang terlihat. Gunakan tangkapan jendela pada perangkat lunak siaran pilihanmu. Bila perlu, ambil sampel chroma key dari #19ee61.",
+        "Uji tanpa streaming. Periksa warna mata, pinggiran hijau dan keterlambatan saat membuka mulut. Tekan Esc atau klik ganda avatar untuk kembali."
+      ],
+      "prompt": "Tinjau hasil kalibrasi {{AVATAR}} untuk {{TES}}. Pisahkan masalah pemetaan, frame rate dan chroma key. Usulkan satu parameter yang dapat dibandingkan tanpa meminta data wajah mentah.",
+      "output": "Jendela panggung dan catatan kualitas",
+      "check": "Panel kontrol tidak terlihat di panggung dan bisa dipulihkan dengan Esc.",
+      "fix": "Jika mata ikut hilang saat keying, kurangi toleransi warna sebelum mengganti warna latar."
+    },
+    {
       "title": "Uji kehilangan wajah",
       "purpose": "Avatar harus bisa pulih setelah kamu bergerak.",
       "tool": "Browser",
-      "input": "Hasil empat pose",
+      "input": "Jendela panggung dan catatan kualitas",
       "actions": [
         "Keluar dari bingkai dua detik. Robot seharusnya kembali netral. Masuk lagi, pilih ekspresi, lalu klik Hentikan agar pose terakhir bertahan.",
         "Klik Unduh pose SVG dan Simpan target. Cocokkan pose dengan angka di target.txt. Tutup tab dan tekan Ctrl+C di terminal."
@@ -137,10 +154,10 @@
     }
   ],
   "delivery": [
-    "Simpan robot.svg, target.txt dan tes-kamera.csv. Pastikan indikator kamera mati dan server sudah dihentikan. SVG menyimpan gambar robot pada satu pose."
+    "Simpan robot.svg, target.txt dan lembar uji. Bila menyiapkan siaran, uji tangkapan jendela tanpa membagikan desktop dan matikan kamera setelah sesi."
   ],
   "advanced": [
-    "Uji dua jarak webcam dengan cahaya sama. Bandingkan kegagalan kedip dan waktu pemulihan."
+    "Tukar bentuk SVG sambil mempertahankan grup kepala, dua elemen mata dan elemen mulut. Ubah titik putar sesuai desain baru. Kontrol saat ini merata-ratakan dua mata sehingga kedipan sebelah membutuhkan pemetaan terpisah."
   ],
   "sources": [
     {

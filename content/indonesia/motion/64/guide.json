@@ -1,0 +1,256 @@
+{
+  "id": 64,
+  "slug": "motion-graphics-claude-remotion",
+  "title": "Cara Bikin Motion Graphics dengan Claude Code dan Remotion",
+  "description": "Bikin identitas bergerak untuk festival ARUS. Mulai dari satu titik, susun 42 bentuk menjadi pusaran, lalu buka nama acara dengan transisi yang mengikuti arah putaran.",
+  "category": "video",
+  "tags": [
+    "Claude Code",
+    "Remotion",
+    "Motion graphics",
+    "Branding"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Claude Code",
+    "Remotion",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "FFmpeg"
+  ],
+  "setup": 25,
+  "minutes": 135,
+  "processing": "Render lokal sekitar 1–4 menit untuk 300 frame. Unduhan Chromium pertama bisa lebih lama.",
+  "cost": "Contoh dapat dirender lokal tanpa tagihan AI bila memenuhi lisensi gratis Remotion. Jalur bersama Claude Code memakai paket yang mencakup akses atau saldo API. Cek sumber tagihan sebelum memberi tugas.",
+  "paid": true,
+  "subscriptions": "Remotion gratis untuk individu atau organisasi sampai tiga orang. Tim lebih besar perlu mengecek lisensi perusahaan. Claude Code memakai kuota akun yang mendukungnya atau tagihan API terpisah.",
+  "hardware": "Komputer dengan Node.js 24 dan npm, RAM 8 GB disarankan. Render dua frame paralel. Tidak membutuhkan GPU diskret.",
+  "coding": true,
+  "inputs": [
+    "Brief acara, nama pendek dan palet",
+    "src/index.jsx dan bunyi.mjs",
+    "Dua frame acuan pilihanmu"
+  ],
+  "outputs": [
+    "MP4",
+    "Source React",
+    "Timeline CSV",
+    "WAV",
+    "Skill Claude Code"
+  ],
+  "preview": "Render penuh ARUS, 300 frame dari kode React. Efek ketuk dan sapuan dibuat lokal, tanpa musik.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Remotion 4.0.553 merender 300 frame 1280 × 720. Video H.264 dan efek AAC diperiksa. Jarak antarhuruf dikoreksi sesudah melihat versi pertama. Render proyek diuji langsung. Sesi Claude Code memakai akun pengguna dan belum dijalankan di sini.",
+  "prerequisites": [
+    "Ekstrak ZIP. Buka terminal di folder yang memuat package.json. Pastikan node --version dan npm --version berfungsi. Gunakan npm install, jangan memperbarui satu paket Remotion sendirian.",
+    "Pasang Claude Code sesuai halaman setup resmi. Periksa claude --version, mulai dengan claude lalu pilih akun yang memang kamu gunakan. Periksa status akun dengan /status. Jangan menaruh kunci API di source atau prompt.",
+    "Buka ARAH-GERAK.md. Batas di timeline.csv bersifat eksklusif. Semua hitungan pada proyek ini dimulai di frame 0."
+  ],
+  "paths": [
+    "Untuk mempelajari animasi tanpa kredit, buka proyek di Studio dan ubah parameter merek sendiri.",
+    "Untuk iterasi dengan Claude Code, jalankan agen dari folder proyek. Minta satu perubahan per putaran, lalu setujui tindakan berdasarkan diff."
+  ],
+  "variables": {
+    "PROYEK": "ARUS, festival desain gerak di Bandung",
+    "DETAIL": "10 detik, 30 fps, 42 keping, wordmark empat huruf dan satu titik hijau"
+  },
+  "steps": [
+    {
+      "title": "Kunci papan gaya dan batas kerja agen",
+      "purpose": "Pastikan contoh asli berjalan sebelum menerima perubahan.",
+      "tool": "Node.js, Remotion dan Claude Code",
+      "input": "Brief acara, nama pendek dan palet",
+      "actions": [
+        "Jalankan dua perintah ini berurutan. Buka alamat Studio yang dicetak terminal. Pilih Arus. Simpan f16, f92 dan f256 sebagai pembanding. Gunakan terminal kedua untuk Claude.",
+        "Di Claude, minta pembacaan skills/motion-graphics-claude-remotion/SKILL.md dan src/index.jsx. Bila ingin skill resmi, tinjau sumbernya lalu jalankan npx skills add remotion-dev/skills dan pilih integrasi Claude Code pada lingkup proyek. Langkah ini opsional."
+      ],
+      "output": "Brief bertanda frame",
+      "prompt": "Baca skills/motion-graphics-claude-remotion/SKILL.md, timeline.csv, package.json dan src/index.jsx. Bertindak sebagai motion designer untuk {{PROYEK}}. Pertahankan {{DETAIL}}. Buat rencana tiga iterasi dari blocking sampai finishing. Untuk setiap perubahan sebutkan file, fungsi, frame pembanding dan risiko. Jangan edit atau instal apa pun dulu.",
+      "check": "Judul muncul di f256, tetapi belum ada di f92.",
+      "fix": "Bila Studio gagal, periksa npx remotion versions. Samakan versi semua paket Remotion dengan package.json.",
+      "command": "npm install\nnpm run studio"
+    },
+    {
+      "title": "Atur ancang-ancang sebelum ledakan",
+      "purpose": "Perkecil radius saat mata penonton masih membaca titik awal.",
+      "tool": "Remotion Studio",
+      "input": "Brief bertanda frame",
+      "actions": [
+        "Di Titik, ant memampatkan jarak delapan titik dari 110 ke 56 piksel. Scrub f4, f16, f30. Tahan pada f16 untuk melihat perbedaan sebelum dan sesudah ledakan.",
+        "Minta Claude hanya mengubah fungsi Titik. Hindari setTimeout, CSS transition dan Math.random. Setiap frame harus sama saat dibuka berulang."
+      ],
+      "output": "Blocking titik dan ledakan",
+      "prompt": "Untuk {{PROYEK}}, edit hanya fungsi Titik. Buat varian B dengan kontraksi f4–16 lalu dorongan f16–42. Tunjukkan diff dan cara melihat f4, f16 serta f30. Jaga titik tengah tetap di 640,360. Jangan mengubah audio.",
+      "check": "Arah perubahan terbaca sebelum ada pusaran.",
+      "fix": "Jika keduanya muncul bersamaan, mundurkan awal Cangkang empat frame."
+    },
+    {
+      "title": "Bentuk pusaran dengan stagger",
+      "purpose": "Bangun massa yang tampak saling menyambung sambil menjaga jumlah objek.",
+      "tool": "Claude Code dan React",
+      "input": "Blocking titik dan ledakan",
+      "actions": [
+        "Di Cangkang, tiap indeks menambah jeda 0,68 frame. Keping ke-41 mulai sekitar f54. Periksa apakah lubang pada tiap keping terbaca di f89.",
+        "Ubah satu variabel. Bandingkan amplitudo radial 54 dan 32 pada f106. Gunakan kurva cepat untuk kemunculan dan Bézier 0.68,0,0.32,1 untuk gerak berbalik. Kamera tetap, pusat grafis bergeser melalui cx dan cy."
+      ],
+      "output": "Pusaran dan catatan variasi",
+      "prompt": "Buat dua uji untuk {{PROYEK}}. Di Cangkang, bandingkan amplitudo 54 dan 32 tanpa mengganti {{DETAIL}}. Jelaskan apakah jarak antarkeping atau ruang judul yang berubah. Tunjukkan cara membatalkan uji.",
+      "check": "Di f144 pusaran masih terbaca sebagai satu kesatuan.",
+      "fix": "Bila keping terpisah terlalu jauh, pulihkan amplitude awal dan kurangi tinggi satu kelompok saja."
+    },
+    {
+      "title": "Pisahkan transisi dari kemunculan huruf",
+      "purpose": "Lepaskan perhatian dari warna sebelum meminta orang membaca.",
+      "tool": "Remotion Studio",
+      "input": "Pusaran dan catatan variasi",
+      "actions": [
+        "Lihat wipe miring dari f138 ke f174. Pusat pusaran lalu berpindah ke kanan. Judul masuk per huruf dengan jeda lima frame. Pertahankan jarak huruf −8 piksel untuk ARUS dan uji ulang saat mengganti kata.",
+        "Bandingkan damping 14 dan 23 pada spring titik hijau. Stiffness 132 dan mass 0,74 menentukan cepatnya respons. Damping lebih tinggi mengurangi pantulan. Jangan terapkan spring ke semua huruf."
+      ],
+      "output": "Penutup terbaca",
+      "prompt": "Tinjau frame 173, 203, 221 dan 256 dari {{PROYEK}}. Pertahankan {{DETAIL}}. Periksa batas huruf terakhir dengan keping terdekat. Sarankan maksimal satu koreksi posisi dan satu koreksi damping.",
+      "check": "Nama dan titik hijau punya ruang sendiri sampai akhir.",
+      "fix": "Jika teks baru lebih panjang, kecilkan fontSize 169 atau ganti susunan. Jangan menyempitkan huruf sampai saling menyentuh."
+    },
+    {
+      "title": "Pasang efek pada perubahan arah",
+      "purpose": "Gunakan suara untuk menegaskan aksi yang sudah terlihat.",
+      "tool": "Node.js dan Remotion",
+      "input": "Penutup terbaca",
+      "actions": [
+        "Periksa isyarat di bunyi.mjs. Ketuk pendek boleh jatuh sesudah huruf mulai terbaca. Efek sapuan mulai sebelum puncak peralihan. Ubah nomor frame, lalu bangun WAV lagi.",
+        "Bandingkan f179 dengan kedatangan titik. Pada 30 fps setiap pergeseran tiga frame setara 0,1 detik. Pertahankan ruang tenang menjelang akhir."
+      ],
+      "output": "Efek sinkron",
+      "prompt": "Cocokkan isyarat di bunyi.mjs untuk {{PROYEK}} dengan kurva wipe dan spring. Tandai bunyi yang mendahului puncak visual lebih dari enam frame. Pertahankan efek nonmusik dan jelaskan satu revisi.",
+      "check": "Perintah mencetak 480.000 sampel pada 48 kHz.",
+      "fix": "Jika suara ganda, cek jumlah komponen Audio dan pastikan hanya ada satu efek.wav.",
+      "command": "npm run suara"
+    },
+    {
+      "title": "Render, lihat tanpa suara, revisi satu kali",
+      "purpose": "Jangan menilai keterbacaan dari satu frame diam.",
+      "tool": "Remotion CLI",
+      "input": "Efek sinkron",
+      "actions": [
+        "Jalankan render di folder proyek. Putar video penuh, kemudian ulangi dengan volume nol. Tanyakan nama acara dan arah perpindahan pusaran kepada penonton baru.",
+        "Bandingkan dengan empat WebP di breakdown. Lakukan revisi lewat Claude hanya sesudah menyebut frame masalah. Periksa hasil perubahan dan simpan versi lama di luar folder sebelum menjalankan render ulang."
+      ],
+      "output": "film.mp4 dan keputusan revisi",
+      "prompt": "Review hasil {{PROYEK}} terhadap {{DETAIL}}. Baca frame f92 dan f256. Beri satu tes tanpa audio, satu koreksi spesifik jika merek terlambat dibaca, dan daftar hal yang belum bisa dinilai dari still. Jangan mengubah kode.",
+      "check": "Video 300 frame dan 10 detik. Nama ARUS bertahan sesudah huruf terakhir masuk.",
+      "fix": "Jika RAM penuh jalankan npx remotion render src/index.jsx Arus revisi.mp4 --concurrency=1.",
+      "command": "npm run render"
+    }
+  ],
+  "shots": [
+    {
+      "time": "f0–25",
+      "visual": "Delapan titik merapat",
+      "camera": "Kamera terkunci di pusat",
+      "motion": "Antisipasi f4–16, lepas ke luar",
+      "audio": "Ketuk f17",
+      "prompt": "Petakan radius delapan titik {{PROYEK}} dari f4 sampai f16."
+    },
+    {
+      "time": "f26–74",
+      "visual": "Pita tumbuh melingkar",
+      "camera": "Skala pusat naik",
+      "motion": "Stagger 0,68 frame per keping",
+      "audio": "Sapu f33 lalu hantam f53",
+      "prompt": "Periksa keteraturan masuk 42 keping {{PROYEK}}. Jaga urutan lapisan."
+    },
+    {
+      "time": "f75–137",
+      "visual": "Pusaran membelok",
+      "camera": "Pusat berayun horizontal",
+      "motion": "Rotasi bertahap menuju kurva balik",
+      "audio": "Sapu f76 dan ketuk f102",
+      "prompt": "Uji siluet pusaran {{PROYEK}} pada f89 dan f125. Cari tepi yang terlalu padat."
+    },
+    {
+      "time": "f138–178",
+      "visual": "Bidang warna menyapu",
+      "camera": "Geser komposisi ke kanan",
+      "motion": "Bézier simetris, wipe miring",
+      "audio": "Sapu f145",
+      "prompt": "Hubungkan wipe {{PROYEK}} ke ruang baca sebelah kiri tanpa menutupi judul."
+    },
+    {
+      "time": "f179–299",
+      "visual": "ARUS dan titik hijau",
+      "camera": "Kunci bingkai akhir",
+      "motion": "Huruf berjarak 5 frame, damping titik 14",
+      "audio": "Aksen f179 lalu ketukan bertahap",
+      "prompt": "Jaga penutup {{PROYEK}} terbaca di lebar 360 piksel hingga f299."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Render berubah tiap diputar",
+      "cause": "Logika berdasar waktu nyata",
+      "fix": "Hitung setiap koordinat dari useCurrentFrame.",
+      "fallback": "Kembalikan fungsi terakhir yang deterministik."
+    },
+    {
+      "symptom": "Huruf menyatu",
+      "cause": "Tracking terlalu rapat",
+      "fix": "Naikkan jarak huruf dari −14 ke −8.",
+      "fallback": "Kecilkan ukuran nama tanpa menggeser titik."
+    },
+    {
+      "symptom": "Keping menutupi merek",
+      "cause": "Gerak akhir belum terkunci",
+      "fix": "Kurangi radius saat kunci mendekati satu.",
+      "fallback": "Majukan awal kunci ke f144."
+    }
+  ],
+  "delivery": [
+    "Sertakan film.mp4, timeline.csv, public/efek.wav dan source. Simpan hasil sebelum meminta variasi baru.",
+    "Gunakan npm run still untuk mengambil f225. Lihat apakah jeda baca cukup di HP."
+  ],
+  "advanced": [
+    "Buat versi kedua dengan radius lebih kecil dan damping 23. Ukur frame saat titik terakhir berhenti bergerak, lalu bandingkan durasi baca dengan versi utama."
+  ],
+  "sources": [
+    {
+      "title": "Remotion · Skills untuk coding agent",
+      "url": "https://www.remotion.dev/docs/agents/skills"
+    },
+    {
+      "title": "Claude Code · Pemakaian dan biaya",
+      "url": "https://code.claude.com/docs/en/costs"
+    },
+    {
+      "title": "Remotion · Mengatur frame",
+      "url": "https://www.remotion.dev/docs/interpolate"
+    },
+    {
+      "title": "Remotion · Spring",
+      "url": "https://www.remotion.dev/docs/spring"
+    },
+    {
+      "title": "Remotion · Video dan audio",
+      "url": "https://www.remotion.dev/docs/video-and-audio"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    },
+    {
+      "title": "Remotion · Render CLI",
+      "url": "https://www.remotion.dev/docs/cli/render"
+    },
+    {
+      "title": "Remotion · Lisensi untuk tim",
+      "url": "https://www.remotion.dev/docs/license/faq"
+    }
+  ],
+  "related": [
+    36,
+    40,
+    68
+  ]
+}

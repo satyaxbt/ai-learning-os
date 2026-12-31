@@ -1,23 +1,23 @@
 [
   {
     "id": 41,
-    "before": "Kalkulator kapasitas berhenti di ringkasan teks.",
+    "before": "Kapasitas dan formulir sudah tersedia. Perhitungan biaya waktu, penerimaan dan serah terima masih terputus.",
     "start": "Buka index.html. Coba jual satu video 15 detik dengan 24 jam kerja bersih, delapan jam per video, dan empat permintaan.",
-    "finish": "Pelanggan dapat mengisi penawaran.html dan mengunduh brief.txt. Kapasitas internal tetap di kapasitas.txt.",
+    "finish": "Penawaran bisa diisi pelanggan, biaya dan revisi tercatat, lalu master yang disetujui bisa diperiksa penerimanya.",
     "proof": "Tiga slot tersedia untuk empat pesanan. Formulir hasil ekspor dibuka ulang, tujuh kolom diisi dan isi brief diperiksa.",
-    "limit": "Klien perlu mengirim brief sendiri. Halaman tidak mengunci jadwal, memproses pembayaran atau mendirikan badan usaha."
+    "limit": "Alur pesanan memakai data latihan. Formulir tidak mengirim pesan, memproses pembayaran atau mendirikan badan usaha."
   },
   {
     "id": 42,
-    "before": "Contoh mencampur catatan pencarian dan draf yang siap dikirim.",
+    "before": "Belum ada cara memeriksa apakah draf personal benar-benar didukung oleh rekaman.",
     "start": "Buka index.html. Pisahkan lima bagian dengan tanda | seperti tiga baris contoh. Tulis uji hanya untuk fitur yang pernah dicoba.",
     "finish": "Dua draf personal dan satu calon yang ditahan muncul di draf-pesan.txt. Bukti dan urutan gambar ada di bukti-dan-sketsa.md.",
     "proof": "Nama pengirim baru masuk ke berkas. Baris duplikat ditolak dan status tunggu menahan draf.",
-    "limit": "Riset, izin menghubungi dan reaksi calon klien perlu diperiksa sendiri. Aplikasi tidak mencari atau mengirim pesan."
+    "limit": "Tidak ada pengiriman otomatis. Pembuatan rekaman nyata, izin kontak dan respons calon klien perlu diuji sendiri."
   },
   {
     "id": 44,
-    "before": "Perubahan jumlah rasio dan bahasa belum masuk ke dokumen klien yang bisa dicetak.",
+    "before": "Harga berubah tetapi belum terlihat histori persetujuan dan dampak perubahan bahasa setelah produksi.",
     "start": "Buka index.html. Tempel transkrip atau muat TXT. Coba ganti Bahasa dari Belum jelas ke Indonesia dan Inggris.",
     "finish": "proposal.html memuat empat keluaran MP4 dan rincian Rp1.800.000 pada contoh dua bahasa. catatan-brief.txt menyimpan bahan internal.",
     "proof": "Pilihan dua bahasa menggandakan baris keluaran menjadi empat dan menambah biaya adaptasi satu kali.",
@@ -25,15 +25,15 @@
   },
   {
     "id": 47,
-    "before": "Tombol perintah memakai balasan tiruan dan belum punya koneksi Telegram.",
+    "before": "Mode lokal tidak menilai data yang basi atau apakah kesalahan pemicu tertangani.",
     "start": "Buka index.html lalu unduh jadwal.json. Letakkan di samping bot.mjs dalam salinan folder dan jalankan node bot.mjs.",
     "finish": "Terminal membaca jadwal pilihan. Setelah koneksi diaktifkan sendiri, /pagi ditujukan hanya untuk chat pribadi yang terdaftar.",
     "proof": "Enam pemeriksaan lokal lulus. Uji jam tersedia dari tujuh ke sembilan mengubah bentrok dua jam menjadi sisa nol.",
-    "limit": "Bot API langsung dan token pengguna belum dicoba. Kalender dan pembayaran tidak diubah."
+    "limit": "Bot API langsung dan akun pengguna belum diuji. Pemicu aktif selama proses polling berjalan."
   },
   {
     "id": 49,
-    "before": "Pemeriksaan nama file belum membuktikan pembeli bisa menghasilkan gambar.",
+    "before": "Pengujian sudah menghasilkan ZIP, tetapi belum memeriksa kemudahan pemakaian pertama kali dan perubahan versi.",
     "start": "Buka index.html, ganti Nama merek, pilih warna dan tulis tujuh baris judul | isi. Cek tombol angka satu sampai tujuh.",
     "finish": "tujuh-slide.zip berisi tujuh PNG 1080 × 1350. paket-carousel.zip berisi editor yang bisa dipakai pembeli beserta dua contoh JSON dan panduan.",
     "proof": "Kedua ZIP diekstrak. Dimensi tujuh PNG, nama merek saat dibuka ulang dan pemuatan contoh kedua diperiksa.",
@@ -41,7 +41,7 @@
   },
   {
     "id": 50,
-    "before": "Komentar ditulis di kolom angka tanpa video atau perpindahan posisi putar.",
+    "before": "Prototipe lokal mudah disalahartikan sebagai layanan bersama. Uji pergantian versi perlu bukti.",
     "start": "Buka index.html, pilih Versi 1 dan muat v1.mp4. Putar sampai detik kedua, lalu klik Jeda dan catat.",
     "finish": "Klik catatan untuk kembali ke adegan. catatan-v1.json bisa diimpor pada video yang cocok, sedangkan v2 menyimpan daftar terpisah.",
     "proof": "Pemutar melompat ke detik 2 setelah impor ulang. v2 menolak JSON v1 dan daftar tetap kosong.",
@@ -49,7 +49,7 @@
   },
   {
     "id": 51,
-    "before": "Ringkasan gabungan sulit dibagikan tanpa membocorkan brief klien lain.",
+    "before": "Penjadwalan internal belum menguji kesalahan kirim ketika dua merek meminta perubahan bersamaan.",
     "start": "Buka index.html. Coba tujuh jam tersedia, dua jam revisi dan daftar tiga order sesuai urutan masuk.",
     "finish": "jadwal-studio.html berisi antrean internal. Tiap review-N.txt hanya memuat satu klien.",
     "proof": "Jam kerja diubah menjadi sepuluh dan tiga file tinjauan diekspor. Nama klien ketiga tidak muncul di file pertama.",
@@ -57,7 +57,7 @@
   },
   {
     "id": 52,
-    "before": "Contoh berita bisa selesai tanpa pembanding atau bukti yang sudah dibaca.",
+    "before": "Satu catatan durasi belum cukup untuk menyebut alat lebih cepat.",
     "start": "Buka index.html. Pertahankan hasil 48 detik. Bandingkan tampilan saat kolom waktu lama berisi tanda - dan saat berisi 60.",
     "finish": "edisi.html membedakan klaim penerbit dari hasil uji. log-koreksi.txt menyimpan revisi untuk arsip.",
     "proof": "Waktu 60 ke 48 detik menghasilkan penurunan durasi 20%. Status Belum dibaca menonaktifkan ekspor.",
@@ -65,7 +65,7 @@
   },
   {
     "id": 53,
-    "before": "Hitungan minat tidak memeriksa apakah orang yang sama dicatat dua kali.",
+    "before": "Kehadiran terukur tetapi manfaat dan komitmen berikutnya belum diperiksa.",
     "start": "Buka index.html dan pilih wawancara.csv lewat Muat berkas teks. Tetapkan target tiga kehadiran sebelum melihat keputusan.",
     "finish": "memo-validasi.html menampilkan hasil dari delapan responden. tindak-lanjut.txt hanya mencantumkan pemberi contoh yang belum hadir.",
     "proof": "Uji perubahan ambang dan penolakan ID ganda lulus. Data awal berisi lima masalah, tiga contoh dan satu kehadiran.",
@@ -73,7 +73,7 @@
   },
   {
     "id": 54,
-    "before": "Kuis contoh belum bisa diisi materi sendiri lalu dikirim sebagai kelas terpisah.",
+    "before": "Kuis mengukur jawaban benar tetapi tidak menilai foto setelah peserta belajar.",
     "start": "Buka index.html dan coba materi foto produk. Ubah judul, satu kondisi pemotretan serta penjelasan untuk pilihan yang tepat.",
     "finish": "kelas.html dapat dibuka sendiri di HP. Tugas akhir baru muncul setelah seluruh soal benar. kunci.txt disimpan pengajar.",
     "proof": "Kelas hasil ekspor dibuka ulang di Chrome. Jawaban salah menahan tugas dan tiga jawaban benar membukanya.",
@@ -81,7 +81,7 @@
   },
   {
     "id": 55,
-    "before": "Draf memakai contoh bawaan tanpa pasangan bukti yang bisa ditelusuri per tulisan.",
+    "before": "Pola tiga tulisan terisi otomatis tanpa ukuran mutu atau pengecekan karakter tulisan.",
     "start": "Buka index.html. Masukkan satu proses, satu kegagalan dan satu perbaikan. Pisahkan pengamatan dari nama rekaman dan detiknya dengan tanda |.",
     "finish": "seri-konten.md memuat tiga tulisan. bukti-editor.txt menghubungkan setiap tulisan dengan potongan sumber.",
     "proof": "Percobaan baru tampil dalam ekspor Markdown. Berkas penelusuran bukti diunduh terpisah.",
@@ -89,7 +89,7 @@
   },
   {
     "id": 56,
-    "before": "Panel contoh belum menggabungkan order, keputusan dan bukti dari daftar terpisah.",
+    "before": "Panel mengandalkan isian pemilik. Belum dibahas cara menangani satu bukti yang tercantum di dua order.",
     "start": "Buka index.html. Cari S-08 pada tiga kotak pertama, lalu ganti filter * menjadi S-08.",
     "finish": "panel.html hanya menampilkan hasil pencarian. semua-proyek.json menyimpan seluruh proyek untuk pemeriksaan pemilik.",
     "proof": "Filter satu ID diuji. Dua proyek lain hilang dari tampilan HTML tetapi ketiga proyek tetap ada di ekspor JSON.",
@@ -97,7 +97,7 @@
   },
   {
     "id": 57,
-    "before": "Perhitungan minimum cetak belum memisahkan spesifikasi vendor dari batas biaya pemilik.",
+    "before": "Contoh hitungan belum membedakan biaya menyusun brief gratis dari biaya memesan sampel fisik.",
     "start": "Buka index.html. Pakai 17 pesanan dan minimum vendor 24 unit. Masukkan ongkir sebelum memutuskan berapa yang bisa dicetak.",
     "finish": "permintaan-vendor.html berisi permintaan sampel dan spesifikasi. biaya-internal.txt menyimpan kebutuhan dana serta sisa stok.",
     "proof": "Angka pesanan diubah dari 17 ke 30. Dokumen vendor diekspor terpisah dan diperiksa agar batas biaya internal tidak muncul.",
@@ -105,7 +105,7 @@
   },
   {
     "id": 58,
-    "before": "Contoh dua bahasa belum bisa mengekspor pasangan subtitle dari waktu milik pengguna.",
+    "before": "Dua file VTT bisa selaras waktunya tetapi terjemahan tetap bisa menyesatkan pengguna antarmuka.",
     "start": "Buka index.html. Mulai dari tiga baris contoh delapan detik. Ganti terjemahan pada satu baris dan cek laju bacanya.",
     "finish": "id.vtt dan en.vtt memiliki batas waktu yang sama. metadata.txt berisi dua judul dan catatan kepadatan tiap cue.",
     "proof": "Dua cue baru diekspor dan terjemahan dibaca ulang. Waktu tumpang tindih ditolak sebelum unduh.",
@@ -113,15 +113,15 @@
   },
   {
     "id": 59,
-    "before": "Tombol jadwal hanya menampilkan ID tanpa membaca isi atau menulis draf.",
-    "start": "Buka terminal di folder hasil ekstraksi. Jalankan node malam.mjs tiga kali dengan tugas.json bawaan. Lihat folder draf dan riwayat.txt setelah setiap putaran.",
-    "finish": "Dua catatan menghasilkan post-A12.md dan post-C30.md. Putaran berikutnya melewati keduanya tanpa menimpa hasil editor.",
+    "before": "Contoh terjadwal hanya memakai ekstraksi kalimat. Variabel model pada terminal interaktif tidak ikut masuk ke Task Scheduler.",
+    "start": "Jalankan mode aturan tiga kali untuk memeriksa antrean, lalu gunakan ID baru saat beralih ke Ollama dan pemicu Windows.",
+    "finish": "File baru berlabel Draf model lokal dan satu entri log terlihat setelah waktu uji.",
     "proof": "Skrip dijalankan ulang dengan data ekspor. Berkas yang sudah ada dilewati dan log menyatakan tidak ada bahan baru.",
-    "limit": "Jalur bawaan mengekstrak kalimat dengan aturan lokal. Ollama dan pemicu terjadwal Windows perlu diuji di perangkat pengguna."
+    "limit": "Uji lokal mencakup antrean dan penanganan kegagalan. Model asli dan pemicu Windows memerlukan pengaturan di perangkat pembaca."
   },
   {
     "id": 60,
-    "before": "Kuota dan pemisahan akun sebelumnya hanya berupa angka yang bisa diubah di halaman.",
+    "before": "Judul lama memberi kesan sudah ada layanan berbayar dan akun permanen. Contoh menjalankan dua sesi sementara.",
     "start": "Buka index.html untuk mencoba konversi satu berkas. Jalankan node layanan.mjs --test di folder yang sama untuk memeriksa layanan dua tim.",
     "finish": "Dua kunci sesi membuka daftar hasil berbeda di http://127.0.0.1:4179. Setiap tim bisa mengunduh hingga tiga hasil konversi per sesi.",
     "proof": "Sembilan pemeriksaan HTTP lulus, termasuk kunci salah, data rusak, akses antar-tim dan batas tiga pekerjaan.",
@@ -129,7 +129,7 @@
   },
   {
     "id": 61,
-    "before": "Editor hanya menyunting teks. JSON hasil unduh belum bisa diimpor kembali dan tabel harus diedit dalam kode.",
+    "before": "Dua contoh lengkap sudah tersedia. Masih perlu uji bagaimana merevisi desain setelah latihan dan mengubah data sumber.",
     "start": "Buka index.html. Pilih Bisnis atau Pelajar sebelum membuka Edit slide ini. Bandingkan angka dengan bahan.csv dan minta Codex menyusun enam slide mengikuti JSON jalur pilihan.",
     "finish": "JSON bisa dimuat ulang ke editor. HTML tersimpan hanya memuat jalur pilihan. PDF berisi enam halaman tanpa catatan pembicara.",
     "proof": "Dua PDF enam halaman dibuat di Chrome. Judul tersimpan saat dibuka ulang. Impor JSON valid, penolakan data rusak dan perubahan grafik diuji untuk kedua jalur.",

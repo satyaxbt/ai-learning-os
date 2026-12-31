@@ -1,0 +1,13 @@
+{
+  "guides": 16,
+  "resources": 63,
+  "steps": 111,
+  "tables": 16,
+  "checks": [
+    "15 · laju maksimum",
+    "21 · tiga instance SVG",
+    "8 · perbandingan dua versi aktual pada ukuran sama",
+    "8 · galeri berfungsi di iframe 390px"
+  ],
+  "embeddedFont": true
+}

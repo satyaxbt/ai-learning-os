@@ -1,0 +1,10 @@
+rute,indeks,aksi,lampu_diharapkan,hasil
+A,2,selesaikan tugas,1,
+A,1,coba tugas di jembatan,1,
+A,0,selesaikan tugas,2,
+A,2,kunjungi ulang dan ubah waktu,2,
+A,4,selesaikan tugas,3,
+A,2,Mulai ulang,0,
+B,4,selesaikan tugas,1,
+B,0,selesaikan tugas,2,
+B,2,selesaikan terakhir,3,

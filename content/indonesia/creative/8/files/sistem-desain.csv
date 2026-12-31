@@ -1,0 +1,10 @@
+komponen,token,desktop,ponsel,tes
+Kanvas,--kertas,#faf8f2,#faf8f2,Periksa kontras teks terhadap latar
+Teks,--hitam,#191a18,#191a18,AA untuk teks normal
+Aksen dekoratif,--merah,#f04720,#f04720,Jangan pakai untuk paragraf
+Kontak,warna aktif,#b33210,#b33210,Pastikan tetap terbaca saat fokus
+Huruf utama,Bricolage Grotesque,760,760,Periksa nama 18 karakter
+Hero,h1,11.5vw maksimal 181px,21.9vw,Periksa lebar 320 dan 768
+Isi,max-width,1440px,90vw,Pastikan teks tidak keluar
+Motion,showcase,400ms,400ms,Nonaktifkan saat reduced motion
+Dialog,judul,40 sampai 72px,40px,Tab Escape dan pemulihan fokus

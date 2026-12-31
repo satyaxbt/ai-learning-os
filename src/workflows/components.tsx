@@ -17,7 +17,14 @@ import {
   Copy,
 } from "lucide-react";
 import { Saved } from "@/studio/controls";
-import { level, verification, categories, type Summary } from "./types";
+import {
+  duration,
+  costName,
+  level,
+  verification,
+  categories,
+  type Summary,
+} from "./types";
 import s from "./workflows.module.css";
 export const kit = (slug: string) => "/workflow-kits/" + slug;
 export function useLocal(key: string, initial: string[] = []) {
@@ -174,16 +181,17 @@ export function Card({
     <article className={s.card}>
       <div className={s.frame}>
         <Media slug={w.slug} title={w.title} video={w.video} eager={priority} />
+        <span className={s.mediaLabel}>{w.label}</span>
         <Save slug={w.slug} title={w.title} />
       </div>
       <div className={s.caption}>
         <span>
           {String(w.id).padStart(2, "0")} · {categories[w.category]}
         </span>
-        <span className={s.icons}>
-          {w.requiredTools.map((t) => (
-            <ToolIcon key={t} tool={t} />
-          ))}
+        <span className={s.toolnames}>
+          {w.models.length
+            ? w.models.slice(0, 2).join(" · ")
+            : w.requiredTools.slice(0, 2).join(" · ")}
         </span>
       </div>
       <h3>
@@ -194,10 +202,10 @@ export function Card({
       </h3>
       <div className={s.metrics}>
         <Clock3 size={15} />
-        {w.minutes} menit <b>·</b>
+        {duration(w.minutes)} <b>·</b>
         {level[w.difficulty]}
         <b>·</b>
-        {w.paid ? "Berbayar" : "Contoh gratis"}
+        {costName(w.access)}
       </div>
       <div className={s.stamp}>{verification[w.status]}</div>
     </article>

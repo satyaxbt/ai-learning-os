@@ -1,0 +1,714 @@
+[
+  {
+    "id": 41,
+    "kind": "business",
+    "heading": "Studio Sela · Cukup untuk berapa order?",
+    "columns": [
+      "Perhitungan",
+      "Contoh",
+      "Keputusan"
+    ],
+    "rows": [
+      [
+        "Kapasitas",
+        "24 jam bersih ÷ 8 jam",
+        "Tiga video. Order keempat masuk daftar tunggu."
+      ],
+      [
+        "Biaya langsung",
+        "8 jam × Rp80.000 ditambah Rp160.000 aset",
+        "Biaya internal Rp800.000 per video."
+      ],
+      [
+        "Sisa per order",
+        "Rp1.200.000 dikurangi Rp800.000",
+        "Rp400.000 sebelum biaya tetap dan pajak."
+      ],
+      [
+        "Revisi tambahan",
+        "2 jam × Rp80.000",
+        "Sisa turun ke Rp240.000 dan pekerjaan lain bisa tertunda."
+      ]
+    ],
+    "resources": [
+      "order.csv",
+      "pesanan.md",
+      "contoh-isian.json",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 42,
+    "kind": "business",
+    "heading": "Apakah contohnya cukup spesifik?",
+    "columns": [
+      "Calon klien",
+      "Bukti minimum",
+      "Tindakan"
+    ],
+    "rows": [
+      [
+        "Rintik",
+        "Satu fitur dicoba dengan data latihan",
+        "Rekam keadaan awal dan hasil klik"
+      ],
+      [
+        "Laci",
+        "Ada pengamatan berbeda dari Rintik",
+        "Pilih satu adegan yang menjelaskan perbedaan"
+      ],
+      [
+        "Sore",
+        "Fitur belum dicoba",
+        "Tahan pesan hingga ada bukti"
+      ]
+    ],
+    "resources": [
+      "demo-15-detik.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 44,
+    "kind": "business",
+    "heading": "Biaya ketika brief berubah",
+    "columns": [
+      "Permintaan",
+      "File",
+      "Tarif latihan"
+    ],
+    "rows": [
+      [
+        "Indonesia vertikal",
+        "1 MP4",
+        "Rp1.200.000"
+      ],
+      [
+        "Tambah horizontal",
+        "2 MP4",
+        "Tambah Rp250.000 untuk format"
+      ],
+      [
+        "Tambah bahasa Inggris",
+        "4 MP4",
+        "Tambah Rp350.000 untuk bahasa. Total Rp1.800.000."
+      ]
+    ],
+    "resources": [
+      "perubahan.csv",
+      "proposal.md",
+      "contoh-isian.json",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 47,
+    "kind": "agent",
+    "heading": "Alur perintah /pagi",
+    "columns": [
+      "Pemicu",
+      "Proses",
+      "Bukti"
+    ],
+    "rows": [
+      [
+        "Pesan privat",
+        "Cek ID dan perintah",
+        "Pesan biasa diabaikan"
+      ],
+      [
+        "Baca jadwal.json",
+        "Jumlahkan jam dan tandai bahan kurang",
+        "Periksa Rintik dan Sela secara terpisah"
+      ],
+      [
+        "Balas dan simpan offset",
+        "Satu proses polling",
+        "Periksa agenda dan hentikan proses saat selesai"
+      ]
+    ],
+    "resources": [
+      "uji-bot.csv",
+      "bot.mjs",
+      "jadwal.json",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "source"
+    ],
+    "label": "Bot pribadi"
+  },
+  {
+    "id": 49,
+    "kind": "business",
+    "heading": "Tes sebelum paket dijual",
+    "columns": [
+      "Pemeriksaan",
+      "Tindakan pembeli",
+      "Bukti"
+    ],
+    "rows": [
+      [
+        "Ekstrak ZIP",
+        "Cari petunjuk tanpa bertanya",
+        "Bisa menyebut file pertama"
+      ],
+      [
+        "Ubah contoh",
+        "Ganti merek dan isi slide 7",
+        "Pratinjau berubah"
+      ],
+      [
+        "Ekspor",
+        "Buka tujuh PNG",
+        "Tidak ada isi merek lama"
+      ]
+    ],
+    "resources": [
+      "catatan-rilis.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "source",
+      "service"
+    ],
+    "label": "Editor carousel"
+  },
+  {
+    "id": 50,
+    "kind": "web",
+    "heading": "Dari komentar ke keputusan editor",
+    "columns": [
+      "Masalah",
+      "Versi awal",
+      "Koreksi"
+    ],
+    "rows": [
+      [
+        "Waktu ambigu",
+        "“Bagian tadi terlalu cepat”",
+        "Catat playhead saat video dijeda"
+      ],
+      [
+        "Catatan tertukar",
+        "Semua versi satu daftar",
+        "Pisahkan komentar v1 dan v2"
+      ],
+      [
+        "Tab ditutup",
+        "Revisi hilang",
+        "Ekspor JSON lalu impor ulang di video yang cocok"
+      ]
+    ],
+    "resources": [
+      "uji-revisi.csv",
+      "index.html",
+      "v1.mp4",
+      "v2.mp4"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "source"
+    ],
+    "label": "Prototipe lokal"
+  },
+  {
+    "id": 51,
+    "kind": "business",
+    "heading": "Rencana hari ini · 7 jam",
+    "columns": [
+      "Pesanan",
+      "Kebutuhan",
+      "Keputusan contoh"
+    ],
+    "rows": [
+      [
+        "Revisi lama",
+        "2 jam",
+        "Sisihkan di awal. Tersisa 5 jam."
+      ],
+      [
+        "Rintik",
+        "3 jam",
+        "Sisakan 2 jam setelah pengerjaan."
+      ],
+      [
+        "Kopi Sore dan Roda Dua",
+        "2,5 dan 1 jam",
+        "Keduanya tidak muat sekaligus. Tawarkan waktu baru untuk pekerjaan yang tertunda."
+      ]
+    ],
+    "resources": [
+      "handoff.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 52,
+    "kind": "research",
+    "heading": "Bolehkah angka ini masuk judul?",
+    "columns": [
+      "Bukti tersedia",
+      "Hitungan",
+      "Keputusan"
+    ],
+    "rows": [
+      [
+        "Hanya hasil 48 detik",
+        "Tidak ada baseline",
+        "Tulis durasi, jangan tulis persentase"
+      ],
+      [
+        "60 menjadi 48 detik",
+        "12 ÷ 60 = 20%",
+        "Waktu ekspor turun 20% pada perangkat uji"
+      ],
+      [
+        "Koreksi hasil dari 48 ke 54 detik dengan baseline 60",
+        "6 ÷ 60 = 10%",
+        "Terbitkan catatan koreksi dan perbarui judul"
+      ]
+    ],
+    "resources": [
+      "pengujian.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 53,
+    "kind": "research",
+    "heading": "Bukti minat layanan revisi",
+    "columns": [
+      "Sinyal",
+      "Yang bisa disimpulkan",
+      "Keputusan"
+    ],
+    "rows": [
+      [
+        "Menyatakan tertarik",
+        "Masalah terdengar relevan",
+        "Tanyakan kejadian terakhir"
+      ],
+      [
+        "Memberi contoh",
+        "Bersedia menunjukkan masalah",
+        "Jadwalkan uji manual"
+      ],
+      [
+        "Hadir dengan bahan",
+        "Bersedia meluangkan waktu",
+        "Bandingkan jumlah hadir dengan target tiga orang"
+      ]
+    ],
+    "resources": [
+      "sesi-uji.csv",
+      "wawancara.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 54,
+    "kind": "design",
+    "heading": "Latihan foto produk · Dari kuis ke praktik",
+    "columns": [
+      "Kondisi",
+      "Percobaan",
+      "Bukti belajar"
+    ],
+    "rows": [
+      [
+        "Label silau",
+        "Geser sumber cahaya ke samping",
+        "Tulisan kembali terbaca"
+      ],
+      [
+        "Bentuk botol miring",
+        "Samakan tinggi kamera dengan label",
+        "Garis tepi tegak"
+      ],
+      [
+        "Latar menarik perhatian",
+        "Kurangi objek di belakang",
+        "Produk terlihat lebih dulu"
+      ]
+    ],
+    "resources": [
+      "rubrik-foto.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "phone",
+      "noGPU",
+      "source",
+      "service"
+    ],
+    "label": "Kelas interaktif"
+  },
+  {
+    "id": 55,
+    "kind": "research",
+    "heading": "Tiga tulisan dari satu proses",
+    "columns": [
+      "Post",
+      "Bukti yang perlu dilihat",
+      "Yang perlu dihindari"
+    ],
+    "rows": [
+      [
+        "Proses",
+        "Timeline sebelum dipotong",
+        "Tips tanpa contoh"
+      ],
+      [
+        "Kesalahan",
+        "Detik ketika intro menutupi produk",
+        "Menyalahkan algoritma"
+      ],
+      [
+        "Perbaikan",
+        "Dua versi di detik yang sama",
+        "Klaim performa tanpa data"
+      ]
+    ],
+    "resources": [
+      "bukti-post.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 56,
+    "kind": "data",
+    "heading": "Tiga proyek, tiga keputusan",
+    "columns": [
+      "ID",
+      "Catatan",
+      "Tindakan"
+    ],
+    "rows": [
+      [
+        "S-08",
+        "v2 disetujui, bukti kosong",
+        "Cocokkan penerimaan sebelum arsip"
+      ],
+      [
+        "S-09",
+        "Bahan kurang dan v1 revisi",
+        "Tanyakan file yang hilang"
+      ],
+      [
+        "S-10",
+        "v4 disetujui, ada BK37",
+        "Periksa kecocokan referensi secara privat"
+      ]
+    ],
+    "resources": [
+      "rekonsiliasi.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "source"
+    ],
+    "label": "Dashboard"
+  },
+  {
+    "id": 57,
+    "kind": "business",
+    "heading": "Tote Kopi Jalan · Keputusan cetak",
+    "columns": [
+      "Komponen",
+      "Hitungan latihan",
+      "Risiko"
+    ],
+    "rows": [
+      [
+        "Minimum pesanan",
+        "24 unit untuk 17 pembeli",
+        "7 unit belum memiliki pembeli"
+      ],
+      [
+        "Produksi dan sampel",
+        "24 × Rp42.000 + Rp120.000",
+        "Rp1.128.000 sebelum kirim"
+      ],
+      [
+        "Batas dana",
+        "Rp1.150.000",
+        "Tersisa Rp22.000 sebelum ongkir dan biaya lain"
+      ]
+    ],
+    "resources": [
+      "cek-sampel.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU"
+    ],
+    "label": "Contoh terisi"
+  },
+  {
+    "id": 58,
+    "kind": "research",
+    "heading": "Subtitle tutorial kasir · 8 detik",
+    "columns": [
+      "Cue",
+      "Periksa",
+      "Keputusan"
+    ],
+    "rows": [
+      [
+        "0–3 detik",
+        "Nama laporan",
+        "Sesuaikan terjemahan dengan fungsi"
+      ],
+      [
+        "3–5 detik",
+        "Waktu baca terpendek",
+        "Utamakan makna omzet hari ini"
+      ],
+      [
+        "5–8 detik",
+        "Teks tombol Kopi Susu",
+        "Pertahankan ejaan yang terlihat di layar"
+      ]
+    ],
+    "resources": [
+      "cek-cue.csv",
+      "id.vtt",
+      "en.vtt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service"
+    ],
+    "label": "Editor subtitle"
+  },
+  {
+    "id": 59,
+    "kind": "agent",
+    "heading": "Dari pemicu Windows ke meja editor",
+    "columns": [
+      "Tahap",
+      "Tindakan",
+      "Jika terhenti"
+    ],
+    "rows": [
+      [
+        "Task Scheduler",
+        "Jalankan jadwal.cmd pada jam uji",
+        "Periksa lokasi kerja dan status komputer"
+      ],
+      [
+        "malam.mjs",
+        "Ambil ID baru hingga batas max",
+        "Lewati file yang sudah ada"
+      ],
+      [
+        "Ollama lokal",
+        "Kirim catatan per ID ke model terpasang",
+        "Periksa riwayat dan ulangi ID yang gagal"
+      ],
+      [
+        "Folder draf",
+        "Editor membandingkan fakta dengan sumber",
+        "Tidak ada publikasi otomatis"
+      ]
+    ],
+    "resources": [
+      "jadwal.cmd",
+      "malam.mjs",
+      "tugas.json"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source"
+    ],
+    "label": "Antrean lokal"
+  },
+  {
+    "id": 60,
+    "kind": "agent",
+    "heading": "Konversi CSV · Pisahkan dua sesi",
+    "columns": [
+      "Sumber",
+      "Tindakan",
+      "Hasil yang benar"
+    ],
+    "rows": [
+      [
+        "Tim 1",
+        "Konversi tiga kali",
+        "Daftar hanya berisi hasil tim ini"
+      ],
+      [
+        "Percobaan keempat",
+        "Kuota terpakai",
+        "Ditolak sampai sesi baru"
+      ],
+      [
+        "Tim 2",
+        "Konversi sekali",
+        "Tetap berhasil"
+      ],
+      [
+        "Server berhenti",
+        "Proses ditutup",
+        "Data sementara hilang"
+      ]
+    ],
+    "resources": [
+      "skenario.csv",
+      "layanan.mjs",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "source"
+    ],
+    "label": "Server lokal"
+  },
+  {
+    "id": 61,
+    "kind": "design",
+    "heading": "Satu durasi, dua tujuan presentasi",
+    "columns": [
+      "Bagian",
+      "Proposal bisnis",
+      "Tugas statistika"
+    ],
+    "rows": [
+      [
+        "Pembuka",
+        "Tunjukkan masalah demo produk",
+        "Tanyakan durasi belajar yang paling mewakili"
+      ],
+      [
+        "Slide bukti",
+        "Rp200 ribu + Rp800 ribu + Rp200 ribu",
+        "10, 10, 10, 15, 80 menghasilkan rata-rata 25 dan median 10"
+      ],
+      [
+        "Penutup",
+        "Minta persetujuan satu video",
+        "Minta siswa menjelaskan pengaruh nilai 80"
+      ]
+    ],
+    "resources": [
+      "latihan-5-menit.csv",
+      "bahan.csv",
+      "bisnis.json",
+      "pelajar.json",
+      "bisnis.pdf",
+      "pelajar.pdf"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "freemium",
+      "noGPU",
+      "source",
+      "service"
+    ],
+    "label": "Slide & PDF"
+  }
+]

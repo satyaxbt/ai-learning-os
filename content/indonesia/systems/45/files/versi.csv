@@ -1,0 +1,6 @@
+id,versi_krita,plugin,model,seed,strength,perubahan,hal_yang_diperiksa,keputusan
+A,,,,,0.35,Sketsa awal,Roda dan garis horizon,
+B,,,,,0.50,Sketsa awal,Roda dan garis horizon,
+C,,,,,0.65,Sketsa awal,Roda dan garis horizon,
+D,,,,,,Geser gerobak dengan Strength pilihan,Siluet dan atap,
+E,,,,,,Tambahkan pantulan dengan Strength pilihan,Warna dan arah bayangan,

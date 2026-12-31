@@ -1,0 +1,45 @@
+{
+  "judul": "Kedai ujung gang",
+  "catatan": "Diorama latihan • model asli NuraiLabs",
+  "sudut": [
+    {
+      "nama": "Pintu",
+      "mata": [
+        5.9,
+        5.6,
+        8.39
+      ],
+      "arah": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "nama": "Kasir",
+      "mata": [
+        1.7,
+        2.04,
+        2.8
+      ],
+      "arah": [
+        -0.9,
+        1.36,
+        -0.89
+      ]
+    },
+    {
+      "nama": "Meja",
+      "mata": [
+        0.13,
+        2.15,
+        3.35
+      ],
+      "arah": [
+        1.45,
+        0.89,
+        0.39
+      ]
+    }
+  ]
+}

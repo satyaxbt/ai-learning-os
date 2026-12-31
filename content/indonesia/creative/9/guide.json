@@ -1,8 +1,8 @@
 {
   "id": 9,
   "slug": "cerita-gulir-bawah-laut",
-  "title": "Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir",
-  "description": "Ganti narasi dan warna untuk membuat cerita tiga bab di bawah laut. Guliran pembaca menggerakkan pari dan membuka pemandangan kota.",
+  "title": "Cara Bikin Website Cinematic dengan Scroll Animation",
+  "description": "Bangun cerita tiga bab dengan SVG berlapis, timeline GSAP dan ScrollTrigger. Atur arah gerak, jeda baca dan versi ringan untuk HP.",
   "category": "web",
   "tags": [
     "scroll",
@@ -10,41 +10,43 @@
     "web",
     "sinematik"
   ],
-  "difficulty": "Beginner",
+  "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser"
+    "Browser",
+    "GSAP"
   ],
   "optionalTools": [
-    "ChatGPT",
-    "Codex"
+    "Codex",
+    "Cloudflare Pages"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 10,
+  "minutes": 125,
+  "processing": "Perubahan timeline bisa diuji setelah halaman dimuat ulang. Waktu unduh awal tergantung koneksi ke CDN.",
+  "cost": "GSAP dan ScrollTrigger dapat digunakan tanpa biaya dalam proyek situs biasa sesuai lisensi Standard. Hosting dan domain mengikuti paket pilihan.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
-  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
-  "coding": false,
+  "subscriptions": "Agen kode hanya diperlukan bila kamu memilih bantuan AI. Periksa batas akun ChatGPT atau tagihan API untuk Codex.",
+  "hardware": "Laptop, browser dan editor teks. Koneksi internet dibutuhkan untuk memuat GSAP dari CDN. Pengendali native tetap tersedia saat offline.",
+  "coding": true,
   "inputs": [
-    "alur.txt dan tiga bab",
-    "Siapkan tiga kalimat dengan satu kejadian setiap bab. Baca urutan pose di alur.txt."
+    "alur.txt dan tiga bab singkat",
+    "SVG berlapis pada produksi/index.html"
   ],
   "outputs": [
-    "HTML"
+    "HTML",
+    "JavaScript",
+    "Tiga frame pembanding"
   ],
-  "preview": "Bab pembuka Selat Sunyi. Semua elemen air, pari dan menara berupa ilustrasi SVG berlapis.",
+  "preview": "Demo lokal memakai pengendali native. Lihat bab-1.webp hingga bab-3.webp untuk tiga tangkapan dari proyek GSAP.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "tested": "Chrome mencapai tiga bab melalui timeline GSAP, kembali dari akhir dan mengaktifkan mode ringan. Versi tanpa GSAP juga diuji. Belum ada uji HP fisik atau pengukuran trafik produksi.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan tiga kalimat dengan satu kejadian setiap bab. Baca urutan pose di alur.txt.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Setelah ekstraksi, buka produksi/index.html dan bandingkan tiga posisi dengan bab-1.webp sampai bab-3.webp. Buat salinan produksi/ sebelum mengubah timeline.js.",
+    "Bandingkan tiga gambar pembanding dengan alur.txt. Tentukan tokoh yang tetap terlihat sampai bab terakhir. Pilih satu perubahan visual utama per bab."
   ],
   "paths": [
-    "Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab. Pilih Lihat hasil lalu Unduh hasil. Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
-    "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
+    "Jalur produksi ada di produksi/index.html dan produksi/timeline.js. Versi ini memakai GSAP 3.15.1 dan ScrollTrigger. Untuk menyunting, buka keduanya dalam editor teks.",
+    "index.html di akar tetap menyediakan Ubah contoh untuk latihan singkat. Hasil selam.html dari latihan itu terpisah dari folder produksi."
   ],
   "variables": {
     "CERITA": "Selat Sunyi",
@@ -52,91 +54,76 @@
   },
   "steps": [
     {
-      "title": "Tentukan tiga titik cerita",
-      "purpose": "Gerakan punya tujuan kalau posisi awal dan akhirnya jelas.",
+      "title": "Pecah narasi jadi tiga pose",
       "tool": "Browser",
-      "input": "alur.txt dan tiga bab",
+      "purpose": "Penonton harus tahu ke mana melihat di tiap posisi.",
+      "input": "alur.txt dan tiga bab singkat",
       "actions": [
-        "Baca alur.txt. Buka halaman dan tekan Turun dua kali. Catat urutan permukaan, arus dan kota.",
-        "Tulis tiga pasangan judul dan kalimat pendek. Selaraskan tiap kalimat dengan perubahan gambar."
+        "Baca alur.txt lalu buka tiga tangkapan. Catat elemen depan, tokoh utama, latar dan area kosong untuk teks.",
+        "Tulis tiga judul dan satu kalimat per judul di array bab dalam produksi/timeline.js. Pisahkan perubahan tempat dari perubahan karakter supaya ilustrasi tetap bisa mengikuti cerita."
       ],
-      "prompt": "Susun tiga bab {{CERITA}} dengan {{TOKOH}} sebagai penunjuk arah. Untuk posisi 0%, 50% dan 100%, beri judul maksimal tiga kata, satu aksi terlihat dan satu petunjuk visual menuju bab berikutnya.",
-      "output": "Tiga bab berurutan",
-      "check": "Judul dan tindakan subjek saling mendukung di ketiga posisi.",
-      "fix": "Pangkas deskripsi yang menutupi subjek di HP sebelum mengubah ukuran gambar."
+      "prompt": "Bagi {{CERITA}} menjadi tiga pose dengan {{TOKOH}} sebagai penunjuk arah. Tuliskan judul maksimal tiga kata, kejadian terlihat dan jeda baca di posisi awal, setengah dan akhir. Hindari aksi yang belum punya aset visual.",
+      "output": "Tiga keyframe naratif",
+      "check": "Tiga frame diam saja sudah menyampaikan perubahan tempat.",
+      "fix": "Hilangkan peristiwa baru pada transisi. Selesaikan dulu identitas tokoh utama."
     },
     {
-      "title": "Pisahkan jarak tiap lapisan",
-      "purpose": "Ombak dan istana perlu bergerak dengan kecepatan berbeda untuk memberi kesan turun.",
+      "title": "Pisahkan lapisan dan arah gerak",
       "tool": "Browser",
-      "input": "Tiga bab berurutan",
+      "purpose": "Gerak relatif memberi kesan kedalaman dalam ilustrasi datar.",
+      "input": "Tiga keyframe naratif",
       "actions": [
-        "Perhatikan ombak yang naik saat kamu menggulir dan menara yang muncul dari bawah. Pari mengecil di antara keduanya.",
-        "Berhenti di bab tengah. Pastikan ujung menara mulai terlihat, lalu periksa bab terakhir. Gerak acuan ombak 360 unit dan kota 465 unit."
+        "Di produksi/index.html temukan grup pari, istana, ombak dan sinar. Pertahankan satu viewBox 1280 × 720. Ganti satu grup per percobaan. Jika sumber dari ilustrator, bersihkan skrip dan referensi luar dari SVG.",
+        "Di fungsi gambar, ombak naik 360 unit dan kota naik dari offset 465 ke nol. Pari bergeser dari x 861 ke 476, melengkung mengikuti sinus lalu menyusut jadi 43%. Periksa pada 390 px karena mode slice dapat memangkas tepi."
       ],
-      "prompt": "Baca transform {{TOKOH}} dan dua bidang di sekitarnya. Hitung offset ketiganya pada setengah perjalanan. Sarankan satu perubahan yang mengurangi tabrakan visual tanpa mengubah judul.",
-      "output": "Komposisi tiga jarak",
-      "check": "Pari masih bisa dikenali ketika menara mulai muncul.",
-      "fix": "Kalau pari tenggelam di antara menara, naikkan posisi vertikal pari pada bab terakhir."
+      "prompt": "Hitung posisi {{TOKOH}}, istana dan ombak dari fungsi gambar pada p = 0, 0.5 dan 1. Tunjukkan bagian yang berpotensi tertutup oleh teks di layar potret. Beri satu patch koordinat tanpa mengubah semua grup.",
+      "output": "Lapisan dengan arah konsisten",
+      "check": "Judul dan tokoh tetap bisa dikenali pada tiga ukuran layar.",
+      "fix": "Geser grup utama ke tengah untuk viewport sempit atau siapkan posisi terpisah dalam media query."
     },
     {
-      "title": "Hubungkan ke guliran",
-      "purpose": "Bab perlu sama saat pembaca maju atau mundur.",
-      "tool": "Browser",
-      "input": "Komposisi tiga jarak",
+      "title": "Susun timeline dengan ScrollTrigger",
+      "tool": "GSAP",
+      "purpose": "Gunakan satu sumber progres untuk mengoordinasikan semua lapisan.",
+      "input": "Lapisan dengan arah konsisten",
       "actions": [
-        "Pertahankan main setinggi 340vh dan section sticky di atas layar. Nilai p berasal dari posisi gulir dibagi jarak gulir maksimum dan dibatasi 0 sampai 1.",
-        "Tarik bilah gulir ke tengah. Tekan Naik lalu Turun. Math.round atas dua kali p memilih indeks yang sama di kedua arah."
+        "Periksa urutan pemuatan di akhir HTML. GSAP dimuat sebelum ScrollTrigger, lalu timeline.js. Daftarkan plugin dengan gsap.registerPlugin(ScrollTrigger). Main setinggi 340vh memberi jarak gulir. Section sticky sudah menahan layar, sehingga pin kedua tidak diperlukan.",
+        "Buat timeline dengan trigger main, start top top, end bottom bottom dan scrub true. Tween pertama menggeser waktu.p dari 0 ke 0,5. Tween kedua membawanya ke 1. Gunakan ease none agar pembaca bisa kembali ke posisi yang sama.",
+        "Untuk memberi jeda di kota, sisipkan tween yang mempertahankan p = 1 di akhir. Setelah menambah jeda, sesuaikan tombol bab menggunakan proporsi durasi baru, lalu uji kedua arah."
       ],
-      "prompt": "Uji rumus bab {{CERITA}} saat gulir maju, mundur dan ketika viewport berganti tinggi. Beri nilai batas tiap indeks dan titik yang berisiko melompat.",
-      "output": "Navigasi bolak-balik",
-      "check": "Posisi tengah selalu memunculkan Arus biru. Di bab akhir tombol Turun nonaktif.",
-      "fix": "Kalau ditanam di halaman lain, ukur posisi awal dan tinggi pembungkus cerita saja."
+      "prompt": "Review produksi/timeline.js milik {{CERITA}}. Buktikan kapan nilai waktu.p mencapai 0,5. Usulkan jeda akhir seperempat durasi awal, hitung ulang posisi tombol bab dan pertahankan fungsi gambar sebagai satu-satunya pemilik transform.",
+      "output": "Guliran yang tersambung ke timeline",
+      "check": "Periksa document.documentElement.dataset.mode di konsol. Hasil gsap berarti plugin aktif. Bab tengah tetap tampil di tengah jika durasi kedua tween sama.",
+      "fix": "Jika hasil native saat koneksi aktif, periksa Network untuk kedua pustaka dan cek pemblokiran CDN."
     },
     {
-      "title": "Siapkan versi HP",
-      "purpose": "Sebagian pembaca perlu mengikuti cerita tanpa gerak berkelanjutan.",
+      "title": "Buat navigasi yang bisa dibalik",
       "tool": "Browser",
-      "input": "Navigasi bolak-balik",
+      "purpose": "Navigasi harus konsisten saat pembaca melewati batas antaradegan berulang kali.",
+      "input": "Guliran yang tersambung ke timeline",
       "actions": [
-        "Buka ulang di lebar 360 piksel. Mode ringan aktif sejak halaman dimuat jika lebar maksimal 620 piksel atau perangkat meminta pengurangan gerak. Tekan tombol mode untuk membandingkan.",
-        "Pakai Tab dan Enter sampai akhir. Periksa judul pendek, tombol dan kontras di ketiga pose."
+        "Indeks dipilih dengan Math.round(2 × p). Uji sekitar 25% dan 75% jarak gulir. Tekan Naik dari akhir, lalu Turun dan Naik kembali.",
+        "Periksa tombol pada ponsel. Mode ringan menyederhanakan gambar jadi tiga pose. Ubah pengaturan reduced motion dan muat ulang. Pada versi native, pengendali scroll membatasi pembaruan ke satu requestAnimationFrame."
       ],
-      "prompt": "Periksa versi HP {{CERITA}}. Tandai posisi yang gagal menampilkan {{TOKOH}}, arah navigasi atau judul. Beri tes keyboard untuk tiap bab.",
-      "output": "Cerita dengan dua mode",
-      "check": "Mode ringan meniadakan buih dan mengunci gerak ke tiga pose.",
-      "fix": "Jika tombol menutupi teks, kurangi tinggi judul pada layar pendek dan pertahankan kontrol."
+      "prompt": "Tulis tes keyboard, gulir balik, perubahan tinggi viewport dan reduced motion untuk {{CERITA}}. Jelaskan hasil yang diharapkan di batas 25% dan 75%.",
+      "output": "Navigasi maju, mundur dan mode ringan",
+      "check": "Tombol Naik mati pada bab pertama dan Turun mati pada bab terakhir.",
+      "fix": "Hindari dua handler scroll yang aktif serentak. Periksa apakah perubahan tinggi dokumen perlu ScrollTrigger.refresh()."
     },
     {
-      "title": "Isi perjalanan baru",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Beri pembaca satu kalimat per bab. Lihat hasil lalu gulir di dalam bingkai. Gunakan Turun dan Naik untuk berpindah bab.",
+      "title": "Uji fallback dan siapkan rilis",
       "tool": "Browser",
-      "input": "Cerita dengan dua mode",
+      "purpose": "Pastikan narasi tetap terbaca saat jaringan atau animasi gagal.",
+      "input": "Navigasi maju, mundur dan mode ringan",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
-        "Pakai urutan Permukaan, Pusaran dan Kota sebagai latihan. Buat judul maksimal 20 karakter dan kalimat maksimal 96 karakter per bab.",
-        "Pilih warna air yang menjaga teks krem tetap terbaca. Di pratinjau, gulir di atas ilustrasi. Coba juga tombol bawah.",
-        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+        "Aktifkan Disable cache di DevTools dan blokir jsdelivr.net. Muat ulang, cari mode native lalu uji ketiga bab. Kembalikan jaringan dan cek gsap kembali.",
+        "Bandingkan layar baru dengan gambar bab-1.webp sampai bab-3.webp. Rekam guliran 10 detik di Performance. Jika tersendat, hindari operasi layout di dalam loop dan kurangi elemen dekoratif.",
+        "Simpan seluruh folder produksi/ sebagai rilis. Setelah izin tayang, unggah isinya ke hosting statis. Verifikasi alamat publik di HP dan ulangi pengecekan tanpa CDN."
       ],
-      "prompt": "Uji kesinambungan {{CERITA}} pada tiga pose. Pertahankan {{TOKOH}} sebagai penunjuk. Balas tiga judul maksimal 20 karakter dan tiga kalimat maksimal 96 karakter.",
-      "output": "Pratinjau selam.html",
-      "check": "Tiap pergantian bab mengganti judul dan kalimat secara bersamaan. Semua tombol tetap terbaca di HP.",
-      "fix": "Pendekkan kalimat yang menutupi pari atau pilih biru lebih gelap."
-    },
-    {
-      "title": "Ekspor dan buka selam.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
-      "tool": "Browser",
-      "input": "Pratinjau selam.html",
-      "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk selam-proyek.html. Tekan Unduh hasil untuk selam.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin selam.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
-        "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul."
-      ],
-      "prompt": "Siapkan pemeriksaan akhir untuk selam.html milik {{CERITA}}. Fokus pada {{TOKOH}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Tiap pergantian bab mengganti judul dan kalimat secara bersamaan. Semua tombol tetap terbaca di HP.",
-      "output": "selam.html",
-      "check": "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
-      "fix": "Buka selam-proyek.html lalu klik Ubah contoh. Pendekkan kalimat yang menutupi pari atau pilih biru lebih gelap. Ulangi Unduh hasil dan buka salinan terbaru."
+      "prompt": "Buat laporan cek {{CERITA}} berdasarkan rekaman yang saya sertakan. Tandai perbedaan versi native dan GSAP pada posisi {{TOKOH}}, ketersediaan keyboard dan kinerja. Jangan menebak browser yang belum diuji.",
+      "output": "Folder produksi dan bukti tiga posisi",
+      "check": "Ketiga judul dan isi dapat dijangkau pada kedua mode.",
+      "fix": "Jika fallback kosong, periksa apakah panggilan gsap hanya terjadi di cabang window.gsap dan window.ScrollTrigger."
     }
   ],
   "troubleshooting": [
@@ -160,14 +147,25 @@
     }
   ],
   "delivery": [
-    "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
-    "Simpan selam-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
+    "Serahkan folder produksi/ dengan narasi sendiri. Uji gulir maju dan balik, tombol bab, mode ringan dan navigasi saat CDN diblokir.",
+    "Catat versi pustaka dan kebijakan CDN di proyek klien. Periksa lisensi bila kode akan dipakai dalam produk pembuat animasi."
   ],
   "advanced": [
-    "Ubah hitungan bab menjadi panjang array dikurangi satu sebelum menambah bab. Uji ulang posisi awal, tengah dan akhir setelah perubahan."
+    "Untuk bab keempat ubah batas indeks dan rumus scrollTo bersama. Tulis ulang posisi visual pada keempat titik, lalu hitung batas peralihan teks di tengah setiap pasangan."
   ],
   "sources": [
+    {
+      "title": "GSAP · ScrollTrigger",
+      "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+    },
+    {
+      "title": "GSAP · lisensi",
+      "url": "https://gsap.com/community/standard-license/"
+    },
+    {
+      "title": "Cloudflare Pages · unggah folder",
+      "url": "https://developers.cloudflare.com/pages/get-started/direct-upload/"
+    },
     {
       "title": "Perubahan posisi gulir",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event"

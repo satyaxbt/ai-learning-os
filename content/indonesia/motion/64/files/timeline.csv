@@ -1,0 +1,6 @@
+"masuk","keluar_eksklusif","fps","detik_masuk","detik_keluar","visual","kamera","gerak","audio"
+"0","26","30","0.000","0.867","Delapan titik merapat","Kamera terkunci di pusat","Antisipasi f4–16, lepas ke luar","Ketuk f17"
+"26","75","30","0.867","2.500","Pita tumbuh melingkar","Skala pusat naik","Stagger 0,68 frame per keping","Sapu f33 lalu hantam f53"
+"75","138","30","2.500","4.600","Pusaran membelok","Pusat berayun horizontal","Rotasi bertahap menuju kurva balik","Sapu f76 dan ketuk f102"
+"138","179","30","4.600","5.967","Bidang warna menyapu","Geser komposisi ke kanan","Bézier simetris, wipe miring","Sapu f145"
+"179","300","30","5.967","10.000","ARUS dan titik hijau","Kunci bingkai akhir","Huruf berjarak 5 frame, damping titik 14","Aksen f179 lalu ketukan bertahap"

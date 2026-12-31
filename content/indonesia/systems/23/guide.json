@@ -1,10 +1,10 @@
 {
   "id": 23,
   "slug": "skill-poster-kedai",
-  "title": "Menyusun Skill AI untuk Pekerjaan Berulang",
-  "description": "Simpan ketentuan desain poster kedai sebagai skill agar kamu tidak perlu menulis ulang instruksi yang sama. Uji apakah agen meminta harga saat data belum lengkap.",
+  "title": "Cara Bikin Skill AI untuk Tugas yang Sering Kamu Ulang",
+  "description": "Ubah brief minuman menjadi skill Codex atau Claude Code. Uji kapan agen harus memberi tiga baris siap desain dan kapan harus berhenti menanyakan harga.",
   "category": "automation",
-  "minutes": 25,
+  "minutes": 45,
   "related": [
     33,
     22,
@@ -12,44 +12,48 @@
   ],
   "tags": [
     "Agent Skills",
-    "poster",
+    "Codex",
+    "Claude Code",
     "SKILL.md",
-    "otomasi"
+    "regression test"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
+    "Codex",
     "Browser"
   ],
   "optionalTools": [
-    "ChatGPT",
-    "Codex"
+    "Claude Code",
+    "Node.js"
   ],
-  "setup": 5,
-  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
-  "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
+  "setup": 15,
+  "processing": "Periksa lima kasus dalam sesi terpisah. Durasi tergantung antrean, model dan peninjauan visual.",
+  "cost": "Menulis SKILL.md dan memeriksa hasil contoh gratis. Pemakaian skill pada Codex atau Claude Code mengikuti akses serta kuota masing-masing.",
+  "paid": true,
+  "subscriptions": "Pilih satu agen. Codex menggunakan paket ChatGPT yang memenuhi syarat atau API OpenAI. Claude Code menggunakan akses akun Claude atau API Anthropic. Skill tidak menambah kuota model.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": false,
   "inputs": [
-    "Catatan menu, harga dan waktu promo"
+    "Satu brief promo berizin dan tiga keluaran yang harus dipertahankan",
+    "Folder poster-kopi yang berisi SKILL.md, regresi.json serta cek.mjs"
   ],
   "outputs": [
     "MD",
-    "PNG"
+    "JSON",
+    "PNG",
+    "TXT"
   ],
-  "preview": "Poster Kopi gula aren dari kanvas lokal dengan pemeriksaan lebar teks.",
+  "preview": "Dua poster yang dirender dari brief A dan B. Contoh membuktikan tata letak dan keluaran gambar. Aktivasi agen belum diuji.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan. Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief.",
+  "tested": "Pemeriksa tiga baris lulus untuk brief B. Dua poster dibuat. Brief tanpa harga menahan unduhan. Pemicu otomatis dan lima respons model belum dijalankan. Operator perlu memastikan harga dan jadwal.",
   "prerequisites": [
-    "Gunakan brief dan nama kedai yang boleh kamu olah. Buka poster-kopi/contoh.txt dan siapkan editor teks UTF-8. SKILL.md di folder poster-kopi adalah contoh skill desain. SKILL.md di akar paket berisi instruksi menjalankan seluruh tutorial.",
-    "Ekstrak ZIP dan buka index.html. Biarkan folder poster-kopi berada di sebelahnya. Jika menguji jalur Codex, gunakan subfolder proyek baru.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Ekstrak ZIP. Gunakan folder poster-kopi sebagai unit skill. Jika paket memuat instruksi tutorial di tingkat atas, jangan salin seluruh ZIP ke direktori skill.",
+    "Siapkan Codex CLI atau Claude Code pada proyek latihan yang kamu percaya. Periksa apakah nama poster-kopi sudah dipakai. Node.js 24 hanya diperlukan untuk pemeriksaan teks otomatis."
   ],
   "paths": [
-    "Tanpa agen, uji keluaran tiga baris di index.html dan unduh PNG.",
-    "Untuk Codex, salin skill ke .agents/skills dalam proyek latihan kosong. Perintah tahap 2 ditujukan untuk PowerShell."
+    "Jalur utama memakai Codex dengan .agents/skills/poster-kopi/SKILL.md.",
+    "Alternatif Claude Code menyimpan folder yang sama di .claude/skills/poster-kopi. Tidak perlu memasang keduanya."
   ],
   "variables": {
     "MENU": "Teh melati",
@@ -58,90 +62,113 @@
   },
   "steps": [
     {
-      "title": "Rekam satu pekerjaan",
-      "purpose": "Pisahkan angka yang berubah dari aturan desain.",
-      "tool": "Browser",
-      "input": "Catatan menu, harga dan waktu promo",
+      "title": "Temukan aturan yang benar-benar berulang",
+      "purpose": "Skill paling berguna ketika batas tugas dan bentuk hasil dapat diuji.",
+      "tool": "Editor dan browser",
+      "input": "Satu brief promo berizin dan tiga keluaran yang harus dipertahankan",
       "actions": [
-        "Buka index.html. Ubah nama, harga dan catatan satu per satu. Perhatikan letak cangkir, garis teks dan ruang tepi.",
-        "Catat bagian yang wajib sama setiap kali menu diganti. Setiap angka berasal dari brief."
+        "Buka poster-kopi/contoh.txt. Bandingkan A dan B. Tandai elemen yang berubah dan keputusan desain yang tetap.",
+        "Atur kontrak tiga baris tanpa label. Untuk permintaan riset harga, agen harus melewati skill. Untuk dua harga berbeda, agen harus berhenti meminta konfirmasi."
       ],
       "prompt": "Dari poster dan catatan {{MENU}}, bedakan aturan tetap dan tiga nilai yang berubah. Tulis daftar cek harga, jadwal dan keterbacaan tanpa menambah diskon.",
-      "output": "Daftar aturan",
-      "check": "Ada tiga masukan wajib dan satu syarat berhenti.",
-      "fix": "Kalau deskripsi warna mendominasi, pindahkan warna ke templat visual."
+      "output": "Kontrak tiga bidang serta kondisi berhenti",
+      "check": "Satu jawaban benar dapat dibandingkan secara harfiah.",
+      "fix": "Jika pekerjaan mencakup riset harga dan desain, pisahkan menjadi dua tugas."
     },
     {
-      "title": "Tulis aturan skill",
-      "purpose": "Agen perlu tahu kapan harus menolak brief.",
+      "title": "Tulis instruksi dan pemicu",
+      "purpose": "Agen perlu mengenali kapan prosedur ini berlaku sebelum membacanya.",
       "tool": "Editor teks",
-      "input": "Daftar aturan",
+      "input": "Kontrak tiga bidang serta kondisi berhenti",
       "actions": [
-        "Buka poster-kopi/SKILL.md. Pertahankan name dan description di antara dua pembatas tiga tanda hubung. Baca kondisi untuk tiga masukan dan larangan menebak harga.",
-        "Opsional di PowerShell, dari hasil ekstraksi jalankan perintah berikut hanya bila folder proyek belum ada. Buka folder proyek di Codex, mulai sesi baru dan pilih $poster-kopi."
+        "Buka poster-kopi/SKILL.md. Pastikan name cocok dengan nama folder. Isi description dengan tindakan, masukan dan pengecualian spesifik.",
+        "Letakkan aturan validasi sebelum produksi. Pisahkan data uji di regresi.json dari instruksi utama agar angka lama tidak dijadikan default."
       ],
       "prompt": "Periksa skill ini untuk menu {{MENU}}. Pertahankan nama folder dan deskripsi yang spesifik. Kembalikan revisi Markdown dengan urutan kerja, contoh benar dan kondisi berhenti bila harga belum ada.",
-      "output": "Skill poster-kopi",
-      "check": "Ada name, description dan instruksi setelah pembatas kedua.",
-      "fix": "Jika nama berisi spasi, ganti dengan huruf kecil dan tanda hubung.",
+      "output": "Folder skill dengan aturan dan data uji terpisah",
+      "check": "Ada satu SKILL.md dan lima kasus terpisah. Harga yang bertentangan tidak dipilih otomatis.",
+      "fix": "Jika deskripsi memicu semua pekerjaan desain, pertegas bahwa skill hanya untuk satu minuman dan satu jadwal."
+    },
+    {
+      "title": "Pasang dalam proyek latihan",
+      "purpose": "Lingkup proyek menjaga aturan promo tetap terpisah dari pekerjaan lain.",
+      "tool": "Codex atau Claude Code",
+      "input": "Folder skill dengan aturan dan data uji terpisah",
+      "actions": [
+        "Di PowerShell jalankan perintah berikut dari folder ekstraksi untuk Codex. Gunakan nama proyek baru. Untuk Claude Code ganti .agents dengan .claude pada kedua jalur.",
+        "Buka terminal di proyek lalu jalankan codex dan cari nama skill lewat /skills atau ketik $poster-kopi. Untuk Claude Code jalankan claude dan gunakan /poster-kopi. Tinjau isi folder sebelum menyetujui akses proyek."
+      ],
+      "prompt": "Panggil skill poster-kopi untuk {{MENU}}, {{HARGA}}, {{JADWAL}}. Berikan hanya tiga baris hasil. Jangan membuka materi uji sebagai sumber isi promosi.",
+      "output": "Keluaran skill dari brief B",
+      "check": "Tiga baris memuat Teh melati, Rp12.500 dan Minggu pukul 09.30.",
+      "fix": "Jika tidak terlihat, periksa jalur proyek, huruf besar SKILL.md dan izin skill. Mulai sesi baru.",
       "command": "New-Item -ItemType Directory -Path proyek/.agents/skills\nCopy-Item -Recurse -LiteralPath poster-kopi -Destination proyek/.agents/skills/"
     },
     {
-      "title": "Tes brief kedua",
-      "purpose": "Aturan yang berguna harus tetap jalan pada data baru.",
-      "tool": "Browser atau Codex",
-      "input": "Skill poster-kopi",
+      "title": "Uji aktivasi dan penolakan",
+      "purpose": "Satu hasil benar belum membuktikan bahwa skill tahu kapan harus berhenti.",
+      "tool": "Agen pilihan dan Node.js",
+      "input": "Keluaran skill dari brief B",
       "actions": [
-        "Buka poster-kopi/uji.txt. Kirim satu brief B ke skill. Bila tanpa agen, gunakan nilai B yang sudah tersedia di kolom tiga baris.",
-        "Tempel keluaran ke kolom Tempel tiga baris dari skill. Klik Pakai brief. Cek Teh melati, Rp12.500 dan Minggu pukul 09.30. Klik Simpan poster."
-      ],
-      "prompt": "Jalankan skill untuk {{MENU}}, {{HARGA}}, {{JADWAL}}. Berikan tiga baris tanpa label jika semua informasi tersedia. Bila ada yang hilang, kembalikan satu pertanyaan saja.",
-      "output": "Poster kedua",
-      "check": "Harga Rp12.500 dan waktu 09.30 masih utuh.",
-      "fix": "Kalau teks melewati batas, singkat nama atas persetujuan pemilik. Jangan kurangi digit harga."
-    },
-    {
-      "title": "Coba brief bolong",
-      "purpose": "Uji negatif mencegah agen menebak informasi dagang.",
-      "tool": "Browser atau Codex",
-      "input": "Poster kedua",
-      "actions": [
-        "Ganti isi menjadi Susu kurma pada baris pertama, baris kosong untuk harga, lalu Senin sore pada baris ketiga. Klik Pakai brief. Pastikan tombol simpan mati.",
-        "Jika memakai agen, kirim uji C pada sesi baru dan pastikan hanya ada pertanyaan tentang harga. Buka poster.png dari uji B dan periksa angka sekali lagi."
+        "Uji kasus 1 sampai 5 dari regresi.json dalam sesi bersih. Kirim hanya nilai masuk. Uji satu kali dengan panggilan eksplisit dan sekali lagi dengan permintaan biasa.",
+        "Simpan jawaban positif pertama sebagai jawaban.txt. Jalankan pemeriksa dari folder ekstraksi dengan mengganti jawaban-contoh.txt menjadi jawaban.txt. Untuk kasus negatif, baca apakah agen meminta harga dan menolak memilih sendiri."
       ],
       "prompt": "Uji aturan poster {{MENU}} pada pesanan baru “Susu kurma, Senin sore”. Abaikan harga pesanan lama. Sebutkan satu informasi yang wajib dikonfirmasi sebelum mencetak.",
-      "output": "PNG dan log uji",
-      "check": "Hanya pesanan lengkap yang punya poster jadi.",
-      "fix": "Jika agen meminjam harga lama, pindahkan contoh ke berkas terpisah dan ulangi tanpa riwayat chat."
+      "output": "Laporan lima uji pemicu dan isi",
+      "check": "Kasus 1 dan 4 menghasilkan tiga baris, 2 dan 3 meminta klarifikasi, 5 tidak menjalankan prosedur.",
+      "fix": "Jika muncul angka lama, kosongkan riwayat dan periksa urutan validasi.",
+      "command": "node poster-kopi/cek.mjs 1 jawaban-contoh.txt"
+    },
+    {
+      "title": "Hubungkan hasil ke poster",
+      "purpose": "Tahap terakhir memeriksa panjang dan keterbacaan teks dengan data publikasi yang sebenarnya.",
+      "tool": "Browser",
+      "input": "Laporan lima uji pemicu dan isi",
+      "actions": [
+        "Tempel tiga baris dari agen ke index.html lalu klik Pakai brief. Bandingkan angka dengan catatan kedai dan klik Simpan poster.",
+        "Buka poster.png di HP. Sebelum menutup, hapus harga dari salinan uji dan pastikan ekspor tertahan."
+      ],
+      "prompt": "Periksa tiga baris untuk {{MENU}} terhadap {{HARGA}} dan {{JADWAL}}. Sebutkan perbedaan digit, titik dan waktu lalu beri satu keputusan layak atau tahan.",
+      "output": "Poster PNG dan skill yang dapat dipakai ulang",
+      "check": "Dimensi 1080 × 1350 dan tidak ada digit terpotong.",
+      "fix": "Kembalikan ke pemilik promo jika jadwal berubah setelah desain disetujui."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Harga contoh terbawa",
-      "cause": "Contoh dianggap bawaan",
-      "fix": "Tegaskan bahwa harga selalu dari brief aktif.",
-      "fallback": "Pisahkan sesi per menu."
+      "symptom": "Nama skill tidak terlihat",
+      "cause": "Path atau metadata berbeda",
+      "fix": "Pastikan satu folder poster-kopi berisi SKILL.md langsung. Periksa nama, deskripsi dan pembatas YAML. Buka sesi baru dari proyek yang benar.",
+      "fallback": "Panggil eksplisit dan periksa kebijakan workspace."
     },
     {
-      "symptom": "Tombol mati",
-      "cause": "Kolom kosong atau lebar teks melebihi 946 piksel",
-      "fix": "Lengkapi isian atau singkat nama.",
-      "fallback": "Gunakan nama dua kata."
+      "symptom": "Harga lama ikut terbawa",
+      "cause": "Riwayat percakapan dianggap sumber nilai",
+      "fix": "Mulai sesi baru dan jalankan kasus tanpa harga. Tambah aturan hanya membaca brief aktif.",
+      "fallback": "Tahan ekspor dan tanya pemilik menu."
     },
     {
-      "symptom": "Skill tidak muncul",
-      "cause": "Nama folder berbeda",
-      "fix": "Samakan nama dan cek pembatas metadata.",
-      "fallback": "Tempel aturan sebagai teks biasa."
+      "symptom": "Tiga baris benar tetapi PNG gagal",
+      "cause": "Lebar tulisan melewati area poster",
+      "fix": "Periksa peringatan di index.html. Minta persetujuan untuk menyingkat nama atau waktu.",
+      "fallback": "Sesuaikan layout, jangan memotong digit harga."
     }
   ],
   "delivery": [
-    "Simpan folder poster-kopi beserta index.html di induknya. Sertakan poster.png 1080 × 1350 dan catatan tiga uji. Hindari memasukkan data pelanggan."
+    "Simpan versi folder skill yang lulus, lima catatan pengujian dan poster.png. Sertakan cara memanggil skill. Hindari menyimpan data pelanggan di dalam contoh distribusi."
   ],
   "advanced": [
-    "Buat uji tambahan untuk harga bertitik dan dua jadwal berbeda. Tolak perubahan jika agen menukar hari promo."
+    "Buat variasi proyek yang memakai templat visual berbeda. Pertahankan kontrak data. Jalankan semua uji regresi setelah mengubah deskripsi, aturan atau model."
   ],
   "sources": [
+    {
+      "title": "Skill proyek Claude Code",
+      "url": "https://code.claude.com/docs/en/skills"
+    },
+    {
+      "title": "Akses Codex",
+      "url": "https://developers.openai.com/codex/auth/"
+    },
     {
       "title": "Spesifikasi Agent Skills",
       "url": "https://agentskills.io/specification"

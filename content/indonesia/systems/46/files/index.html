@@ -95,4 +95,16 @@ $('#mulai').onclick=async()=>{
 };
 $('#henti').onclick=stop;addEventListener('pagehide',stop);
 $('#pose').onclick=()=>simpan('robot.svg',new XMLSerializer().serializeToString($('svg')),'image/svg+xml');
+// Mode pentas menyembunyikan kontrol, bukan menonaktifkan kamera.
+const panggung=document.createElement('button');
+panggung.textContent='Mode panggung';
+const arahan=document.createElement('p');
+arahan.textContent='Tekan Esc untuk keluar dari panggung. Hentikan kamera setelah selesai.';
+$('section').append(arahan,panggung);
+const mode=document.createElement('style');
+mode.textContent='body.pentas{background:#19ee61}body.pentas header,body.pentas section{display:none}body.pentas main{width:100%;padding:0;margin:0}body.pentas .grid{display:grid;place-items:center;width:100%;height:100dvh;grid-template-columns:100%}body.pentas svg{width:min(86vw,86dvh);max-height:95dvh}';
+document.head.append(mode);
+panggung.onclick=()=>document.body.classList.add('pentas');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('pentas')});
+$('svg').addEventListener('dblclick',()=>document.body.classList.remove('pentas'));
 </script></body></html>

@@ -1,0 +1,7 @@
+uji,kondisi,tindakan,hasil_diharapkan,hasil_aktual
+A,dua jendela terbuka,klik pemutar lalu Catatan,Catatan berada di depan,
+B,jendela bertumpuk,perkecil viewport lalu Rapikan,bilah judul dan panel bisa dijangkau,
+C,catatan berubah,tekan Rapikan,catatan tidak berubah,
+D,penyimpanan lokal diizinkan,refresh file yang sama,isian terakhir diuji ulang,
+E,penyimpanan lokal diblokir,ketik lalu unduh TXT,teks tersedia dalam file,
+F,audio sesi dipilih,ganti rekaman lalu muat ulang,audio sesi tidak tertanam,

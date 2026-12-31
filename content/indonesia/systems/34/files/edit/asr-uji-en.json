@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "awal": 0.0,
+    "akhir": 1.94,
+    "teks": "I tested two versions of the same"
+  },
+  {
+    "id": 2,
+    "awal": 1.94,
+    "akhir": 2.38,
+    "teks": "poster."
+  },
+  {
+    "id": 3,
+    "awal": 3.12,
+    "akhir": 5.62,
+    "teks": "On the smaller screen, the title"
+  },
+  {
+    "id": 4,
+    "awal": 5.62,
+    "akhir": 6.58,
+    "teks": "covered the price."
+  },
+  {
+    "id": 5,
+    "awal": 7.46,
+    "akhir": 9.5,
+    "teks": "I removed two words from the title"
+  },
+  {
+    "id": 6,
+    "awal": 9.5,
+    "akhir": 11.12,
+    "teks": "and checked both sizes again."
+  }
+]

@@ -1,122 +1,114 @@
 [
   {
     "id": 1,
-    "before": "Cerita berhenti pada perpindahan tempat dan cuplikan pendek.",
-    "start": "Putar contoh/versi-0.mp4, baca dialog.srt lalu ubah DATA.dialog dan warna dua jaket di index.html. Setelah instalasi tahap pertama, jalankan node render.mjs 0 hasil.mp4.",
-    "finish": "hasil.mp4 memuat 1.080 frame. Karcis berbalik di detik 22–23 dan dua penumpang masuk gerbong di detik 25.",
-    "proof": "Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video.",
-    "limit": "Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu."
+    "before": "Contoh kode menggambar ulang tokoh identik. Pembaca tidak belajar mempertahankan identitas pada generasi baru.",
+    "start": "Baca dialog.srt, lalu siapkan master Lara dan Bima. Uji tempo dengan sembilan still, tes bibir pada “Balik karcisnya, Bim” dan periksa S02, S06 serta S07 sebelum membeli putaran penuh.",
+    "finish": "Sembilan shot tersambung selama 45 detik, kartu terbaca dan tujuh dialog sesuai timecode.",
+    "proof": "Animatik lokal 1.080 frame, dialog dan daftar shot dapat diperiksa. Mode generasi dan persyaratan akun dicocokkan dengan dokumentasi.",
+    "limit": "Belum ada render AI atau suara sintetis untuk film ini. Uji identitas, lip sync, hak suara dan biaya aktual memerlukan akun produksi."
   },
   {
     "id": 2,
-    "before": "Lima wajah bawaan hanya bisa dilihat dan disimpan.",
-    "start": "Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milikmu.",
-    "finish": "Simpan versi Lima sudut dan Garis ukur sebagai bersih.png dan ukur.png. Lima wajah harus terlihat tanpa tulisan Belum diisi.",
-    "proof": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome.",
-    "limit": "Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis."
+    "before": "Alat hanya menyusun potret yang sudah ada tanpa membahas cara membuat sudut yang hilang.",
+    "start": "Uji profil dari M0 sebelum membuat tiga sudut perantara.",
+    "finish": "Lima PNG lolos inspeksi identitas dan sisi penanda.",
+    "proof": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome. Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.",
+    "limit": "Gambar latihan hanya memperlihatkan geometri. Generasi sudut perlu diuji pada akun sendiri."
   },
   {
     "id": 3,
-    "before": "Lembar Lara belum menerima aset produksi karakter lain.",
-    "start": "Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambarmu. Isi nama, palet dan catatan.",
-    "finish": "Unduh acuan.png dan tes-halte.png. Cocokkan tinggi tas, syal dan jepit di kedua hasil.",
-    "proof": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah.",
-    "limit": "Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto."
+    "before": "Pengguna harus menyiapkan enam PNG sendiri. Identitas tidak diuji pada gambar generatif.",
+    "start": "Bandingkan contoh/acuan.png dan tes halte, lalu buat MASTER milikmu.",
+    "finish": "Empat tampak badan dan tiga ekspresi bisa dipakai terpisah dan sudah dicoba di lokasi baru.",
+    "proof": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah. Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto.",
+    "limit": "Uji lokal mencakup penyusunan lembar. Kestabilan hasil generasi bergantung pada model."
   },
   {
     "id": 4,
-    "before": "Ekspor terakhir menggambar versi bersih dari awal. Sambungan file belum teruji.",
-    "start": "Pakai Node.js, FFmpeg dan ffprobe. Jalankan node tambal.mjs contoh/versi-0.mp4 contoh/isi.mp4 72 120 sambungan.mp4.",
-    "finish": "sambungan.mp4 tetap 192 frame. Gagang gelas stabil di batas 71/72 dan 119/120.",
-    "proof": "Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak.",
-    "limit": "Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan."
+    "before": "Skrip butuh pengganti sempurna dan belum menunjukkan cara memperolehnya.",
+    "start": "Tandai dua batas di video latihan. Buat konteks empat detik untuk Edit Studio.",
+    "finish": "Dua detik tengah diperbaiki dan audio tidak ikut berubah.",
+    "proof": "Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak. Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan.",
+    "limit": "Contoh lokal menguji pemasangan. Edit Studio belum dijalankan."
   },
   {
     "id": 5,
-    "before": "Catatan shot belum terhubung ke file referensi pilihan pengguna.",
-    "start": "Dengan Node.js, FFmpeg dan ffprobe, jalankan node bedah.mjs contoh/versi-0.mp4 shot.csv bedah. Cocokkan batas potongan dengan delapan PNG.",
-    "finish": "bedah/durasi.csv berisi empat durasi 3, 5, 4 dan 3 detik. Bandingkan rencana jam di shot.csv dengan contoh/versi-1.mp4.",
-    "proof": "Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV.",
-    "limit": "Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting."
+    "before": "Contoh mengganti subjek tanpa menguji dugaan gerak kamera pada footage nyata.",
+    "start": "Gunakan contoh/bedah dan ambil satu still tambahan di titik tengah.",
+    "finish": "Empat shot punya fungsi, posisi kamera, durasi cadangan dan urutan rekam.",
+    "proof": "Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV. Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting.",
+    "limit": "Ekstraksi frame dan animatik tersedia. Pengambilan gambar jam nyata dilakukan pembaca."
   },
   {
     "id": 6,
-    "before": "Logo bawaan disalin ke kode. Mengubah SVG saja belum mengubah video.",
-    "start": "Buka index.html dan muat simpul.svg. Periksa Uji selisih di f119. Setelah instalasi, jalankan node render.mjs 0 hasil.mp4.",
-    "finish": "hasil.mp4 memuat tujuh bukaan selama 5 detik. Dua lubang pada simbol tetap terbuka.",
-    "proof": "SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame.",
-    "limit": "Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML."
+    "before": "Mask SVG menjaga identitas. Pemeriksaan sebelumnya hanya menyentuh frame penuh.",
+    "start": "Muat simpul.svg dan periksa jalur tertutup sebelum membuat variasi timing.",
+    "finish": "Gambar akhir cocok dengan sumber dan lubang tetap terbaca pada ukuran kecil.",
+    "proof": "SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame. Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML.",
+    "limit": "Input contoh satu path tertutup. Logo bertumpuk butuh pemisahan layer."
   },
   {
     "id": 7,
-    "before": "Tiga gerak kamera tersedia di pemutar, dengan satu ekspor sebagai contoh.",
-    "start": "Bandingkan tiga MP4 di contoh. Pilih mode di index.html. Setelah instalasi, gunakan node render.mjs 2 ikuti.mp4 untuk gerak mengikuti.",
-    "finish": "ikuti.mp4 berdurasi 6 detik. Gerobak tetap di sekitar pusat gambar saat kios bergeser.",
-    "proof": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe.",
-    "limit": "Ilustrasi lokal memakai proyeksi berlapis. Opsi Runway Gen-4.5 perlu paket dan kredit. Generasi AI belum dijalankan."
+    "before": "Kamera proyeksi lokal menjadi jalur utama. Runway hanya tambahan opsional.",
+    "start": "Buka gambar awal dan tandai roda serta garis horizon. Uji satu lintasan dulu.",
+    "finish": "Tracking stabil dan bisa dibedakan dari zoom pada tiga still.",
+    "proof": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihanmu.",
+    "limit": "Simulasi proyeksi tersedia. Hasil generator belum diuji dengan kredit."
   },
   {
     "id": 26,
-    "before": "Video latihan memakai botol ilustrasi. Foto, potongan dan ekspor iklan utuh belum tersedia bersama.",
-    "start": "Buka produk.jpg, naskah.txt dan potongan.csv. Ganti foto dengan satu produk.jpg atau produk.png berizin. Edit iklan.json lalu jalankan node render.mjs 0 hasil.mp4 setelah instalasi.",
-    "finish": "hasil.mp4 menampilkan foto asli, satu detail dan ajakan mengecek etalase pada tiga bagian. Periksa label afiliasi sepanjang 20 detik.",
-    "proof": "Foto CC0 Douglas Perkins diuji di browser dan lewat berkas lokal. Render 480 frame berhasil dengan latar diam dan MP4 gradasi buatan lokal.",
-    "limit": "Belum ada generasi Kling AI, listing atau unggahan. Perlu foto varian yang benar, izin dan akses program untuk publikasi."
+    "before": "Kompositor foto dan latar gradasi menggantikan pengarahan karakter dan pembuatan klip AI.",
+    "start": "Buka bukti.csv dan naskah.txt. Coba tata letak dengan foto CC0 sebelum membeli klip.",
+    "finish": "Draf 20 detik dengan produk yang tetap asli dan klaim yang dapat diperiksa.",
+    "proof": "Foto cangkir CC0 dipasang di browser dan dirender ke MP4 20 detik. Jalur latar bergerak diuji dengan MP4 gradasi lokal. Kling AI, pembuatan gambar eksternal dan pengiriman afiliasi belum dilakukan.",
+    "limit": "Host generatif, konversi penjualan dan unggahan Shopee belum diuji."
   },
   {
     "id": 27,
-    "before": "Kartu tanggal belum menjelaskan alur penuh untuk penonton tanpa audio.",
-    "start": "Baca dua sumber di naskah.txt. Putar contoh/versi-0.mp4 lalu ubah DATA.teks di index.html bila perlu. Setelah instalasi jalankan node render.mjs 0 hasil.mp4.",
-    "finish": "hasil.mp4 berdurasi satu menit. Tahun awal 1753 dan pemugaran 1894–1895 terbaca tanpa narasi.",
-    "proof": "Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil.",
-    "limit": "Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi."
+    "before": "Hasil lokal hanya kartu bergerak tanpa proses dokumentasi visual dan rekaman narator.",
+    "start": "Baca dua rujukan sebelum merekam naskah satu menit.",
+    "finish": "Narasi, kredit dan bukti per klaim dapat diperiksa terpisah.",
+    "proof": "Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil. Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi.",
+    "limit": "Aset lokal tidak memuat rekaman suara dan arsip berlisensi."
   },
   {
     "id": 28,
-    "before": "Mengganti nama pasangan dan persetujuan mengharuskan penyuntingan kode.",
-    "start": "Salin rincian dari konfirmasi.txt ke acara.json. Buka index.html, muat JSON dan simpan PNG pada frame 300. Setelah persetujuan jalankan node render.mjs 0 undangan.mp4.",
-    "finish": "undangan.mp4 vertikal 18 detik dan PNG memuat nama, jadwal, tempat dan alamat yang disetujui.",
-    "proof": "JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai.",
-    "limit": "Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis."
+    "before": "Undangan berbasis teks belum menjelaskan cara menyiapkan footage dan mengontrol cahaya.",
+    "start": "Buka acara.json versi fiktif dan susun satu motif cahaya.",
+    "finish": "Tiga tahap informasi terbaca di HP dari video 18 detik.",
+    "proof": "JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai. Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis.",
+    "limit": "Template lokal berisi data contoh. Pengiriman, persetujuan dan latar AI belum dilakukan."
   },
   {
     "id": 30,
-    "before": "Pembanding audio memerlukan dua hasil siap pakai dan belum membantu menyiapkan sampel.",
-    "start": "Rekam suaramu sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.",
-    "finish": "Setelah membuat klon privat sendiri di ElevenLabs, unduh klon-a.mp3. Bandingkan dengan asli.mp3 di index.html lalu simpan catatan-ucapan.txt.",
-    "proof": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal.",
-    "limit": "Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon."
-  },
-  {
-    "id": 36,
-    "before": "Pengambilan otomatis terikat ke satu alamat Prompt Lab lokal.",
-    "start": "Simpan tiga PNG dari situsmu sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.",
-    "finish": "hasil.mp4 1280 × 720 dan vertikal.mp4 720 × 1280 masing-masing menunjukkan satu klik dan hasilnya selama 15 detik.",
-    "proof": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame.",
-    "limit": "Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri."
+    "before": "Alur IVC sudah tepat. Tarif tetap dan uji satu pendengar menyulitkan perbandingan.",
+    "start": "Dengarkan sampel 10 detik di headphone. Pisahkan kalimat uji dari rekaman 60–120 detik milik sendiri.",
+    "finish": "Tersedia rekaman pembanding dan klip sintetis dengan kota, singkatan dan jam yang tepat.",
+    "proof": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal. Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon.",
+    "limit": "Tidak ada proses cloning. Pembaca perlu akses IVC dan menguji suara sendiri."
   },
   {
     "id": 37,
-    "before": "Panduan membandingkan tiga gaya dengan satu ekspor utama dan teks tertanam.",
-    "start": "Ubah empat teks pendek di pesan.json. Muat di index.html lalu jalankan tiga perintah render di tahap terakhir setelah memasang Playwright.",
-    "finish": "hasil.mp4, diagram.mp4 dan kertas.mp4 memiliki narasi layar yang sama, dengan bola di kanan dan kursi di kiri pada frame 120.",
-    "proof": "Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil.",
-    "limit": "Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi."
+    "before": "Perbandingan visual sudah berguna tetapi belum menguji pemahaman penonton.",
+    "start": "Putar tiga versi di detik kelima untuk membandingkan arah.",
+    "finish": "Gaya terpilih menjelaskan hubungan aksi dan reaksi setelah sekali tonton.",
+    "proof": "Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil. Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi.",
+    "limit": "Sumber diprogram untuk analogi ini. Mengganti JSON tidak menghasilkan animasi objek baru."
   },
   {
     "id": 39,
-    "before": "Keluaran utama sebelumnya MP4 bisu. Penggabungan suara dan perbandingan dua file belum diuji.",
-    "start": "Dengar contoh/jeda.mp4 dan contoh/utuh.mp4. Buka index.html, atur lapisan dan simpan mix.wav. Dengan Node.js dan FFmpeg jalankan node suara.mjs contoh/versi-0.mp4 mix.wav sektor.mp4.",
-    "finish": "sektor.mp4 memuat gambar dan suara 20 detik. Pada versi jeda, bunyi ruang mereda lalu sonar membalas di detik 16.",
-    "proof": "Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC.",
-    "limit": "Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio."
+    "before": "Contoh sintetis sudah terdengar, tetapi belum menjelaskan produksi efek khusus dan mixing.",
+    "start": "Dengarkan contoh/utuh.wav dan contoh/jeda.wav dengan volume sama.",
+    "finish": "Jeda bernilai emosional dan balasan tetap terdengar pada speaker HP.",
+    "proof": "Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC. Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio.",
+    "limit": "Ekspor sintetis sudah diuji. Efek AI dan hak pakai harus diperiksa di akun."
   },
   {
-    "id": 40,
-    "before": "Waktu kata perlu disalin manual dari CSV. Video berbunyi belum punya jalur uji tersendiri.",
-    "start": "Isi waktu.csv untuk rekaman vokal.wav milikmu sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.",
-    "finish": "vokal-final.mp4 berisi 360 frame dan suara 15 detik. Cek awal kata pertama, tengah dan terakhir dengan rekaman asli.",
-    "proof": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal.",
-    "limit": "Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu."
+    "id": 62,
+    "before": "Panduan baru untuk mengatasi penurunan kualitas antar-generasi yang belum dibahas pada alur pendek.",
+    "start": "Uji sepuluh still tanpa suara. Pilih S01, S06 dan S10 untuk uji identitas sebelum memproses semua klip.",
+    "finish": "Sepuluh potongan berdurasi enam detik tersambung menjadi satu menit yang bisa diputar ulang.",
+    "proof": "Rencana 1.440 frame, sembilan sambungan dan biaya per putaran diperiksa terhadap mode input yang didokumentasikan.",
+    "limit": "Panel merupakan ilustrasi. Belum ada generasi berbayar atau uji warna dari footage model."
   }
 ]

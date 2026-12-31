@@ -4,7 +4,7 @@ import {resolve} from "node:path"
 const [movie,file,out]=process.argv.slice(2)
 if(!out||!out.endsWith(".mp4")||existsSync(out))throw Error("Pilih nama baru. Contoh: node suara.mjs hasil.mp4 suara.wav final.mp4")
 function durasi(path,stream){
- const t=Number(execFileSync("ffprobe",["-v","error","-select_streams",stream,"-show_entries","stream=duration","-of","csv=p=0",resolve(path)]))
+ const t=Number(JSON.parse(execFileSync("ffprobe",["-v","error","-select_streams",stream,"-show_entries","stream=duration","-of","json",resolve(path)])).streams[0]?.duration)
  if(!Number.isFinite(t)||t<=0)throw Error("Periksa durasi "+stream+" dalam "+path)
  return t
 }

@@ -1,0 +1,131 @@
+[
+  {
+    "id": 64,
+    "poster": 256,
+    "stats": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "10.000000",
+        "nb_frames": "300",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "10.005000",
+        "nb_frames": "470"
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "poster": 96,
+    "stats": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "9.000000",
+        "nb_frames": "216"
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "9.000000",
+        "nb_frames": "423"
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "poster": 139,
+    "stats": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "10.000000",
+        "nb_frames": "240",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "10.000000",
+        "nb_frames": "470"
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "poster": 431,
+    "stats": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "15.000000",
+        "nb_frames": "450"
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "15.000000",
+        "nb_frames": "705"
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "poster": 57,
+    "stats": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_frames": "283"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "poster": 316,
+    "stats": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "15.000000",
+        "nb_frames": "450",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "15.018000",
+        "nb_frames": "705"
+      }
+    ]
+  }
+]

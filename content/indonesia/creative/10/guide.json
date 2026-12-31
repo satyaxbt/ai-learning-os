@@ -1,8 +1,8 @@
 {
   "id": 10,
   "slug": "screenshot-jadi-situs",
-  "title": "Dari Tangkapan Layar ke Website Katalog Kelas",
-  "description": "Bangun ulang tampilan katalog kelas dari screenshot acuan. Pengunjung dapat mencari kelas, memilih jadwal dan menyimpan permintaan dalam TXT.",
+  "title": "Cara Bikin Website Katalog Kelas dari Screenshot",
+  "description": "Urai screenshot berizin menjadi komponen, data dan aturan formulir. Gunakan AI untuk menyusun versi awal lalu buktikan filter serta alur unduhan di HP.",
   "category": "web",
   "tags": [
     "screenshot",
@@ -10,7 +10,7 @@
     "responsif",
     "formulir"
   ],
-  "difficulty": "Beginner",
+  "difficulty": "Intermediate",
   "requiredTools": [
     "Browser"
   ],
@@ -18,17 +18,18 @@
     "ChatGPT",
     "Codex"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 95,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
-  "coding": false,
+  "coding": true,
   "inputs": [
     "acuan.png dan perilaku.txt",
-    "Siapkan screenshot katalog berizin atau acuan.png. Tulis tiga judul kelas, hari, jam, tempat dan petunjuk konfirmasi."
+    "Siapkan screenshot katalog berizin atau acuan.png. Tulis tiga judul kelas, hari, jam, tempat dan petunjuk konfirmasi.",
+    "ANALISIS-LAYAR.md"
   ],
   "outputs": [
     "HTML",
@@ -39,12 +40,11 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, satu gambar acuan dimuat lokal dan nama kelas diubah. Permintaan baru tersimpan di TXT. Filter hari dan kondisi kosong juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan screenshot katalog berizin atau acuan.png. Tulis tiga judul kelas, hari, jam, tempat dan petunjuk konfirmasi.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP. Buka acuan.png dan perilaku.txt di dua jendela. Bandingkan apa yang terlihat di gambar dengan aturan yang hanya diketahui dari brief.",
+    "Siapkan screenshot katalog berizin atau acuan.png. Tulis tiga judul kelas, hari, jam, tempat dan petunjuk konfirmasi."
   ],
   "paths": [
-    "Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara. Pilih Lihat hasil lalu Unduh hasil. Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt.",
+    "Gunakan ANALISIS-LAYAR.md untuk membangun sendiri dari nol bersama agen. Bandingkan dengan index.html setelah struktur pertama selesai. Untuk mengisi katalog tanpa coding, buka Ubah contoh.",
     "Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server."
   ],
   "variables": {
@@ -67,10 +67,25 @@
       "fix": "Pisahkan dugaan tentang pengiriman data dari perilaku yang diminta di catatan."
     },
     {
+      "title": "Turunkan screenshot menjadi komponen dan state",
+      "tool": "ChatGPT",
+      "purpose": "AI dapat membaca susunan visual. Perilaku yang tidak terlihat harus ditetapkan terpisah.",
+      "actions": [
+        "Lampirkan acuan.png tanpa data pribadi. Minta analisis struktur, urutan fokus dan tiga state dari ANALISIS-LAYAR.md. Tandai hasil dugaan. Jangan menerima screenshot utuh yang dipasang sebagai background.",
+        "Berikan analisis beserta perilaku.txt ke Codex. Minta berkas baru katalog-v1.html tanpa melihat index.html. Gunakan data kelas berupa array dan satu fungsi filter yang menggambar ulang hasil dan membersihkan pilihan.",
+        "Buka kedua versi pada ukuran sama. Uji perubahan filter setelah memilih kelas, lalu minta revisi satu kontrol per putaran. Pertahankan input nama berlabel dan status yang terbaca pembaca layar."
+      ],
+      "prompt": "Urai screenshot {{HALAMAN}} menjadi daftar elemen semantik dan struktur data. Bedakan hal terlihat dari asumsi. Implementasikan di katalog-v1.html. Gunakan teks hidup, warna dari sampel, grid tiga kolom yang jadi satu kolom di HP, cari sebagian nama {{CONTOH}}, filter hari, keadaan kosong, reset pilihan dan unduhan TXT. Jangan mengirim formulir atau menyalin tangkapan sebagai latar. Berikan bukti tes untuk tiap state.",
+      "output": "Spesifikasi perilaku dan prototipe HTML",
+      "check": "Judul kelas bisa dipilih sebagai teks. Filter memberi kondisi kosong yang valid.",
+      "fix": "Jika katalog hanya terlihat mirip, minta satu tindakan yang dapat dibuktikan untuk tiap kontrol.",
+      "input": "Peta komponen"
+    },
+    {
       "title": "Susun tata letak",
       "purpose": "Konten harus bisa diubah tanpa mengedit gambar layar.",
       "tool": "Browser",
-      "input": "Peta komponen",
+      "input": "Spesifikasi perilaku dan prototipe HTML",
       "actions": [
         "Bandingkan warna latar dan teks pada acuan. Di lebar desktop ada tiga kartu per baris. Kecilkan sampai satu kartu per baris.",
         "Cocokkan urutan kelas, nama hari dan jam dengan tabel jadwalmu. Jangan menyimpulkan ketersediaan kursi dari screenshot."
@@ -110,7 +125,7 @@
     },
     {
       "title": "Susun katalog dari screenshot",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Gunakan acuan untuk membandingkan nama, warna kartu dan jadwal secara manual. Acuan tidak ikut diunduh. Isi tiga kelas. Pengunjung bisa menyimpan permintaan dan meneruskannya sendiri.",
+      "purpose": "Gunakan acuan untuk membandingkan nama, warna kartu dan jadwal secara manual. Acuan tidak ikut diunduh. Isi tiga kelas. Pengunjung bisa menyimpan permintaan dan meneruskannya sendiri.",
       "tool": "Browser",
       "input": "Versi siap demo",
       "actions": [
@@ -125,19 +140,18 @@
       "fix": "Periksa huruf awal Sabtu atau Minggu, bedakan warna latar dan pola. Pilih Semua dan kosongkan pencarian."
     },
     {
-      "title": "Ekspor dan buka katalog-kelas.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Periksa isi permintaan kelas",
+      "purpose": "Berkas permintaan harus mencerminkan pilihan terakhir pengunjung.",
       "tool": "Browser",
       "input": "Pratinjau katalog-kelas.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk katalog-kelas-proyek.html. Tekan Unduh hasil untuk katalog-kelas.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin katalog-kelas.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Dari editor simpan proyek dan unduh katalog-kelas.html. Pastikan nomor atau petunjuk kontak mengarah ke penyelenggara yang benar.",
         "Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk katalog-kelas.html milik {{HALAMAN}}. Fokus pada {{CONTOH}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Ketiga kelas tampil sesuai urutan. Pencarian mempersempit daftar dan perubahan hari membatalkan pilihan lama.",
+      "prompt": "Audit pilihan-kelas.txt untuk {{HALAMAN}}. Cocokkan nama, hari dan jam {{CONTOH}} dengan kartu terakhir. Cari sisa data dari pilihan sebelum filter dan bedakan permintaan dari konfirmasi kursi.",
       "output": "katalog-kelas.html dan pilihan-kelas.txt",
-      "check": "Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt.",
-      "fix": "Buka katalog-kelas-proyek.html lalu klik Ubah contoh. Periksa huruf awal Sabtu atau Minggu, bedakan warna latar dan pola. Pilih Semua dan kosongkan pencarian. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan katalog-kelas.html, bukti uji filter dan contoh pilihan-kelas.txt tanpa data pribadi. Pendaftaran tetap perlu dikonfirmasi penyelenggara.",
+      "fix": "Jika jadwal lama muncul, kosongkan nilai pilihan begitu hari atau pencarian berubah. Uji ulang sebelum mengirim katalog."
     }
   ],
   "troubleshooting": [
@@ -161,9 +175,7 @@
     }
   ],
   "delivery": [
-    "Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt.",
-    "Simpan katalog-kelas-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server."
+    "Serahkan katalog-kelas.html, bukti uji filter dan contoh pilihan-kelas.txt tanpa data pribadi. Pendaftaran tetap perlu dikonfirmasi penyelenggara."
   ],
   "advanced": [
     "Simpan tangkapan acuan kedua untuk kondisi kosong. Jalankan urutan interaksi yang sama setiap kali mengganti gaya atau struktur DOM."

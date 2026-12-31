@@ -1,7 +1,7 @@
 {
   "id": 30,
   "slug": "uji-klon-suara-sendiri",
-  "title": "Klon Suara Sendiri dengan ElevenLabs",
+  "title": "Cara Bikin Voice Clone Suara Sendiri di ElevenLabs",
   "description": "Buat klon suaramu sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
   "category": "content",
   "tags": [
@@ -20,9 +20,9 @@
     "FFmpeg"
   ],
   "setup": 5,
-  "minutes": 40,
+  "minutes": 45,
   "processing": "Waktu pemrosesan dan antrean layanan bervariasi. Tidak diukur.",
-  "cost": "Klon memerlukan paket dengan akses IVC. Tarif reguler Starter yang terlihat US$6 per bulan. Pemakaian kredit per hasil bervariasi.",
+  "cost": "Butuh paket dengan Instant Voice Cloning dan saldo untuk sintesis. Bandingkan kredit sebelum dan sesudah satu kalimat pendek. Periksa harga Starter saat masuk.",
   "paid": true,
   "subscriptions": "ElevenLabs Starter atau paket lain dengan Instant Voice Cloning. Tidak perlu API untuk panduan ini.",
   "hardware": "Mikrofon, headphone, koneksi internet, browser dan sekitar 100 MB ruang kosong.",
@@ -113,6 +113,20 @@
       "output": "Catatan hasil dengar",
       "check": "Tidak ada angka berubah. Setiap selisih tercatat bersama keputusan pemilik suara.",
       "fix": "Jika suara B belum ada, tulis belum diuji dan jangan menandai klon sebagai berhasil."
+    },
+    {
+      "title": "Lakukan tes dengar tanpa melihat naskah",
+      "tool": "Pemutar audio",
+      "purpose": "Kesamaan timbre tidak menjamin ketepatan informasi.",
+      "actions": [
+        "Acak nama file A dan B. Dengan izin, minta satu pendengar menulis kota, kendaraan dan jam tanpa melihat teks. Hindari berbagi bahan latihan suara.",
+        "Isi uji-suara.csv. Ganti satu ejaan saja per take agar penyebab koreksi bisa dilacak."
+      ],
+      "prompt": "Bandingkan transkripsi pendengar dengan {{DETAIL}}. Pisahkan kesalahan bunyi dan perubahan makna. Pilih satu koreksi ejaan untuk diuji, tanpa menyimpulkan kemiripan identitas dari teks.",
+      "input": "Catatan hasil dengar",
+      "output": "Catatan keputusan narasi dan biaya",
+      "check": "Jam tiba dan singkatan tidak berubah makna.",
+      "fix": "Gunakan rekaman asli jika hasil sintesis masih salah."
     }
   ],
   "troubleshooting": [

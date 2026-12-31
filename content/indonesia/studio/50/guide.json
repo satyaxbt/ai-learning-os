@@ -1,14 +1,14 @@
 {
   "id": 50,
   "slug": "micro-saas-solo",
-  "title": "Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu",
+  "title": "Cara Bikin Prototipe Aplikasi Review Video dengan Timestamp",
   "description": "Ubah komentar “tolong perbesar bagian tadi” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
-  "minutes": 120,
+  "minutes": 130,
   "category": "business",
   "related": [
-    22,
-    53,
-    60
+    29,
+    60,
+    22
   ],
   "tags": [
     "Ruang Revisi, aplikasi ulasan video",
@@ -63,7 +63,7 @@
         "Ekstrak kedua video. Pilih Versi 1 lalu muat v1.mp4 lewat pemilih berkas. Tunggu nama dan durasi sebelum memutar.",
         "Di detik kedua klik Jeda dan catat. Tulis “Tahan label dua detik”, tekan Simpan di detik ini, lalu lanjutkan pemutaran."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa pemutar di index.html. Uji komentar setelah seek ke 2 detik dan sesudah pause. Tunjukkan apakah waktu yang diekspor sama dengan currentTime.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Periksa pemutar di index.html. Uji komentar setelah seek ke 2 detik dan sesudah pause. Tunjukkan apakah waktu yang diekspor sama dengan currentTime.",
       "output": "Catatan pertama pada v1",
       "check": "Klik catatan. Pemutar berhenti di adegan semula.",
       "fix": "Jika durasi tidak muncul, uji file bawaan lalu ekspor video sendiri ke MP4 H.264."
@@ -77,7 +77,7 @@
         "Buka Kirim catatan ke editor. Unduh JSON dan TXT v1. Pilih Versi 2, muat v2.mp4 dan tambahkan koreksi yang berbeda.",
         "Unduh catatan v2. Klik kedua tombol versi bergantian dan cocokkan teks, waktu serta nama file."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Bandingkan bentuk catatan JSON untuk v1 dan v2. Buat skenario perpindahan versi tanpa memindahkan teks yang belum disimpan ke video lain.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Bandingkan bentuk catatan JSON untuk v1 dan v2. Buat skenario perpindahan versi tanpa memindahkan teks yang belum disimpan ke video lain.",
       "output": "Dua pasang catatan versi",
       "check": "Satu catatan terlihat pada masing-masing versi tanpa saling menimpa.",
       "fix": "Buka sesi baru untuk proyek lain setelah menyimpan semua unduhan."
@@ -91,7 +91,7 @@
         "Pada v2 coba muat catatan-v1.json melalui Buka catatan JSON. Catat penolakannya. Buka tab baru, muat ulang v1.mp4 dan pilih JSON v1 yang sama.",
         "Klik komentar pertama. Muat lagi JSON yang sama, lalu hitung ulang jumlah komentar. Kirim hanya berkas yang sudah diizinkan melalui kanal pilihan sendiri."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Di tab baru, uji impor JSON cocok, versi keliru, catatan identik dan waktu melebihi durasi. Catat jumlah komentar sebelum serta sesudah setiap percobaan.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Di tab baru, uji impor JSON cocok, versi keliru, catatan identik dan waktu melebihi durasi. Catat jumlah komentar sebelum serta sesudah setiap percobaan.",
       "output": "Paket video dan catatan yang cocok",
       "check": "Entri identik muncul sekali dan detik komentar bisa dicari tanpa mengetik angka.",
       "fix": "Gunakan ekspor video yang sama persis. Nama, ukuran, durasi dan nomor versi diperiksa, tetapi tidak membuktikan kepemilikan."
@@ -105,10 +105,24 @@
         "Minta editor menemukan tiga koreksi dari TXT. Catat detik pencarian dan salah posisi. Ulangi dengan tiga koreksi setara memakai JSON pada pemutar.",
         "Simpan hasil sebagai uji.csv dengan kolom metode,nomor,detik,salah,komentar. Untuk eksperimen dua tim di server lokal, lihat workflow 60 sebelum merancang akses produksi."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Dari uji.csv hitung median waktu pencarian dan salah posisi per metode. Tunjukkan jumlah percobaan dan pengaruh urutan. Hindari generalisasi bila sampel terlalu sedikit.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Dari uji.csv hitung median waktu pencarian dan salah posisi per metode. Tunjukkan jumlah percobaan dan pengaruh urutan. Hindari generalisasi bila sampel terlalu sedikit.",
       "output": "Pemutar revisi lokal, arsip catatan dan hasil uji",
       "check": "Semua koreksi bisa direproduksi setelah tab pertama ditutup.",
       "fix": "Jika masih lambat, amati apakah hambatannya ada di pemilihan versi atau di navigasi catatan."
+    },
+    {
+      "title": "Uji putaran revisi dari sisi editor",
+      "tool": "Codex dan browser",
+      "purpose": "Bandingkan waktu kerja lama dengan catatan bertanda waktu.",
+      "actions": [
+        "Buka v1.mp4 di salinan folder lain, impor catatan v1 dan ukur waktu mencari koreksi. Ulangi dengan deskripsi teks biasa tanpa timestamp.",
+        "Coba versi berbeda, muat ulang tab dan periksa waktu setelah seek. Catat hasil di uji-revisi.csv. Minta Codex mengubah hanya fungsi yang gagal dan ulangi tiga tes."
+      ],
+      "prompt": "Di {{PROYEK}} telusuri dari currentTime hingga impor JSON. Tambahkan tes komentar ketika pause dan ketika berganti versi. Jangan kirim video ke server. Laporkan kasus yang gagal beserta perubahan minimal.",
+      "input": "Pemutar revisi lokal, arsip catatan dan hasil uji",
+      "output": "Tiga hasil uji dan keputusan pengembangan",
+      "check": "Komentar bisa dibuka kembali di posisi semula tanpa bercampur dengan versi lain.",
+      "fix": "Jangan aktifkan sinkronisasi hingga identitas file dan pemulihan lokal benar."
     }
   ],
   "troubleshooting": [

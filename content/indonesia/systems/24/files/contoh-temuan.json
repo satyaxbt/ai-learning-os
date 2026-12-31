@@ -1,0 +1,23 @@
+{
+  "diamati": "2026-12-31T06:37:27.928Z",
+  "jenis": "web",
+  "baru": 2,
+  "sumber": [
+    {
+      "kode": "R1",
+      "diamati": "2026-12-31T06:37:27.928Z",
+      "terbit": "2020-08-07T11:44:36-05:00",
+      "jenis": "web",
+      "url": "https://www.jsonfeed.org/2020/08/07/json-feed-version.html",
+      "judul": "JSON Feed version 1.1"
+    },
+    {
+      "kode": "R2",
+      "diamati": "2026-12-31T06:37:27.928Z",
+      "terbit": "2017-05-17T10:02:12-05:00",
+      "jenis": "web",
+      "url": "https://www.jsonfeed.org/2017/05/17/announcing-json-feed.html",
+      "judul": "Announcing JSON Feed"
+    }
+  ]
+}

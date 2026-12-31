@@ -1,0 +1,20 @@
+diff --git a/cari.mjs b/cari.mjs
+new file mode 100644
+index 0000000..db97b73
+--- /dev/null
++++ b/cari.mjs
+@@ -0,0 +1 @@
++export function cari(items,q){return items.filter(x=>x.toLowerCase().includes(q.trim().toLowerCase()))}
+diff --git a/cari.test.mjs b/cari.test.mjs
+new file mode 100644
+index 0000000..bd08ca8
+--- /dev/null
++++ b/cari.test.mjs
+@@ -0,0 +1,7 @@
++import {test} from "node:test";
++import assert from "node:assert/strict";
++import {cari} from "./cari.mjs";
++const daftar=["Es kopi","Teh panas","Es jeruk"];
++test("abaikan kapital dan spasi",()=>assert.deepEqual(cari(daftar,"  ES  "),["Es kopi","Es jeruk"]));
++test("tak ada kecocokan",()=>assert.deepEqual(cari(daftar,"soda"),[]));
++test("semua menu saat kosong",()=>assert.deepEqual(cari(daftar,""),daftar));

@@ -1,0 +1,26 @@
+{
+  "status": "Uji penggabungan lokal. Penulis diganti dua berkas contoh. Review manusia belum dilakukan.",
+  "base": "ac40d4e5",
+  "areas": [
+    {
+      "worktree": "fitur",
+      "changed": "?? cari.mjs"
+    },
+    {
+      "worktree": "tes",
+      "changed": "?? cari.test.mjs"
+    },
+    {
+      "worktree": "review",
+      "changed": "A cari.mjs\n A cari.test.mjs"
+    }
+  ],
+  "tap": [
+    "ok 1 - abaikan kapital dan spasi",
+    "ok 2 - tak ada kecocokan",
+    "ok 3 - semua menu saat kosong",
+    "# pass 3",
+    "# fail 0"
+  ],
+  "patch": "git apply --check lulus"
+}

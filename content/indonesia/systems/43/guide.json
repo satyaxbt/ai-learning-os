@@ -1,10 +1,10 @@
 {
   "id": 43,
   "slug": "enam-bot-satu-kreator",
-  "title": "Tim Konten dengan Enam Bot untuk Satu Kreator",
-  "description": "Ubah satu catatan bukti menjadi brief enam peran. Jalankan tiap peran di Ollama bila tersedia, lalu tahan draf sampai peninjau memeriksa klaim.",
+  "title": "Cara Bikin Tim Konten dengan Enam Agen Lokal",
+  "description": "Satu model Ollama menjalankan enam peran secara bergiliran. Hubungkan ide, bukti dan draf dengan kode R1, lalu tahan persetujuan saat sumber berubah.",
   "category": "automation",
-  "minutes": 30,
+  "minutes": 90,
   "related": [
     24,
     25,
@@ -18,99 +18,111 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser",
-    "Node.js"
-  ],
-  "optionalTools": [
     "Ollama",
-    "ChatGPT"
+    "Node.js",
+    "Browser"
   ],
-  "setup": 5,
-  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "optionalTools": [],
+  "setup": 20,
+  "processing": "Satu inferensi per peran aktif. Batas waktu skrip lima menit per permintaan. Kecepatan dipengaruhi model dan RAM.",
+  "cost": "Inferensi lokal tidak memakai kredit chat atau API cloud. Siapkan unduhan awal model dan sumber daya perangkat.",
   "paid": false,
-  "subscriptions": "Brief dan persetujuan lokal tanpa akun. Mode Ollama memakai model lokal. ChatGPT opsional mengikuti kuota akun.",
-  "hardware": "Laptop dengan Node.js dan browser. Untuk jawaban otomatis sediakan ruang instalasi Ollama dan unduhan model 1.5B sekitar 986 MB. Kebutuhan RAM tergantung perangkat.",
+  "subscriptions": "Tidak perlu enam akun. Satu model lokal menangani beberapa peran secara bergantian. Tidak ada integrasi penerbitan, pengiriman pesan atau jadwal otomatis.",
+  "hardware": "Laptop dengan Ollama dan Node.js 24. Bobot Qwen2.5 1.5B sekitar 986 MB. Memori aktif bertambah mengikuti konteks. Gunakan 0.5B bila perlu dan perketat pemeriksaan.",
   "coding": false,
   "inputs": [
-    "Satu ide, catatan bukti dan peran.md"
+    "ide-carousel.json, catatan-editor.md dan bukti dari arsip contoh carousel",
+    "Model lokal serta aturan peran di tim.mjs"
   ],
   "outputs": [
     "TXT",
     "JSON",
     "MD"
   ],
-  "preview": "Papan persetujuan lokal berdasarkan studi kasus Satya. Uji artikel dan hasil slide di sini bersifat simulasi.",
+  "preview": "Papan persetujuan dengan contoh editorial manual. Dokumen peran dan masukan contoh tersedia untuk sesi Ollama terpisah.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran. Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten.",
+  "tested": "Enam brief dibuat, operan model diuji dengan respons tiruan dan perubahan draf membatalkan centang pemeriksaan. Belum ada inferensi Ollama nyata. Satu model menjalankan beberapa peran. Papan tidak menilai kebenaran otomatis dan tidak menerbitkan konten.",
   "prerequisites": [
-    "Pasang Node.js 24. Ekstrak ZIP dan buka terminal di folder yang berisi tim.mjs, ide.json dan peran.md. Semua brief lokal bisa dibuat tanpa akun.",
-    "Untuk jawaban otomatis pasang Ollama, buka aplikasinya dan jalankan ollama pull qwen2.5:1.5b jika ruang serta kuota mencukupi. Uji satu peran di chat secara manual bila model lokal belum tersedia.",
-    "Gunakan bukti yang diizinkan. Hindari memasukkan token, data pelanggan dan kontrak rahasia."
+    "Ekstrak ZIP dan baca tim.mjs. Pasang Node.js 24 dan Ollama. Jalankan ollama pull qwen2.5:1.5b, lalu cek ollama list.",
+    "Buka contoh ide-carousel.json dan catatan-editor.md. Topik arsip dipakai untuk menguji klaim yang bisa diverifikasi. Bila mengganti bukti pastikan kamu punya hak memprosesnya.",
+    "Tahan materi rahasia. Jangan memberikan token penerbitan atau akses akun sosial kepada model."
   ],
   "paths": [
-    "Jalankan node tim.mjs ide.json untuk mendapatkan enam berkas instruksi yang bisa dikerjakan sendiri atau dibuka di sesi asisten terpisah.",
-    "Dengan model lokal, tim.mjs mengirim tugas bergiliran ke Ollama di 127.0.0.1. Jawaban tiga peran pertama dipakai sebagai konteks, R1 tetap jadi sumber utama."
+    "Jalankan tim.mjs dengan --model untuk membuat enam jawaban. Agen memakai prompt peran berbeda pada satu model, secara berurutan.",
+    "Tanpa model, hilangkan --model dan nama model. Skrip hanya menulis brief. index.html adalah meja pemeriksaan dan persetujuan manusia."
   ],
   "variables": {
-    "IDE": "Apakah contoh penting masih muncul setelah artikel jadi enam slide?",
-    "BUKTI": "R1, contoh laptop mati hilang pada satu uji simulasi"
+    "IDE": "Apakah arsip carousel sudah siap diperiksa editor?",
+    "BUKTI": "R1 memuat tujuh PNG 1080 × 1350, judul.txt dan naskah.txt, tanpa data respons audiens"
   },
   "steps": [
     {
-      "title": "Bagi tugas",
-      "purpose": "Enam peran tersedia, tetapi satu ide cukup melewati beberapa saja.",
-      "tool": "Node.js",
-      "input": "Satu ide, catatan bukti dan peran.md",
+      "title": "Rumuskan satu pertanyaan dan satu bukti",
+      "purpose": "Tanpa batas sumber, peran kreatif mudah menghasilkan janji yang tidak bisa dibuktikan.",
+      "tool": "Editor teks",
+      "input": "ide-carousel.json, catatan-editor.md dan bukti dari arsip contoh carousel",
       "actions": [
-        "Buka ide.json. Periksa pertanyaan, sumber latihan, bukti dan daftar enam peran bernomor 0 sampai 5. Jalankan perintah berikut di folder ekstraksi.",
-        "Buka folder redaksi yang tercetak. Cek enam berkas dari 1-koordinator-brief.txt sampai 6-kerja-sama-brief.txt. Cocokkan dengan peran.md."
-      ],
-      "prompt": "Jadi koordinator untuk ide {{IDE}}. Pilih peran dari peran.md. Berikan tugas, bahan, hasil dan alasan melewati peran lain. Jangan menerbitkan.",
-      "output": "Enam brief peran beserta contoh ide dan bukti berizin",
-      "check": "Ada enam berkas berbeda yang memuat R1 yang sama.",
-      "fix": "Kalau kebutuhan sponsor belum jelas, pisahkan dari draf editorial.",
-      "command": "node tim.mjs ide.json"
-    },
-    {
-      "title": "Tautkan setiap fakta",
-      "purpose": "Pengalaman satu pengujian tidak berlaku untuk semua pengguna.",
-      "tool": "Browser",
-      "input": "Enam brief peran beserta contoh ide dan bukti berizin",
-      "actions": [
-        "Buka index.html. Ganti ide, sumber bertanggal dan isi R1 dengan satu observasi terverifikasi. Tulis temuan spesifik dan batas pengujian.",
-        "Matikan Motion dan Deal desk jika tidak diperlukan. Klik Unduh masukan bot dan pindahkan ide-baru.json ke folder tim.mjs. Jalankan perintah berikut untuk membuat empat brief saja."
+        "Buka ide-carousel.json. Baca sumber, tanggal dan bukti. Tujuh PNG serta dua file teks bisa diperiksa dari arsip. Peningkatan engagement tidak dapat disimpulkan dari isinya.",
+        "Salin sumber dan bukti ke formulir index.html bila ingin meninjau contoh carousel. Ganti seluruh data contoh lama, termasuk draf, sebelum menyetujui apa pun."
       ],
       "prompt": "Jadi researcher. Dari {{BUKTI}}, bedakan pengamatan, klaim pembuat dan hal yang belum diketahui. Sertakan kode bukti dan satu kalimat yang harus ditolak.",
-      "output": "ide-baru.json dan folder redaksi berisi brief aktif",
-      "check": "Empat brief memuat pertanyaan dan sumber yang baru diisi.",
-      "fix": "Kembalikan catatan tanpa sumber sebelum menulis.",
-      "command": "node tim.mjs ide-baru.json"
+      "output": "Pertanyaan dan R1 yang dapat ditelusuri",
+      "check": "Bukti menyebutkan apa yang teramati dan apa yang belum diketahui.",
+      "fix": "Bila pertanyaan tidak bisa dijawab dengan R1, cari bukti berizin atau ubah cakupan pertanyaan."
     },
     {
-      "title": "Oper ke penulis dan desainer",
-      "purpose": "Bukti harus tetap terbawa sesudah dipadatkan.",
-      "tool": "Ollama atau editor teks",
-      "input": "ide-baru.json dan folder redaksi berisi brief aktif",
+      "title": "Pilih peran aktif dan periksa brief",
+      "purpose": "Tidak semua ide membutuhkan desain gerak atau pembahasan kerja sama.",
+      "tool": "Node.js",
+      "input": "Pertanyaan dan R1 yang dapat ditelusuri",
       "actions": [
-        "Pilih salah satu jalur. Jika Ollama sudah siap, jalankan perintah di bawah. Jika manual, kerjakan 1-koordinator lalu 2-riset. Teruskan ringkasan yang sudah diperiksa ke 3-penulis dan 4-desain.",
-        "Buka jawaban penulis. Pilih satu pembuka, tambahkan [R1] tepat setelah observasi, hapus generalisasi dan pastikan contoh yang hilang tetap disebut. Tinjau pula kesesuaian arahan visual dengan bukti."
+        "Jalankan perintah tanpa model terlebih dahulu. Buka folder redaksi yang tercetak. Periksa keenam brief dan pastikan R1 identik.",
+        "Untuk topik lain, isi judul, sumber dan R1 di index.html. Tiga peran pertama wajib. Matikan Motion dan Deal desk jika tidak diperlukan. Klik Unduh masukan bot lalu simpan ide-baru.json di sisi tim.mjs."
       ],
-      "prompt": "Tulis dua pembuka untuk {{IDE}} berdasarkan {{BUKTI}}. Cantumkan batas satu uji simulasi. Buat arahan visual pembanding tanpa menambah hasil pribadi.",
-      "output": "Draf dan arahan visual",
-      "check": "Tidak ada janji keberhasilan umum.",
-      "fix": "Hapus kalimat yang tidak bisa ditelusuri.",
-      "command": "node tim.mjs ide-baru.json --model qwen2.5:1.5b"
+      "prompt": "Jadi koordinator untuk ide {{IDE}}. Pilih peran dari peran.md. Berikan tugas, bahan, hasil dan alasan melewati peran lain. Jangan menerbitkan.",
+      "output": "Daftar peran dan brief yang sudah ditinjau",
+      "check": "ID 0, 1 dan 2 selalu aktif. Contoh lengkap memuat ID 0 sampai 5.",
+      "fix": "Jangan menjalankan peran penawaran apabila konteks kerja sama tidak diizinkan.",
+      "command": "node tim.mjs ide-carousel.json"
+    },
+    {
+      "title": "Jalankan model dan periksa operan",
+      "purpose": "Jawaban koordinator dan peneliti membentuk konteks penulis, tetapi bukan sumber fakta baru.",
+      "tool": "Ollama",
+      "input": "Daftar peran dan brief yang sudah ditinjau",
+      "actions": [
+        "Jalankan perintah di bawah untuk ide contoh. Untuk proyek kamu ganti nama file dengan ide-baru.json. Setiap peran aktif menghasilkan file brief dan jawaban terpisah.",
+        "Skrip meneruskan maksimal 650 karakter dari masing-masing tiga jawaban pertama. Periksa 1-koordinator, 2-riset dan 3-penulis terhadap R1 sebelum memakai hasil peran lain. Catat pemotongan atau kegagalan."
+      ],
+      "prompt": "Audit operan {{IDE}}. Cocokkan jawaban koordinator, riset dan penulis terhadap {{BUKTI}}. Tandai fakta yang tidak bersumber, bagian terpotong dan peran yang perlu diulang. Jangan menambah sumber fiktif.",
+      "output": "Folder redaksi dengan jawaban model dan catatan pemeriksaan",
+      "check": "Pada jalur lengkap tersedia enam brief dan enam jawaban. Setiap klaim dapat ditelusuri ke R1.",
+      "fix": "Jika inferensi terputus, gunakan jawaban yang sudah tersimpan. Salin brief yang belum selesai ke ollama run qwen2.5:1.5b dan simpan hasil revisi terpisah.",
+      "command": "node tim.mjs ide-carousel.json --model qwen2.5:1.5b"
+    },
+    {
+      "title": "Periksa keluaran khusus tiap peran",
+      "purpose": "Keluaran editorial, visual dan kerja sama perlu pemeriksaan berbeda.",
+      "tool": "Peninjau editorial",
+      "input": "Folder redaksi dengan jawaban model dan catatan pemeriksaan",
+      "actions": [
+        "Bandingkan pembuka penulis dengan catatan-editor.md. Gunakan label [R1] setelah fakta teruji. Keluarkan klaim kenaikan penjualan atau performa.",
+        "Periksa apakah arahan desain memperlihatkan dua bukti yang bisa dilihat. Cocokkan durasi adegan gerak. Jika tidak ada sponsor, peran kerja sama harus menahan harga dan komunikasi."
+      ],
+      "prompt": "Untuk {{IDE}} susun dua pembuka, arahan visual dua kolom dan catatan penolakan klaim. Bertumpu hanya pada {{BUKTI}}. Jangan menjanjikan hasil pemasaran atau mengirim pesan.",
+      "output": "Draf dan arahan visual siap diperiksa",
+      "check": "Penulis membedakan hasil uji arsip dari respons pembaca. Tidak ada penawaran tanpa mandat.",
+      "fix": "Bila model kecil mengabaikan format, minta satu keluaran per permintaan dan cocokkan ulang sumber."
     },
     {
       "title": "Coba tolak satu klaim",
       "purpose": "Keputusan akhir tetap di manusia.",
       "tool": "Browser",
-      "input": "Draf dan arahan visual",
+      "input": "Draf dan arahan visual siap diperiksa",
       "actions": [
-        "Tempel draf hasil revisi ke index.html. Isi nama peninjau dan periksa setiap klaim terhadap sumber asli. Biarkan tanda masalah aktif jika masih ada kalimat tanpa bukti.",
-        "Setelah menghapus klaim bermasalah, hilangkan tanda masalah dan centang pemeriksaan R1. Klik Setujui draf lokal. Buka persetujuan.txt dan cek nama, waktu, sumber serta draf."
+        "Isi kembali ide, sumber, R1 dan pilihan peran yang sama dengan JSON utama. Tempel draf final dengan penanda [R1]. Masukkan nama peninjau.",
+        "Cocokkan setiap klaim secara manual. Lepaskan tanda masalah bila sudah aman, centang pemeriksaan dan pilih Setujui draf lokal. Buka persetujuan.txt. Perubahan setelah persetujuan perlu pemeriksaan dan file baru."
       ],
       "prompt": "Audit draf terhadap {{BUKTI}}. Beri status terima atau tahan per kalimat. Jangan mengirim pesan, menjadwalkan atau menerbitkan.",
       "output": "persetujuan.txt",
@@ -139,12 +151,16 @@
     }
   ],
   "delivery": [
-    "Arsipkan ide-baru.json, folder redaksi dan persetujuan.txt bersama bukti asli. Persetujuan lokal mencatat peninjau dan waktu. Periksa izin distribusi secara terpisah."
+    "Simpan ide-baru.json, folder redaksi, catatan sumber dan persetujuan.txt. Tinjau metadata sensitif sebelum berbagi. Keputusan distribusi tetap terpisah dari persetujuan draf."
   ],
   "advanced": [
-    "Gunakan kunci ide dan versi untuk menghindari pekerjaan ganda. Pada kegagalan ulangi satu peran sekali dari catatan terakhir. Tahan distribusi jika peran gagal."
+    "Untuk memperbesar alur, pisahkan peran pertama sampai ketiga sebagai sumber bersama. Desain, motion dan penawaran menerima ringkasan yang sama lalu diperiksa penanggung jawab masing-masing. Simpan status setiap tugas dan nomor sumber agar revisi tidak memakai bukti kedaluwarsa."
   ],
   "sources": [
+    {
+      "title": "Model lokal Qwen2.5",
+      "url": "https://ollama.com/library/qwen2.5:1.5b"
+    },
     {
       "title": "Catatan Satya tentang enam bot",
       "url": "https://www.nurailabs.xyz/blog/satu-kreator-enam-bot"
@@ -156,10 +172,6 @@
     {
       "title": "Endpoint generasi teks lokal",
       "url": "https://docs.ollama.com/api/generate"
-    },
-    {
-      "title": "Model Qwen2.5 ukuran 1.5B",
-      "url": "https://ollama.com/library/qwen2.5:1.5b"
     }
   ]
 }

@@ -1,0 +1,5 @@
+"masuk","keluar_eksklusif","fps","detik_masuk","detik_keluar","visual","kamera","gerak","audio"
+"0","48","24","0.000","2.000","Kipas utuh","Orbit dari arah depan","Pelindung sedikit mundur pada f39","Sapuan awal"
+"48","108","24","2.000","4.500","Empat bagian terpisah","Kamera menuju samping","Motor lebih dulu, pelindung f54 dan f58","Aksen f53 dan f85"
+"108","180","24","4.500","7.500","Bilah dan panah udara","Orbit ditahan","Label bertahap dan panah bergerak ke kanan","Sapuan f101 lalu f172"
+"180","240","24","7.500","10.000","Perakitan kembali","Kembali tiga perempat","Smoothstep hingga f221, tanpa spring poros","Sapu f198"

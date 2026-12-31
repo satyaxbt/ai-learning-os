@@ -1,0 +1,176 @@
+[
+  {
+    "url": "https://www.remotion.dev/docs/spring",
+    "status": 200,
+    "title": "spring() | Remotion",
+    "final": "https://www.remotion.dev/docs/spring"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/img",
+    "status": 200,
+    "title": "Img component | Remotion",
+    "final": "https://www.remotion.dev/docs/img"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/video-and-audio",
+    "status": 200,
+    "title": "Video and Audio | Remotion",
+    "final": "https://www.remotion.dev/docs/video-and-audio"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/cli/render",
+    "status": 200,
+    "title": "npx remotion render | Remotion",
+    "final": "https://www.remotion.dev/docs/cli/render"
+  },
+  {
+    "url": "https://playwright.dev/docs/screenshots",
+    "status": 200,
+    "title": "Screenshots | Playwright",
+    "final": "https://playwright.dev/docs/screenshots"
+  },
+  {
+    "url": "https://code.claude.com/docs/en/setup",
+    "status": 200,
+    "title": "Advanced setup - Claude Code Docs",
+    "final": "https://code.claude.com/docs/en/setup"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/license/faq",
+    "status": 200,
+    "title": "License FAQ | Remotion",
+    "final": "https://www.remotion.dev/docs/license/faq"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/interpolate",
+    "status": 200,
+    "title": "interpolate() | Remotion",
+    "final": "https://www.remotion.dev/docs/interpolate"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/agents/skills",
+    "status": 200,
+    "title": "Agent Skills | Remotion",
+    "final": "https://www.remotion.dev/docs/agents/skills"
+  },
+  {
+    "url": "https://www.remotion.dev/docs/cli/studio",
+    "status": 200,
+    "title": "npx remotion studio | Remotion",
+    "final": "https://www.remotion.dev/docs/cli/studio"
+  },
+  {
+    "url": "https://code.claude.com/docs/en/costs",
+    "status": 200,
+    "title": "Manage costs effectively - Claude Code Docs",
+    "final": "https://code.claude.com/docs/en/costs"
+  },
+  {
+    "url": "https://threejs.org/docs/pages/PerspectiveCamera.html",
+    "status": 200,
+    "title": "PerspectiveCamera - Three.js Docs",
+    "final": "https://threejs.org/docs/pages/PerspectiveCamera.html"
+  },
+  {
+    "url": "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+    "status": 200,
+    "title": "MeshStandardMaterial - Three.js Docs",
+    "final": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "url": "https://threejs.org/manual/pages/lights.html",
+    "status": 200,
+    "title": "Lights",
+    "final": "https://threejs.org/manual/pages/lights.html"
+  },
+  {
+    "url": "https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.Sector.html",
+    "status": 200,
+    "title": "Sector - Manim Community v0.22.1",
+    "final": "https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.Sector.html"
+  },
+  {
+    "url": "https://docs.manim.community/en/stable/installation.html",
+    "status": 200,
+    "title": "Installation - Manim Community v0.22.1",
+    "final": "https://docs.manim.community/en/stable/installation.html"
+  },
+  {
+    "url": "https://ffmpeg.org/ffmpeg.html",
+    "status": 200,
+    "title": "ffmpeg Documentation",
+    "final": "https://ffmpeg.org/ffmpeg.html"
+  },
+  {
+    "url": "https://docs.manim.community/en/stable/guides/configuration.html",
+    "status": 200,
+    "title": "Configuration - Manim Community v0.22.1",
+    "final": "https://docs.manim.community/en/stable/guides/configuration.html"
+  },
+  {
+    "url": "https://docs.python.org/3/library/venv.html",
+    "status": 200,
+    "title": "venv — Creation of virtual environments &#8212; Python 3.15.3 documentation",
+    "final": "https://docs.python.org/3/library/venv.html"
+  },
+  {
+    "url": "https://docs.blender.org/api/main/bpy.ops.render.html",
+    "status": 200,
+    "title": "Render Operators - Blender Python API",
+    "final": "https://docs.blender.org/api/main/bpy.ops.render.html"
+  },
+  {
+    "url": "https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html",
+    "status": 200,
+    "title": "ImageDraw module - Pillow (PIL Fork) 13.0.0 documentation",
+    "final": "https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html"
+  },
+  {
+    "url": "https://docs.blender.org/manual/en/5.2/render/color_management/displays_views.html",
+    "status": 200,
+    "title": "Displays and Views - Blender 5.2 LTS Manual",
+    "final": "https://docs.blender.org/manual/en/5.2/render/color_management/displays_views.html"
+  },
+  {
+    "url": "https://docs.python.org/3/license.html",
+    "status": 200,
+    "title": "History and License &#8212; Python 3.15.3 documentation",
+    "final": "https://docs.python.org/3/license.html"
+  },
+  {
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.nonzero.html",
+    "status": 200,
+    "title": "numpy.nonzero &#8212; NumPy v2.5 Manual",
+    "final": "https://numpy.org/doc/stable/reference/generated/numpy.nonzero.html"
+  },
+  {
+    "url": "https://www.python.org/downloads/",
+    "status": 200,
+    "title": "Download Python | Python.org",
+    "final": "https://www.python.org/downloads/"
+  },
+  {
+    "url": "https://docs.manim.community/en/stable/tutorials/quickstart.html",
+    "status": 200,
+    "title": "Quickstart - Manim Community v0.22.1",
+    "final": "https://docs.manim.community/en/stable/tutorials/quickstart.html"
+  },
+  {
+    "url": "https://docs.manim.community/en/stable/",
+    "status": 200,
+    "title": "Manim Community v0.22.1",
+    "final": "https://docs.manim.community/en/stable/"
+  },
+  {
+    "url": "https://www.remotion.dev/",
+    "status": 200,
+    "title": "Remotion | Make videos programmatically",
+    "final": "https://www.remotion.dev/"
+  },
+  {
+    "url": "https://github.com/ManimCommunity/manim/blob/main/LICENSE",
+    "status": 200,
+    "title": "manim/LICENSE at main · ManimCommunity/manim · GitHub",
+    "final": "https://github.com/ManimCommunity/manim/blob/main/LICENSE"
+  }
+]

@@ -1,10 +1,10 @@
 {
   "id": 45,
   "slug": "coretan-jadi-concept-art",
-  "title": "Dari Sketsa ke Concept Art dengan Live Painting",
-  "description": "Gambar pantulan cahaya di gang selepas hujan, geser gerobak dan ekspor konsep jadi SVG serta PNG. Coba Live Painting bila versi Krita cocok.",
+  "title": "Cara Bikin Concept Art dari Sketsa dengan Live Painting di Krita",
+  "description": "Ubah sapuan kasar menjadi konsep gang selepas hujan. Kunci perspektif, atur pengaruh sketsa pada model dan rapikan hasil di layer terpisah.",
   "category": "design",
-  "minutes": 50,
+  "minutes": 75,
   "related": [
     19,
     20,
@@ -18,39 +18,40 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser"
-  ],
-  "optionalTools": [
     "Krita",
     "Krita AI Diffusion"
   ],
-  "setup": 30,
-  "processing": "Slider lokal langsung merespons. Lama inferensi bergantung GPU dan model.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "optionalTools": [
+    "Browser"
+  ],
+  "setup": 45,
+  "processing": "Unduhan awal bergantung model. Frekuensi pembaruan Live mengikuti GPU, resolusi, model dan koneksi jika memakai cloud.",
+  "cost": "Krita dan plugin tersedia gratis. Server lokal membutuhkan perangkat yang sesuai dan unduhan model. Alternatif cloud dapat memakai kredit atau paket berbayar.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
-  "hardware": "Browser untuk latihan. Pengembang plugin menyarankan GPU NVIDIA dengan VRAM minimal 6 GB untuk server lokal. Siapkan ruang untuk model.",
+  "subscriptions": "Pilih server lokal untuk menghindari biaya layanan. Periksa lisensi checkpoint. Jika memakai cloud, cek sisa kredit sebelum mengaktifkan Live karena perubahan kanvas dapat memicu generasi berikutnya.",
+  "hardware": "Komputer dengan versi Krita yang sesuai. Pengembang plugin menganjurkan GPU NVIDIA dengan VRAM minimal 6 GB untuk server lokal. Kebutuhan model berbeda. Cloud memerlukan jaringan dan izin mengunggah karya.",
   "coding": false,
   "inputs": [
-    "Sketsa sendiri atau studi gang di index.html"
+    "garis-gang.png, warna-gang.png dan arahan-seni.md",
+    "Instalasi Krita, plugin dan checkpoint dengan lisensi yang telah diperiksa"
   ],
   "outputs": [
-    "SVG",
     "KRA",
-    "PNG"
+    "PNG",
+    "CSV"
   ],
-  "preview": "Studi vektor interaktif buatan sendiri. Ini acuan komposisi sebelum menggunakan model gambar.",
-  "status": "Partially tested",
+  "preview": "Dua input asli untuk Live Painting. Sketsa garis dan studi warna manual tersedia di ZIP. Hasil difusi belum dibuat.",
+  "status": "Documentation verified",
   "lastVerified": "2026-12-31",
-  "tested": "Goresan baru masuk ke ilustrasi. Ekspor SVG dan PNG serta pembatalan goresan berhasil diuji. Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji.",
+  "tested": "Dua input 760 × 650 dibuat dari ilustrasi asli. Prosedur instalasi, Live dan Strength diperiksa di dokumentasi pengembang. Tidak ada inferensi Krita atau layanan cloud yang dijalankan. Pratinjau hanya menampilkan bahan awal.",
   "prerequisites": [
-    "Untuk Live Painting periksa versi sebelum mengunduh. Plugin 2.1.0 meminta Krita 6.0.1 atau lebih baru. Halaman unduhan umum yang diperiksa menampilkan 5.3.5. Jangan pasang plugin tersebut pada versi yang tidak cocok.",
-    "Ekstrak ZIP. Buka index.html di desktop atau layar sentuh. Goresan hanya bertahan sampai halaman ditutup, jadi unduh SVG sebelum memuat ulang.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Di Help, About Krita, catat versi aplikasi. Panduan instalasi memasangkan Krita 5.x dengan plugin 1.x dan Krita 6.x dengan 2.x. Untuk seri 2.x yang dibahas, README pengembang menyebut Krita minimal 6.0.1. Cocokkan catatan rilis sebelum mengunduh.",
+    "Ekstrak ZIP workflow. Ambil paket plugin ZIP dari Releases resmi. Jangan memakai arsip Source code. Simpan file plugin utuh untuk menu impor.",
+    "Jika komputer tidak memenuhi syarat lokal, hitung biaya cloud dan pastikan materi boleh diproses pihak lain. Jangan gunakan karya klien sebelum ada persetujuan."
   ],
   "paths": [
-    "Pakai kuas dan ekspor vektor atau PNG langsung dari browser. Semua tahap bisa diselesaikan tanpa plugin.",
-    "Untuk Live Painting gunakan versi Krita yang cocok dengan plugin, server lokal dan model berlisensi sesuai kebutuhan."
+    "Untuk produksi gunakan Live di Krita AI Diffusion, lalu selesaikan hasil di layer Krita biasa.",
+    "index.html hanya membuat studi komposisi manual. Gunakan jika ingin menggeser posisi gerobak atau mengubah pantulan sebelum mulai di Krita."
   ],
   "variables": {
     "SUBJEK": "gerobak merah di gang selepas hujan",
@@ -58,89 +59,99 @@
   },
   "steps": [
     {
-      "title": "Kunci satu titik hilang",
-      "purpose": "Gerobak bisa bergeser tanpa menyeret fasad.",
-      "tool": "Browser",
-      "input": "Sketsa sendiri atau studi gang di index.html",
+      "title": "Pasangkan plugin dengan server",
+      "purpose": "Sebelum menggambar, pastikan model bisa menerima dan mengembalikan satu gambar.",
+      "tool": "Krita AI Diffusion",
+      "input": "garis-gang.png, warna-gang.png dan arahan-seni.md",
       "actions": [
-        "Centang Garis perspektif. Perhatikan garis berkumpul di x 380, y 355 pada bidang 760 × 650. Simpan SVG acuan lalu matikan garis."
+        "Di Krita pilih Tools, Scripts, Import Python Plugin from File. Pilih ZIP plugin, aktifkan sesuai dialog dan mulai ulang aplikasi. Buka Settings, Dockers, AI Image Generation.",
+        "Buka Configure, pilih server lokal terkelola bila tersedia dan tinjau daftar paket model. Pasang hanya model yang diperlukan. Tunggu status tersambung dan pilih style dengan checkpoint yang terpasang.",
+        "Coba satu sapuan pada kanvas kecil tanpa karya klien. Jika memakai cloud, periksa penghitung biaya sebelum dan sesudah satu percobaan."
       ],
-      "prompt": "Susun arahan komposisi {{SUBJEK}}. Pertahankan titik hilang, tinggi bangunan dan kabel. Ubah hanya posisi gerobak dan {{ARAH}}.",
-      "output": "Acuan perspektif",
-      "check": "Tepi atap mengarah ke ruang yang sama.",
-      "fix": "Betulkan garis sebelum menambah tekstur."
+      "prompt": "Berdasarkan versi Krita, plugin dan perangkat yang saya cantumkan, buat daftar kesiapan Live Painting untuk {{SUBJEK}}. Tandai ketidakcocokan dan komponen yang perlu dicocokkan dengan catatan rilis. Jangan memasang apa pun.",
+      "output": "Docker aktif dan satu style siap dipakai",
+      "check": "Pilihan model terlihat dan satu tes berlangsung tanpa galat memori.",
+      "fix": "Jika checkpoint belum tersedia, periksa konfigurasi server dan daftar model sebelum memuat sketsa."
     },
     {
-      "title": "Buat tiga revisi",
-      "purpose": "Mengubah satu hal sekaligus memudahkan pilihan.",
-      "tool": "Browser",
-      "input": "Acuan perspektif",
+      "title": "Bangun sketsa yang bisa diubah",
+      "purpose": "Model perlu bentuk besar dan arah cahaya sebelum tekstur.",
+      "tool": "Krita",
+      "input": "Docker aktif dan satu style siap dipakai",
       "actions": [
-        "Simpan versi awal tanpa panduan. Geser Posisi gerobak dan simpan versi kedua. Geser Arah cahaya untuk versi ketiga. Ganti nama unduhan menjadi 01.svg, 02.svg dan 03.svg.",
-        "Pilih kuas Cahaya dan tarik tiga garis pendek mendatar di bawah roda untuk membuat pantulan. Ganti ke Bayangan dan tarik satu garis tipis. Coba Batalkan goresan jika ketebalan mengganggu siluet."
+        "Buka warna-gang.png dan simpan sebagai proyek KRA. Impor garis-gang.png sebagai layer di atasnya. Gunakan Multiply dan turunkan opacity bila garis mendominasi.",
+        "Pisahkan sapuan Cahaya dan koreksi garis. Pertahankan dua roda, perspektif fasad dan posisi atap. Bandingkan dengan arahan-seni.md."
       ],
-      "prompt": "Bandingkan tiga komposisi {{SUBJEK}}. Nilai siluet, arah pandang dan kontras. Jangan menyimpulkan kualitas model dari vektor.",
-      "output": "Tiga SVG",
-      "check": "Bangunan tetap di tempat.",
-      "fix": "Jika gerobak menyatu dengan dinding, geser ke area kontras."
+      "prompt": "Tulis arahan gambar {{SUBJEK}} dengan {{ARAH}}. Prioritaskan dua roda, atap merah, bangunan berperspektif satu titik dan jalan basah. Hindari tambahan tokoh, teks serta kendaraan lain.",
+      "output": "Proyek KRA dengan layer input",
+      "check": "Siluet gerobak terbaca saat gambar diperkecil dan garis perspektif menyatu.",
+      "fix": "Jika komposisi belum jelas, perbaiki bentuk kasar sebelum mengubah model."
     },
     {
-      "title": "Perjelas sketsa dan uji Live Painting bila tersedia",
-      "purpose": "Pisahkan panduan dari sapuan warna.",
-      "tool": "Browser atau Krita AI Diffusion",
-      "input": "Tiga SVG",
+      "title": "Jalankan Live dan bandingkan pengaruh sketsa",
+      "purpose": "Ubah satu parameter agar sumber pergeseran mudah diketahui.",
+      "tool": "Krita AI Diffusion",
+      "input": "Proyek KRA dengan layer input",
       "actions": [
-        "Untuk jalur lokal, pilih kuas Aksen merah. Tambahkan satu aksen atap, lalu satu titik lampu dengan kuas Cahaya. Klik Simpan SVG untuk menyimpan seluruh goresan.",
-        "Opsional di Krita yang cocok, impor ZIP plugin lewat Tools, Scripts, Import Python Plugin from File. Mulai ulang, buka Settings, Dockers, AI Image Generation dan Configure. Gunakan server lokal dengan model yang sudah diperiksa lisensinya.",
-        "Buka SVG sebagai gambar, simpan salinan KRA. Buat lapisan baru. Jika Live Painting tersedia, aktifkan dan masukkan prompt di bawah. Buat satu sapuan kecil lalu cek perubahan roda sebelum melanjutkan."
+        "Pilih mode Live pada docker. Masukkan prompt visual. Mulai pada Strength 35%, tekan Live dan buka pratinjau besar lewat thumbnail. Pertahankan seed yang sama selama pembandingan.",
+        "Uji 50% lalu 65% dengan gambar yang sama. Hentikan Live di antara percobaan bila ingin membatasi komputasi. Catat hasil pada versi.csv dan pilih nilai yang mempertahankan perspektif.",
+        "Setelah nilai dipilih, gerakkan gerobak pada input atau tambahkan satu garis pantulan. Perhatikan perubahan yang terjadi jauh dari area sapuan."
       ],
-      "prompt": "Lukisan konsep {{SUBJEK}}, {{ARAH}}, permukaan jalan lembap, siluet sederhana, pertahankan posisi roda dan arah fasad. Jangan tambahkan teks atau orang.",
-      "output": "Studi warna",
-      "check": "Satu sapuan mengubah area yang dimaksud.",
-      "fix": "Jika latar berubah, kembali ke salinan awal dan kecilkan pengaruh generasi."
+      "prompt": "Concept art of {{SUBJEK}}, {{ARAH}}, wet pavement, deep indigo roofs, one red street cart with two wheels, warm lantern, graphic brush strokes, centered vanishing point. Preserve the sketch silhouette and overhead wires. No text or people.",
+      "output": "Tiga studi Strength dan satu pilihan",
+      "check": "Perubahan cahaya mengikuti sapuan sementara roda serta horizon tetap konsisten.",
+      "fix": "Jika model mengabaikan sketsa, turunkan Strength sebelum mengganti prompt atau checkpoint."
     },
     {
-      "title": "Bandingkan hasil",
-      "purpose": "Pilih berdasarkan bentuk, bukan detail acak.",
-      "tool": "Browser atau Krita",
-      "input": "Studi warna",
+      "title": "Pindahkan hasil dan lakukan paint-over",
+      "purpose": "Kualitas pratinjau cepat belum tentu cukup untuk gambar akhir.",
+      "tool": "Krita",
+      "input": "Tiga studi Strength dan satu pilihan",
       "actions": [
-        "Matikan Garis perspektif. Klik Simpan SVG dan Simpan PNG. Buka gang.png pada ukuran penuh dan perkecil sampai lebar layar HP.",
-        "Cocokkan posisi roda, atap dan tiga garis pantulan dengan SVG. Jika memakai Krita, lakukan pemeriksaan sama terhadap hasil ekspor dari KRA."
+        "Hentikan Live, terapkan hasil pilihan ke layer baru. Bandingkan dengan garis input melalui opacity. Lakukan perbaikan lokal pada sambungan roda, atap, lampu dan pantulan.",
+        "Periksa pada 100%. Matikan garis bantu dan pisahkan layer input yang tidak ingin terlihat. Simpan KRA lalu ekspor PNG. Buka ulang PNG di layar kecil."
       ],
-      "prompt": "Tinjau {{SUBJEK}} pada ukuran kecil. Sebutkan dua pergeseran perspektif dan satu revisi yang paling perlu, tanpa mengarang detail tersembunyi.",
-      "output": "gang.svg dan gang.png 1520 × 1300",
-      "check": "Gerobak masih terbaca saat diperkecil.",
-      "fix": "Gunakan versi vektor bila hasil model belum stabil."
+      "prompt": "Audit hasil {{SUBJEK}} dibanding sketsa. Tandai roda yang bergeser, cahaya yang berlawanan dengan {{ARAH}} dan tiga koreksi paint-over prioritas. Jangan menyatakan lolos tanpa melihat kedua gambar.",
+      "output": "KRA berlapis, PNG final dan catatan model",
+      "check": "Dua roda, atap, pantulan dan garis jalan tetap terbaca. File ekspor tidak memuat panduan.",
+      "fix": "Jika hasil sangat berbeda, kembali ke studi terdekat dengan sketsa. Jangan memakai gambar yang menyimpang sebagai referensi berikutnya."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Plugin hilang",
-      "cause": "Versi berbeda",
-      "fix": "Periksa persyaratan rilis.",
-      "fallback": "Gunakan browser."
+      "symptom": "Docker tidak muncul",
+      "cause": "Plugin belum aktif atau seri versinya tidak cocok",
+      "fix": "Periksa Python Plugin Manager dan pasangan versi di petunjuk instalasi lalu mulai ulang Krita.",
+      "fallback": "Pertahankan file KRA asli. Gunakan rilis plugin yang mendukung versi aplikasimu."
     },
     {
-      "symptom": "Pratinjau tersendat",
-      "cause": "VRAM terbatas",
-      "fix": "Kecilkan kanvas.",
-      "fallback": "Kerjakan manual."
+      "symptom": "Roda ganda atau horizon berubah",
+      "cause": "Pengaruh generasi terlalu kuat",
+      "fix": "Turunkan Strength dan pertegas garis roda di layer input. Kunci seed jika tersedia.",
+      "fallback": "Gunakan seleksi kecil dan gambar ulang roda secara manual."
     },
     {
-      "symptom": "Garis ikut tersimpan",
-      "cause": "Panduan aktif",
-      "fix": "Matikan garis sebelum simpan.",
-      "fallback": "Buka acuan dan ekspor lagi."
+      "symptom": "Pratinjau lambat atau gagal",
+      "cause": "Resolusi atau model melebihi memori",
+      "fix": "Hentikan Live. Mulai dari ukuran sketsa 760 × 650 dan checkpoint ringan yang kompatibel.",
+      "fallback": "Uji satu generasi biasa sebelum kembali ke Live."
     }
   ],
   "delivery": [
-    "Simpan tiga versi SVG, gang.png dan catatan revisi. Jika memakai Krita, sertakan KRA serta nama model. Tandai bagian yang dibantu AI."
+    "Simpan KRA berisi grup input dan hasil terpisah, PNG final tanpa garis bantu serta versi.csv yang memuat model, seed bila tersedia, Strength dan keputusan revisi."
   ],
   "advanced": [
-    "Rekam hanya area kanvas saat menggeser gerobak. Jeda tiap versi dua detik agar perbedaannya terbaca."
+    "Untuk memperbaiki satu roda atau bayangan, pilih area kecil dengan sedikit konteks di sekelilingnya. Bandingkan hasil inpaint pada salinan. Pertahankan garis buatan tangan untuk tepi yang memerlukan ketepatan."
   ],
   "sources": [
+    {
+      "title": "Pemasangan dan pasangan versi",
+      "url": "https://docs.interstice.cloud/installation/"
+    },
+    {
+      "title": "Live, Strength dan pengaturan dasar",
+      "url": "https://docs.interstice.cloud/basics/"
+    },
     {
       "title": "Petunjuk resmi plugin",
       "url": "https://github.com/Acly/krita-ai-diffusion"

@@ -1,0 +1,9 @@
+Buat gambar tunggal dari M0. Target yaw 0 derajat menghadap depan. Kedua mata sejajar. Jaga poni, dua jepit emas dan titik pipi di sisi kanan anatomi. Kamera diam, warna netral.
+
+Buat gambar tunggal dari M0. Target yaw 20 derajat ke kanan layar. Perlihatkan sedikit lebih banyak pipi kanan. Jaga poni, dua jepit emas dan titik pipi di sisi kanan anatomi. Kamera diam, warna netral.
+
+Buat gambar tunggal dari M0. Target yaw 40 derajat ke kanan layar. Persempit mata jauh. Jaga poni, dua jepit emas dan titik pipi di sisi kanan anatomi. Kamera diam, warna netral.
+
+Buat gambar tunggal dari M0. Target yaw 65 derajat ke kanan layar. Biarkan hidung menutup sebagian mata jauh. Jaga poni, dua jepit emas dan titik pipi di sisi kanan anatomi. Kamera diam, warna netral.
+
+Buat gambar tunggal dari M0. Target yaw 90 derajat ke kanan layar. Satu mata dan garis hidung profil. Jaga poni, dua jepit emas dan titik pipi di sisi kanan anatomi. Kamera diam, warna netral.

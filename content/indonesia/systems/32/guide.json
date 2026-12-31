@@ -1,10 +1,10 @@
 {
   "id": 32,
   "slug": "studio-blender-lewat-agen",
-  "title": "Mengendalikan Blender dengan Agen AI",
-  "description": "Minta agen menyusun dua silinder, lantai dan dua lampu. Ganti warna badan produk tanpa menggeser sudut kamera.",
+  "title": "Cara Mengarahkan Blender dengan Codex lewat Skrip Python",
+  "description": "Minta Codex membuat varian produk lewat perubahan kecil pada skrip Blender. Bandingkan dua hasil render, lalu uji kamera dan pencahayaan secara otomatis.",
   "category": "creative",
-  "minutes": 45,
+  "minutes": 75,
   "related": [
     35,
     18,
@@ -18,21 +18,22 @@
   ],
   "difficulty": "Advanced",
   "requiredTools": [
-    "Browser",
-    "Blender"
-  ],
-  "optionalTools": [
+    "Blender",
     "Codex"
   ],
-  "setup": 20,
+  "optionalTools": [
+    "Browser"
+  ],
+  "setup": 25,
   "processing": "Dua render CPU dengan empat utas pada mesin uji membutuhkan sekitar 38–43 detik per gambar. Waktu perangkat lain bisa berbeda.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
-  "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
+  "cost": "Blender dan render di perangkat sendiri gratis. Sesi Codex memerlukan akses dan jatah pemakaian atau API berbayar.",
+  "paid": true,
+  "subscriptions": "Codex dapat memakai paket ChatGPT yang memenuhi syarat atau tagihan API OpenAI. Tidak perlu memasang add-on pengendali jarak jauh. Python sudah disertakan di Blender.",
   "hardware": "Desktop sesuai persyaratan Blender, acuan 8 GB RAM dan 2 GB VRAM dengan GPU yang didukung. Sisakan ruang untuk dua proyek.",
   "coding": true,
   "inputs": [
-    "studio.py dan Blender yang bisa dipanggil dari terminal"
+    "Folder kerja dengan studio.py, cek-studio.py dan arahan-agen.md",
+    "Referensi laut.webp dan bata.webp hasil render sebelumnya"
   ],
   "outputs": [
     "BLEND",
@@ -40,17 +41,18 @@
     "PY"
   ],
   "preview": "Render asli Blender 5.2.3 dengan bahan hijau laut dan merah bata. Kamera 57 mm, 32 sampel Cycles dan posisi lampu sama.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung. Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan.",
+  "tested": "Blender 5.2.3 merender laut dan bata 1080 × 1080. Kedua file BLEND dibuka ulang dan lulus pemeriksaan kamera, daya lampu, resolusi dan sampel. Sesi Codex dan warna ketiga belum dijalankan. Pemeriksa tidak menilai kualitas visual.",
   "prerequisites": [
     "Pasang Blender 5.2. Ekstrak ZIP dan buka terminal di folder studio.py. Buka index.html untuk melihat hasil asli kedua warna sebelum merender.",
     "Perintah di langkah memakai blender dari PATH. Jika PowerShell tidak mengenalinya, ganti kata blender di awal tiap perintah dengan & \"C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe\" sesuai lokasi instalasi.",
-    "Periksa studio.py dan gunakan proses baru, terpisah dari proyek kerja. Gunakan folder baru agar hasil yang sudah ada tetap aman."
+    "Periksa studio.py dan gunakan proses baru, terpisah dari proyek kerja. Gunakan folder baru agar hasil yang sudah ada tetap aman.",
+    "Pasang Codex CLI untuk jalur revisi agen. Gunakan salinan folder baru, periksa akses dan pilih izin minimum yang dibutuhkan."
   ],
   "paths": [
-    "Gunakan skrip bawaan tanpa agen untuk dua varian.",
-    "Dengan Codex, beri akses hanya ke salinan skrip. Periksa perubahan yang disiapkan agen sebelum memulai render."
+    "Gunakan Codex sebagai penulis perubahan skrip dan Blender sebagai pelaksana. Operator memeriksa diff sebelum mengizinkan perintah.",
+    "Tanpa akses Codex, render dua warna yang disertakan lalu gunakan cek-studio.py untuk memahami batas revisi."
   ],
   "variables": {
     "PRODUK": "wadah tabung dua bagian",
@@ -58,27 +60,27 @@
   },
   "steps": [
     {
-      "title": "Tentukan batas revisi",
-      "purpose": "Pisahkan parameter bahan dari pencahayaan.",
-      "tool": "Browser",
-      "input": "studio.py dan Blender yang bisa dipanggil dari terminal",
+      "title": "Bedakan parameter bebas dan terkunci",
+      "purpose": "Perubahan warna baru bisa dinilai bila kamera dan sumber cahaya tetap sama.",
+      "tool": "Blender dan Codex",
+      "input": "Folder kerja dengan studio.py, cek-studio.py dan arahan-agen.md",
       "actions": [
-        "Buka index.html. Klik Hijau laut dan Merah bata untuk membandingkan dua render referensi. Perhatikan batas tutup dan titik pertemuan badan dengan lantai.",
-        "Baca studio.py. Cari nilai laut dan bata pada kamus warna. Untuk menguji revisi agen, beri akses hanya ke salinan skrip di folder baru dan periksa diff warna sebelum dijalankan."
+        "Buka laut.webp dan bata.webp. Perhatikan batas tutup, sorotan dan posisi bayangan. Baca kamus warna pada studio.py dan catat nilai material Badan.",
+        "Di folder salinan, jalankan codex dan tempel prompt audit terlebih dahulu. Minta tinjauan baca-saja terhadap ukuran, operasi sistem berkas dan pengaturan render. Jangan meminta Blender dibuka sebelum memeriksa skrip."
       ],
       "prompt": "Tinjau skrip {{PRODUK}} untuk varian {{VARIAN}}. Daftar objek, ukuran dan bahan. Tandai operasi di luar proyek latihan.",
-      "output": "Daftar komponen terkunci",
-      "check": "Hanya warna dasar badan yang berbeda.",
-      "fix": "Jika geometri berubah, kembali ke skrip paket."
+      "output": "Daftar parameter terkunci dan izin revisi",
+      "check": "Agen mengenali dua silinder, dua lampu area, kamera 57 mm dan folder keluaran baru.",
+      "fix": "Tolak perubahan yang menyentuh instalasi atau proyek lain. Periksa lokasi skrip yang benar."
     },
     {
       "title": "Siapkan proses terpisah",
       "purpose": "Pastikan proyek yang sedang kamu kerjakan tetap utuh.",
       "tool": "Terminal",
-      "input": "Daftar komponen terkunci",
+      "input": "Daftar parameter terkunci dan izin revisi",
       "actions": [
-        "Periksa versi. Pastikan studio-laut dan studio-bata belum ada di folder kerja.",
-        "Cek dua lampu area berdaya 580 dan 250, lensa 57 mm, lantai dan bevel 0,05. Kamera mengarah ke ketinggian 1,1. Tidak ada tekstur eksternal atau simulasi fisika."
+        "Jalankan pemeriksaan versi Blender dari terminal. Buka cek-studio.py. Pastikan kamu memahami setiap assert dan dua file sumber berasal dari folder latihan.",
+        "Di studio.py periksa posisi kamera (0, −6,4, 3,4), kekuatan lampu 580 dan 250, radius badan 0,72 serta tinggi 1,9. Jangan izinkan agen mengubah skrip pemeriksa."
       ],
       "prompt": "Periksa API Blender terpasang terhadap studio.py untuk {{PRODUK}}. Usulkan koreksi minimal dalam diff. Jangan instal add-on atau buka berkas kerja saya.",
       "output": "Skrip yang sudah ditinjau",
@@ -92,29 +94,44 @@
       "tool": "Blender",
       "input": "Skrip yang sudah ditinjau",
       "actions": [
-        "Jalankan proses latar baru. Buka studio-laut/hasil.png setelah selesai. Skrip memakai Cycles, 32 sampel dan ukuran 1080 × 1080.",
-        "Periksa tepi tutup, titik kontak lantai dan sorotan sisi badan."
+        "Jalankan Blender sebagai proses baru memakai --factory-startup dan --python-exit-code 1. Buka studio-laut/hasil.png. Tinjau bagian tutup dan titik kontak dengan lantai.",
+        "Jalankan perintah kedua untuk menghasilkan studio-bata. Gunakan kedua hasil sebagai kontrol. Keduanya dirender dengan Cycles, 32 sampel dan ukuran 1080 × 1080."
       ],
       "prompt": "Bandingkan render {{PRODUK}} dengan daftar ukuran. Catat bagian terpotong dan bayangan melayang. Jangan menilai gambar yang belum tersedia.",
-      "output": "Render hijau laut",
+      "output": "Dua render kontrol dan dua proyek BLEND",
       "check": "Ada hasil.png dan studio.blend di folder varian.",
       "fix": "Cek posisi Z tutup jika bagian saling menembus.",
-      "command": "blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut"
+      "command": "blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut\nblender --background --factory-startup --python-exit-code 1 --python studio.py -- bata"
     },
     {
-      "title": "Ubah satu bahan",
-      "purpose": "Perbandingan adil butuh dua kamera identik.",
-      "tool": "Blender",
-      "input": "Render hijau laut",
+      "title": "Tugaskan satu revisi ke agen",
+      "purpose": "Patch kecil memudahkan peninjau menemukan perubahan yang tidak diminta.",
+      "tool": "Codex",
+      "input": "Dua render kontrol dan dua proyek BLEND",
       "actions": [
-        "Jalankan varian kedua. Lihat dua PNG bergantian pada skala yang sama.",
-        "Bandingkan juga nilai kamera dan lampu pada kedua proyek. Warna badan bisa memengaruhi pantulan sekitar."
+        "Berikan arahan-agen.md kepada Codex di folder salinan. Minta varian nila. Periksa diff pada kamus warna serta pesan validasi. Pastikan cek-studio.py tidak berubah.",
+        "Sesudah disetujui, jalankan perintah berikut. Jika folder studio-nila sudah ada, kerjakan di folder baru. Jangan menimpa versi yang sudah dikirim."
+      ],
+      "prompt": "Dari {{PRODUK}} dengan kontrol {{VARIAN}}, buat varian nila memakai RGBA linear (0.045, 0.065, 0.34, 1). Batasi edit pada kamus warna dan pesan validasi di studio.py. Tampilkan diff sebelum render. Pertahankan semua geometri, lampu, kamera, output dan cek-studio.py.",
+      "output": "Render varian baru dan diff yang bisa diaudit",
+      "check": "Varian baru muncul sebagai studio-nila/hasil.png dan studio-nila/studio.blend.",
+      "fix": "Jika warna berubah pada tutup juga, periksa material bersama. Kembali ke salinan dasar sebelum meminta koreksi.",
+      "command": "blender --background --factory-startup --python-exit-code 1 --python studio.py -- nila"
+    },
+    {
+      "title": "Uji scene yang tersimpan",
+      "purpose": "Membuka ulang file menangkap perbedaan antara arahan agen dan hasil yang benar-benar tersimpan.",
+      "tool": "Blender",
+      "input": "Render varian baru dan diff yang bisa diaudit",
+      "actions": [
+        "Jalankan pemeriksa pada dua proyek kontrol. Untuk revisi, ulangi dengan jalur studio-nila/studio.blend. Perintah berhenti bila ada syarat yang gagal.",
+        "Bandingkan gambar skala 100%. Pemeriksa hanya menilai beberapa nilai scene, jadi perhatikan pula warna pantulan, banding dan bayangan melayang."
       ],
       "prompt": "Audit gambar {{VARIAN}}. Laporkan elemen yang tetap dan perubahan akibat bahan. Bila kamera berbeda, tunjukkan properti yang harus dikembalikan.",
-      "output": "Dua proyek dan dua PNG",
-      "check": "Siluet produk tidak berpindah.",
-      "fix": "Periksa bahwa material Tutup terpisah dari Badan.",
-      "command": "blender --background --factory-startup --python-exit-code 1 --python studio.py -- bata"
+      "output": "BLEND dan PNG pilihan beserta bukti uji",
+      "check": "Perintah mencetak LULUS untuk parameter yang diuji. Bentuk dan framing dinilai secara visual.",
+      "fix": "Bila pemeriksa gagal, berikan nilai aktual dan nilai target ke agen. Jangan ubah pengujian untuk meloloskan render.",
+      "command": "blender -b studio-laut/studio.blend --python-exit-code 1 --python cek-studio.py\nblender -b studio-bata/studio.blend --python-exit-code 1 --python cek-studio.py"
     }
   ],
   "troubleshooting": [
@@ -138,12 +155,20 @@
     }
   ],
   "delivery": [
-    "Kemas kedua folder varian dan skrip. Buka ulang proyek sebelum mengirim. Pisahkan sketsa dari bukti render."
+    "Kemas hasil.png dan studio.blend per varian dengan skrip yang dipakai, diff revisi dan log pemeriksaan. Buka proyek dari salinan dan periksa lokasi output sebelum merender kembali."
   ],
   "advanced": [
     "Buat daftar konfigurasi warna dan satu folder per varian. Tolak perubahan jika matriks kamera berbeda."
   ],
   "sources": [
+    {
+      "title": "Konfigurasi Codex",
+      "url": "https://developers.openai.com/codex/config-basic/"
+    },
+    {
+      "title": "Akses Codex",
+      "url": "https://developers.openai.com/codex/auth/"
+    },
     {
       "title": "Unduh Blender",
       "url": "https://www.blender.org/download/"

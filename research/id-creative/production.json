@@ -1,0 +1,718 @@
+[
+  {
+    "id": 8,
+    "kind": "web",
+    "heading": "Dari draft pertama ke situs yang siap diuji",
+    "columns": [
+      "Bagian",
+      "Masalah di draft",
+      "Perubahan pada Rana Kusuma"
+    ],
+    "rows": [
+      [
+        "Hero",
+        "Sapaan generik menghabiskan satu layar",
+        "Nama, peran, dan mockup Luma terlihat saat halaman dibuka."
+      ],
+      [
+        "Bukti kerja",
+        "Tiga thumbnail bertuliskan Proyek 1–3",
+        "Setiap gambar membuka masalah, keputusan dan batas hasil."
+      ],
+      [
+        "Gerakan",
+        "Semua komponen berebut perhatian",
+        "Satu transisi gambar 400 ms. Pengunjung sendiri yang mengganti proyek."
+      ],
+      [
+        "Kontak",
+        "Pembaca harus menebak langkah berikutnya",
+        "Kontak di navigasi menuju email yang dapat dibaca dan disalin."
+      ],
+      [
+        "Versi HP",
+        "Kartu tidak punya prioritas",
+        "Susunan satu kolom dengan akses langsung ke studi utama."
+      ]
+    ],
+    "resources": [
+      "BRIEF-DESAIN.md",
+      "REFERENSI.md",
+      "sistem-desain.csv",
+      "PROMPT-UTAMA.md",
+      "perbandingan.webp",
+      "RILIS.md"
+    ],
+    "models": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "access": [
+      "freemium",
+      "subscription",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Portofolio responsif"
+  },
+  {
+    "id": 9,
+    "kind": "web",
+    "heading": "Urutan gerak Selat Sunyi",
+    "columns": [
+      "Progres",
+      "Pari",
+      "Kota di belakang",
+      "Fokus pembaca"
+    ],
+    "rows": [
+      [
+        "0%",
+        "x 861, skala 1",
+        "Turun 465 unit",
+        "Ombak dan judul pembuka"
+      ],
+      [
+        "50%",
+        "x 668,5, skala 0,715",
+        "Turun 232,5 unit",
+        "Ikuti pari ke arah kiri"
+      ],
+      [
+        "100%",
+        "x 476, skala 0,43",
+        "Kembali ke posisi desain",
+        "Lihat menara Nusa Kaca"
+      ]
+    ],
+    "resources": [
+      "produksi/index.html",
+      "produksi/timeline.js",
+      "alur.txt",
+      "bab-1.webp",
+      "bab-2.webp",
+      "bab-3.webp"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Cerita interaktif"
+  },
+  {
+    "id": 10,
+    "kind": "web",
+    "heading": "Dari screenshot ke tindakan",
+    "columns": [
+      "Terlihat",
+      "Aturan tambahan",
+      "Bukti"
+    ],
+    "rows": [
+      [
+        "Tiga kartu",
+        "Cari sebagian kata di semua nama",
+        "daun menghasilkan satu kartu pada Minggu"
+      ],
+      [
+        "Pilihan hari",
+        "Hapus pilihan lama saat hari berubah",
+        "Unduh TXT terkunci kembali"
+      ],
+      [
+        "Kolom nama",
+        "Tolak spasi kosong",
+        "TXT terisi hanya sesudah nama dan kelas dipilih"
+      ]
+    ],
+    "resources": [
+      "ANALISIS-LAYAR.md",
+      "acuan.png",
+      "perilaku.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Katalog + unduhan TXT"
+  },
+  {
+    "id": 11,
+    "kind": "web",
+    "heading": "Peta klik kamera",
+    "columns": [
+      "Node",
+      "ID",
+      "Uji"
+    ],
+    "rows": [
+      [
+        "Lensa",
+        "0",
+        "Klik kaca dan cincin menghasilkan keterangan yang sama"
+      ],
+      [
+        "Rana",
+        "1",
+        "Tombol fisik dan tombol layar membuka foto gerak"
+      ],
+      [
+        "Lampu",
+        "2",
+        "Pilih saat model membelakangi layar lewat keyboard"
+      ]
+    ],
+    "resources": [
+      "HOTSPOT.md",
+      "komponen.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source",
+      "service"
+    ],
+    "label": "Tur produk 3D"
+  },
+  {
+    "id": 12,
+    "kind": "web",
+    "heading": "Tiga jenis penyimpanan",
+    "columns": [
+      "Data",
+      "Masa berlaku",
+      "Cara memindahkan"
+    ],
+    "rows": [
+      [
+        "Isian editor",
+        "Tertanam di hasil",
+        "Unduh warnet.html"
+      ],
+      [
+        "Catatan saat mengetik",
+        "Bergantung pada browser",
+        "Unduh TXT setelah menyunting"
+      ],
+      [
+        "Audio dari Pemutar",
+        "Hanya sesi aktif",
+        "Masukkan ke editor bila perlu ikut terkirim"
+      ]
+    ],
+    "resources": [
+      "sesi-uji.csv",
+      "latihan.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source",
+      "noGPU"
+    ],
+    "label": "Desktop web"
+  },
+  {
+    "id": 13,
+    "kind": "web",
+    "heading": "Keadaan kalkulator BagiHari",
+    "columns": [
+      "Masukan",
+      "Status",
+      "Grafik dan TXT"
+    ],
+    "rows": [
+      [
+        "5 × 3 jam",
+        "Sisa 5",
+        "4, 4, 4, 3, 0"
+      ],
+      [
+        "5 × 4 jam",
+        "Sisa 0",
+        "4, 4, 4, 4, 4"
+      ],
+      [
+        "5 × 5 jam",
+        "Lewat 5",
+        "Lima hari penuh, kelebihan disebut terpisah"
+      ]
+    ],
+    "resources": [
+      "spesifikasi-interaksi.md",
+      "uji.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Kalkulator langsung"
+  },
+  {
+    "id": 14,
+    "kind": "web",
+    "heading": "Kapan sesi boleh dipilih bersama?",
+    "columns": [
+      "Pasangan",
+      "Selisih waktu",
+      "Keputusan"
+    ],
+    "rows": [
+      [
+        "Pijar dan Rimbun",
+        "Bertabrakan 15 menit",
+        "Lepas satu sesi"
+      ],
+      [
+        "Pijar dan Nada",
+        "Bersambung 15.45",
+        "Boleh di panggung yang sama"
+      ],
+      [
+        "Nada dan Alun",
+        "Bersambung 16.30",
+        "Periksa waktu jalan menuju Bukit"
+      ]
+    ],
+    "resources": [
+      "pemeriksaan-sesi.csv",
+      "jadwal.csv",
+      "poster.svg",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Jadwal dan rute"
+  },
+  {
+    "id": 15,
+    "kind": "game",
+    "heading": "Mengatur tempo lima rintangan",
+    "columns": [
+      "Kecepatan",
+      "Jarak teoretis",
+      "Sisa sebelum kerucut berikutnya"
+    ],
+    "rows": [
+      [
+        "190",
+        "181 px",
+        "149 px"
+      ],
+      [
+        "230",
+        "219 px",
+        "111 px"
+      ],
+      [
+        "285",
+        "271 px",
+        "59 px"
+      ]
+    ],
+    "resources": [
+      "uji-lompatan.html",
+      "level.json",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source",
+      "noGPU"
+    ],
+    "label": "Game bergiliran"
+  },
+  {
+    "id": 16,
+    "kind": "game",
+    "heading": "Membaca status lima titik",
+    "columns": [
+      "Indeks",
+      "Lokasi",
+      "Aksi"
+    ],
+    "rows": [
+      [
+        "0 dan 4",
+        "Dua rumah ujung",
+        "Satu tugas per rumah"
+      ],
+      [
+        "1 dan 3",
+        "Jembatan",
+        "Berjalan saja"
+      ],
+      [
+        "2",
+        "Rumah tengah",
+        "Awal permainan dan tujuan setelah reset"
+      ]
+    ],
+    "resources": [
+      "jalur-uji.csv",
+      "peta.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source"
+    ],
+    "label": "Latihan 3D pemula"
+  },
+  {
+    "id": 17,
+    "kind": "game",
+    "heading": "Kapan perlu skinning?",
+    "columns": [
+      "Bagian",
+      "Robot kaku",
+      "Mesh berkulit"
+    ],
+    "rows": [
+      [
+        "Kepala",
+        "Satu grup mengikuti Bone",
+        "Periksa bobot leher"
+      ],
+      [
+        "Tangan",
+        "Sepasang segmen terpisah",
+        "Perbaiki deformasi siku"
+      ],
+      [
+        "Sepatu",
+        "Ikut rotasi tulang kaki",
+        "Uji kaki menapak tanpa meluncur"
+      ]
+    ],
+    "resources": [
+      "rig-karakter.md",
+      "sketsa.svg",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT",
+      "Meshy"
+    ],
+    "access": [
+      "free",
+      "credits",
+      "source"
+    ],
+    "label": "Robot 3D yang bisa dimainkan"
+  },
+  {
+    "id": 18,
+    "kind": "game",
+    "heading": "Skala dari satu patokan",
+    "columns": [
+      "Model",
+      "Bangku 45 cm",
+      "Bangku 50 cm"
+    ],
+    "rows": [
+      [
+        "Bangku",
+        "45 cm",
+        "50 cm"
+      ],
+      [
+        "Galon",
+        "55 cm",
+        "61,1 cm"
+      ],
+      [
+        "Rak",
+        "78 cm",
+        "86,7 cm"
+      ]
+    ],
+    "resources": [
+      "inventaris.csv",
+      "acuan.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source",
+      "service"
+    ],
+    "label": "10 model 3D"
+  },
+  {
+    "id": 19,
+    "kind": "design",
+    "heading": "Resep visual Jam Pulang",
+    "columns": [
+      "Bahan",
+      "Ambil",
+      "Biarkan berbeda"
+    ],
+    "rows": [
+      [
+        "A-palet.png",
+        "Jingga hangat, merah tanah dan krem",
+        "Jangan bawa lingkaran sumber sebagai matahari di semua hasil."
+      ],
+      [
+        "B-cahaya.png",
+        "Bayangan elips ke kanan bawah",
+        "Ganti bentuk objek dan arah hadapnya."
+      ],
+      [
+        "C-tekstur.png",
+        "Arsiran naik ke kanan dengan jarak seragam",
+        "Jangan mengunci ukurannya sebelum uji gambar kecil."
+      ],
+      [
+        "Aturan baru",
+        "Horizon di sekitar 62% tinggi bidang",
+        "Sisakan ruang untuk siluet tiap subjek."
+      ]
+    ],
+    "resources": [
+      "A-palet.png",
+      "B-cahaya.png",
+      "C-tekstur.png",
+      "log-generasi.csv",
+      "bandingkan.html",
+      "acuan.svg"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "freemium",
+      "subscription",
+      "phone",
+      "noGPU",
+      "service"
+    ],
+    "label": "Studi referensi manual"
+  },
+  {
+    "id": 20,
+    "kind": "design",
+    "heading": "Tiga keputusan sebelum produksi",
+    "columns": [
+      "Gaya",
+      "Risiko",
+      "Uji nyata"
+    ],
+    "rows": [
+      [
+        "Enamel",
+        "Kontur tebal menyempitkan celah",
+        "Bandingkan bentuk polos dan versi 125 px"
+      ],
+      [
+        "Kaca",
+        "Kontras hilang di area terang",
+        "Periksa di dua latar"
+      ],
+      [
+        "Bordir",
+        "Garis putus tampak menyatu",
+        "Minta contoh jahit berukuran sebenarnya"
+      ]
+    ],
+    "resources": [
+      "matriks-logo.csv",
+      "pijar.svg",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Papan SVG"
+  },
+  {
+    "id": 21,
+    "kind": "design",
+    "heading": "Tiga ukuran yang perlu diperiksa",
+    "columns": [
+      "Ukuran",
+      "Ketebalan dari stroke 1,8",
+      "Uji"
+    ],
+    "rows": [
+      [
+        "48 px",
+        "3,6 px",
+        "Periksa sudut dan proporsi"
+      ],
+      [
+        "24 px",
+        "1,8 px",
+        "Bandingkan berat visual keluarga ikon"
+      ],
+      [
+        "16 px",
+        "1,2 px",
+        "Singkirkan detail yang menyatu"
+      ]
+    ],
+    "resources": [
+      "contoh-pasang.html",
+      "aturan.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Paket ikon SVG"
+  },
+  {
+    "id": 29,
+    "kind": "data",
+    "heading": "Tiga pemeriksaan struk contoh",
+    "columns": [
+      "Pembanding",
+      "Nilai",
+      "Jika berbeda"
+    ],
+    "rows": [
+      [
+        "Lima baris menu",
+        "Rp101.501",
+        "Periksa jumlah porsi dan harga baris"
+      ],
+      [
+        "Tambahan",
+        "Rp10.150 + Rp5.075",
+        "Baca pajak dan layanan terpisah"
+      ],
+      [
+        "Jumlah empat tagihan",
+        "Rp116.726",
+        "Kunci ekspor sampai selisih nol"
+      ]
+    ],
+    "resources": [
+      "kontrak-struk.md",
+      "struk.png",
+      "contoh.json",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "freemium",
+      "phone",
+      "source",
+      "noGPU"
+    ],
+    "label": "Kalkulator lokal"
+  },
+  {
+    "id": 63,
+    "kind": "game",
+    "heading": "Peta kerja Pulau Lintang",
+    "columns": [
+      "Sistem",
+      "Lokasi kode",
+      "Kapan bisa lanjut"
+    ],
+    "rows": [
+      [
+        "Peta & skala",
+        "dunia.js · dinding dan tumbuh",
+        "Jalur dua kebun terbuka. Bukaan pintu lebih lebar dari badan pemain."
+      ],
+      [
+        "Gerak",
+        "kendali.js · simulasi dan boleh",
+        "Kecepatan diagonal setara gerak lurus. Lari tidak menembus dinding."
+      ],
+      [
+        "Kamera",
+        "dunia.js · ikuti dan cruza",
+        "Atap terbuka saat masuk. Putaran penuh tidak terhalang dinding."
+      ],
+      [
+        "Tujuan",
+        "dunia.js · dekat dan aksi",
+        "Kedua bunga bisa diambil dalam urutan apa pun. Lampu baru menyala sesudahnya."
+      ],
+      [
+        "Versi HP",
+        "kendali.js · pasang",
+        "Gerak dan putaran kamera tidak saling merebut sentuhan. Peta bisa ditutup."
+      ]
+    ],
+    "resources": [
+      "DESAIN-GAME.md",
+      "peta.csv",
+      "PROMPT-ASET.md",
+      "pulau/kendali.js",
+      "pulau/dunia.js",
+      "UJI-PERFORMA.md"
+    ],
+    "models": [
+      "ChatGPT",
+      "Claude",
+      "Meshy"
+    ],
+    "access": [
+      "free",
+      "freemium",
+      "credits",
+      "source",
+      "service"
+    ],
+    "label": "Game 3D yang bisa dimainkan"
+  }
+]

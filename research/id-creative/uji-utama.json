@@ -1,0 +1,116 @@
+[
+  {
+    "label": "Awal",
+    "x": 0,
+    "z": 6,
+    "inside": false,
+    "flowers": 0,
+    "lamp": false,
+    "cut": false,
+    "ok": true
+  },
+  {
+    "label": "Petik barat",
+    "x": -6.11979597924678,
+    "z": 1.6799999999999984,
+    "inside": false,
+    "flowers": 1,
+    "lamp": false,
+    "cut": false,
+    "ok": true
+  },
+  {
+    "label": "Petik timur",
+    "x": 6.119795979246776,
+    "z": 1.6799999999999984,
+    "inside": false,
+    "flowers": 2,
+    "lamp": false,
+    "cut": false,
+    "ok": true
+  },
+  {
+    "label": "Masuk pintu",
+    "x": -8.666361636752521e-15,
+    "z": -5.158883201130065,
+    "inside": true,
+    "flowers": 2,
+    "lamp": false,
+    "cut": true,
+    "ok": true
+  },
+  {
+    "label": "Lentera",
+    "x": -8.666413846500449e-15,
+    "z": -5.159795979246782,
+    "inside": true,
+    "flowers": 2,
+    "lamp": true,
+    "cut": true,
+    "ok": true
+  },
+  {
+    "label": "Rotasi kamera 35 sampel",
+    "x": -8.666425516228182e-15,
+    "z": -5.159999999999995,
+    "inside": true,
+    "flowers": 2,
+    "lamp": true,
+    "cut": true,
+    "ok": true
+  },
+  {
+    "label": "Keluar pondok",
+    "x": 0.12709430991667545,
+    "z": 2.3978146500634163,
+    "inside": false,
+    "flowers": 2,
+    "lamp": true,
+    "cut": false,
+    "ok": true
+  },
+  {
+    "label": "Tabrak dinding",
+    "x": 1.445868218311536,
+    "z": -2.53696975373576,
+    "inside": false,
+    "flowers": 2,
+    "lamp": true,
+    "cut": true,
+    "ok": true
+  },
+  {
+    "label": "Ulang",
+    "x": 0,
+    "z": 6,
+    "inside": false,
+    "flowers": 0,
+    "lamp": false,
+    "cut": false,
+    "ok": true
+  },
+  {
+    "label": "Pesisir",
+    "x": 0,
+    "z": 16.289245563041156,
+    "inside": false,
+    "flowers": 0,
+    "lamp": false,
+    "cut": false,
+    "ok": true
+  },
+  {
+    "centerTests": 45
+  },
+  {
+    "mobile": {
+      "z": 3.875318500749923,
+      "yaw": -0.51,
+      "clear": true
+    }
+  },
+  {
+    "automatedMs": 849,
+    "route": "Luma → Tutup → Kontak → alamat terlihat. Tidak mengirim email."
+  }
+]

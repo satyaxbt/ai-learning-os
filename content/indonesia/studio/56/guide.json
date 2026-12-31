@@ -1,9 +1,9 @@
 {
   "id": 56,
   "slug": "sistem-operasional-bisnis",
-  "title": "Dashboard Pesanan, Revisi, dan Bukti Pembayaran",
+  "title": "Cara Bikin Dashboard Pesanan, Revisi dan Pembayaran",
   "description": "Satukan brief, status produksi dan invoice dalam satu ID proyek. Cek kenapa proyek yang hasilnya sudah disetujui belum boleh masuk arsip.",
-  "minutes": 90,
+  "minutes": 100,
   "category": "business",
   "related": [
     47,
@@ -38,7 +38,7 @@
     "JSON"
   ],
   "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
   "tested": "Filter satu ID diuji. Dua proyek lain hilang dari tampilan HTML tetapi ketiga proyek tetap ada di ekspor JSON.",
   "prerequisites": [
@@ -109,6 +109,20 @@
       "output": "Panel yang bisa dilanjutkan setelah tab ditutup",
       "check": "Urutan tindakan dan jumlah proyek pulih sesuai arsip.",
       "fix": "Gunakan isian-56.json untuk pemulihan. semua-proyek.json khusus laporan."
+    },
+    {
+      "title": "Cocokkan bukti sebelum arsip",
+      "tool": "Panel dan editor CSV",
+      "purpose": "Kode bukti belum menunjukkan transaksi yang tepat.",
+      "actions": [
+        "Buka rekonsiliasi.csv dan tempel BK37 pada S-08 di salinan latihan. Urutkan menurut kolom bukti untuk menemukan pasangan ganda. Tahan dua baris itu sampai ada kepastian.",
+        "Cocokkan ID dan nominal secara privat dengan catatan penerimaan. Hapus referensi uji lalu buka kembali JSON cadangan."
+      ],
+      "prompt": "Buat pemeriksa lokal untuk rekonsiliasi.csv {{PROYEK}}. Laporkan satu bukti pada banyak ID dan data yang belum lengkap. Jangan mengubah status transaksi atau mengunggah catatan.",
+      "input": "Panel yang bisa dilanjutkan setelah tab ditutup",
+      "output": "Catatan pemeriksaan pemilik",
+      "check": "S-08 tidak dianggap selesai hanya karena v2 disetujui.",
+      "fix": "Pisahkan pemeriksaan manual dari status kreatif dan ulangi dari backup."
     }
   ],
   "troubleshooting": [

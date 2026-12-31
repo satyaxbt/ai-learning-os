@@ -170,12 +170,16 @@ try {
       files = path.join(output, "files");
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(6000);
-    await p.goto(pathToFileURL(path.join(files, "index.html")).href);
+    await p.goto(
+      pathToFileURL(
+        path.join(files, id === 8 ? "latihan/meja-karya.html" : "index.html"),
+      ).href,
+    );
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(240);
     if (errors.length) console.log("Page errors", id, errors);
     const png = await p.screenshot();
-    if (process.env.PREVIEW === "1")
+    if (id !== 8 && process.env.PREVIEW === "1")
       await sharp(png)
         .webp({ quality: 90 })
         .toFile(path.join(output, "preview.webp"));

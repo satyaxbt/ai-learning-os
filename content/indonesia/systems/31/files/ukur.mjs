@@ -16,7 +16,9 @@ try{
  if(!r.ok)throw Error("Layanan lokal merespons "+r.status+". Periksa ollama list dan sisa RAM.");
  const j=await r.json();
  if(!j.done||!j.response?.trim())throw Error('Respons belum lengkap. Ulangi setelah memeriksa model.');
- const row={ulangan:i+1,detik:+((performance.now()-awal)/1000).toFixed(3),teks:j.response.trim(),alasan:j.done_reason};
+ const row={ulangan:i+1,detik:+((performance.now()-awal)/1000).toFixed(3),teks:j.response.trim(),alasan:j.done_reason,
+ muat_ms:Number.isFinite(j.load_duration)?Math.round(j.load_duration/1e6):null,
+ token_per_detik:Number.isFinite(j.eval_count)&&j.eval_duration>0?+(j.eval_count*1e9/j.eval_duration).toFixed(2):null};
  hasil.push(row);console.log(row);
  }
  const median=hasil.map(r=>r.detik).sort((a,b)=>a-b)[1];

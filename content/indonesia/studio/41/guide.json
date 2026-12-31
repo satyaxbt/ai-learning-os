@@ -1,9 +1,9 @@
 {
   "id": 41,
   "slug": "bisnis-satu-orang",
-  "title": "Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan",
+  "title": "Cara Memulai Bisnis Jasa Sendiri dengan Bantuan AI",
   "description": "Tentukan paket jasa video demo aplikasi dan hitung kapasitas mingguanmu. Buat halaman penawaran, lalu uji formulir pemesanan dari sisi pelanggan dan pemilik usaha.",
-  "minutes": 75,
+  "minutes": 85,
   "category": "business",
   "related": [
     36,
@@ -41,7 +41,7 @@
     "JSON"
   ],
   "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
   "tested": "Tiga slot tersedia untuk empat pesanan. Formulir hasil ekspor dibuka ulang, tujuh kolom diisi dan isi brief diperiksa.",
   "prerequisites": [
@@ -112,6 +112,21 @@
       "output": "brief.txt dan keputusan menerima atau menunda",
       "check": "Setiap janji bisa ditelusuri ke satu isian dan slot yang masih ada.",
       "fix": "Kalau ada kolom yang belum pasti, tandai untuk ditanyakan sebelum mengunci tanggal."
+    },
+    {
+      "title": "Ikuti satu order sampai serah terima",
+      "tool": "Catatan order dan ChatGPT",
+      "purpose": "Gunakan S01 untuk memeriksa apakah harga menutup waktu kerja.",
+      "actions": [
+        "Ganti tarif latihan Rp80.000 per jam dan aset Rp160.000 dengan catatanmu. Masukkan jam produksi dan revisi ke order.csv. Jumlahkan biaya langsung terpisah dari baris penerimaan. Uji tambahan dua jam dan hitung ulang slot.",
+        "Kirim contoh berpenanda untuk ditinjau melalui kanal yang disepakati. Simpan persetujuan versi dan periksa pembayaran dari catatan penerimaan sendiri. Untuk latihan gunakan referensi fiktif dan jangan memindahkan dana.",
+        "Setelah syarat yang disepakati terpenuhi, serahkan master, sumber sesuai lingkup dan petunjuk pemakaian. Uji tautan sebagai penerima. Catat waktu aktual untuk memperbaiki harga order berikutnya."
+      ],
+      "prompt": "Hitung ulang order S01 {{PROYEK}}. Pisahkan pendapatan, jam pemilik, biaya aset, revisi tambahan dan biaya tetap yang belum diketahui. Beri dua opsi jika jam naik dari 8 ke 10. Jangan anggap invoice sebagai bukti pembayaran.",
+      "input": "brief.txt dan keputusan menerima atau menunda",
+      "output": "Lembar order, hitungan biaya dan bukti penyerahan",
+      "check": "Pendapatan tidak dihitung dua kali. Pekerjaan tambahan tidak memakan waktu klien lain tanpa persetujuan.",
+      "fix": "Pisahkan revisi baru ke penawaran tambahan dan beri tanggal alternatif."
     }
   ],
   "troubleshooting": [

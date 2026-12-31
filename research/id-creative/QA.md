@@ -1,23 +1,29 @@
-# Audit proyek web, gim, desain dan patungan
+# Verifikasi produksi web, desain, gim dan patungan
 
-Pemeriksaan 31 Desember 2026 mencakup nomor 8–21 dan 29. Setiap panduan menghubungkan enam tahap dari bahan contoh, penyesuaian milik pengguna, sampai hasil yang dibuka di lokasi baru. Status tetap diuji sebagian. Aset, ilustrasi, karakter dan data contoh dibuat untuk latihan. Estimasi nol rupiah berlaku untuk jalur lokal dengan perangkat dan bahan sendiri. Tidak ada akun, API, pembelian atau pengiriman data saat contoh lokal dijalankan.
+Pemeriksaan 31 Desember 2026. Audit langsung 15 URL lama disimpan di live-before.json, termasuk judul dan urutan bagian sebelum revisi. Nomor 63 adalah panduan baru. Masalah, cara memulai, hasil yang diharapkan, bukti dan batas per nomor ada di audit.json. Tabel praktik, sumber langsung dan label akses ada di production.json. Semua status tetap diuji sebagian untuk membedakan uji proyek dari produksi pihak ketiga dan uji lapangan.
 
-## Alur yang diuji
+## Bukti yang dapat diulang
 
-Buka index.html dari hasil ekstraksi. Tekan Ubah contoh, ganti parameter, periksa Lihat hasil lalu pilih Simpan proyek dan Unduh hasil. Proyek menyertakan editor dan parameter terbaru. Hasil akhir berupa HTML mandiri tanpa editor. File media yang sengaja dimasukkan sebagai bagian karya ikut tertanam. Gambar acuan perbandingan untuk 10, 17 dan 19 dikeluarkan saat ekspor. Bukti khusus setiap nomor dan batas fungsi tersedia di audit.json.
+Semua perintah berikut dijalankan dari site. Kode uji tidak dibutuhkan pengguna untuk membuka proyek. Tidak ada kredit berbayar, pesan eksternal, aktivitas DNS, deployment publik atau unggahan karya ke layanan AI.
 
-- 8–10. Kamera memutar klip uji MP4 satu detik dan buku menampilkan gambar lokal. Dialog melepaskan media ketika ditutup. Cerita berganti bab mengikuti tombol dan guliran. Katalog menolak kombinasi filter kosong, menghapus pilihan lama dan menulis permintaan ke TXT. Acuan PNG katalog diambil dari contoh akhir.
-- 11–14. Tiga gambar lokal berbeda dan keterangan diuji lewat tombol bagian kamera. Titik klik di pusat lensa memanggil pasangan pertama. Desktop memuat WAV uji senyap satu detik dan menulis TXT. Kalkulator kapasitas kustom menghasilkan TXT dengan kelebihan lima jam. Agenda menolak jam terbalik serta bentrokan dan mengizinkan jadwal bersambung.
-- 15–18. Pergantian giliran dan lima lompatan lewat tombol layar mencapai akhir permainan. Desa menyimpan tiga kegiatan per putaran dan bisa dimulai ulang. Lebar dada robot mengubah profil ekstrusi. Mode diam, jalan dan lari memakai sendi kaku. JSON aset warung diperiksa untuk nama, sepuluh objek, skala dan posisi Y tanpa panggung. Impor mesin pihak ketiga belum diuji.
-- 19–21. SVG tiga panel diperiksa untuk lebar dan teks dengan tanda &. Logo wajik menghasilkan 20 gambar dan bayangan pada papan SVG. Nilai yang mengandung tag ditolak. Ikon Rumah mengganti simbol pertama, file gabungan memuat 24 simbol dan versi 16 piksel bisa diunduh terpisah.
-- 29. Struk rekaan dimuat lokal. Nilai bawaan Rp116.726 direkonsiliasi dengan empat pemesan. Uji menu manual dua baris menolak selisih Rp1 dan menerima Rp12.001. Tagihan TXT mencantumkan nama baru serta bagian pertama Rp5.501. Pengambilan teks otomatis, transfer dan pesan tidak dijalankan.
+| Nomor | Pengujian yang diamati | Bukti dan batas |
+| --- | --- | --- |
+| 8 | Situs studio dan versi portabel diperiksa pada lebar 320, 390, 768, 1280 atau 1440. Ketiga kasus, tombol berikutnya, Escape, mode minim gerak dan kontak diuji. Gambar kaleng dirender lokal dengan Blender 5.2.3. | portfolio-tests.json, folio-*.webp, perbandingan.webp. Otomasi membuka Luma, kembali dan melihat alamat email di HP dalam kurang dari 1 detik. Tugas manusia 30 detik belum diuji. Email masih berupa contoh. |
+| 9 | GSAP 3.15.1 dan ScrollTrigger memuat tiga pose. Mode offline beralih ke native. Tombol naik, turun dan mode ringan diuji. | bab-1.webp sampai bab-3.webp, build9.mjs. Tidak ada pengukuran trafik. |
+| 10–16 | Katalog menghasilkan TXT, tiga gambar kamera benar-benar ditanam, catatan menerima WAV senyap, kalkulator memeriksa batas beban dan jadwal mengunci konflik. Game menang setelah lima lompatan. Lampu desa dan reset berjalan. | uji-ekspor.json, uji-iframe.json, contoh.webp. Nomor 8 di kumpulan lama merujuk ke latihan dua benda yang dipertahankan. |
+| 17–21 | Geometri badan robot berubah dari empat ukuran dan aset warung mengekspor 10 grup. Papan pembanding 19 diekspor 1800 × 864 dari tiga PNG acuan. Logo menghasilkan papan 20 petak dan paket ikon berisi 24 simbol. | tes19.mjs dan final-qa.json. Perbandingan memakai masukan berlabel, tanpa mengklaim gambar hasil AI. Tidak ada job Meshy, fabrikasi atau impor mesin game eksternal. |
+| 29 | Foto lokal memicu reset masukan. Jumlah Rp12.000 ditolak, Rp12.001 diterima. Tagihan pertama Rp5.501. Contoh empat teman berjumlah Rp116.726. | hasil.mjs. Pembacaan gambar ChatGPT dan transfer uang tidak dijalankan. |
+| 63 | Pemain berjalan dari spawn, memetik bunga barat dan timur, masuk lewat pintu, menyalakan lentera, memutar kamera melalui 35 sampel, keluar, tertahan dinding dan mencapai pantai. Pusat 45 penghalang menolak badan. Stik dan seret kamera diuji di iframe sentuh 390 piksel. | uji-utama.json, uji-pondok.webp dan game-*.webp. Sampel tidak membuktikan semua kemungkinan sudut. Kamera di dalam dibuat lebih tinggi setelah topi menutupi lentera di versi pertama. |
 
-## Pemeriksaan dari direktori site
+## Menjalankan pemeriksaan
 
-- `node node_modules/tsx/dist/cli.mjs research/id-creative/validasi.ts` memeriksa skema, URL, ID terkait, slug, variabel dan 105 prompt unik termasuk instruksi agen.
-- `node research/id-creative/tes.mjs` menguji interaksi awal dengan Chrome melalui Playwright di 1280 × 720 serta lebar 360. Hasil dirangkum di contoh.webp. Gunakan PREVIEW=1 hanya untuk memperbarui pratinjau dan acuan katalog.
-- `node research/id-creative/hasil.mjs` memakai salinan baru per nomor. HTML hasil mandiri disimpan di luar folder sumber kemudian dibuka pada lebar 360 bersama uji proyek yang bisa diedit. Hasil tercatat di uji-ekspor.json. FFmpeg hanya dibutuhkan oleh tes 8 untuk membuat sinyal uji MP4.
-- `node research/id-creative/bingkai.mjs` meniru penampil pada halaman HTTPS uji lokal lewat intersepsi Playwright dengan CSP dari reader.tsx. Di lebar 350, pratinjau dan unduhan diuji dari iframe dengan allow-scripts dan allow-downloads. Uji mencakup tombol formulir pada 10 dan 29. Bukti di uji-iframe.json. Percobaan dengan halaman kosong tanpa origin sempat menghentikan Chrome sehingga tes menggunakan halaman beralamat.
-- `node node_modules/eslint/bin/eslint.js research/id-creative` memeriksa skrip.
+- `node node_modules/tsx/dist/cli.mjs research/id-creative/validasi.ts` memeriksa 16 skema, variabel, rantai tahap dan 127 prompt unik termasuk instruksi agen.
+- `node research/id-creative/final-qa.mjs` memeriksa 111 tahap, 16 tabel, 63 tautan berkas, format gambar dan beberapa interaksi tambahan. Pengujian menyegarkan perbandingan visual.
+- `node research/id-creative/portfolio.mjs` dan `node research/id-creative/QA-game.mjs` memeriksa dua unggulan. Jalur desktop game memakai langkah waktu terkendali serta tombol nyata. Uji sentuh memakai peristiwa CDP. Tidak ada klaim frame rate dari tes tersebut.
+- `node research/id-creative/build9.mjs` menyusun ulang HTML turunan, mengekspor tiga acuan PNG dan memeriksa GSAP melalui CDN serta fallback tanpa jaringan. `node research/id-creative/tes19.mjs` menguji berkas PNG pembanding pada lebar 390.
+- `node research/id-creative/tes.mjs`, `node research/id-creative/hasil.mjs` dan `node research/id-creative/bingkai.mjs` memeriksa 15 latihan, editor, ekspor bersih dan sandbox. Uji 8 memerlukan FFmpeg untuk pola MP4. Buka hasil unggulan dari direktori studio dan pulau, terpisah dari kumpulan latihan tersebut.
+- `node node_modules/eslint/bin/eslint.js research/id-creative` menguji skrip dalam cakupan ini.
 
-Empat proyek WebGL menggunakan Three.js 0.188.0 dari distribusi resmi via jsDelivr. engine.mjs menggabungkan pustaka saat perakitan awal dan mempertahankan lisensi MIT di HTML serta THREE-LICENSE.txt. Menjalankan proyek tidak memerlukan perakitan ulang. Pemeriksaan memakai akselerasi WebGL perangkat lunak. Perangkat fisik lain, browser selain Chrome, teknologi bantu, layanan AI dan penggunaan produksi belum diuji.
+## Batas pemeriksaan gim
+
+Pemeriksaan khusus OpenGame dilakukan berdasarkan panduan kontrol, collision, mobile dan tinjauan kualitas yang relevan. Starter berdiri sendiri. SDK, login OpenGame, ranking, publishing, senjata dan pertempuran tidak berlaku. Audio tidak menjadi bagian proyek. Tidak ada playtest peserta independen, perangkat ponsel fisik, diagnosis memori berkepanjangan, jaminan kompatibilitas semua browser, atau penilaian manusia atas tugas 30 detik. WebGL diperiksa di Chrome dengan software rendering. Untuk produksi, ulangi jalur penerimaan pada perangkat target.

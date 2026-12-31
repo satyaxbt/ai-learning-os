@@ -1,118 +1,158 @@
-# Audit praktik 61 workflow NuraiLabs
+# Audit produksi NuraiLabs · 61 revisi dan 7 panduan baru
 
 Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang sudah diekstrak, hasil yang dapat diperiksa dan bagian yang masih membutuhkan akses terpisah.
 
-## 1. Film Pendek Anime dengan Karakter yang Konsisten
+## 1. Cara Bikin Film Pendek Anime dengan Karakter AI yang Konsisten
 
-**Sebelum audit** Cerita berhenti pada perpindahan tempat dan cuplikan pendek.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/anime-krl-terakhir) · Ilustrasi & animatik
 
-**Langkah awal** Putar contoh/versi-0.mp4, baca dialog.srt lalu ubah DATA.dialog dan warna dua jaket di index.html. Setelah instalasi tahap pertama, jalankan node render.mjs 0 hasil.mp4.
+**Temuan** Contoh kode menggambar ulang tokoh identik. Pembaca tidak belajar mempertahankan identitas pada generasi baru.
 
-**Hasil** hasil.mp4 memuat 1.080 frame. Karcis berbalik di detik 22–23 dan dua penumpang masuk gerbong di detik 25.
+**Revisi** Ikuti Lara dan Bima mengejar KRL terakhir. Siapkan acuan wajah, arahkan sembilan shot, lalu sinkronkan dialog Indonesia untuk film 45 detik. Character bible · Kereta Terakhir · character-bible.md, prompt-produksi.md, environment.txt, storyboard.csv, shot-list.csv, continuity.csv
 
-**Pengujian** Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video.
+**Langkah awal** Baca dialog.srt, lalu siapkan master Lara dan Bima. Uji tempo dengan sembilan still, tes bibir pada “Balik karcisnya, Bim” dan periksa S02, S06 serta S07 sebelum membeli putaran penuh.
 
-**Batas** Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu.
+**Hasil** Sembilan shot tersambung selama 45 detik, kartu terbaca dan tujuh dialog sesuai timecode.
 
-## 2. Konsistensi Wajah Karakter dari Lima Sudut Kamera
+**Pengujian** Animatik lokal 1.080 frame, dialog dan daftar shot dapat diperiksa. Mode generasi dan persyaratan akun dicocokkan dengan dokumentasi.
 
-**Sebelum audit** Lima wajah bawaan hanya bisa dilihat dan disimpan.
+**Batas** Belum ada render AI atau suara sintetis untuk film ini. Uji identitas, lip sync, hak suara dan biaya aktual memerlukan akun produksi.
 
-**Langkah awal** Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milikmu.
+## 2. Cara Bikin Wajah Karakter AI Tetap Sama dari Berbagai Angle
 
-**Hasil** Simpan versi Lima sudut dan Garis ukur sebagai bersih.png dan ukur.png. Lima wajah harus terlihat tanpa tulisan Belum diisi.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/uji-lima-sudut-wajah) · Studi sudut
 
-**Pengujian** Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome.
+**Temuan** Alat hanya menyusun potret yang sudah ada tanpa membahas cara membuat sudut yang hilang.
 
-**Batas** Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.
+**Revisi** Buat lima potret Lara dari satu master. Bedakan perubahan perspektif yang wajar dari wajah yang berganti, lalu perbaiki sudut yang gagal. Bagian wajah yang perlu dibandingkan · sudut.txt, cek-angle.csv, contoh/ukur.png, contoh/bersih.png
 
-## 3. Lembar Referensi Karakter untuk Video AI
+**Langkah awal** Uji profil dari M0 sebelum membuat tiga sudut perantara.
 
-**Sebelum audit** Lembar Lara belum menerima aset produksi karakter lain.
+**Hasil** Lima PNG lolos inspeksi identitas dan sisi penanda.
 
-**Langkah awal** Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambarmu. Isi nama, palet dan catatan.
+**Pengujian** Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome. Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.
 
-**Hasil** Unduh acuan.png dan tes-halte.png. Cocokkan tinggi tas, syal dan jepit di kedua hasil.
+**Batas** Gambar latihan hanya memperlihatkan geometri. Generasi sudut perlu diuji pada akun sendiri.
 
-**Pengujian** Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah.
+## 3. Cara Bikin Character Sheet untuk Video AI
 
-**Batas** Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/lembar-tokoh-produksi) · Lembar acuan
 
-## 4. Perbaikan Satu Adegan Tanpa Mengulang Seluruh Video AI
+**Temuan** Pengguna harus menyiapkan enam PNG sendiri. Identitas tidak diuji pada gambar generatif.
 
-**Sebelum audit** Ekspor terakhir menggambar versi bersih dari awal. Sambungan file belum teruji.
+**Revisi** Susun tampak badan, ekspresi dan kartu warna Lara. Uji apakah desainnya masih terbaca saat berpindah dari studio ke halte. Isi folder referensi Lara · inventaris.csv, log-halte.csv, contoh/acuan.png, contoh/tes-halte.png
 
-**Langkah awal** Pakai Node.js, FFmpeg dan ffprobe. Jalankan node tambal.mjs contoh/versi-0.mp4 contoh/isi.mp4 72 120 sambungan.mp4.
+**Langkah awal** Bandingkan contoh/acuan.png dan tes halte, lalu buat MASTER milikmu.
 
-**Hasil** sambungan.mp4 tetap 192 frame. Gagang gelas stabil di batas 71/72 dan 119/120.
+**Hasil** Empat tampak badan dan tiga ekspresi bisa dipakai terpisah dan sudah dicoba di lokasi baru.
 
-**Pengujian** Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak.
+**Pengujian** Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah. Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto.
 
-**Batas** Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan.
+**Batas** Uji lokal mencakup penyusunan lembar. Kestabilan hasil generasi bergantung pada model.
 
-## 5. Dari Video Referensi ke Rencana Produksi
+## 4. Cara Memperbaiki Scene Video AI Tanpa Generate Ulang dari Awal
 
-**Sebelum audit** Catatan shot belum terhubung ke file referensi pilihan pengguna.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/tambal-dua-detik-video) · Latihan tambalan
 
-**Langkah awal** Dengan Node.js, FFmpeg dan ffprobe, jalankan node bedah.mjs contoh/versi-0.mp4 shot.csv bedah. Cocokkan batas potongan dengan delapan PNG.
+**Temuan** Skrip butuh pengganti sempurna dan belum menunjukkan cara memperolehnya.
 
-**Hasil** bedah/durasi.csv berisi empat durasi 3, 5, 4 dan 3 detik. Bandingkan rencana jam di shot.csv dengan contoh/versi-1.mp4.
+**Revisi** Pulihkan bentuk gelas yang berubah selama dua detik. Pilih bagian yang harus diedit, lindungi logo dan pertahankan audio dari take asli. Batas potongan · 24 fps · rentang.csv, contoh/isi.mp4, contoh/sambungan.mp4, tambal.mjs
 
-**Pengujian** Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV.
+**Langkah awal** Tandai dua batas di video latihan. Buat konteks empat detik untuk Edit Studio.
 
-**Batas** Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting.
+**Hasil** Dua detik tengah diperbaiki dan audio tidak ikut berubah.
 
-## 6. Animasi Logo Tanpa Mengubah Bentuk Asli
+**Pengujian** Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak. Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan.
 
-**Sebelum audit** Logo bawaan disalin ke kode. Mengubah SVG saja belum mengubah video.
+**Batas** Contoh lokal menguji pemasangan. Edit Studio belum dijalankan.
 
-**Langkah awal** Buka index.html dan muat simpul.svg. Periksa Uji selisih di f119. Setelah instalasi, jalankan node render.mjs 0 hasil.mp4.
+## 5. Cara Bedah Video Referensi Jadi Rencana Produksi
 
-**Hasil** hasil.mp4 memuat tujuh bukaan selama 5 detik. Dua lubang pada simbol tetap terbuka.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/bedah-ritme-video) · Animatik perbandingan
 
-**Pengujian** SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame.
+**Temuan** Contoh mengganti subjek tanpa menguji dugaan gerak kamera pada footage nyata.
 
-**Batas** Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML.
+**Revisi** Ukur ritme video kincir, pisahkan gerak kamera dari subjek, lalu rancang empat shot orisinal untuk video jam. Dari bukti visual ke keputusan syuting · take-plan.csv, shot.csv, bedah.mjs, contoh/versi-1.mp4
 
-## 7. Gerakan Kamera Sinematik untuk Video AI
+**Langkah awal** Gunakan contoh/bedah dan ambil satu still tambahan di titik tengah.
 
-**Sebelum audit** Tiga gerak kamera tersedia di pemutar, dengan satu ekspor sebagai contoh.
+**Hasil** Empat shot punya fungsi, posisi kamera, durasi cadangan dan urutan rekam.
 
-**Langkah awal** Bandingkan tiga MP4 di contoh. Pilih mode di index.html. Setelah instalasi, gunakan node render.mjs 2 ikuti.mp4 untuk gerak mengikuti.
+**Pengujian** Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV. Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting.
 
-**Hasil** ikuti.mp4 berdurasi 6 detik. Gerobak tetap di sekitar pusat gambar saat kios bergeser.
+**Batas** Ekstraksi frame dan animatik tersedia. Pengambilan gambar jam nyata dilakukan pembaca.
 
-**Pengujian** Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe.
+## 6. Cara Bikin Animasi Logo Tanpa Mengubah Bentuk Asli
 
-**Batas** Ilustrasi lokal memakai proyeksi berlapis. Opsi Runway Gen-4.5 perlu paket dan kredit. Generasi AI belum dijalankan.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/logo-simpul-tanpa-distorsi) · Render SVG
 
-## 8. Portofolio Interaktif dengan AI
+**Temuan** Mask SVG menjaga identitas. Pemeriksaan sebelumnya hanya menyentuh frame penuh.
 
-**Sebelum audit** Kamera dan buku membuka animasi contoh. Pemilik portofolio harus menyunting skrip untuk memasang karya.
+**Revisi** Buka logo lewat tujuh potongan cahaya. Bandingkan siluet terakhir dengan jalur SVG asli sebelum menyetujui ekspor. Timing logo Simpul · serah-terima.csv, simpul.svg, index.html
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.
+**Langkah awal** Muat simpul.svg dan periksa jalur tertutup sebelum membuat variasi timing.
 
-**Hasil** Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.
+**Hasil** Gambar akhir cocok dengan sumber dan lubang tetap terbaca pada ukuran kecil.
 
-**Pengujian** Di Chrome, satu MP4 uji dan satu gambar lokal ditanam di HTML. Video diputar, dilepas saat dialog ditutup dan gambar dibuka lewat buku.
+**Pengujian** SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame. Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML.
 
-**Batas** Gunakan satu klip MP4 atau WebM hingga 10 MB dan satu gambar hingga 4 MB. Kodek perlu didukung perangkat penerima.
+**Batas** Input contoh satu path tertutup. Logo bertumpuk butuh pemisahan layer.
 
-## 9. Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir
+## 7. Cara Bikin Gerakan Kamera Cinematic di Video AI
 
-**Sebelum audit** Cerita bawaan terikat ke array dan tidak ada ekspor pembaca.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/kamera-pasar-malam) · Simulasi lintasan
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.
+**Temuan** Kamera proyeksi lokal menjadi jalur utama. Runway hanya tambahan opsional.
 
-**Hasil** Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.
+**Revisi** Bandingkan dolly, orbit dan tracking pada gerobak pasar sore. Pilih lintasan yang membuat mata tetap tertuju pada gerobak. Tiga lintasan untuk satu gerobak · gerak.txt, kamera.csv, contoh/awal.png
 
-**Pengujian** Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh.
+**Langkah awal** Buka gambar awal dan tandai roda serta garis horizon. Uji satu lintasan dulu.
 
-**Batas** Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose.
+**Hasil** Tracking stabil dan bisa dibedakan dari zoom pada tiga still.
 
-## 10. Dari Tangkapan Layar ke Website Katalog Kelas
+**Pengujian** Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihanmu.
 
-**Sebelum audit** Halaman latihan berhenti di pesan simulasi. Nama dan kelas tidak menghasilkan berkas.
+**Batas** Simulasi proyeksi tersedia. Hasil generator belum diuji dengan kredit.
+
+## 8. Cara Bikin Website Portofolio Interaktif dengan AI
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/portofolio-meja-karya) · Portofolio responsif
+
+**Temuan** Dua objek interaktif belum mengajarkan arahan desain, studi kasus, kinerja HP atau publikasi.
+
+**Revisi** Bangun portofolio yang menunjukkan cara kamu bekerja. Bedah situs pemenang, arahkan agen kode, susun studi kasus, uji di HP, lalu pasang domain sendiri. Dari draft pertama ke situs yang siap diuji · BRIEF-DESAIN.md, REFERENSI.md, sistem-desain.csv, PROMPT-UTAMA.md, perbandingan.webp, RILIS.md
+
+**Langkah awal** Setelah mengekstrak ZIP, bandingkan latihan/awal.html dan studio/index.html. Isi BRIEF-DESAIN.md. Pakai PROMPT-UTAMA.md di agen pilihan untuk mengubah salinan studio/.
+
+**Hasil** Buka hasil di HP. Karya terkuat harus bisa dibuka dan alamat kontak ditemukan tanpa bantuan. Setelah data asli dan izin lengkap, unggah isi folder situs dan cek HTTPS.
+
+**Pengujian** Chrome membuka versi portabel dan starter pada lebar 320–1440 px. Rute otomatis Luma → Tutup → Kontak menampilkan email dalam kurang dari satu detik. Tiga dialog dan mode minim gerak diuji.
+
+**Batas** Proyek Rana bersifat fiktif. Belum ada uji pengunjung baru, publikasi, pengubahan DNS, atau pengukuran data pengguna sebenarnya.
+
+## 9. Cara Bikin Website Cinematic dengan Scroll Animation
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/cerita-gulir-bawah-laut) · Cerita interaktif
+
+**Temuan** Versi awal hanya mengganti teks tiga bab dan belum mengajarkan penyusunan timeline produksi.
+
+**Revisi** Bangun cerita tiga bab dengan SVG berlapis, timeline GSAP dan ScrollTrigger. Atur arah gerak, jeda baca dan versi ringan untuk HP. Urutan gerak Selat Sunyi · produksi/index.html, produksi/timeline.js, alur.txt, bab-1.webp, bab-2.webp, bab-3.webp
+
+**Langkah awal** Setelah ekstraksi, buka produksi/index.html dan bandingkan tiga posisi dengan bab-1.webp sampai bab-3.webp. Buat salinan produksi/ sebelum mengubah timeline.js.
+
+**Hasil** Serahkan folder produksi/ dengan narasi sendiri. Uji gulir maju dan balik, tombol bab, mode ringan dan navigasi saat CDN diblokir.
+
+**Pengujian** Chrome mencapai tiga bab melalui timeline GSAP, kembali dari akhir dan mengaktifkan mode ringan. Versi tanpa GSAP juga diuji.
+
+**Batas** Produksi memuat GSAP dan ScrollTrigger dari CDN. Jika tidak tersedia, skrip memakai pengendali native. Demo utama memakai jalur native dan editor terpisah.
+
+## 10. Cara Bikin Website Katalog Kelas dari Screenshot
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/screenshot-jadi-situs) · Katalog + unduhan TXT
+
+**Temuan** Tangkapan layar hanya menjadi acuan visual templat. Belum ada cara menurunkan interaksi tersembunyi atau membandingkan build mandiri.
+
+**Revisi** Urai screenshot berizin menjadi komponen, data dan aturan formulir. Gunakan AI untuk menyusun versi awal lalu buktikan filter serta alur unduhan di HP. Dari screenshot ke tindakan · ANALISIS-LAYAR.md, acuan.png, perilaku.txt, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara.
 
@@ -122,9 +162,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server.
 
-## 11. Website 3D Interaktif dengan Three.js
+## 11. Cara Bikin Website Kamera 3D Interaktif dengan Three.js
 
-**Sebelum audit** Tur awal cuma memperlihatkan ilustrasi. Memasukkan foto menuntut penyuntingan JavaScript dan pengiriman banyak file.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/kamera-analog-threejs) · Tur produk 3D
+
+**Temuan** Pemasangan foto sudah berjalan, tetapi pemetaan klik dari aset produksi ke keterangan belum dijelaskan.
+
+**Revisi** Bangun tur kamera yang bisa diputar dan diklik. Pelajari raycasting, cara memasang foto sendiri dan kapan perlu mengganti bentuk dasar dengan model GLB. Peta klik kamera · HOTSPOT.md, komponen.txt, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.
 
@@ -134,9 +178,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2.
 
-## 12. Simulasi Desktop Retro di Browser
+## 12. Cara Bikin Desktop Retro di Browser
 
-**Sebelum audit** Pemutar menerima audio untuk sekali pakai. Tidak ada cara membagikan desktop dengan catatan awal dan rekaman.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/desktop-warnet-retro) · Desktop web
+
+**Temuan** Tumpukan jendela bekerja, tetapi batas fokus, perilaku resize dan penyimpanan per sesi mudah tertukar.
+
+**Revisi** Buat desktop retro dengan catatan yang bisa diunduh dan rekaman sendiri yang ikut terbawa dalam satu HTML. Tiga jenis penyimpanan · sesi-uji.csv, latihan.txt, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.
 
@@ -146,9 +194,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser.
 
-## 13. Landing Page SaaS dengan Animasi Interaktif
+## 13. Cara Bikin Landing Page SaaS dengan Kalkulator Interaktif
 
-**Sebelum audit** Perhitungan terpaku pada lima hari berisi empat jam. Pengunjung tidak bisa membawa jadwal keluar.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/landing-page-saas-interaktif) · Kalkulator langsung
+
+**Temuan** Grafik menunjukkan lima batang, namun belum ada uji input berturut-turut atau spesifikasi serah terima komponen produk.
+
+**Revisi** Tunjukkan manfaat produk lewat perhitungan kapasitas kerja. Sambungkan input dan animasi grafik ke satu rumus yang bisa diverifikasi. Keadaan kalkulator BagiHari · spesifikasi-interaksi.md, uji.csv, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.
 
@@ -158,9 +210,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja.
 
-## 14. Dari Poster Statis ke Jadwal Festival Interaktif
+## 14. Cara Bikin Jadwal Festival Interaktif dari Poster
 
-**Sebelum audit** Poster bisa dicoba tapi daftar panggung dan jam hanya bisa diganti di dalam skrip.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/poster-jadi-jadwal-festival) · Jadwal dan rute
+
+**Temuan** Contoh menguji bentrok waktu, tetapi belum membedakan fakta poster dari jam yang hilang dan waktu jalan kaki.
+
+**Revisi** Ubah jadwal festival satu hari menjadi poster interaktif. Pengunjung memilih rute bebas bentrok dan membawa berkas jadwal sendiri. Kapan sesi boleh dipilih bersama? · pemeriksaan-sesi.csv, jadwal.csv, poster.svg, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.
 
@@ -170,9 +226,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket.
 
-## 15. Game Browser untuk Dua Pemain Bergiliran
+## 15. Cara Bikin Game Browser Dua Pemain dengan Satu Tombol
 
-**Sebelum audit** Kedua pemain hanya punya nama A dan B. Mengubah tempo memerlukan penyuntingan JavaScript.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/game-kurir-satu-tombol) · Game bergiliran
+
+**Temuan** Gim bisa dimainkan, tetapi perubahan kecepatan belum dibarengi alat hitung titik tekan dan pembuktian bahwa level dapat diselesaikan.
+
+**Revisi** Buat gim kurir dua pemain dengan nama, warna dan tempo pilihan. Main bergantian lewat tombol, sentuhan atau spasi. Mengatur tempo lima rintangan · uji-lompatan.html, level.json, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.
 
@@ -182,9 +242,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring.
 
-## 16. Desa 3D Interaktif dengan Three.js
+## 16. Cara Bikin Desa 3D Sederhana dengan Three.js
 
-**Sebelum audit** Desa hanya menjalankan tiga tugas bawaan. Membuat versi tema lain menuntut penyuntingan kode.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/desa-pohon-threejs) · Latihan 3D pemula
+
+**Temuan** Desa lima titik berguna sebagai pengantar, tetapi tidak sesuai janji pengembangan dunia dengan gerak bebas.
+
+**Revisi** Bangun desa pohon 3D dengan tiga misi sendiri. Tentukan suasana awal, atur warna rumah dan tampilkan pesan penutup setelah semua lampu menyala. Membaca status lima titik · jalur-uji.csv, peta.txt, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.
 
@@ -194,9 +258,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi.
 
-## 17. Dari Sketsa 2D ke Karakter 3D yang Bisa Dimainkan
+## 17. Cara Bikin Karakter Robot 3D dari Sketsa 2D
 
-**Sebelum audit** Robot bisa dimainkan tapi sketsa baru tidak mengubah geometri. Perlu cara menerjemahkan ukuran gambar menjadi volume.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/karakter-2d-ke-3d) · Robot 3D yang bisa dimainkan
+
+**Temuan** Tutorial robot berparameter belum membedakan penafsiran siluet, pembuatan mesh generatif dan rig kulit.
+
+**Revisi** Pindahkan ukuran sketsa ke badan robot, hubungkan sendi dan uji jalan serta lari. Lanjutkan ke Meshy dan Blender kalau desainmu perlu bentuk yang lebih bebas. Kapan perlu skinning? · rig-karakter.md, sketsa.svg, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.
 
@@ -206,9 +274,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB.
 
-## 18. Satu Set Aset 3D yang Konsisten untuk Game
+## 18. Cara Bikin Satu Set Aset 3D untuk Game di Three.js
 
-**Sebelum audit** Ukuran set dan lima material terkunci. Data ekspor masih membawa pergeseran panggung.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/sepuluh-aset-warung) · 10 model 3D
+
+**Temuan** Ekspor JSON sudah bekerja, tetapi pemakaian kembali, inventaris dan kejelasan format impor masih terbatas.
+
+**Revisi** Buat satu set 10 model warung. Gunakan bangku nyata sebagai patokan skala dan ekspor grup Three.js JSON dengan warna pilihan. Skala dari satu patokan · inventaris.csv, acuan.txt, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.
 
@@ -218,21 +290,29 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.
 
-## 19. Pengembangan Gaya Visual dari Beberapa Referensi
+## 19. Cara Bikin Style Gambar AI dari Beberapa Referensi
 
-**Sebelum audit** Seri hanya bisa dicoba dengan warna dan benda bawaan. Mengganti satu bentuk berarti menyunting HTML.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/racik-gaya-visual) · Studi referensi manual
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.
+**Temuan** Latihan SVG membantu memisahkan aturan visual, tetapi tidak melatih penggunaan beberapa acuan saat membuat gambar generatif.
 
-**Hasil** Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.
+**Revisi** Beri setiap acuan satu tugas, generate gambar kontrol, lalu uji apakah gayanya bertahan saat lampu diganti botol dan mangkuk. Resep visual Jam Pulang · A-palet.png, B-cahaya.png, C-tekstur.png, log-generasi.csv, bandingkan.html, acuan.svg
 
-**Pengujian** Dari salinan baru di Chrome, satu nama objek berisi tanda & berhasil diekspor sebagai teks SVG. Palet alternatif dan ukuran 1080 piksel diperiksa.
+**Langkah awal** Ekstrak ZIP, buka A-palet.png, B-cahaya.png dan C-tekstur.png. Lampirkan ketiga acuan berizin ke ChatGPT Images dan gunakan prompt kontrol untuk satu gambar.
 
-**Batas** Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar.
+**Hasil** Unduh gambar pilihan, revisi dan uji subjek baru. Di bandingkan.html pilih tiga hasil lalu simpan papan-seleksi.png. Simpan file resolusi asli secara terpisah.
 
-## 20. Eksplorasi Satu Logo dalam 20 Gaya Visual
+**Pengujian** Ketiga acuan dibuat dari ilustrasi orisinal. Pembanding lokal diuji dengan PNG acuan untuk memeriksa tata letak dan ekspor. Generasi gambar di akun eksternal belum dijalankan.
 
-**Sebelum audit** Satu tanda Pijar tertanam di kode. Mengunduh papan penuh memerlukan penggabungan kartu satu per satu.
+**Batas** Pratinjau merupakan studi manual SVG. Hasil AI bisa bergeser antargenerasi. Akses, model dan batas pembuatan gambar mengikuti akun.
+
+## 20. Cara Bikin 20 Variasi Visual dari Satu Logo
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/dua-puluh-gaya-logo) · Papan SVG
+
+**Temuan** Papan variasi belum memberi teknik memilih desain yang bisa digunakan dan menjaga kontur saat memanfaatkan mockup AI.
+
+**Revisi** Pakai kontur logo sendiri di 20 versi grafis. Simpan seluruh papan sebagai SVG atau ambil petak yang dipilih. Tiga keputusan sebelum produksi · matriks-logo.csv, pijar.svg, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.
 
@@ -242,9 +322,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik.
 
-## 21. Paket Ikon dengan Gaya yang Konsisten
+## 21. Cara Bikin 24 Ikon SVG yang Konsisten
 
-**Sebelum audit** Papan ikon tersedia, tetapi pengguna perlu mencari dan menyunting objek JavaScript untuk mengganti simbol.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/ikon-transit-kota) · Paket ikon SVG
+
+**Temuan** Paket SVG tersedia tetapi belum menunjukkan pemakaian symbol di komponen nyata dengan label dan ukuran berbeda.
+
+**Revisi** Buat paket 24 ikon aplikasi. Sesuaikan nama, jalur, tebal serta warna, lalu unduh SVG tunggal atau pustaka simbol. Tiga ukuran yang perlu diperiksa · contoh-pasang.html, aturan.txt, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.
 
@@ -254,93 +338,125 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung.
 
-## 22. Kolaborasi Claude Code dan Codex dalam Satu Proyek
+## 22. Cara Bikin Claude Code dan Codex Kerja Bareng di Satu Proyek
 
-**Sebelum audit** Dua berkas harus disalin manual dan hasil tes tidak tersimpan.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/claude-code-dan-codex) · Uji Git dan Node.js
 
-**Langkah awal** Pasang Node.js 24. Di terminal folder ekstraksi, baca fitur/cari.mjs dan uji/cari.test.mjs lalu jalankan node gabung.mjs.
+**Temuan** Latihan lama berhenti setelah menggabungkan dua berkas contoh. Belum ada pengaturan akses, routing, worktree review atau memori tim.
 
-**Hasil** Buka hasil/tes.txt dan cari tiga tes lulus. Jalankan node hasil/menu.mjs " ES " untuk melihat Es kopi dan Es jeruk.
+**Revisi** Claude Code menulis fitur, Codex menguji kontraknya, dan peninjau lain memeriksa patch. Ubah satu berkas konfigurasi untuk membagi tugas berikutnya. Siapa yang mengerjakan tiket ini? · operasi.md, ruang.mjs, tugas.json, aturan/KONTRAK.md, aturan/peninjau.md, bukti.json
 
-**Pengujian** Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu.
+**Langkah awal** Dari folder ekstraksi baca operasi.md, siapkan repo proyek dan jalankan node ruang.mjs rute. Periksa jatah sebelum membuka CLI.
 
-**Batas** Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna.
+**Hasil** run-menu-17 berisi rute.json, usulan.patch, tes.tap dan serah-terima.md. Pemilik meninjau perubahan sebelum integrasi.
 
-## 23. Menyusun Skill AI untuk Pekerjaan Berulang
+**Pengujian** Git membuat dua worktree penulis dan satu review terpisah pada clone lokal. Patch lolos git apply --check dan tiga tes Node lulus. Jalur manual, konflik dan batas anggaran diuji.
 
-**Sebelum audit** Pengguna harus menyalin tiga bidang dan belum punya jalur memasang skill.
+**Batas** Berkas penulis saat uji berasal dari paket. Versi dan opsi CLI diperiksa tanpa panggilan model. Tagihan aktual dan persetujuan manusia belum diuji.
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Klik Pakai brief untuk memuat tiga baris Teh melati, lalu klik Simpan poster.
+## 23. Cara Bikin Skill AI untuk Tugas yang Sering Kamu Ulang
 
-**Hasil** Buka poster.png 1080 × 1350 dan cek Rp12.500 serta 09.30. Simpan folder poster-kopi untuk dipakai lagi.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/skill-poster-kedai) · Hasil poster dari dua brief
 
-**Pengujian** PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan.
+**Temuan** Instruksi skill awal terlalu bergantung pada tempelan chat dan belum menguji aktivasi kontrak.
 
-**Batas** Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief.
+**Revisi** Ubah brief minuman menjadi skill Codex atau Claude Code. Uji kapan agen harus memberi tiga baris siap desain dan kapan harus berhenti menanyakan harga. Kapan skill boleh melanjutkan? · poster-kopi/SKILL.md, poster-kopi/regresi.json, poster-kopi/cek.mjs, poster-kopi/uji.txt, index.html
 
-## 24. Agen Riset untuk Memantau X dan Web
+**Langkah awal** Dari folder ekstraksi baca poster-kopi/SKILL.md dan regresi.json. Pasang folder ke .agents/skills proyek Codex atau .claude/skills proyek Claude Code.
 
-**Sebelum audit** Papan hanya membandingkan catatan yang sudah diketik.
+**Hasil** Panggil skill dan uji lima kasus. Untuk jawaban positif buka index.html dan ekspor poster.png 1080 × 1350.
 
-**Langkah awal** Pasang Node.js 24. Dari folder ekstraksi jalankan node pantau.mjs dua kali. Saat siap membaca feed publik, gunakan node pantau.mjs --web.
+**Pengujian** Pemeriksa tiga baris lulus untuk brief B. Dua poster dibuat. Brief tanpa harga menahan unduhan.
 
-**Hasil** Buka laporan bertanggal. Dua contoh berubah dari Baru ke Sama. Tempel riwayat.txt hasil mode web di index.html lalu simpan kabar.txt.
+**Batas** Pemicu otomatis dan lima respons model belum dijalankan. Operator perlu memastikan harga dan jadwal.
 
-**Pengujian** Dua entri JSON Feed publik terbaca. Mode lokal membedakan Baru, Sama dan Berubah. Laporan TXT berhasil diunduh.
+## 24. Cara Bikin Agen Riset yang Memantau X dan Web
 
-**Batas** Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/agen-riset-x-dan-web) · Feed publik · X belum diuji
 
-## 25. Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya
+**Temuan** Versi awal hanya memeriksa satu ID X dan catatan manual. Belum ada pencarian terbaru atau penilaian sumber.
 
-**Sebelum audit** Tulisan pembanding harus diganti di kode HTML dan tidak ada berkas panduan gaya.
+**Revisi** Cari post tujuh hari terakhir lewat API X, pantau penerbit lewat JSON Feed, dan minta model lokal menandai pertanyaan yang masih perlu bukti. Kapan sebuah temuan boleh dipakai? · riset.mjs, riset.json, contoh-temuan.json, verifikasi.csv, jadwal.md
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Isi tiga tulisan di kotak arsip dan satu fakta baru. Klik Unduh pedoman.
+**Langkah awal** Dari folder ekstraksi periksa riset.json, lalu jalankan node riset.mjs web dua kali. Tinjau biaya sebelum mengaktifkan mode x.
 
-**Hasil** Pakai pedoman.txt untuk menulis dua versi. Tempel pilihan dan tulisan uji, lalu simpan draf.txt serta banding.txt.
+**Hasil** Baca indeks.jsonl, jalankan node riset.mjs olah dan isi verifikasi.csv dari artikel primer. Catat cakupan X dan waktu pengamatan.
 
-**Pengujian** Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan.
+**Pengujian** Feed publik mencatat dua URL pada uji pertama dan nol tambahan pada uji kedua. Mode x berhenti sebelum jaringan saat bacaX nonaktif.
 
-**Batas** Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis.
+**Batas** X berbayar, jadwal sistem dan inferensi Ollama belum dijalankan. Hasil X dibatasi sepuluh post dari satu halaman.
 
-## 26. Video Afiliasi Shopee dari Foto Produk Tanpa Membeli Barang
+## 25. Cara Bikin AI Menulis dengan Gaya Kamu Sendiri
 
-**Sebelum audit** Video latihan memakai botol ilustrasi. Foto, potongan dan ekspor iklan utuh belum tersedia bersama.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/panduan-gaya-dari-postingan) · Contoh penyuntingan manual
 
-**Langkah awal** Buka produk.jpg, naskah.txt dan potongan.csv. Ganti foto dengan satu produk.jpg atau produk.png berizin. Edit iklan.json lalu jalankan node render.mjs 0 hasil.mp4 setelah instalasi.
+**Temuan** Pembanding angka tidak menjelaskan cara mengekstrak gaya dan menguji transfer ke topik baru.
 
-**Hasil** hasil.mp4 menampilkan foto asli, satu detail dan ajakan mengecek etalase pada tiga bagian. Periksa label afiliasi sepanjang 20 detik.
+**Revisi** Ambil pola dari tiga tulisan, simpan satu tulisan untuk uji buta, lalu sunting dua draf ChatGPT tanpa menyalin kalimat atau pengalaman lama. Dari bukti tulisan ke aturan penyuntingan · arsip.txt, kartu-gaya.md, penilaian.csv, index.html
 
-**Pengujian** Foto CC0 Douglas Perkins diuji di browser dan lewat berkas lokal. Render 480 frame berhasil dengan latar diam dan MP4 gradasi buatan lokal.
+**Langkah awal** Buka arsip.txt dari hasil ekstraksi. Pisahkan D. Berikan A–C ke sesi analisis ChatGPT dan isi kartu-gaya.md.
 
-**Batas** Belum ada generasi Kling AI, listing atau unggahan. Perlu foto varian yang benar, izin dan akses program untuk publikasi.
+**Hasil** Buat dua versi di sesi baru. Nilai tanpa label di penilaian.csv dan simpan draf.txt yang disetujui.
 
-## 27. Dokumenter Pendek Sejarah Indonesia dengan AI
+**Pengujian** Contoh sebelum dan sesudah ditulis manual. Pemeriksa lokal menguji teks yang diubah dan tiga unduhan TXT.
 
-**Sebelum audit** Kartu tanggal belum menjelaskan alur penuh untuk penonton tanpa audio.
+**Batas** Draf model dan kesesuaian suara penulis asli belum dinilai. Hindari membagikan arsip mentah.
 
-**Langkah awal** Baca dua sumber di naskah.txt. Putar contoh/versi-0.mp4 lalu ubah DATA.teks di index.html bila perlu. Setelah instalasi jalankan node render.mjs 0 hasil.mp4.
+## 26. Cara Bikin Video Affiliate Shopee dari Foto Produk Tanpa Beli Barangnya
 
-**Hasil** hasil.mp4 berdurasi satu menit. Tahun awal 1753 dan pemugaran 1894–1895 terbaca tanpa narasi.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/video-afiliasi-shopee-foto) · Iklan latihan
 
-**Pengujian** Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil.
+**Temuan** Kompositor foto dan latar gradasi menggantikan pengarahan karakter dan pembuatan klip AI.
 
-**Batas** Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi.
+**Revisi** Buat video 20 detik dengan host virtual, foto berizin dan narasi Indonesia. Cek setiap klaim sampai bisa ditelusuri ke foto atau etalase. Rencana iklan · 20 detik · bukti.csv, produk.jpg, naskah.txt, prompt-scene.txt, potongan.csv
 
-## 28. Video Undangan Pernikahan Sinematik
+**Langkah awal** Buka bukti.csv dan naskah.txt. Coba tata letak dengan foto CC0 sebelum membeli klip.
 
-**Sebelum audit** Mengganti nama pasangan dan persetujuan mengharuskan penyuntingan kode.
+**Hasil** Draf 20 detik dengan produk yang tetap asli dan klaim yang dapat diperiksa.
 
-**Langkah awal** Salin rincian dari konfirmasi.txt ke acara.json. Buka index.html, muat JSON dan simpan PNG pada frame 300. Setelah persetujuan jalankan node render.mjs 0 undangan.mp4.
+**Pengujian** Foto cangkir CC0 dipasang di browser dan dirender ke MP4 20 detik. Jalur latar bergerak diuji dengan MP4 gradasi lokal. Kling AI, pembuatan gambar eksternal dan pengiriman afiliasi belum dilakukan.
 
-**Hasil** undangan.mp4 vertikal 18 detik dan PNG memuat nama, jadwal, tempat dan alamat yang disetujui.
+**Batas** Host generatif, konversi penjualan dan unggahan Shopee belum diuji.
 
-**Pengujian** JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai.
+## 27. Cara Bikin Dokumenter Sejarah Indonesia dengan AI
 
-**Batas** Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/dokumenter-kota-lama-semarang) · Ilustrasi sejarah
 
-## 29. Aplikasi Patungan dari Foto Struk
+**Temuan** Hasil lokal hanya kartu bergerak tanpa proses dokumentasi visual dan rekaman narator.
 
-**Sebelum audit** Pengguna harus menyunting JSON dan tidak bisa mengganti empat nama. Belum ada tagihan teks yang mudah dibaca.
+**Revisi** Apa beda tahun pembangunan awal dan pemugaran Gereja Blenduk? Ubah dua sumber menjadi naskah, rekaman narasi dan dokumenter satu menit. Peta bukti Gereja Blenduk · klaim.csv, naskah.txt, contoh/versi-0.mp4
+
+**Langkah awal** Baca dua rujukan sebelum merekam naskah satu menit.
+
+**Hasil** Narasi, kredit dan bukti per klaim dapat diperiksa terpisah.
+
+**Pengujian** Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil. Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi.
+
+**Batas** Aset lokal tidak memuat rekaman suara dan arsip berlisensi.
+
+## 28. Cara Bikin Video Undangan Pernikahan Cinematic
+
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/undangan-pernikahan-vertikal) · Undangan contoh
+
+**Temuan** Undangan berbasis teks belum menjelaskan cara menyiapkan footage dan mengontrol cahaya.
+
+**Revisi** Susun video vertikal 18 detik untuk Naya dan Dipa. Padukan gerak cahaya, monogram dan kartu acara yang tetap terbaca setelah dikompresi. Undangan Naya dan Dipa · acara.json, konfirmasi.txt, latar.txt
+
+**Langkah awal** Buka acara.json versi fiktif dan susun satu motif cahaya.
+
+**Hasil** Tiga tahap informasi terbaca di HP dari video 18 detik.
+
+**Pengujian** JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai. Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis.
+
+**Batas** Template lokal berisi data contoh. Pengiriman, persetujuan dan latar AI belum dilakukan.
+
+## 29. Cara Bikin Aplikasi Patungan dari Foto Struk dengan AI
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/patungan-foto-struk) · Kalkulator lokal
+
+**Temuan** Pembacaan foto belum menjadi tahap produksi tersendiri. Contoh bisa disangka OCR lokal dan total cocok bisa menyembunyikan salah pemesan.
+
+**Revisi** Minta ChatGPT membaca struk yang sudah disamarkan, lalu periksa item per orang, pajak, layanan dan pembulatan sampai total cocok hingga rupiah terakhir. Tiga pemeriksaan struk contoh · kontrak-struk.md, struk.png, contoh.json, index.html
 
 **Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama panggilan empat orang. Unduh hasil lalu buka patungan.html. Pilih foto struk dan isi menu melalui Masukkan menu tanpa JSON.
 
@@ -350,153 +466,205 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Foto adalah acuan baca manual. Empat pemesan, maksimal 60 baris dan Rp10 juta per nilai termasuk total. Tidak ada OCR lokal, transfer atau pengiriman otomatis.
 
-## 30. Klon Suara Sendiri dengan ElevenLabs
+## 30. Cara Bikin Voice Clone Suara Sendiri di ElevenLabs
 
-**Sebelum audit** Pembanding audio memerlukan dua hasil siap pakai dan belum membantu menyiapkan sampel.
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/uji-klon-suara-sendiri) · Alat uji A/B
 
-**Langkah awal** Rekam suaramu sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.
+**Temuan** Alur IVC sudah tepat. Tarif tetap dan uji satu pendengar menyulitkan perbandingan.
 
-**Hasil** Setelah membuat klon privat sendiri di ElevenLabs, unduh klon-a.mp3. Bandingkan dengan asli.mp3 di index.html lalu simpan catatan-ucapan.txt.
+**Revisi** Buat klon suaramu sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser. Uji pelafalan dengan kalimat cadangan · uji-suara.csv, siapkan.mjs, skrip.txt, index.html
 
-**Pengujian** Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal.
+**Langkah awal** Dengarkan sampel 10 detik di headphone. Pisahkan kalimat uji dari rekaman 60–120 detik milik sendiri.
 
-**Batas** Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon.
+**Hasil** Tersedia rekaman pembanding dan klip sintetis dengan kota, singkatan dan jam yang tepat.
 
-## 31. Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas
+**Pengujian** Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal. Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon.
 
-**Sebelum audit** Setiap percobaan harus diulang manual dan respons hanya dicetak di terminal.
+**Batas** Tidak ada proses cloning. Pembaca perlu akses IVC dan menguji suara sendiri.
 
-**Langkah awal** Pasang Node.js 24 dan Ollama. Di folder ekstraksi, buka tugas.txt, jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.
+## 31. Cara Menjalankan AI Lokal di Laptop Spek Terbatas
 
-**Hasil** Cari tiga respons dan median di uji-0.5b-*.json. Bila RAM cukup, ulangi untuk 1.5b dan ekspor uji-model.csv dari index.html.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/uji-ai-lokal-laptop) · Lembar uji · tanpa angka rekaan
 
-**Pengujian** Respons tiruan menguji enam permintaan, dua JSON dan median. Formulir CSV menolak kolom kosong.
+**Temuan** Formulir awal tidak membedakan waktu pemuatan model dari kecepatan menghasilkan token.
 
-**Batas** Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur.
+**Revisi** Mulai dari model 0,5B di CPU. Bandingkan waktu muat, kecepatan keluaran, RAM dan tiga fakta penting sebelum mengunduh model lebih besar. Empat angka untuk membandingkan model · tugas.txt, ukur.mjs, lembar-uji.csv, uji-lanjutan.txt, index.html
 
-## 32. Mengendalikan Blender dengan Agen AI
+**Langkah awal** Buka tugas.txt dan lembar-uji.csv dari folder ekstraksi. Jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.
 
-**Sebelum audit** Hanya ada sketsa dan pemeriksaan sintaks Python.
+**Hasil** Simpan JSON tiga respons per ukuran. Periksa tiga fakta lalu ekspor uji-model.csv bila kedua model selesai.
 
-**Langkah awal** Pasang Blender 5.2, buka terminal di folder ekstraksi dan jalankan blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut.
+**Pengujian** Respons tiruan menguji permintaan loopback, dua JSON dan median. Formulir CSV menolak isian kosong.
 
-**Hasil** Buka studio-laut/hasil.png dan studio-laut/studio.blend. Ganti argumen laut dengan bata untuk folder kedua.
+**Batas** Belum menjalankan model pada Ollama asli. Tidak ada angka kinerja yang diklaim. Puncak RAM diukur manual.
 
-**Pengujian** Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung.
+## 32. Cara Mengarahkan Blender dengan Codex lewat Skrip Python
 
-**Batas** Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/studio-blender-lewat-agen) · Dua render Cycles teruji
 
-## 33. Carousel Instagram dengan Claude Code atau Codex
+**Temuan** Dua render tersedia tetapi alur agen belum menjelaskan penyuntingan terbatas dan pemeriksaan scene.
 
-**Sebelum audit** Ketujuh slide harus diunduh satu per satu tanpa salinan naskah akhir.
+**Revisi** Minta Codex membuat varian produk lewat perubahan kecil pada skrip Blender. Bandingkan dua hasil render, lalu uji kamera dan pencahayaan secara otomatis. Apa saja yang boleh diubah agen? · studio.py, cek-studio.py, arahan-agen.md, laut.webp, bata.webp
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Tempel tujuh baris naskah.txt, ganti judul lalu klik Unduh 7 PNG + naskah.
+**Langkah awal** Dari folder ekstraksi buka arahan-agen.md. Salin studio.py dan cek-studio.py ke folder kerja baru lalu render dua kontrol.
 
-**Hasil** Ekstrak carousel.zip. Cek slide-01.png sampai slide-07.png, judul.txt dan naskah.txt.
+**Hasil** Setujui diff warna ketiga, render dan jalankan cek-studio.py pada studio.blend tiap varian. Bandingkan PNG pada skala 100%.
 
-**Pengujian** Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor.
+**Pengujian** Blender 5.2.3 merender laut dan bata 1080 × 1080. Kedua file BLEND dibuka ulang dan lulus pemeriksaan kamera, daya lampu, resolusi dan sampel.
 
-**Batas** Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP.
+**Batas** Sesi Codex dan warna ketiga belum dijalankan. Pemeriksa tidak menilai kualitas visual.
 
-## 34. Pemotongan Klip Video dengan Agen AI
+## 33. Cara Bikin Carousel Instagram dengan Claude Code atau Codex
 
-**Sebelum audit** Pemilih klip hanya menerima dua rentang bawaan.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/carousel-tujuh-slide) · Tujuh kartu dari templat
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Pilih 02 dan Simpan subtitle. Taruh pilihan.srt di samping sumber.mp4 lalu jalankan perintah FFmpeg yang tampil.
+**Temuan** Template bisa mengekspor PNG tetapi agen belum mendapat brief desain dan batas revisi yang dapat diuji.
 
-**Hasil** Putar hasil-2.mp4 selama enam detik. Untuk potongan lain, masukkan tiga waktu beserta dua kalimat lalu ekspor hasil-sendiri.mp4.
+**Revisi** Jadikan tujuh gagasan sebagai satu seri visual. Minta agen merancang sistem layout, periksa kepadatan teks di HP, lalu ekspor tujuh PNG dan naskah. Susunan satu seri tujuh kartu · brief-seri.md, naskah.txt, alt-teks.txt, index.html
 
-**Pengujian** Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25.
+**Langkah awal** Dari folder ekstraksi buka brief-seri.md dan naskah.txt. Jalankan claude atau codex pada salinan folder dan pilih arah layout.
 
-**Batas** Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin.
+**Hasil** Ekspor carousel.zip dengan tujuh gambar 1080 × 1350, naskah.txt dan judul.txt. Periksa urutan di HP.
 
-## 35. Animasi Komponen Produk dalam Tampilan Terurai
+**Pengujian** Sembilan berkas ZIP lulus uji integritas dan dimensi. Judul berlebih memblokir ekspor.
 
-**Sebelum audit** Nama bagian ditanam dalam kode dan rekaman ulang perlu perekam layar.
+**Batas** Revisi agen dan unggahan Instagram belum dijalankan. Tujuh kartu merupakan contoh dari templat paket.
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Isi empat nama dari bawah ke atas, misalnya Botol,Ring,Karet,Tutup. Klik Rekam WebM.
+## 34. Cara Bikin Pemotong Klip Video dengan Transkrip AI
 
-**Hasil** Buka lapisan.webm. Pastikan tutup mencapai posisi atas di tengah video lalu seluruh bagian kembali rapat.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/pemotong-klip-wawancara) · Latihan klip · ASR diuji terpisah
 
-**Pengujian** Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai.
+**Temuan** Alur sebelumnya membutuhkan waktu yang diisi manual dan dua kalimat. Belum ada transkripsi dari suara.
 
-**Batas** Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM.
+**Revisi** Transkripsikan ucapan di laptop, pilih rentang yang masih punya konteks, lalu ekspor klip vertikal dengan subtitle yang dimulai dari nol. Pilih potongan tanpa mengubah maksud · klip.py, edit/brief-editor.md, edit/ucapan.json, edit/pilihan.json, edit/asr-uji-en.json, sumber.mp4
 
-## 36. Dari Website ke Video Peluncuran 15 Detik
+**Langkah awal** Dari folder ekstraksi baca edit/brief-editor.md. Salin klip.py dan MP4 bersuara ke folder baru. Pasang faster-whisper sesuai tahap pertama.
 
-**Sebelum audit** Pengambilan otomatis terikat ke satu alamat Prompt Lab lokal.
+**Hasil** Setelah memeriksa ucapan.json dan pilihan.json jalankan python klip.py potong. Bandingkan klip.mp4 dan klip.srt dengan sumber.
 
-**Langkah awal** Simpan tiga PNG dari situsmu sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.
+**Pengujian** Whisper small lokal membaca suara sintetis Inggris menjadi enam cue. Empat cue pilihan menghasilkan MP4 H.264 dengan AAC selama delapan detik. Demo tanpa suara menghasilkan enam detik.
 
-**Hasil** hasil.mp4 1280 × 720 dan vertikal.mp4 720 × 1280 masing-masing menunjukkan satu klik dan hasilnya selama 15 detik.
+**Batas** Uji suara menggunakan bahan sintetis internal. Akurasi percakapan Indonesia, framing wajah asli dan sesi Codex belum diuji.
 
-**Pengujian** Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame.
+## 35. Cara Bikin Animasi 3D Exploded View Produk
 
-**Batas** Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/animasi-produk-terurai) · Render 3D · 6 detik
 
-## 37. Tiga Versi Motion Graphics dari Satu Naskah
+**Temuan** Contoh sebelumnya menggeser empat gambar 2D. Tidak ada mesh, material, orbit atau animasi komponen 3D.
 
-**Sebelum audit** Panduan membandingkan tiga gaya dengan satu ekspor utama dan teks tertanam.
+**Revisi** Buka tutup, angkat perapat dan perlihatkan 37 lubang saringan. Atur jeda, orbit kamera serta label langsung di proyek Blender yang bisa kamu edit. Kapan setiap komponen bergerak? · kira.blend, studio-3d.md, kira.py, timing.csv
 
-**Langkah awal** Ubah empat teks pendek di pesan.json. Muat di index.html lalu jalankan tiga perintah render di tahap terakhir setelah memasang Playwright.
+**Langkah awal** Buka salinan kira.blend di Blender 5.2. Lihat frame 1 dan 75 dari kamera lalu baca timing.csv dan studio-3d.md.
 
-**Hasil** hasil.mp4, diagram.mp4 dan kertas.mp4 memiliki narasi layar yang sama, dengan bola di kanan dan kursi di kiri pada frame 120.
+**Hasil** Render 150 PNG dan susun menjadi kira.mp4. Periksa empat label, 37 lubang saringan dan sambungan awal serta akhir.
 
-**Pengujian** Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil.
+**Pengujian** Blender 5.2.3 EEVEE merender 150 frame 3D. FFprobe memastikan H.264 1280 × 720, 25 fps dan enam detik.
 
-**Batas** Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi.
+**Batas** Produk dirancang untuk demonstrasi visual. Geometri tidak diuji sebagai desain pabrik. Video tanpa audio.
 
-## 38. Dari Spreadsheet ke Video Peringkat dengan Grafik Batang
+## 36. Cara Bikin Video Launch SaaS yang Cinematic
 
-**Sebelum audit** Video tetap menampilkan tahun dan sumber contoh ketika data diganti.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/rekam-prompt-lab-peluncuran) · Trailer SaaS
 
-**Langkah awal** Buka index.html dari hasil ekstraksi dan tempel menu.csv. Isi judul, tahun, unit dan sumber. Klik Simpan CSV lalu Rekam WebM.
+**Temuan** Latihan awal menggeser tampilan situs tanpa mengajarkan cara menyusun trailer dari bukti produk.
 
-**Hasil** Periksa menu-final.csv dan menu.webm. Pada data contoh, Mei menampilkan dua angka 92 dan Kopi mencapai 139 pada Desember.
+**Revisi** Ubah satu klik di Prompt Lab menjadi trailer 15 detik. Rancang gerak kamera, sorotan dan perpindahan panel dari tiga tangkapan layar yang benar-benar diambil dari aplikasi. Gerak kamera dan klik dalam 15 detik · src/index.jsx, layar.json, siapkan.mjs, ARAH-GERAK.md, timeline.csv, skills/rekam-prompt-lab-peluncuran/SKILL.md
 
-**Pengujian** Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran.
+**Langkah awal** Buka tiga PNG di folder proyek, isi layar.json lalu jalankan npm install, node siapkan.mjs dan npm run studio.
 
-**Batas** Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik.
+**Hasil** npm run render menghasilkan film.mp4, 450 frame. Klik memicu perubahan formulir dan kamera mengantar penonton ke hasil.
 
-## 39. Desain Suara untuk Membangun Ketegangan dalam Satu Adegan
+**Pengujian** Tiga tangkapan asli dirender melalui Remotion. Ukuran judul dan sudut panel hasil direvisi setelah pemeriksaan still. MP4 dan AAC valid.
 
-**Sebelum audit** Keluaran utama sebelumnya MP4 bisu. Penggabungan suara dan perbandingan dua file belum diuji.
+**Batas** Kursor merupakan ilustrasi interaksi. Aplikasi menyiapkan prompt, sehingga video tidak menjanjikan file presentasi.
 
-**Langkah awal** Dengar contoh/jeda.mp4 dan contoh/utuh.mp4. Buka index.html, atur lapisan dan simpan mix.wav. Dengan Node.js dan FFmpeg jalankan node suara.mjs contoh/versi-0.mp4 mix.wav sektor.mp4.
+## 37. Cara Membandingkan Tiga Gaya Motion Graphics dari Satu Naskah
 
-**Hasil** sektor.mp4 memuat gambar dan suara 20 detik. Pada versi jeda, bunyi ruang mereda lalu sonar membalas di detik 16.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/roket-tiga-gaya) · Tiga render
 
-**Pengujian** Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC.
+**Temuan** Perbandingan visual sudah berguna tetapi belum menguji pemahaman penonton.
 
-**Batas** Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio.
+**Revisi** Uji satu penjelasan 12 detik dalam tiga gaya. Berhenti di detik kelima dan ganti tampilan tanpa menggeser waktu untuk melihat arah gerak yang paling jelas. Timing aksi dan reaksi · uji-gaya.csv, naskah.txt, pesan.json, index.html
 
-## 40. Video Lirik dengan Animasi Huruf yang Mengikuti Vokal
+**Langkah awal** Putar tiga versi di detik kelima untuk membandingkan arah.
 
-**Sebelum audit** Waktu kata perlu disalin manual dari CSV. Video berbunyi belum punya jalur uji tersendiri.
+**Hasil** Gaya terpilih menjelaskan hubungan aksi dan reaksi setelah sekali tonton.
 
-**Langkah awal** Isi waktu.csv untuk rekaman vokal.wav milikmu sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.
+**Pengujian** Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil. Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi.
 
-**Hasil** vokal-final.mp4 berisi 360 frame dan suara 15 detik. Cek awal kata pertama, tengah dan terakhir dengan rekaman asli.
+**Batas** Sumber diprogram untuk analogi ini. Mengganti JSON tidak menghasilkan animasi objek baru.
 
-**Pengujian** Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal.
+## 38. Cara Bikin Animasi Data Penjualan dari Spreadsheet
 
-**Batas** Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/balapan-grafik-penjualan) · Grafik dari CSV
 
-## 41. Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan
+**Temuan** Contoh lama merender grafik di browser tanpa pemeriksaan model peringkat dan penanda nilai interpolasi.
 
-**Sebelum audit** Kalkulator kapasitas berhenti di ringkasan teks.
+**Revisi** Ubah 60 angka pesanan menjadi bar chart race 14 detik. Pisahkan nilai yang benar-benar tercatat dari nilai peralihan dan tangani posisi seri tanpa mengarang selisih. Peringkat bulanan dan waktu baca · menu.csv, siapkan.mjs, peringkat.csv, src/index.jsx, timeline.csv, skills/balapan-grafik-penjualan/SKILL.md
+
+**Langkah awal** Buka menu.csv, ganti nilai dengan angka bulat lalu jalankan npm install dan node siapkan.mjs. Periksa peringkat.csv sebelum animasi.
+
+**Hasil** npm run render menghasilkan film.mp4 14 detik. Contoh berakhir dengan Kopi 139, Roti 118 dan Teh 116.
+
+**Pengujian** 60 nilai dibaca, tabel peringkat dihitung, hasil seri Mei dan urutan Desember diperiksa. Remotion merender 420 frame dengan audio.
+
+**Batas** Lima menu, dua belas bulan, CSV sederhana tanpa koma dalam nama. Perubahan di antara dua bulan merupakan interpolasi, bukan data transaksi harian.
+
+## 39. Cara Bikin Sound Design yang Menegangkan untuk Video
+
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/tegang-dari-desain-suara) · Audio A/B
+
+**Temuan** Contoh sintetis sudah terdengar, tetapi belum menjelaskan produksi efek khusus dan mixing.
+
+**Revisi** Dengar satu adegan radar dalam beberapa campuran. Matikan suara ruang, sonar atau alarm, lalu uji apakah jeda sebelum balasan mengubah rasa tegang. Cue sheet · Sektor 07 · foley.txt, cue.csv, index.html
+
+**Langkah awal** Dengarkan contoh/utuh.wav dan contoh/jeda.wav dengan volume sama.
+
+**Hasil** Jeda bernilai emosional dan balasan tetap terdengar pada speaker HP.
+
+**Pengujian** Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC. Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio.
+
+**Batas** Ekspor sintetis sudah diuji. Efek AI dan hak pakai harus diperiksa di akun.
+
+## 40. Cara Bikin Kinetic Typography yang Mengikuti Suara
+
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/lirik-ikuti-vokal) · Kinetic typography
+
+**Temuan** Latihan lama mewarnai kata secara bergantian tanpa menjelaskan bentuk huruf, jarak antarkarakter atau hubungan dengan makna.
+
+**Revisi** Susun enam kata menjadi animasi huruf 15 detik. Lengkung kata jembatan mengikuti bentuk jembatan, kecil menyusut dan senja menutup adegan dengan matahari turun. Enam kata dan arah geraknya · waktu.csv, src/index.jsx, siapkan.mjs, suara.mjs, timeline.csv, skills/lirik-ikuti-vokal/SKILL.md
+
+**Langkah awal** Mulai di waktu.csv. Pertahankan enam kata. Jalankan npm install lalu node siapkan.mjs untuk memeriksa frame sebelum membuka Studio.
+
+**Hasil** npm run render membuat film.mp4 15 detik. Jika tersedia rekaman sendiri, gabungkan lewat node suara.mjs film.mp4 vokal.wav vokal-final.mp4.
+
+**Pengujian** 450 frame dengan enam cue dirender dan diperiksa. Script memetakan jembatan ke f102–192 serta senja ke f309–429. Jalur penggantian audio diuji dengan efek lokal.
+
+**Batas** Contoh berisi efek nonmusik. Rekaman manusia dan pemeriksaan pengucapan perlu dilakukan dengan suara kamu sendiri.
+
+## 41. Cara Memulai Bisnis Jasa Sendiri dengan Bantuan AI
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/bisnis-satu-orang) · Contoh terisi
+
+**Temuan** Kapasitas dan formulir sudah tersedia. Perhitungan biaya waktu, penerimaan dan serah terima masih terputus.
+
+**Revisi** Tentukan paket jasa video demo aplikasi dan hitung kapasitas mingguanmu. Buat halaman penawaran, lalu uji formulir pemesanan dari sisi pelanggan dan pemilik usaha. Studio Sela · Cukup untuk berapa order? · order.csv, pesanan.md, contoh-isian.json, index.html
 
 **Langkah awal** Buka index.html. Coba jual satu video 15 detik dengan 24 jam kerja bersih, delapan jam per video, dan empat permintaan.
 
-**Hasil** Pelanggan dapat mengisi penawaran.html dan mengunduh brief.txt. Kapasitas internal tetap di kapasitas.txt.
+**Hasil** Penawaran bisa diisi pelanggan, biaya dan revisi tercatat, lalu master yang disetujui bisa diperiksa penerimanya.
 
 **Pengujian** Tiga slot tersedia untuk empat pesanan. Formulir hasil ekspor dibuka ulang, tujuh kolom diisi dan isi brief diperiksa.
 
-**Batas** Klien perlu mengirim brief sendiri. Halaman tidak mengunci jadwal, memproses pembayaran atau mendirikan badan usaha.
+**Batas** Alur pesanan memakai data latihan. Formulir tidak mengirim pesan, memproses pembayaran atau mendirikan badan usaha.
 
-## 42. Mencari Klien Pertama dengan Contoh Karya
+## 42. Cara Menawarkan Jasa ke Calon Klien dengan Contoh Karya
 
-**Sebelum audit** Contoh mencampur catatan pencarian dan draf yang siap dikirim.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/mencari-klien-pertama) · Contoh terisi
+
+**Temuan** Belum ada cara memeriksa apakah draf personal benar-benar didukung oleh rekaman.
+
+**Revisi** Coba fitur produk sebelum menawarkan jasa. Susun sketsa demo 15 detik dan pisahkan draf yang punya bukti dari calon yang masih perlu dicek. Apakah contohnya cukup spesifik? · demo-15-detik.csv, index.html
 
 **Langkah awal** Buka index.html. Pisahkan lima bagian dengan tanda | seperti tiga baris contoh. Tulis uji hanya untuk fitur yang pernah dicoba.
 
@@ -504,23 +672,31 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Pengujian** Nama pengirim baru masuk ke berkas. Baris duplikat ditolak dan status tunggu menahan draf.
 
-**Batas** Riset, izin menghubungi dan reaksi calon klien perlu diperiksa sendiri. Aplikasi tidak mencari atau mengirim pesan.
+**Batas** Tidak ada pengiriman otomatis. Pembuatan rekaman nyata, izin kontak dan respons calon klien perlu diuji sendiri.
 
-## 43. Tim Konten dengan Enam Bot untuk Satu Kreator
+## 43. Cara Bikin Tim Konten dengan Enam Agen Lokal
 
-**Sebelum audit** Persetujuan hanya menyalin satu contoh tetap tanpa menjalankan peran.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/enam-bot-satu-kreator) · Papan persetujuan · contoh editorial
 
-**Langkah awal** Pasang Node.js 24. Dari folder ekstraksi jalankan node tim.mjs ide.json dan buka folder redaksi yang tercetak.
+**Temuan** Peran sebelumnya lebih menyerupai daftar centang. Konteks yang diteruskan dan batas keputusan belum terlihat.
 
-**Hasil** Gunakan enam brief untuk menyusun konten. Tempel draf bertanda [R1] di index.html, isi peninjau dan periksa bukti sebelum menyimpan persetujuan.txt.
+**Revisi** Satu model Ollama menjalankan enam peran secara bergiliran. Hubungkan ide, bukti dan draf dengan kode R1, lalu tahan persetujuan saat sumber berubah. Ke mana bukti R1 diteruskan? · ide-carousel.json, tim.mjs, catatan-editor.md, peran.md, index.html
 
-**Pengujian** Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran.
+**Langkah awal** Dari folder ekstraksi baca ide-carousel.json lalu jalankan node tim.mjs ide-carousel.json. Periksa enam brief sebelum menambahkan --model qwen2.5:1.5b.
 
-**Batas** Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten.
+**Hasil** Periksa enam jawaban terhadap R1 dan serahkan draf di index.html. Simpan persetujuan.txt berisi sumber, waktu dan nama peninjau.
 
-## 44. Dari Pesan Suara Klien ke Proposal dan Rincian Harga
+**Pengujian** Enam brief dibuat, operan model diuji dengan respons tiruan dan perubahan draf membatalkan centang pemeriksaan.
 
-**Sebelum audit** Perubahan jumlah rasio dan bahasa belum masuk ke dokumen klien yang bisa dicetak.
+**Batas** Belum ada inferensi Ollama nyata. Satu model menjalankan beberapa peran. Papan tidak menilai kebenaran otomatis dan tidak menerbitkan konten.
+
+## 44. Cara Mengubah Voice Note Klien Jadi Proposal dan Rincian Harga
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/voice-note-jadi-proposal) · Contoh terisi
+
+**Temuan** Harga berubah tetapi belum terlihat histori persetujuan dan dampak perubahan bahasa setelah produksi.
+
+**Revisi** Kalimat “sekalian versi Inggris” mengubah jumlah file. Uji apakah harga dan jadwal ikut berubah saat permintaan klien bertambah. Biaya ketika brief berubah · perubahan.csv, proposal.md, contoh-isian.json, index.html
 
 **Langkah awal** Buka index.html. Tempel transkrip atau muat TXT. Coba ganti Bahasa dari Belum jelas ke Indonesia dan Inggris.
 
@@ -530,33 +706,45 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Transkripsi dan keputusan lingkup dilakukan manusia. Tanggal, tarif dan asumsi hari kerja harus disetujui sendiri.
 
-## 45. Dari Sketsa ke Concept Art dengan Live Painting
+## 45. Cara Bikin Concept Art dari Sketsa dengan Live Painting di Krita
 
-**Sebelum audit** Hanya posisi gerobak dan cahaya yang bisa digeser, tanpa alat menggambar.
+[Dokumentasi dicek](https://www.nurailabs.xyz/pustaka/workflow/2027/coretan-jadi-concept-art) · Input sketsa · acuan warna manual
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Atur gerobak, pilih kuas Cahaya, lalu tarik garis pantulan di permukaan jalan.
+**Temuan** Studi SVG sebelumnya mendominasi tutorial dan belum mengajarkan sesi Live yang sebenarnya.
 
-**Hasil** Matikan Garis perspektif, klik Simpan SVG dan Simpan PNG. Buka gang.svg serta gang.png 1520 × 1300.
+**Revisi** Ubah sapuan kasar menjadi konsep gang selepas hujan. Kunci perspektif, atur pengaruh sketsa pada model dan rapikan hasil di layer terpisah. Apa yang berubah ketika Strength dinaikkan? · garis-gang.png, warna-gang.png, arahan-seni.md, versi.csv
 
-**Pengujian** Goresan baru masuk ke ilustrasi. Ekspor SVG dan PNG serta pembatalan goresan berhasil diuji.
+**Langkah awal** Di folder ekstraksi buka arahan-seni.md dan dua PNG. Di Krita cek versi, impor plugin dan pilih server serta model yang kompatibel.
 
-**Batas** Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji.
+**Hasil** Bandingkan tiga nilai Strength pada input yang sama. Pilih hasil Live, rapikan di layer terpisah dan simpan KRA serta PNG.
 
-## 46. Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam
+**Pengujian** Dua input 760 × 650 dibuat dari ilustrasi asli. Prosedur instalasi, Live dan Strength diperiksa di dokumentasi pengembang.
 
-**Sebelum audit** Penggeser manual belum terhubung ke webcam dan memerlukan proyek VRM lain.
+**Batas** Tidak ada inferensi Krita atau layanan cloud yang dijalankan. Pratinjau hanya menampilkan bahan awal.
 
-**Langkah awal** Pasang Node.js 24. Di folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak, lalu Aktifkan kamera saat siap.
+## 46. Cara Bikin Avatar VTuber 2D yang Mengikuti Ekspresi Wajah
 
-**Hasil** Miringkan kepala, kedip dan buka mulut. Klik Hentikan lalu Unduh pose SVG. Buka robot.svg dan bandingkan dengan pose terakhir.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/avatar-vtuber-webcam) · Pose manual · rig 2D
 
-**Pengujian** MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil.
+**Temuan** Pelacakan telah tersedia tetapi kontrol bercampur dengan tampilan siaran. Pemetaan belum dijelaskan.
 
-**Batas** Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio.
+**Revisi** Hubungkan robot 2D ke webcam lewat MediaPipe. Atur kemiringan kepala, kedipan dan rahang, lalu tampilkan avatar saja di mode panggung. Apa yang menggerakkan robot? · kamera.mjs, index.html, panggung.md, tes-kamera.csv
 
-## 47. Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja
+**Langkah awal** Dari folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak lalu Aktifkan kamera hanya saat siap.
 
-**Sebelum audit** Tombol perintah memakai balasan tiruan dan belum punya koneksi Telegram.
+**Hasil** Uji tiga ekspresi dan Mode panggung. Kembali dengan Esc, hentikan kamera dan simpan robot.svg serta target.txt.
+
+**Pengujian** MediaPipe berhasil dimuat dan memproses video virtual. Data uji mengubah pose dan SVG berhasil diunduh.
+
+**Batas** Tidak ada wajah atau kamera fisik yang direkam. Pelacakan pengguna nyata, chroma key dan siaran langsung belum diuji.
+
+## 47. Cara Bikin Bot Telegram untuk Cek Jadwal dan Kapasitas Kerja
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/asisten-telegram-bisnis) · Bot pribadi
+
+**Temuan** Mode lokal tidak menilai data yang basi atau apakah kesalahan pemicu tertangani.
+
+**Revisi** Cek sisa waktu setelah ada tawaran mendadak. Uji penghitungan di laptop, lalu hubungkan bot pribadi agar perintah /pagi bisa membaca jadwal terbaru. Alur perintah /pagi · uji-bot.csv, bot.mjs, jadwal.json, index.html
 
 **Langkah awal** Buka index.html lalu unduh jadwal.json. Letakkan di samping bot.mjs dalam salinan folder dan jalankan node bot.mjs.
 
@@ -564,23 +752,31 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Pengujian** Enam pemeriksaan lokal lulus. Uji jam tersedia dari tujuh ke sembilan mengubah bentrok dua jam menjadi sisa nol.
 
-**Batas** Bot API langsung dan token pengguna belum dicoba. Kalender dan pembayaran tidak diubah.
+**Batas** Bot API langsung dan akun pengguna belum diuji. Pemicu aktif selama proses polling berjalan.
 
-## 48. Tur 3D Warung Kopi di Browser
+## 48. Cara Bikin Tur 3D Warung Kopi dari Hasil Scan HP
 
-**Sebelum audit** Penerima harus memilih berkas OBJ lagi dan mengedit kode untuk mengubah sudut.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/tur-warkop-3d) · Tur GLB · diorama latihan
 
-**Langkah awal** Buka index.html dari hasil ekstraksi. Pilih warkop.obj atau hasil pindai berizin. Atur sudut Pintu, Kasir dan Meja lalu klik Simpan tur HTML.
+**Temuan** Penampil OBJ awal hanya memakai proyeksi sederhana dan tiga sudut tetap.
 
-**Hasil** Buka tur.html di folder lain. Ketiga sudut tersimpan dan model langsung tampil tanpa memilih berkas ulang.
+**Revisi** Pindai ruangan berizin, bersihkan mesh dan tekstur, lalu buat tur GLB dengan kontrol sentuh, orbit bebas serta tiga posisi kamera yang bisa disimpan. Dari pemindaian ke tur yang bisa ditinjau · daftar-lokasi.md, warkop.glb, tur-glb.html, sudut.json, tur.mjs
 
-**Pengujian** OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan.
+**Langkah awal** Dari folder ekstraksi jalankan node tur.mjs dan buka http://127.0.0.1:4188/?edit=1. Uji model latihan sebelum menggantinya dengan GLB berizin.
 
-**Batas** Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang.
+**Hasil** Simpan tiga posisi dan unduh sudut.json. Buka tur tanpa parameter edit. Coba ketiga tombol dan orbit bebas.
 
-## 49. Mengemas Workflow Carousel sebagai Produk Digital
+**Pengujian** GLB 888 segitiga dimuat di Chrome. Transisi, unduhan tiga posisi dan lebar 360 piksel diuji.
 
-**Sebelum audit** Pemeriksaan nama file belum membuktikan pembeli bisa menghasilkan gambar.
+**Batas** Diorama latihan bukan hasil scan. Pemindaian lokasi nyata, ponsel fisik dan hosting belum diuji.
+
+## 49. Cara Mengemas Template Carousel Jadi Produk Digital
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/jual-produk-digital) · Editor carousel
+
+**Temuan** Pengujian sudah menghasilkan ZIP, tetapi belum memeriksa kemudahan pemakaian pertama kali dan perubahan versi.
+
+**Revisi** Uji apakah pembeli bisa membuat tujuh slide dengan mengikuti panduan di dalam paket. Kemas editor, contoh, dan petunjuk dalam satu paket yang bisa digunakan di perangkat lain. Tes sebelum paket dijual · catatan-rilis.txt, index.html
 
 **Langkah awal** Buka index.html, ganti Nama merek, pilih warna dan tulis tujuh baris judul | isi. Cek tombol angka satu sampai tujuh.
 
@@ -590,9 +786,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Distribusi, harga jual dan uji oleh pembeli sungguhan belum dilakukan.
 
-## 50. Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu
+## 50. Cara Bikin Prototipe Aplikasi Review Video dengan Timestamp
 
-**Sebelum audit** Komentar ditulis di kolom angka tanpa video atau perpindahan posisi putar.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/micro-saas-solo) · Prototipe lokal
+
+**Temuan** Prototipe lokal mudah disalahartikan sebagai layanan bersama. Uji pergantian versi perlu bukti.
+
+**Revisi** Ubah komentar “tolong perbesar bagian tadi” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi. Dari komentar ke keputusan editor · uji-revisi.csv, index.html, v1.mp4, v2.mp4
 
 **Langkah awal** Buka index.html, pilih Versi 1 dan muat v1.mp4. Putar sampai detik kedua, lalu klik Jeda dan catat.
 
@@ -602,9 +802,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Prototipe berjalan lokal. Belum ada penyimpanan daring, akun, penagihan atau tautan bersama.
 
-## 51. Mengelola Tiga Klien Agensi Kreatif secara Mandiri
+## 51. Cara Mengelola Tiga Klien Kreatif Sendirian
 
-**Sebelum audit** Ringkasan gabungan sulit dibagikan tanpa membocorkan brief klien lain.
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/agensi-kreatif-solo) · Contoh terisi
+
+**Temuan** Penjadwalan internal belum menguji kesalahan kirim ketika dua merek meminta perubahan bersamaan.
+
+**Revisi** Saat dua revisi menyela hari produksi, hitung klien mana yang masih bisa dilayani. Pisahkan berkas dan standar persetujuan tiap merek. Rencana hari ini · 7 jam · handoff.csv, index.html
 
 **Langkah awal** Buka index.html. Coba tujuh jam tersedia, dua jam revisi dan daftar tiga order sesuai urutan masuk.
 
@@ -614,9 +818,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Alat menghitung jatah jam secara berurutan tanpa menghubungkan kalender, mengirim berkas atau mengonfirmasi persetujuan.
 
-## 52. Mengelola Media Teknologi dengan Bantuan AI
+## 52. Cara Menulis Newsletter Teknologi dari Hasil Uji Sendiri
 
-**Sebelum audit** Contoh berita bisa selesai tanpa pembanding atau bukti yang sudah dibaca.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/media-ai-mandiri) · Contoh terisi
+
+**Temuan** Satu catatan durasi belum cukup untuk menyebut alat lebih cepat.
+
+**Revisi** Ubah pengumuman produk menjadi berita pendek yang bisa dipertanggungjawabkan. Pisahkan hasil pengujianmu dari klaim pembuat produk. Bolehkah angka ini masuk judul? · pengujian.csv, index.html
 
 **Langkah awal** Buka index.html. Pertahankan hasil 48 detik. Bandingkan tampilan saat kolom waktu lama berisi tanda - dan saat berisi 60.
 
@@ -626,9 +834,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Status bukti diisi penulis. Alat tidak memverifikasi situs sumber atau mengirim buletin.
 
-## 53. Validasi Ide Startup Sebelum Menulis Kode
+## 53. Cara Validasi Ide Startup Sebelum Mulai Coding
 
-**Sebelum audit** Hitungan minat tidak memeriksa apakah orang yang sama dicatat dua kali.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/validasi-sebelum-coding) · Contoh terisi
+
+**Temuan** Kehadiran terukur tetapi manfaat dan komitmen berikutnya belum diperiksa.
+
+**Revisi** Cari tahu apakah calon pengguna mau membawa masalah nyata ke sesi uji. Bandingkan jumlah orang yang bilang tertarik dengan yang benar-benar hadir. Bukti minat layanan revisi · sesi-uji.csv, wawancara.csv, index.html
 
 **Langkah awal** Buka index.html dan pilih wawancara.csv lewat Muat berkas teks. Tetapkan target tiga kehadiran sebelum melihat keputusan.
 
@@ -638,9 +850,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Respons contoh fiktif. Kesediaan datang perlu dibuktikan di lapangan dan belum menunjukkan kesediaan membayar.
 
-## 54. Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel
+## 54. Cara Bikin Kelas Interaktif yang Bisa Dibuka di HP
 
-**Sebelum audit** Kuis contoh belum bisa diisi materi sendiri lalu dikirim sebagai kelas terpisah.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/kursus-interaktif-sendiri) · Kelas interaktif
+
+**Temuan** Kuis mengukur jawaban benar tetapi tidak menilai foto setelah peserta belajar.
+
+**Revisi** Mulai dari satu soal fotografi produk. Siswa memilih tindakan untuk mengurangi silau pada label botol, lalu membuktikannya dengan foto kedua. Latihan foto produk · Dari kuis ke praktik · rubrik-foto.csv, index.html
 
 **Langkah awal** Buka index.html dan coba materi foto produk. Ubah judul, satu kondisi pemotretan serta penjelasan untuk pilihan yang tepat.
 
@@ -650,9 +866,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Kuis lokal untuk latihan mandiri. Jawaban ada di dalam HTML dan nilai siswa tidak dikirim ke pengajar.
 
-## 55. Membangun Personal Brand dari Eksperimen Sendiri
+## 55. Cara Membangun Personal Brand dari Eksperimen Sendiri
 
-**Sebelum audit** Draf memakai contoh bawaan tanpa pasangan bukti yang bisa ditelusuri per tulisan.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/personal-brand-dari-nol) · Contoh terisi
+
+**Temuan** Pola tiga tulisan terisi otomatis tanpa ukuran mutu atau pengecekan karakter tulisan.
+
+**Revisi** Mulai dari tiga rekaman yang sudah ada di laptop. Susun seri konten dengan ciri khas yang bisa dikenal tanpa melihat nama akun. Tiga tulisan dari satu proses · bukti-post.csv, index.html
 
 **Langkah awal** Buka index.html. Masukkan satu proses, satu kegagalan dan satu perbaikan. Pisahkan pengamatan dari nama rekaman dan detiknya dengan tanda |.
 
@@ -662,9 +882,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Kerangka teks lokal perlu disunting dengan gaya sendiri. Respons pembaca dan performa unggahan belum diukur.
 
-## 56. Dashboard Pesanan, Revisi, dan Bukti Pembayaran
+## 56. Cara Bikin Dashboard Pesanan, Revisi dan Pembayaran
 
-**Sebelum audit** Panel contoh belum menggabungkan order, keputusan dan bukti dari daftar terpisah.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/sistem-operasional-bisnis) · Dashboard
+
+**Temuan** Panel mengandalkan isian pemilik. Belum dibahas cara menangani satu bukti yang tercantum di dua order.
+
+**Revisi** Satukan brief, status produksi dan invoice dalam satu ID proyek. Cek kenapa proyek yang hasilnya sudah disetujui belum boleh masuk arsip. Tiga proyek, tiga keputusan · rekonsiliasi.csv, index.html
 
 **Langkah awal** Buka index.html. Cari S-08 pada tiga kotak pertama, lalu ganti filter * menjadi S-08.
 
@@ -674,9 +898,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Status berasal dari isian pemilik. Referensi pembayaran perlu dicocokkan sendiri dengan transaksi asli.
 
-## 57. Perancangan Merek Produk Fisik hingga Uji Sampel
+## 57. Cara Bikin Brief Sampel dan Hitung Biaya Produksi Tote Bag
 
-**Sebelum audit** Perhitungan minimum cetak belum memisahkan spesifikasi vendor dari batas biaya pemilik.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/brand-produk-fisik) · Contoh terisi
+
+**Temuan** Contoh hitungan belum membedakan biaya menyusun brief gratis dari biaya memesan sampel fisik.
+
+**Revisi** Tentukan ukuran tas dan area cetak, susun permintaan sampel, lalu hitung dampak minimum produksi pada stok serta dana. Tote Kopi Jalan · Keputusan cetak · cek-sampel.csv, index.html
 
 **Langkah awal** Buka index.html. Pakai 17 pesanan dan minimum vendor 24 unit. Masukkan ongkir sebelum memutuskan berapa yang bisa dicetak.
 
@@ -686,9 +914,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Harga contoh fiktif. Produksi fisik, permintaan ke vendor dan pemeriksaan sampel perlu dilakukan sendiri.
 
-## 58. Subtitle Indonesia dan Inggris untuk Satu Video YouTube
+## 58. Cara Bikin Subtitle YouTube Bahasa Indonesia dan Inggris
 
-**Sebelum audit** Contoh dua bahasa belum bisa mengekspor pasangan subtitle dari waktu milik pengguna.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/youtube-multibahasa) · Editor subtitle
+
+**Temuan** Dua file VTT bisa selaras waktunya tetapi terjemahan tetap bisa menyesatkan pengguna antarmuka.
+
+**Revisi** Siapkan judul, deskripsi, serta subtitle dalam bahasa Indonesia dan Inggris. Uji apakah penonton sempat membaca terjemahan sebelum tampilan layar berganti. Subtitle tutorial kasir · 8 detik · cek-cue.csv, id.vtt, en.vtt, index.html
 
 **Langkah awal** Buka index.html. Mulai dari tiga baris contoh delapan detik. Ganti terjemahan pada satu baris dan cek laju bacanya.
 
@@ -698,21 +930,29 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Terjemahan ditulis atau diperiksa pengguna. Pengunggahan ke YouTube serta publikasi belum dilakukan.
 
-## 59. Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman
+## 59. Cara Menjadwalkan Draf Otomatis dengan Ollama di Windows
 
-**Sebelum audit** Tombol jadwal hanya menampilkan ID tanpa membaca isi atau menulis draf.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/agen-kerja-malam) · Antrean lokal
 
-**Langkah awal** Buka terminal di folder hasil ekstraksi. Jalankan node malam.mjs tiga kali dengan tugas.json bawaan. Lihat folder draf dan riwayat.txt setelah setiap putaran.
+**Temuan** Contoh terjadwal hanya memakai ekstraksi kalimat. Variabel model pada terminal interaktif tidak ikut masuk ke Task Scheduler.
 
-**Hasil** Dua catatan menghasilkan post-A12.md dan post-C30.md. Putaran berikutnya melewati keduanya tanpa menimpa hasil editor.
+**Revisi** Siapkan antrean, uji pemicu Windows, lalu jalankan model lokal untuk menulis draf dari catatan baru tanpa menimpa revisi editor. Dari pemicu Windows ke meja editor · jadwal.cmd, malam.mjs, tugas.json
+
+**Langkah awal** Jalankan mode aturan tiga kali untuk memeriksa antrean, lalu gunakan ID baru saat beralih ke Ollama dan pemicu Windows.
+
+**Hasil** File baru berlabel Draf model lokal dan satu entri log terlihat setelah waktu uji.
 
 **Pengujian** Skrip dijalankan ulang dengan data ekspor. Berkas yang sudah ada dilewati dan log menyatakan tidak ada bahan baru.
 
-**Batas** Jalur bawaan mengekstrak kalimat dengan aturan lokal. Ollama dan pemicu terjadwal Windows perlu diuji di perangkat pengguna.
+**Batas** Uji lokal mencakup antrean dan penanganan kegagalan. Model asli dan pemicu Windows memerlukan pengaturan di perangkat pembaca.
 
-## 60. Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal
+## 60. Cara Menguji Kuota Dua Tim di Prototipe SaaS Lokal
 
-**Sebelum audit** Kuota dan pemisahan akun sebelumnya hanya berupa angka yang bisa diubah di halaman.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/repositori-menjadi-saas) · Server lokal
+
+**Temuan** Judul lama memberi kesan sudah ada layanan berbayar dan akun permanen. Contoh menjalankan dua sesi sementara.
+
+**Revisi** Coba konversi CSV untuk dua tim yang punya daftar hasil dan kuota masing-masing. Gunakan temuan uji untuk menilai apakah fitur tim layak ditawarkan. Konversi CSV · Pisahkan dua sesi · skenario.csv, layanan.mjs, index.html
 
 **Langkah awal** Buka index.html untuk mencoba konversi satu berkas. Jalankan node layanan.mjs --test di folder yang sama untuk memeriksa layanan dua tim.
 
@@ -722,9 +962,13 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Prototipe internal menyimpan data di memori. Belum ada transaksi, akun permanen, sertifikasi lisensi atau layanan publik.
 
-## 61. Presentasi Profesional untuk Bisnis dan Tugas Kelas dengan Codex
+## 61. Cara Bikin Presentasi Profesional untuk Bisnis atau Tugas Kelas dengan Codex
 
-**Sebelum audit** Editor hanya menyunting teks. JSON hasil unduh belum bisa diimpor kembali dan tabel harus diedit dalam kode.
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/presentasi-profesional-codex) · Slide & PDF
+
+**Temuan** Dua contoh lengkap sudah tersedia. Masih perlu uji bagaimana merevisi desain setelah latihan dan mengubah data sumber.
+
+**Revisi** Ubah catatanmu menjadi enam slide untuk presentasi lima menit. Pilih contoh penawaran jasa video atau materi statistika, periksa angkanya, lalu ekspor PDF tanpa catatan pembicara. Satu durasi, dua tujuan presentasi · latihan-5-menit.csv, bahan.csv, bisnis.json, pelajar.json, bisnis.pdf, pelajar.pdf
 
 **Langkah awal** Buka index.html. Pilih Bisnis atau Pelajar sebelum membuka Edit slide ini. Bandingkan angka dengan bahan.csv dan minta Codex menyusun enam slide mengikuti JSON jalur pilihan.
 
@@ -733,3 +977,115 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 **Pengujian** Dua PDF enam halaman dibuat di Chrome. Judul tersimpan saat dibuka ulang. Impor JSON valid, penolakan data rusak dan perubahan grafik diuji untuk kedua jalur.
 
 **Batas** Contoh memakai data latihan. CSV tidak tertaut otomatis. Hitung ulang grafik, judul dan catatan saat bahan berubah. HTML menyimpan catatan pembicara.
+
+## 62. Cara Bikin Video AI Panjang dengan Karakter dan Visual yang Tetap Konsisten
+
+[Perlu akses eksternal](https://www.nurailabs.xyz/pustaka/workflow/2027/video-ai-panjang-konsisten) · Storyboard
+
+**Temuan** Panduan baru untuk mengatasi penurunan kualitas antar-generasi yang belum dibahas pada alur pendek.
+
+**Revisi** Rangkai sepuluh klip menjadi cerita satu menit. Ikuti Rani mengantar amplop dari gang ke studio cetak sambil menjaga wajah, kostum, arah langkah dan cahaya. Kiriman Pagi · Pilih acuan untuk tiap cut · storyboard.svg, shot-list.csv, sambungan.csv, biaya.csv, prompt-video.txt, prompt-produksi.md
+
+**Langkah awal** Uji sepuluh still tanpa suara. Pilih S01, S06 dan S10 untuk uji identitas sebelum memproses semua klip.
+
+**Hasil** Sepuluh potongan berdurasi enam detik tersambung menjadi satu menit yang bisa diputar ulang.
+
+**Pengujian** Rencana 1.440 frame, sembilan sambungan dan biaya per putaran diperiksa terhadap mode input yang didokumentasikan.
+
+**Batas** Panel merupakan ilustrasi. Belum ada generasi berbayar atau uji warna dari footage model.
+
+## 63. Cara Bikin Game Open World 3D dengan AI dari Nol
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/game-open-world-3d-dengan-ai) · Game 3D yang bisa dimainkan
+
+**Temuan** Latihan desa pemula membatasi gerak ke lima titik. Pengembangan dunia bebas membutuhkan panduan tersendiri untuk kamera, tabrakan dan interior.
+
+**Revisi** Rancang pulau mungil, buat karakter yang bisa bergerak bebas, lalu sambungkan kamera, tabrakan, interior dan misi. Coba langsung Pulau Lintang sebelum membangun versimu. Peta kerja Pulau Lintang · DESAIN-GAME.md, peta.csv, PROMPT-ASET.md, pulau/kendali.js, pulau/dunia.js, UJI-PERFORMA.md
+
+**Langkah awal** Di folder hasil ekstraksi buka pulau/index.html. Gunakan WASD atau stik, seret untuk melihat, lalu tekan E atau Aksi dekat bunga.
+
+**Hasil** Petik dua bunga, masuk ke pondok merah dan nyalakan lentera. Keluar lagi, uji rute terbalik lalu terapkan perubahan kamu di pulau/kendali.js dan pulau/dunia.js.
+
+**Pengujian** Chrome melewati dua kebun, menyelesaikan misi dan keluar dari pondok. Uji rotasi 35 sampel memeriksa garis pandang ke dinding. Stik dan kamera diuji dalam emulasi sentuh 390 px.
+
+**Batas** Ini satu pulau kecil yang bisa dijelajahi bebas. Starter memakai mesh buatan sendiri dan tabrakan pada bidang datar. Belum diuji di HP fisik, layanan Meshy atau hosting publik.
+
+## 64. Cara Bikin Motion Graphics dengan Claude Code dan Remotion
+
+[Diuji sebagian](https://www.nurailabs.xyz/pustaka/workflow/2027/motion-graphics-claude-remotion) · Hasil Remotion
+
+**Temuan** Belum ada produksi identitas visual lengkap yang mengajarkan perubahan kode lewat Claude Code.
+
+**Revisi** Bikin identitas bergerak untuk festival ARUS. Mulai dari satu titik, susun 42 bentuk menjadi pusaran, lalu buka nama acara dengan transisi yang mengikuti arah putaran. Dari titik ke identitas ARUS · src/index.jsx, bunyi.mjs, package.json, ARAH-GERAK.md, timeline.csv, skills/motion-graphics-claude-remotion/SKILL.md
+
+**Langkah awal** Ekstrak proyek, buka terminal di folder package.json, jalankan npm install lalu npm run studio. Periksa komposisi Arus sebelum meminta Claude mengubahnya.
+
+**Hasil** npm run render menghasilkan film.mp4 berdurasi 10 detik. Titik akhir, judul dan pusaran harus terbaca bersamaan.
+
+**Pengujian** Remotion 4.0.553 merender 300 frame 1280 × 720. Video H.264 dan efek AAC diperiksa. Jarak antarhuruf dikoreksi sesudah melihat versi pertama.
+
+**Batas** Render proyek diuji langsung. Sesi Claude Code memakai akun pengguna dan belum dijalankan di sini.
+
+## 65. Cara Bikin Video Explainer 3D dengan Three.js
+
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/explainer-3d-threejs) · Render Three.js
+
+**Temuan** Contoh exploded view belum menjelaskan hubungan antara bagian bergerak dan arah aliran dalam satu shot.
+
+**Revisi** Bongkar kipas aksial dalam satu gerakan kamera. Perlihatkan hubungan motor, poros dan bilah, lalu uji apakah arah udara bisa dipahami tanpa narasi. Satu sumbu untuk empat komponen · kipas.mjs, studio.mjs, render.mjs, ARAH-GERAK.md, timeline.csv, skills/explainer-3d-threejs/SKILL.md
+
+**Langkah awal** Buka terminal di folder proyek. Jalankan npm install lalu npm run studio. Buka http://127.0.0.1:4338 dan geser ke f139.
+
+**Hasil** Jalankan npm run render untuk menghasilkan kipas.mp4. Gabungkan efek.wav menjadi aliran.mp4, 10 detik.
+
+**Pengujian** Scene 3D dirender dari Chrome melalui Playwright pada 240 frame. Jarak kamera dan garis penunjuk diubah agar label Pelindung bebas dari model.
+
+**Batas** Ilustrasi edukasi dengan bentuk sederhana. Panah tidak mengukur debit udara dan bukan hasil simulasi fluida.
+
+## 66. Cara Bikin Animasi Edukasi Matematika dengan Manim
+
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/animasi-edukasi-manim) · Hasil Manim
+
+**Temuan** Belum ada proyek Manim yang menghasilkan animasi matematika dari geometri yang bisa diperiksa.
+
+**Revisi** Jelaskan asal rumus luas lingkaran dengan memindahkan 20 juring satu per satu. Warna, busur dan garis tinggi membantu penonton mengikuti perubahan bentuk. Bagaimana satu persamaan terungkap · juring.py, requirements.txt, BUKTI.md, ARAH-GERAK.md, timeline.csv, skills/animasi-edukasi-manim/SKILL.md
+
+**Langkah awal** Siapkan lingkungan Python terpisah, instal requirements.txt lalu render kelas Juring dari juring.py. Baca BUKTI.md untuk memeriksa penjelasan.
+
+**Hasil** Keluaran utama berupa media/videos/juring/720p30/juring.mp4, 15 detik. Gabungkan efek.wav bila memerlukan versi bersuara.
+
+**Pengujian** Manim Community 0.22.1 di Python 3.11.9 merender 450 frame. Urutan pemetaan juring dibalik setelah uji pertama memperlihatkan banyak lintasan silang.
+
+**Batas** Susunan berhingga merupakan pendekatan ke persegi panjang. Video mengajarkan intuisi geometri. Bukti limit ringkas tersedia di paket.
+
+## 67. Cara Bikin Iklan Produk Cinematic di Blender
+
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/iklan-produk-cinematic-blender) · Render Blender
+
+**Temuan** Belum ada iklan produk lengkap yang mengajarkan desain kemasan, pengambilan gambar, material dan finishing.
+
+**Revisi** Buat iklan soda KALA dari model kaleng, label melengkung, embun dan dua irisan jeruk. Atur pantulan, arah kamera dan bunyi saat kaleng menyentuh meja. Blocking dan ritme pengambilan gambar KALA · kala.blend, iklan.py, STUDIO.md, ARAH-GERAK.md, timeline.csv, skills/iklan-produk-cinematic-blender/SKILL.md
+
+**Langkah awal** Ekstrak ZIP lalu buka kala.blend di Blender 5.2. Tekan Numpad 0 dan lihat frame 29, 96 dan 193. Untuk membuat scene ulang, gunakan iklan.py di folder terpisah.
+
+**Hasil** Setelah 216 PNG selesai, gabungkan dengan efek.wav menjadi kala.mp4. Nama dan varian produk harus terbaca pada packshot akhir.
+
+**Pengujian** Tiga kamera dan material dibuat lewat Python Blender. EEVEE merender 216 frame 1280 × 720. Jarak huruf, arah strip light dan tekstur jeruk diperbaiki setelah uji still.
+
+**Batas** Model dan merek fiktif. Contoh tidak mewakili formula, dimensi pabrik, simulasi cairan atau persetujuan iklan komersial.
+
+## 68. Cara Bedah Gerak Video Referensi dan Bikin Versi Sendiri
+
+[Alur lokal teruji sampai ekspor](https://www.nurailabs.xyz/pustaka/workflow/2027/bedah-kurva-motion-design) · Kurva dari video
+
+**Temuan** Analisis ritme potongan belum menjawab bagaimana mengukur easing dalam satu shot dan menerapkannya pada objek berbeda.
+
+**Revisi** Ukur ancang-ancang, kecepatan dan pantulan dari satu objek di video. Pakai kurva yang terukur untuk menggerakkan desain baru dengan warna, bentuk dan arah berbeda. Bukti waktu dari 144 frame · acuan.mp4, bedah.py, banding.py, hasil/kurva.csv, timeline.csv, skills/bedah-kurva-motion-design/SKILL.md
+
+**Langkah awal** Instal requirements.txt di lingkungan Python. Jalankan bedah.py pada acuan.mp4 lalu banding.py untuk melihat grafik dan hasil.
+
+**Hasil** Buka kurva.csv, kurva.png, arah-baru.mp4 dan perbandingan.mp4. Periksa ancang-ancang pada f20, titik tengah f42 serta puncak f67.
+
+**Pengujian** Klip latihan dibuat lokal lalu 144 frame hasil encoding dibaca kembali. Data menunjukkan overshoot 7,16 persen. Kurva dipakai untuk render grafis kedua dan perbandingan.
+
+**Batas** Mengukur pusat piksel berdasarkan warna. Benda harus terisolasi dan bergerak mendatar. Pan kamera, perubahan skala atau occlusion dapat mengacaukan hasil. Tidak mengidentifikasi preset asli.

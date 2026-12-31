@@ -1,7 +1,7 @@
 {
   "id": 16,
   "slug": "desa-pohon-threejs",
-  "title": "Desa 3D Interaktif dengan Three.js",
+  "title": "Cara Bikin Desa 3D Sederhana dengan Three.js",
   "description": "Bangun desa pohon 3D dengan tiga misi sendiri. Tentukan suasana awal, atur warna rumah dan tampilkan pesan penutup setelah semua lampu menyala.",
   "category": "creative",
   "tags": [
@@ -19,17 +19,18 @@
     "ChatGPT",
     "Codex"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 70,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
   "coding": false,
   "inputs": [
     "peta.txt dan tiga tugas",
-    "Gunakan peta.txt untuk memberi tiga rumah fungsi berbeda. Siapkan satu kegiatan per rumah dan satu pesan penutup."
+    "Gunakan peta.txt untuk memberi tiga rumah fungsi berbeda. Siapkan satu kegiatan per rumah dan satu pesan penutup.",
+    "jalur-uji.csv"
   ],
   "outputs": [
     "HTML"
@@ -39,14 +40,12 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, tugas tengah diubah dan terlihat di HTML baru. Mulai ulang mengembalikan progres ke nol. Rute tiga rumah dan cahaya malam juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Gunakan peta.txt untuk memberi tiga rumah fungsi berbeda. Siapkan satu kegiatan per rumah dan satu pesan penutup.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP dan buka peta.txt. Mulai di rumah tengah lalu gunakan tombol Maju dan Mundur. Latihan ini memakai lima titik. Untuk kamera dan gerak bebas, lanjutkan ke Pulau Lintang di panduan 63.",
+    "Gunakan peta.txt untuk memberi tiga rumah fungsi berbeda. Siapkan satu kegiatan per rumah dan satu pesan penutup."
   ],
   "paths": [
-    "Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam. Pilih Lihat hasil lalu Unduh hasil. Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
-    "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi.",
-    "Three.js 0.188.0 sudah tertanam di HTML. Untuk mengubah geometri lewat kode, cari const T = THREE di salinan file. Pertahankan pemberitahuan lisensi dan THREE-LICENSE.txt."
+    "Gunakan desa ini untuk memahami grup 3D, klik, state dan material. Beri tiga tugas yang bisa dilakukan dalam urutan apa pun.",
+    "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi."
   ],
   "variables": {
     "DESA": "Pucuk Senja",
@@ -96,10 +95,25 @@
       "fix": "Periksa pemakaian indeks rumah dan clone material lampu. Material bersama bisa membuat semua rumah menyala sekaligus."
     },
     {
+      "title": "Uji tugas tanpa menggandakan progres",
+      "tool": "Codex",
+      "purpose": "Setiap rumah boleh dihitung sekali, bahkan kalau pemain kembali dari arah berbeda.",
+      "actions": [
+        "Ikuti dua rute di jalur-uji.csv. Catat indeks posisi dan jumlah lampu setiap kali bergerak. Ulangi klik di rumah yang selesai, lalu lintasi jembatan tanpa menekan tugas.",
+        "Minta Codex memisahkan indeks posisi dari status tugas. Pakai Set berisi indeks unik. Saat Mulai ulang ditekan, kosongkan Set, matikan emisi ketiga lampu dan kembalikan tokoh ke tengah.",
+        "Pindahkan penggeser waktu ketika dua lampu sudah menyala. Perubahan suasana tidak boleh menambah atau menghapus progres."
+      ],
+      "prompt": "Audit aturan {{DESA}} berdasarkan jalur-uji.csv. Tugas {{TUGAS}} ada di titik tengah. Buat tabel transisi dari indeks 0 hingga 4 lengkap dengan aksi nonaktif, pengulangan rumah, perubahan suasana dan reset. Beri patch jika satu rumah bisa memberi dua poin.",
+      "output": "Log urutan kunjungan dan uji reset",
+      "check": "Tiga posisi unik menghasilkan tiga lampu, terlepas dari urutannya.",
+      "fix": "Jadikan indeks rumah sebagai kunci. Jangan memakai jumlah klik sebagai progres.",
+      "input": "Tiga tugas unik"
+    },
+    {
       "title": "Atur perubahan waktu",
       "purpose": "Cahaya harus tetap memperlihatkan jalan dan status.",
       "tool": "Three.js",
-      "input": "Tiga tugas unik",
+      "input": "Log urutan kunjungan dan uji reset",
       "actions": [
         "Tarik Sore ke malam hingga 100. Intensitas matahari turun dari 2,4 menjadi 0,3 dan cahaya lingkungan tetap ada. Bandingkan jendela menyala dengan latar malam.",
         "Periksa sisi pulau di lebar 360 dan desktop. Tidak ada simulasi waktu otomatis. Model dirender ulang ketika kontrol berubah."
@@ -111,7 +125,7 @@
     },
     {
       "title": "Susun rute desa sendiri",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Pilih warna atap dan tugas di setiap rumah. Tokoh mulai di tengah. Setelah tiga lampu menyala, pemain melihat pesan penutupmu.",
+      "purpose": "Pilih warna atap dan tugas di setiap rumah. Tokoh mulai di tengah. Setelah tiga lampu menyala, pemain melihat pesan penutupmu.",
       "tool": "Browser",
       "input": "Dunia interaktif siap coba",
       "actions": [
@@ -127,19 +141,18 @@
       "fix": "Jika tombol mati, maju atau mundur sampai posisi rumah yang belum dikunjungi. Klik Mulai ulang untuk kembali ke tengah."
     },
     {
-      "title": "Ekspor dan buka desa.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Coba urutan terbalik di HTML mandiri",
+      "purpose": "Cerita singkat sebaiknya tetap masuk akal ketika pemain mengunjungi rumah kanan lebih dahulu.",
       "tool": "Browser",
       "input": "Pratinjau desa.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk desa-proyek.html. Tekan Unduh hasil untuk desa.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin desa.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Unduh desa.html dan mulai dari rumah kanan, lalu kiri dan terakhir tengah. Ulangi setelah menekan Mulai ulang.",
         "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk desa.html milik {{DESA}}. Fokus pada {{TUGAS}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Hanya rumah yang sedang didatangi yang lampunya menyala setelah tugas dilakukan. Tiga tugas selesai memunculkan pesanmu.",
+      "prompt": "Periksa apakah tiga kegiatan {{DESA}} tetap masuk akal jika {{TUGAS}} dikerjakan terakhir. Tulis enam langkah uji untuk membuktikan perubahan waktu tidak memengaruhi skor.",
       "output": "desa.html",
-      "check": "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
-      "fix": "Buka desa-proyek.html lalu klik Ubah contoh. Jika tombol mati, maju atau mundur sampai posisi rumah yang belum dikunjungi. Klik Mulai ulang untuk kembali ke tengah. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan desa.html bersama jalur-uji.csv yang sudah diisi. Buktikan bahwa ketiga lampu hanya menyala setelah tiga rumah unik selesai dan Mulai ulang memulihkan kondisi awal.",
+      "fix": "Reset status lampu dan posisi, lalu muat ulang jalur pengujian. Bila misi bergantung urutan tertentu, ubah narasi tugasnya."
     }
   ],
   "troubleshooting": [
@@ -163,9 +176,7 @@
     }
   ],
   "delivery": [
-    "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
-    "Simpan desa-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi.",
+    "Serahkan desa.html bersama jalur-uji.csv yang sudah diisi. Buktikan bahwa ketiga lampu hanya menyala setelah tiga rumah unik selesai dan Mulai ulang memulihkan kondisi awal.",
     "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
   ],
   "advanced": [
@@ -186,7 +197,7 @@
     }
   ],
   "related": [
-    15,
+    63,
     17,
     18
   ]

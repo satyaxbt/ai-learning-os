@@ -1,221 +1,236 @@
 {
   "id": 36,
   "slug": "rekam-prompt-lab-peluncuran",
-  "title": "Dari Website ke Video Peluncuran 15 Detik",
-  "description": "Ubah satu interaksi nyata Prompt Lab menjadi trailer 15 detik. Tampilkan keadaan awal, klik dan hasil dengan susunan khusus untuk layar lebar dan vertikal.",
+  "title": "Cara Bikin Video Launch SaaS yang Cinematic",
+  "description": "Ubah satu klik di Prompt Lab menjadi trailer 15 detik. Rancang gerak kamera, sorotan dan perpindahan panel dari tiga tangkapan layar yang benar-benar diambil dari aplikasi.",
   "category": "video",
   "tags": [
-    "Peluncuran produk",
-    "Playwright",
-    "NuraiLabs",
-    "Reels"
+    "SaaS",
+    "Launch video",
+    "Remotion",
+    "Product demo"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser",
-    "Node.js",
-    "Playwright",
-    "FFmpeg"
+    "Remotion",
+    "Node.js"
   ],
   "optionalTools": [
-    "ChatGPT"
+    "Claude Code",
+    "Playwright",
+    "Browser",
+    "FFmpeg"
   ],
   "setup": 20,
-  "minutes": 55,
-  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
-  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "minutes": 105,
+  "processing": "450 frame pada 30 fps. Sisihkan 2–5 menit untuk render pertama dan bundling.",
+  "cost": "Rp0 untuk jalur lokal dengan lisensi Remotion yang memenuhi syarat. Review Claude Code opsional memakai kuota akun atau API.",
   "paid": false,
-  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
-  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "subscriptions": "Remotion gratis untuk individu atau organisasi sampai tiga orang. Tim lebih besar perlu mengecek lisensi perusahaan. Claude Code memakai kuota akun yang mendukungnya atau tagihan API terpisah.",
+  "hardware": "Laptop dengan Node.js 24 dan npm. Gunakan browser untuk mengambil layar. Siapkan 1 GB ruang kerja.",
   "coding": true,
   "inputs": [
-    "Tiga keadaan antarmuka",
-    "Alur produk lokal"
+    "Satu interaksi aplikasi yang bisa diulang",
+    "Tiga PNG bersih",
+    "Klaim yang sesuai hasil klik"
   ],
   "outputs": [
-    "MP4",
-    "HTML",
-    "PNG"
+    "Trailer MP4",
+    "React",
+    "PNG sumber",
+    "Timeline kamera"
   ],
-  "preview": "Rekaman ulang interaksi memakai tangkapan Prompt Lab lokal. Kursor oranye dianimasikan terpisah. Tidak ada klaim bahwa slide selesai dibuat.",
+  "preview": "Trailer Remotion dari tiga tangkapan asli Prompt Lab. Zoom, kursor dan sorotan ditambahkan saat produksi.",
   "status": "End-to-end tested",
   "lastVerified": "2026-12-31",
-  "tested": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame. Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri.",
+  "tested": "Tiga tangkapan asli dirender melalui Remotion. Ukuran judul dan sudut panel hasil direvisi setelah pemeriksaan still. MP4 dan AAC valid. Kursor merupakan ilustrasi interaksi. Aplikasi menyiapkan prompt, sehingga video tidak menjanjikan file presentasi.",
   "prerequisites": [
-    "Siapkan tiga tangkapan PNG dari situs yang boleh kamu tampilkan, atau gunakan kosong.png, terisi.png dan hasil.png bawaan. Hindari data akun, token dan identitas pengunjung. Untuk jalur PNG tidak diperlukan server atau akses situs NuraiLabs.",
-    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
-    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
-    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Ekstrak ZIP. Jalankan node --version dan npm --version di terminal dari folder package.json. Paket memakai Node.js 24 dan Remotion 4.0.553. Unduhan dependensi memerlukan internet.",
+    "Siapkan akun contoh dengan data rekaan. Hilangkan email, token, notifikasi dan info pembayaran sebelum mengambil gambar."
   ],
   "paths": [
-    "Gunakan tiga tangkapan yang sudah tertanam di index.html lalu uji dua komposisi tanpa akun.",
-    "Pakai Playwright untuk merekam ulang di salinan situs milikmu. ChatGPT bisa memeriksa storyboard dari gambar yang sudah disamarkan."
+    "Produksi utama memakai src/index.jsx, layar.json dan komposisi Luncur.",
+    "Untuk latihan framing, buka index.html. Versi Canvas terdahulu memakai pasang.mjs dan render.mjs. Gunakan npm run render untuk trailer Remotion."
   ],
   "variables": {
-    "PROYEK": "Prompt Lab 15 detik",
-    "DETAIL": "klik Isi dengan contoh lalu cek pratinjau prompt"
+    "PROYEK": "Trailer Prompt Lab",
+    "DETAIL": "satu klik Isi dengan contoh, tiga keadaan layar, hasil berupa prompt yang siap disalin"
   },
   "steps": [
     {
-      "title": "Batasi demo ke satu klik",
-      "purpose": "Manfaat produk perlu tampak sebelum penonton kehilangan konteks.",
-      "tool": "Browser dan ChatGPT opsional",
-      "input": "Tiga keadaan antarmuka",
+      "title": "Pilih bukti produk yang muat dalam satu klik",
+      "purpose": "Buat penonton mengerti janji produk sebelum membaca semua fitur.",
+      "tool": "Browser dan Claude Code opsional",
+      "input": "Satu interaksi aplikasi yang bisa diulang",
       "actions": [
-        "Lihat tiga PNG bawaan. Di Prompt Lab, kolom mulai kosong, tombol Isi dengan contoh mengisi formulir lalu pratinjau prompt berubah. Video hanya menunjukkan proses menyiapkan prompt. Untuk situsmu, pilih satu tombol dengan perubahan yang mudah dilihat dan tulis hasil yang benar-benar muncul.",
-        "Pada proyek peluncuran Nurai, pengetikan dan klik punya penanda waktu sendiri. Untuk latihan ini cukup satu klik. Tulis janji yang sesuai hasil sebenarnya. Alat menyiapkan prompt, bukan berkas presentasi."
+        "Tentukan satu masalah dan satu perubahan nyata dalam aplikasi. Coba ulang tiga kali dari keadaan kosong. Untuk Prompt Lab, tombol Isi dengan contoh mengganti isi kolom dan menampilkan prompt.",
+        "Ambil kosong.png dan terisi.png pada crop sama 776 × 466. Ambil area hasil sebagai hasil.png 760 × 381. Tiga PNG proyek sudah bisa digunakan. Untuk arahan alternatif, buka Claude Code di folder ini dan minta membaca skills/rekam-prompt-lab-peluncuran/SKILL.md."
       ],
-      "prompt": "Rancang trailer {{PROYEK}} untuk {{DETAIL}}. Tulis tiga judul pendek yang bisa dibuktikan oleh layar. Hapus janji membuat slide otomatis atau tindakan yang tidak pernah direkam.",
-      "output": "Tiga keadaan aplikasi",
-      "check": "Setiap judul menunjuk perubahan yang bisa dilihat.",
-      "fix": "Kurangi kata kerja yang tidak dilakukan aplikasi.",
-      "command": "npm install --prefix . --no-save playwright@1.66.1"
+      "output": "Tiga gambar tanpa data pribadi",
+      "prompt": "Analisis tiga PNG {{PROYEK}}. Pertahankan {{DETAIL}}. Susun klaim pembuka dan penutup maksimal empat kata masing-masing. Tolak klaim yang tidak dibuktikan gambar.",
+      "check": "Kedua status pertama punya posisi tombol dan ukuran formulir identik.",
+      "fix": "Jika layout berubah, kunci lebar viewport dan tunggu font selesai dimuat."
     },
     {
-      "title": "Ambil gambar pada keadaan stabil",
-      "purpose": "Kursor perlu menunjuk tombol yang benar, bukan ruang kosong setelah tata letak berubah.",
-      "tool": "Browser",
-      "input": "Tiga keadaan aplikasi",
+      "title": "Tandai titik klik dan rute pandangan",
+      "purpose": "Kursor harus bertemu tombol sebelum keadaan berubah.",
+      "tool": "Node.js dan Remotion",
+      "input": "Tiga gambar tanpa data pribadi",
       "actions": [
-        "Di situsmu, ambil tiga tangkapan PNG berurutan, maksimal 6 MB per berkas. Potong area yang sama untuk awal kosong dan sesudah klik. Simpan sebagai kosong.png dan terisi.png. Potong hasil dekat sebagai hasil.png. Contoh memakai 776 × 466 untuk formulir dan 760 × 381 untuk hasil.",
-        "Jalankan perintah ini di salinan folder. pasang.mjs mencadangkan index.html lama ke awal.html satu kali lalu menyematkan tiga PNG ke index.html. Buka lagi untuk memastikan gambar baru tampil.",
-        "Cara khusus pengembang NuraiLabs memakai node rekam.mjs hanya jika situs sudah berjalan di http://127.0.0.1:3211/prompt-lab/slide. Skrip tersebut merekam tiga layar secara otomatis dan menimpa gambar tertanam. Lewati untuk situs sendiri."
+        "Edit layar.json. klikX dan klikY menyimpan posisi relatif di PNG pertama. Untuk koordinat 57,30 pada lebar 776 dan tinggi 466 gunakan 0.073 dan 0.065. Isi nama, barisA, barisB, hasilA, hasilB dan teks3. Gunakan kata pendek.",
+        "Jalankan perintah berikut. siapkan.mjs menyalin PNG ke public dan membangun efek.wav. Ulangi jika mengganti gambar. Di Studio pilih Luncur lalu scrub ke f99."
       ],
-      "prompt": "Petakan {{DETAIL}} ke tiga tangkapan dalam {{PROYEK}}. Cari nilai yang membuktikan pengisian berhasil. Jika tidak ada bukti, hentikan proses. Jangan mengakses akun, menyalin rahasia atau menekan kirim.",
-      "output": "Tiga tangkapan yang sudah dipasang",
-      "check": "Kolom terisi menampilkan contoh ekonomi mikro dan kopi.",
-      "fix": "Kalau selector berubah, cek label tombol di halaman dan sesuaikan skrip. Jangan menghapus pemeriksaan hasil.",
-      "command": "node pasang.mjs"
+      "output": "Panel siap direkam",
+      "prompt": "Hitung klikX dan klikY untuk {{PROYEK}} dari titik yang ditandai pada gambar. Uji apakah kursor sampai sebelum f100. Laporkan bila hasil hitungan berada di luar 0–1.",
+      "check": "Kursor berada di dalam tombol ketika efek ketuk masuk.",
+      "fix": "Bila gambar lama tampil, jalankan node siapkan.mjs lagi. Jangan hanya mengganti PNG dalam public.",
+      "command": "npm install\nnode siapkan.mjs\nnpm run studio"
     },
     {
-      "title": "Atur perhatian pada klik",
-      "purpose": "Gerak kecil cukup untuk mengantar mata ke perubahan yang besar.",
-      "tool": "Browser",
-      "input": "Tiga tangkapan yang sudah dipasang",
+      "title": "Pisahkan dorongan kamera dari respons UI",
+      "purpose": "Pembesaran membantu melihat tindakan, lalu sorotan menjelaskan hasilnya.",
+      "tool": "Remotion Studio",
+      "input": "Panel siap direkam",
       "actions": [
-        "Edit layar.json. Isi nama, dua baris judul tiap keadaan dan teks1 sampai teks3. Tentukan klikX dan klikY sebagai jarak tombol dari kiri dan atas dibagi lebar dan tinggi PNG awal. Contoh x 57 pada lebar 776 menghasilkan 0.073. Pilih Muat layar.json di index.html.",
-        "Pilih Layar lebar. Pada detik 1,2 kursor mulai mendekati tombol. Pada contoh, titik berhenti ada di kiri atas formulir. Gambar berganti pada frame 96. Tahan hasil sampai detik sembilan.",
-        "Bandingkan frame 95 dan 96. Saat hasil muncul, penunjuk tidak boleh menutupi isi penting. Tekan Simpan PNG pada frame 170."
+        "Dalam Gerak, dekat mengubah zoom pada f39–85. Antisipasi klik mulai f92. Status formulir berganti pada f100. Spring tekan memakai stiffness 181, damping 10 dan mass 0,54 untuk sedikit gerak perspektif.",
+        "Sorotan kuning dimulai setelah kamera mencapai catatan. Untuk produk lain atur top dan width pada bagian sorotan di Panel. Cek ulang di f163 dan f201. Hindari menyorot teks yang tidak berubah."
       ],
-      "prompt": "Periksa frame 95, 96 dan 170 dari {{PROYEK}}. Tulis apakah {{DETAIL}} sesuai tombol, perubahan teks dan urutan waktu. Beri koreksi posisi kursor jika meleset.",
-      "output": "Bukti klik",
-      "check": "Formulir berubah sesudah kursor tiba.",
-      "fix": "Ubah titik akhir relatif terhadap lebar gambar, lalu bandingkan lagi."
+      "output": "Gerak klik dan sorotan",
+      "prompt": "Audit f96, f100, f163 dan f201 pada {{PROYEK}}. Periksa hubungan antara kursor dan perubahan kolom, lalu sarankan posisi sorotan yang hanya menutupi bukti baru.",
+      "check": "Tampilan menjadi terisi sesudah klik, dengan kata pertama dan terakhir masih terlihat.",
+      "fix": "Bila tepi teks terpotong, kurangi cam pada f157 atau pindahkan cy ke pusat catatan."
     },
     {
-      "title": "Susun versi HP",
-      "purpose": "Memotong tengah video lebar bisa membuang tombol dan judul sekaligus.",
-      "tool": "Browser",
-      "input": "Bukti klik",
+      "title": "Gabungkan dua panel dengan sapuan cahaya",
+      "purpose": "Perpindahan singkat memisahkan input dari hasil tanpa memberi kesan navigasi palsu.",
+      "tool": "Remotion dan Claude Code opsional",
+      "input": "Gerak klik dan sorotan",
       "actions": [
-        "Di frame 170 pilih Vertikal. Judul berpindah ke atas dan gambar tampil di bawahnya. Lebar target sekitar 640 dari 720 piksel untuk gambar horizontal. Tekan Simpan PNG kedua.",
-        "Periksa tiga detik terakhir pada HP. Pastikan teks Siap disalin tidak dibaca sebagai konfirmasi pengiriman. Render versi kedua sesudah versi lebar."
+        "Di f222–269 geser panel lama ke kiri dan masukkan hasil dari kanan. Kurva Bézier 0.68,0,0.32,1 menahan kedua ujung transisi. Fade judul hasil dimulai sesudah f261.",
+        "Bandingkan f316 dengan PNG asli. Revisi contoh menurunkan font judul ke 70 px dan memindah panel agar Cek hasil tidak tertutup. Pertahankan kata prompt di baris kedua."
       ],
-      "prompt": "Bandingkan dua komposisi {{PROYEK}} pada frame yang sama. Nilai keterbacaan judul dan posisi tombol untuk {{DETAIL}}. Sarankan perubahan ukuran tanpa memangkas sisi aplikasi.",
-      "output": "Dua komposisi disetujui",
-      "check": "Penggeser waktu tidak berubah saat rasio diganti.",
-      "fix": "Kurangi lebar gambar bila ada bagian menyentuh tepi."
+      "output": "Komposisi penutup",
+      "prompt": "Periksa shot hasil {{PROYEK}} pada f316 di layar 360 px. Apakah judul menyentuh tepi panel? Jika ya, hitung pengurangan ukuran huruf paling kecil tanpa mengubah PNG.",
+      "check": "Ada celah antara judul dan panel sepanjang bagian hasil.",
+      "fix": "Jika banyak teks berdesakan, ganti hasil.png dengan crop detail berasio sama."
     },
     {
-      "title": "Render 15 detik dan cek hasilnya",
-      "purpose": "Pastikan tiga keadaan cocok dengan urutan klik.",
-      "input": "Dua komposisi disetujui",
-      "tool": "Node.js, Playwright dan FFmpeg",
+      "title": "Uji janji dengan suara dimatikan",
+      "purpose": "Bedakan pemahaman fitur dari kesan visual.",
+      "tool": "Remotion CLI",
+      "input": "Komposisi penutup",
       "actions": [
-        "Simpan layar.json dan tutup pratinjau lama. Jalankan kedua perintah satu per satu. Terminal harus menampilkan Memakai layar.json untuk keduanya.",
-        "Putar hasil.mp4 dan vertikal.mp4 berdampingan. Formulir terisi pada detik 4 dan area hasil muncul di detik 9. Lihat teks di layar HP, terutama tiga detik terakhir. Bila sulit dibaca, potong PNG hasil lebih dekat lalu ulangi node pasang.mjs."
+        "Render di terminal lain. Perhatikan bunyi f99, sapuan f237 dan penutup f383. Ubah cue di bunyi.mjs lalu jalankan npm run suara bila timing berubah.",
+        "Putar sekali tanpa audio. Tanyakan tombol yang diklik dan hasilnya. Jika jawaban menyebut slide sudah jadi, ubah teks3 di layar.json menjadi Prompt siap disalin."
       ],
-      "command": "node render.mjs 0 hasil.mp4\nnode render.mjs 1 vertikal.mp4",
-      "prompt": "Tinjau pasangan gambar layar lebar dan vertikal {{PROYEK}} di sekitar frame 96. Periksa {{DETAIL}}. Sebutkan apakah posisi kursor masuk akal sebelum klik, apakah hasilnya terbaca, dan apakah ada janji fitur yang melampaui tangkapan.",
-      "output": "hasil.mp4 dan vertikal.mp4",
-      "check": "Video berdurasi 15 detik. Pastikan tiga keadaan cocok dengan urutan klik.",
-      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+      "output": "film.mp4 15 detik",
+      "prompt": "Tinjau hasil {{PROYEK}} untuk audiens baru. Pisahkan apa yang ditunjukkan video dari dugaan tentang fitur lain. Berikan satu perbaikan copy bila orang salah memahami {{DETAIL}}.",
+      "check": "450 frame dan satu klik yang terbaca. Tidak ada janji melebihi fitur.",
+      "fix": "Jika trailer terlalu cepat, pendekkan kilat dahulu. Jangan memotong waktu baca hasil.",
+      "command": "npm run render"
     }
   ],
   "shots": [
     {
-      "time": "0–4 dtk",
-      "visual": "Formulir kosong",
-      "camera": "Frontal",
-      "motion": "Kursor ke kiri atas",
-      "audio": "Klik opsional",
-      "prompt": "Buka {{PROYEK}} dengan keadaan kosong. Arahkan kursor tepat ke isi contoh."
+      "time": "f0–55",
+      "visual": "Masalah dan formulir",
+      "camera": "Perspektif awal −23°",
+      "motion": "Judul masuk 12 frame setelah panel",
+      "audio": "Sapuan f16",
+      "prompt": "Rancang pembuka {{PROYEK}} dengan satu formulir dan dua baris judul."
     },
     {
-      "time": "4–9 dtk",
-      "visual": "Catatan kopi",
-      "camera": "Dorong tipis",
-      "motion": "Formulir terisi",
-      "audio": "Jeda baca",
-      "prompt": "Tunjukkan {{DETAIL}} dengan nilai yang benar-benar terekam."
+      "time": "f56–109",
+      "visual": "Tombol contoh",
+      "camera": "Dekati kiri atas",
+      "motion": "Kursor melambat, tekan f99",
+      "audio": "Ketuk f99",
+      "prompt": "Periksa tombol {{PROYEK}} sebelum dan sesudah perubahan f100."
     },
     {
-      "time": "9–15 dtk",
-      "visual": "Pratinjau prompt",
-      "camera": "Bidang teks tetap",
-      "motion": "Tahan",
-      "audio": "Bisu",
-      "prompt": "Tutup {{PROYEK}} pada prompt yang siap disalin tanpa menyatakan presentasi jadi."
+      "time": "f110–221",
+      "visual": "Catatan terisi",
+      "camera": "Pan ke isi kolom",
+      "motion": "Sorotan memanjang f157–206",
+      "audio": "Aksen f160",
+      "prompt": "Tentukan satu bagian catatan yang berubah pada {{PROYEK}}."
+    },
+    {
+      "time": "f222–339",
+      "visual": "Kriteria prompt",
+      "camera": "Panel hasil masuk kanan",
+      "motion": "Wipe f222–269 diikuti judul",
+      "audio": "Sapu f237, aksen f266",
+      "prompt": "Jaga judul fitur {{PROYEK}} bebas dari tumpang tindih."
+    },
+    {
+      "time": "f340–449",
+      "visual": "Janji penutup",
+      "camera": "Panel keluar ke bawah",
+      "motion": "Nama muncul dulu, baris kedua menyusul",
+      "audio": "Ketuk f383",
+      "prompt": "Tutup {{PROYEK}} dengan hasil yang benar-benar bisa digunakan."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Koneksi lokal ditolak",
-      "cause": "Server belum berjalan di port contoh",
-      "fix": "Cek alamat localhost di rekam.mjs.",
-      "fallback": "Pakai tangkapan bawaan."
-    },
-    {
-      "symptom": "Gambar kembali kosong",
-      "cause": "Editor menyimpan versi lama",
-      "fix": "Tutup editor sebelum rekam ulang.",
-      "fallback": "Pulihkan index.html dari ZIP."
-    },
-    {
       "symptom": "Kursor meleset",
-      "cause": "Ukuran tombol berubah",
-      "fix": "Ukur titik tengah tombol pada gambar baru.",
-      "fallback": "Ganti sorotan dengan garis tepi statis."
+      "cause": "Koordinat dari seluruh layar",
+      "fix": "Ukur ulang dari crop.",
+      "fallback": "Pakai PNG dan klik contoh."
+    },
+    {
+      "symptom": "Panel kabur",
+      "cause": "Resolusi screenshot terlalu kecil",
+      "fix": "Ambil layar dengan kepadatan piksel lebih tinggi lalu samakan dimensinya.",
+      "fallback": "Kurangi pembesaran."
+    },
+    {
+      "symptom": "Preview tertukar",
+      "cause": "Memakai index.html lama",
+      "fix": "Buka npm run studio dan pilih Luncur.",
+      "fallback": "Bandingkan dengan preview.mp4."
     }
   ],
   "delivery": [
-    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
-    "Sertakan kedua video dan satu kalimat deskripsi tiap format.",
-    "Untuk versi bernarasi, simpan suara sendiri sebagai suara.wav sepanjang 15 detik. Jalankan node suara.mjs vertikal.mp4 suara.wav rilis.mp4. Cek kata kerja terdengar tepat saat klik."
+    "Simpan film.mp4, tiga input PNG, layar.json serta catatan fitur. Verifikasi ulang ketika tampilan produk berubah."
   ],
   "advanced": [
-    "Tambahkan validasi teks setelah klik untuk mendeteksi demo usang bila contoh bawaan aplikasi berubah. Simpan keadaan terakhir yang lolos."
+    "Untuk situs NuraiLabs yang berjalan lokal di port 3211, skrip rekam.mjs dapat merekam ulang interaksi ke index.html lama. Jalur Remotion tetap membaca tiga PNG melalui siapkan.mjs."
   ],
   "sources": [
     {
-      "title": "Playwright · Tangkapan dan tindakan halaman",
-      "url": "https://playwright.dev/docs/api/class-page"
+      "title": "Remotion · Memuat gambar",
+      "url": "https://www.remotion.dev/docs/img"
     },
     {
-      "title": "MDN · drawImage",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage"
+      "title": "Playwright · Screenshots",
+      "url": "https://playwright.dev/docs/screenshots"
     },
     {
-      "title": "MDN · Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      "title": "Remotion · Spring",
+      "url": "https://www.remotion.dev/docs/spring"
     },
     {
-      "title": "ChatGPT · Membuat dan menyunting gambar",
-      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      "title": "Remotion · Video dan audio",
+      "url": "https://www.remotion.dev/docs/video-and-audio"
     },
     {
-      "title": "Playwright · Pilihan browser",
-      "url": "https://playwright.dev/docs/browsers"
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
     },
     {
-      "title": "FFmpeg · Opsi video dan audio",
-      "url": "https://ffmpeg.org/ffmpeg.html"
+      "title": "Remotion · Render CLI",
+      "url": "https://www.remotion.dev/docs/cli/render"
+    },
+    {
+      "title": "Remotion · Lisensi untuk tim",
+      "url": "https://www.remotion.dev/docs/license/faq"
     }
   ],
   "related": [
-    10,
-    37,
-    41
+    64,
+    68,
+    40
   ]
 }

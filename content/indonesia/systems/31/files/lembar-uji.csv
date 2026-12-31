@@ -1,0 +1,7 @@
+model,ulangan,ram_awal_mb,ram_puncak_mb,detik,load_ms,token_per_detik,jumat,pukul_13_00,buku_24,tambahan_fakta,catatan
+qwen2.5:0.5b,1,,,,,,,,,,
+qwen2.5:0.5b,2,,,,,,,,,,
+qwen2.5:0.5b,3,,,,,,,,,,
+qwen2.5:1.5b,1,,,,,,,,,,
+qwen2.5:1.5b,2,,,,,,,,,,
+qwen2.5:1.5b,3,,,,,,,,,,

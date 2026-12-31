@@ -1,0 +1,6 @@
+{
+  "topik": "perubahan format JSON Feed",
+  "feed": "https://www.jsonfeed.org/feed.json",
+  "query": "\"JSON Feed\" -is:retweet",
+  "bacaX": false
+}

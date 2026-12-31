@@ -1,8 +1,8 @@
 {
   "id": 1,
   "slug": "anime-krl-terakhir",
-  "title": "Film Pendek Anime dengan Karakter yang Konsisten",
-  "description": "Animasikan kisah dua penumpang KRL yang hampir tertinggal karena satu kartu terselip. Jaga posisi tas dan jepit, lalu render film pendek 45 detik.",
+  "title": "Cara Bikin Film Pendek Anime dengan Karakter AI yang Konsisten",
+  "description": "Ikuti Lara dan Bima mengejar KRL terakhir. Siapkan acuan wajah, arahkan sembilan shot, lalu sinkronkan dialog Indonesia untuk film 45 detik.",
   "category": "video",
   "tags": [
     "Anime",
@@ -11,202 +11,419 @@
   ],
   "difficulty": "Advanced",
   "requiredTools": [
-    "Browser",
-    "Node.js",
-    "Playwright",
-    "FFmpeg"
+    "ChatGPT",
+    "Higgsfield",
+    "Kling AI",
+    "DaVinci Resolve"
   ],
   "optionalTools": [
-    "ChatGPT"
+    "Runway",
+    "ElevenLabs",
+    "ComfyUI",
+    "Gemini",
+    "Veo",
+    "GPT Image"
   ],
-  "setup": 20,
-  "minutes": 95,
-  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
-  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
-  "paid": false,
-  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
-  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
-  "coding": true,
+  "setup": 60,
+  "minutes": 480,
+  "processing": "Sediakan sesi terpisah untuk antrean model, perbaikan dan render. Perkiraan waktu aktif untuk satu putaran.",
+  "cost": "Di jalur alternatif Runway Gen-4.5, 54 detik × 12 kredit = 648 kredit per putaran, atau 1.944 untuk tiga putaran. Gambar, dubbing dan lip sync dihitung terpisah.",
+  "paid": true,
+  "subscriptions": "Kling 4.0 melalui Higgsfield mengikuti tarif yang tampil di akun. Paket berlangganan bisa kehabisan kredit. Runway Gen-4.5 memerlukan Standard atau lebih tinggi. Resolve versi gratis cukup untuk edit dasar.",
+  "hardware": "Laptop untuk editing, koneksi stabil dan ruang untuk file asli serta cache. Generasi di cloud. Cek dukungan GPU editor sebelum mengunduhnya.",
+  "coding": false,
   "inputs": [
-    "Karakter orisinal Lara dan Bima atau desainmu",
-    "Tiga potongan cerita dan naskah dialog"
+    "Desain dua tokoh orisinal",
+    "Naskah dialog.srt",
+    "Acuan peron dan gerbong"
   ],
   "outputs": [
     "MP4",
-    "HTML",
-    "PNG"
+    "SRT",
+    "PNG",
+    "CSV"
   ],
-  "preview": "Cuplikan animatik orisinal. Dua tokoh digambar ulang oleh kode yang sama di setiap shot.",
-  "status": "End-to-end tested",
+  "preview": "Sampul berupa studi warna orisinal. Putar animatik 45 detik untuk memeriksa tempo sebelum membuat film dengan model video.",
+  "status": "Requires external access",
   "lastVerified": "2026-12-31",
-  "tested": "Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video. Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu.",
+  "tested": "Animatik lokal 1.080 frame, dialog dan daftar shot dapat diperiksa. Mode generasi dan persyaratan akun dicocokkan dengan dokumentasi.",
   "prerequisites": [
-    "Siapkan dua tokoh ciptaanmu dan satu alasan mereka menunggu kereta. Contoh memakai Lara dan Bima. Jangan pakai tokoh serial yang sudah ada.",
-    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
-    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
-    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Ekstrak paket. Buka character-bible.md, storyboard.csv dan dialog.srt. Pisahkan gambar acuan dari hasil video.",
+    "Gunakan karakter orisinal dan suara berizin. Periksa biaya satu uji sebelum mengaktifkan proses berbayar.",
+    "Untuk latihan tempo, putar contoh/versi-0.mp4 atau ikuti LATIHAN-LOKAL.md. Jalur produksi di bawah bisa diikuti tanpa Node.js."
   ],
   "paths": [
-    "Pakai bentuk dan palet bawaan untuk menguji cerita tanpa biaya render AI.",
-    "Kalau mau gaya gambar lebih rinci, minta ChatGPT membuat satu uji pose dari frame milikmu. Tolak perubahan atribut sebelum lanjut ke shot lain."
+    "Higgsfield menyediakan Kling 4.0. Gunakan Frames ketika pose masuk harus tepat dan References saat perlu merancang sudut baru. Kredit Higgsfield dan akun Kling langsung terpisah.",
+    "Di Runway, pilih Gen-4.5 Image to Video untuk satu frame awal dan instruksi gerak. Durasi 2–10 detik, 720p. Cek tarif sebelum generate. Untuk batas akhir yang ketat, gunakan model dengan input dua frame.",
+    "Di Google AI Studio, pilih Gemini Omni 1.2 Flash bila tersedia. Uji dua referensi identitas dan satu lokasi dalam satu klip singkat. Periksa wilayah dan biaya. Veo 3.1 di Google Cloud memakai akses proyek tersendiri. Kuota konsumen dan API terpisah.",
+    "Untuk GPU lokal, buka template video Wan 2.2 di ComfyUI. Mulai dari TI2V 5B, pasang model, encoder dan VAE sesuai catatan template, masukkan PNG dan turunkan resolusi saat memori penuh. Jalur first/last frame 14B memakai bobot lain dan membutuhkan lebih banyak memori. Periksa lisensi, waktu, VRAM dan biaya sewa sebelum memilihnya."
   ],
   "variables": {
-    "PROYEK": "Kereta terakhir dan kartu yang terselip",
-    "DETAIL": "Lara berjaket emas, Bima berjaket hijau, tinggi Bima 1,12 kali Lara"
+    "PROYEK": "Kereta Terakhir",
+    "LARA": "Lara, bob biru malam, dua jepit emas di pelipis kanan, titik di pipi kanan, jaket kuning, syal merah dan tas biru tua",
+    "BIMA": "Bima, rambut pendek marun, jaket teal, syal oranye, tas ungu tua",
+    "LOKASI": "peron KRL fiktif di pinggir Jakarta saat senja"
   },
   "steps": [
     {
-      "title": "Kunci identitas dua penumpang",
-      "purpose": "Kenali tokoh dari jauh sebelum mengatur kamera.",
-      "tool": "Browser dan ChatGPT opsional",
-      "input": "Sketsa dua karakter orisinal",
+      "title": "Tulis cerita yang bisa dipahami tanpa dialog",
+      "purpose": "Satu perubahan kecil harus terlihat jelas saat suara dimatikan.",
+      "tool": "ChatGPT",
+      "input": "Desain dua tokoh orisinal · Naskah dialog.srt · Acuan peron dan gerbong",
       "actions": [
-        "Putar contoh/versi-0.mp4. Tulis masalah kecil yang selesai dengan satu benda. Dalam cerita ini Bima kehilangan kartu dan Lara menyuruhnya membalik karcis bioskop. Buka dialog.srt untuk melihat kapan setiap kalimat muncul.",
-        "Buka DATA. bajuA memakai #eda932, bajuB #469ba1 dan tas Lara #28465d. Catat warna jepit, arah tali dan tinggi bahu. Ambil PNG di frame 115.",
-        "Lihat fungsi tokoh. Letak tas dihitung dari badan, jadi tas ikut bergeser saat tokoh pindah."
+        "Buka dialog.srt. Tandai tiga titik cerita di detik 0, 17 dan 25. Tujuan mereka naik KRL, hambatannya kartu hilang, jawabannya ada di balik karcis.",
+        "Tulis satu kalimat per aksi. Catat bahwa kedua tokoh sudah di peron. Bima hanya mencari kartu yang nanti dipakai untuk keluar di stasiun tujuan."
       ],
-      "prompt": "Buat tabel kontinuitas {{PROYEK}} untuk {{DETAIL}}. Catat kostum, arah tali, penanda wajah, tinggi relatif dan satu perubahan yang dilarang per tokoh.",
-      "output": "Kartu dua tokoh",
-      "check": "Kedua kaki bertumpu pada lantai yang sama di peron.",
-      "fix": "Hitung posisi kepala dari posisi kaki dikurangi tinggi karakter. Jangan menyamakan koordinat kepala.",
-      "command": "npm install --prefix . --no-save playwright@1.66.1"
+      "prompt": "Kembangkan {{PROYEK}} menjadi logline dan tiga beat untuk anime 45 detik. Dua teman dewasa sudah di peron, khawatir kartu untuk keluar hilang. Gunakan karcis bioskop sebagai petunjuk visual. Akhiri di gerbong. Jangan tambah lokasi ketiga.",
+      "output": "Logline dan tiga beat",
+      "check": "Tanpa teks, penonton bisa menunjuk detik saat masalah selesai.",
+      "fix": "Pindah ke insert kartu. Hapus penjelasan panjang soal perjalanan."
     },
     {
-      "title": "Bagi kejadian jadi tiga ruang baca",
-      "purpose": "Perubahan jarak kamera harus mengubah informasi yang didapat penonton.",
-      "tool": "Browser",
-      "input": "Kartu dua tokoh",
+      "title": "Atur dialog Indonesia sebelum menggambar",
+      "purpose": "Panjang ucapan menentukan kapan wajah perlu terlihat.",
+      "tool": "ChatGPT + perekam suara",
+      "input": "Logline dan tiga beat",
       "actions": [
-        "Tonton 0–13 detik untuk mengenalkan peron, 13–25 untuk melihat jepit dan tatapan, lalu 25–45 untuk gerbong. Potong langsung. Sisakan delapan detik terakhir untuk kalimat penutup.",
-        "Tandai Lara tetap di kiri. Latar jingga datang dari belakang, warna pakaian tetap.",
-        "Cari dialog di dalam DATA. Setiap baris berisi detik mulai, detik selesai dan teks pendek. Ubah satu kalimat dulu lalu muat ulang. Sisakan jeda antarkalimat dan gunakan awalan Lara atau Bima untuk menentukan mulut yang bergerak. Salin perubahan ke dialog.srt bila ingin mengirim naskah terpisah."
+        "Baca tujuh dialog bergantian sambil merekam suara sementara. Sisakan napas sebelum kata “Tunggu”. Frasa “Balik karcisnya” dimulai saat kamera sudah menghadap tangan.",
+        "Susun proyek DaVinci Resolve pada 24 fps sebelum memasukkan media. Letakkan penanda dari shot-list.csv. Coba juga animatik di contoh/versi-0.mp4 untuk menilai jeda. Versi latihan hanya memakai tiga sudut."
       ],
-      "prompt": "Susun storyboard tiga shot {{PROYEK}}. Pertahankan {{DETAIL}}, Lara di kiri, cahaya senja belakang dan garis pandang ke kanan. Tunjukkan perpindahan tempat tanpa menambah orang.",
-      "output": "Urutan peron ke gerbong",
-      "check": "Perubahan latar terbaca meski teks ditutup.",
-      "fix": "Perjelas garis jendela dan bangku sebelum menambah efek transisi."
+      "prompt": "Ubah dialog.srt {{PROYEK}} menjadi naskah rekam berisi nama, detik masuk, emosi dan kata yang ditekankan. Pertahankan semua timecode dan kalimat. Pisahkan judul dari ucapan. Tandai kata yang sulit diucapkan dalam jendela waktu itu.",
+      "output": "Naskah rekam dan audio sementara",
+      "check": "Suara Lara pada 21,6 tidak bertumpuk dengan akhir kalimat Bima.",
+      "fix": "Rekam satu frasa lebih pendek sebelum mengubah durasi shot."
     },
     {
-      "title": "Tes pose di titik potong",
-      "purpose": "Temukan perubahan identitas tanpa menunggu film lengkap.",
-      "tool": "Browser",
-      "input": "Urutan peron ke gerbong",
+      "title": "Pilih gaya lewat satu tes pencahayaan",
+      "purpose": "Periksa dulu apakah gaya ini masih terbaca di gerbong yang lebih dingin.",
+      "tool": "ChatGPT Images",
+      "input": "Naskah rekam dan audio sementara",
       "actions": [
-        "Jeda lalu pakai panah pada penggeser untuk membandingkan frame 311 dan 312, kemudian 599 dan 600. Simpan gambar di setiap sisi. Cek jepit ganda serta warna tas.",
-        "Kalau mencoba variasi AI, unggah hanya PNG yang sudah disetujui dan minta satu gambar per sudut. Bandingkan dengan kartu tokoh.",
-        "Bandingkan detik 20 dan 24. Karcis krem di tangan Bima harus berganti sisi jadi kartu hijau. Ubah waktu balik lewat E(t,22,23) bila kalimat Lara berubah. Pastikan kartu tidak menutupi muka."
+        "Buka studi-warna.svg di browser sebagai contoh arah warna. Pilih Images atau minta ChatGPT membuat gambar. Buat satu frame horizontal. Bandingkan dua versi dengan garis tebal dan tipis, lalu pilih satu sebagai STYLE.png.",
+        "Catat kontur, jumlah tingkat bayangan dan tekstur. Simpan palet cat dasar terpisah dari pantulan senja."
       ],
-      "prompt": "Periksa dua frame {{PROYEK}} yang dilampirkan. Laporkan perubahan {{DETAIL}}. Pisahkan perubahan akibat ukuran kamera dari kesalahan gambar. Jangan menerka bagian yang terpotong.",
-      "output": "Empat frame sambungan",
-      "check": "Perubahan skala tidak mengubah urutan tinggi atau menukar warna.",
-      "fix": "Kembalikan variabel b pada tokoh yang tertukar dan uji lagi hanya potongan itu."
+      "prompt": "Buat style frame anime 2D orisinal untuk {{LOKASI}}. Dua siluet dewasa di balik garis aman, garis tinta biru tua tipis, dua tingkat cel shading, langit aprikot, bayangan nila, sedikit serat kertas hanya pada latar. Format 16:9. Tanpa tipografi, logo atau tokoh yang sudah dikenal.",
+      "output": "STYLE.png dan aturan warna",
+      "check": "Siluet tidak menyatu dengan bayangan dan ada ruang kosong untuk judul.",
+      "fix": "Hilangkan tekstur di wajah dan kurangi lapisan cahaya tambahan."
     },
     {
-      "title": "Jaga gerak sesudah pindah tempat",
-      "purpose": "Gerbong perlu terasa bergerak walau kedua tokoh diam.",
-      "tool": "Browser",
-      "input": "Empat frame sambungan",
+      "title": "Buat character bible dan master terpisah",
+      "purpose": "Jika identitas sejak awal tercampur, setiap take berikutnya akan lebih mahal untuk diperbaiki.",
+      "tool": "ChatGPT Images atau Gen-4 Image References",
+      "input": "STYLE.png dan aturan warna",
       "actions": [
-        "Periksa kecepatan gedung di belakang jendela. Geser dari detik 28 ke 33. Gedung harus bergeser lebih cepat daripada latar di peron.",
-        "Baca kalimat terakhir satu kali sebelum video berakhir. Pastikan pergantian warna kartu di detik 23 sudah terbaca dan senyum terlihat saat mereka masuk gerbong."
+        "Isi character-bible.md. Lampirkan STYLE sebagai acuan teknik. Buat Lara dulu, lalu Bima di permintaan terpisah dengan deskripsi Bima. Pilih satu gambar netral seluruh tubuh per orang.",
+        "Simpan L0 dan B0 sebagai PNG. Potong wajah resolusi asli dari masing-masing master menjadi LF dan BF. Tandai kanan anatomi pada salinan kerja."
       ],
-      "prompt": "Audit penutup {{PROYEK}}. Cek urutan karcis, kartu, ekspresi, lalu teks sesudah detik 37. Tunjuk satu beat yang terlalu cepat dan beri revisi waktu.",
-      "output": "Potongan utuh 45 detik",
-      "check": "Latar bergerak sementara posisi penumpang stabil.",
-      "fix": "Batasi perubahan koordinat tokoh sebelum gerbong muncul."
+      "prompt": "Buat satu ilustrasi model orisinal dewasa dengan ciri {{LARA}}. Tampak depan, ujung kepala hingga sepatu terlihat, pose netral, cahaya lembut merata, latar abu terang. Ikuti teknik gambar STYLE, tanpa benda lain. Tali dari bahu kiri tokoh ke pinggul kanan tokoh.",
+      "output": "L0, LF, B0 dan BF",
+      "check": "Dua jepit emas Lara berada di kiri gambar saat menghadap kamera. Bima lebih tinggi saat kaki sejajar.",
+      "fix": "Pisahkan sesi referensi, buang gambar dengan dua orang, lalu sunting hanya aksesori yang salah."
     },
     {
-      "title": "Render 45 detik dan cek hasilnya",
-      "purpose": "Bandingkan penanda kedua tokoh di frame 115 dan 680.",
-      "input": "Potongan utuh 45 detik",
-      "tool": "Node.js, Playwright dan FFmpeg",
+      "title": "Susun turnaround, wajah dan ekspresi",
+      "purpose": "Kunci struktur kepala lebih dulu agar ekspresi tidak mengubah usia.",
+      "tool": "ChatGPT Images",
+      "input": "L0, LF, B0 dan BF",
       "actions": [
-        "Jalankan perintah berikut di folder yang berisi index.html. Biarkan terminal terbuka sampai muncul 1080 frames. Untuk menghasilkan versi kedua, simpan hasil lebih dulu dengan nama berbeda.",
-        "Putar MP4 dan bandingkan frame 115 dengan PNG yang kamu simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+        "Unggah L0 dan LF. Buat satu sudut per permintaan. Minta depan, tiga perempat kanan, profil kanan, belakang, lalu sisi kiri. Jangan gunakan hasil terakhir sebagai induk sudut berikutnya.",
+        "Sejajarkan mata dan dagu pada lembar wajah. Buat versi netral, cemas, lega dan menahan tawa dari LF. Ulangi untuk Bima. Simpan crop tunggal untuk model video, contact sheet untuk peninjau."
       ],
-      "command": "node render.mjs 0 hasil.mp4",
-      "prompt": "Periksa empat PNG sambungan dari {{PROYEK}} pada frame 311, 312, 599 dan 600. Catat perubahan {{DETAIL}} yang tidak bisa dijelaskan oleh potongan kamera. Sebutkan siapa yang memegang karcis sebelum masuk gerbong. Jika tidak terlihat, tandai belum terkonfirmasi.",
-      "output": "hasil.mp4",
-      "check": "Video berdurasi 45 detik. Bandingkan penanda kedua tokoh di frame 115 dan 680.",
-      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+      "prompt": "Dari L0 dan LF, gambar {{LARA}} dari sisi kanan anatomi pada yaw 45 derajat, wajah mengarah ke kanan layar, kamera setinggi mata. Pertahankan garis poni, letak tahi lalat dan ukuran iris. Ulang sebagai edit terpisah dengan alis cemas, hanya ubah alis, kelopak dan mulut.",
+      "output": "Turnaround dan lembar ekspresi dua tokoh",
+      "check": "Jepit boleh tertutup rambut di sisi jauh. Jepit tidak boleh pindah ke pelipis satunya.",
+      "fix": "Pulihkan wajah netral. Perkecil perubahan menjadi alis saja lalu ulangi tes."
+    },
+    {
+      "title": "Bangun dua set dengan satu arah cahaya",
+      "purpose": "Perpindahan lokasi punya petunjuk yang tetap terlihat tanpa tokoh.",
+      "tool": "ChatGPT Images",
+      "input": "Turnaround dan lembar ekspresi dua tokoh",
+      "actions": [
+        "Buat plate kosong P0 untuk peron dan G0 untuk gerbong dari environment.txt. Gambar denah posisi pintu, arah kereta dan garis pandang pada salinan.",
+        "Kamera tetap di sisi yang sama dari garis antara Lara dan Bima. Di dalam gerbong tambahkan lampu plafon dingin. Arah cahaya matahari di jendela tetap dari belakang kanan."
+      ],
+      "prompt": "Gambar latar kosong {{LOKASI}} sesuai STYLE. Pintu sejajar pilar biru di kanan, garis aman di bawah, cahaya jingga dari belakang kanan. Horizon setinggi mata. Pertahankan ruang depan kosong untuk dua orang, tanpa teks atau simbol operator.",
+      "output": "P0, G0 dan sketsa sumbu",
+      "check": "Posisi pilar dan pintu sesuai ketika dipotong dari wide ke medium.",
+      "fix": "Turunkan detail latar dan crop dari plate yang sama untuk sudut sejajar."
+    },
+    {
+      "title": "Gambar storyboard dan hitung biaya percobaan",
+      "purpose": "Potong cerita di atas gambar diam sebelum membayar klip pertama.",
+      "tool": "DaVinci Resolve + ChatGPT",
+      "input": "P0, G0 dan sketsa sumbu",
+      "actions": [
+        "Isi storyboard.csv dengan frame masuk dan keluar. Letakkan sembilan sketsa di V1 mengikuti marker. Potongan 21,5 detik ada di frame 516. Sisakan frame di kedua sisi jika memilih take yang lebih panjang.",
+        "Buat daftar durasi generate 5, 5, 6, 5, 5, 5, 6, 8 dan 9 detik. Cek tarif untuk tiap durasi dan resolusi di akun. Batasi tes pertama ke S02 dan S06."
+      ],
+      "prompt": "Baca shot-list.csv untuk {{PROYEK}}. Rancang sembilan panel dengan posisi mata, arah tatapan, ukuran karcis dan alasan tiap cut. Hitung jumlah detik yang dibeli untuk satu putaran dan tandai dua shot paling berisiko.",
+      "output": "Animatik sembilan shot dan batas kredit",
+      "check": "Total edit 45 detik. Rencana satu putaran berjumlah 54 detik.",
+      "fix": "Jika kredit kurang, pertahankan wide sebagai still dengan gerak kamera di editor."
+    },
+    {
+      "title": "Buat keyframe yang lolos uji identitas",
+      "purpose": "Koreksi anatomi pada gambar diam lebih murah daripada mengulang seluruh video.",
+      "tool": "Gen-4 Image References atau ChatGPT Images",
+      "input": "Animatik sembilan shot dan batas kredit",
+      "actions": [
+        "Di Runway buka pembuatan gambar Gen-4 dan masukkan hingga tiga References. Untuk wide gunakan L0, B0, P0. Untuk close-up pakai LF, L0 dan P0. Jika memakai ChatGPT, unggah file yang sama dan sebutkan fungsi masing-masing.",
+        "Buat S02 awal, lalu S06 awal dan akhir sebagai edit satu sama lain. Pertahankan posisi ibu jari. Lanjutkan frame lain sesuai storyboard. Simpan misalnya S02_in_v01.png."
+      ],
+      "prompt": "Frame awal S02, 16:9. LF mengatur wajah, L0 mengatur kostum, P0 mengatur tempat. {{LARA}} di sepertiga kiri, tiga perempat ke kanan, mata sejajar bahu Bima di luar layar. Kontur tinta dan dua tingkat bayangan. Tidak ada tokoh tambahan.",
+      "output": "PNG awal untuk S01–S09 dan akhir S06",
+      "check": "Tutup latar. Tokoh masih dikenali dari siluet, titik pipi dan arah tali.",
+      "fix": "Jika model menukar warna kedua tokoh, tempatkan masing-masing secara terpisah di atas plate lalu ekspor satu komposit."
+    },
+    {
+      "title": "Arahkan gerak satu shot per generate",
+      "purpose": "Pilih cara mengondisikan gerakan sesuai risiko shot.",
+      "tool": "Higgsfield · Kling 4.0",
+      "input": "PNG awal untuk S01–S09 dan akhir S06",
+      "actions": [
+        "Masuk Video, pilih Kling 4.0 lalu Frames. Unggah S02_in sebagai frame awal. Pilih 16:9 dan 5 detik. Gunakan prompt S02 di bawah. Sisihkan audio model saat memakai dialog sendiri.",
+        "Untuk S06, pilih Frames dengan awal dan akhir. Uji satu putaran saja. Untuk wide baru, coba References dengan nama elemen Lara, Bima dan peron lalu pilih lewat @ di kolom prompt. Mode ini memberi ruang untuk komposisi baru. Jangan mengandalkan koordinat piksel yang sama.",
+        "Unduh hasil asli. Beri nama shot, nomor take dan versi acuan. Catat kredit aktual. Coba gerak kecil sebelum menambah gerak kamera."
+      ],
+      "prompt": "S02 · {{LARA}}. Mulai dari pose acuan. Lirik cepat ke kanan, tarik napas pendek lalu tahan tatapan. Kamera diam, garis rahang dan tanda pipi tetap stabil. Pertahankan ketebalan garis. Satu shot tanpa cut.",
+      "output": "Take terpilih dan log kredit",
+      "check": "Bandingkan awal, tengah dan akhir S06. Kartu hijau muncul sekali dan tetap di tangan yang sama.",
+      "fix": "Jika kartu melebur, pisahkan menjadi dua still. Potong saat tepi karcis paling tipis dan tambahkan suara gesek."
+    },
+    {
+      "title": "Periksa kontinuitas sebelum dubbing",
+      "purpose": "Satu gambar yang meleset tidak perlu menjadi acuan generasi berikutnya.",
+      "tool": "DaVinci Resolve · Edit",
+      "input": "Take terpilih dan log kredit",
+      "actions": [
+        "Bandingkan frame terakhir S05, tengah S06 dan awal S07 dengan master. Gunakan still yang disimpan atau dua track dengan crop setengah layar. Tulis keputusan di continuity.csv.",
+        "Jangan teruskan frame buram ke lokasi baru. Kembali ke B0 dan G0 untuk gerbong. Samakan posisi kartu saat cut, biarkan warna cahaya berubah wajar."
+      ],
+      "prompt": "Dari B0 dan tiga frame S05–S07 terlampir, audit tangan kiri, tepi kartu, warna jaket dan arah mata. Pisahkan perubahan cahaya yang wajar dari perubahan bentuk. Beri nomor shot yang perlu diganti dan jelaskan bukti visualnya.",
+      "output": "Picture lock sementara 45 detik",
+      "check": "Arah mata Lara tetap kanan, Bima kiri. Kartu bisa terbaca saat video diputar tanpa suara.",
+      "fix": "Ganti hanya take yang gagal. Pakai jeda pada reaksi Lara untuk menyamarkan selisih posisi."
+    },
+    {
+      "title": "Rekam atau buat dua suara yang berbeda",
+      "purpose": "Bunyi konsonan akan menjadi acuan gerak bibir.",
+      "tool": "ElevenLabs · Text to Speech",
+      "input": "Picture lock sementara 45 detik",
+      "actions": [
+        "Pilih dua suara dengan hak pakai yang sesuai. Di Text to Speech pilih Multilingual v2 jika tersedia. Tempel hanya satu kalimat dialog per proses, tanpa nama tokoh dan arahan akting. Uji dulu satu baris.",
+        "Simpan nama suara, model dan setelan per tokoh. Letakkan unduhan di A1 dan A2 menurut dialog.srt. Dengarkan “Bim” dan “kartuku” tanpa melihat subtitle. Rekaman sendiri juga bisa dipakai."
+      ],
+      "prompt": "Tunggu, kartuku di mana?",
+      "output": "Tujuh klip dialog dengan jeda",
+      "check": "Awal “Tunggu” masuk sekitar detik 8 dan selesai sebelum detik 12.",
+      "fix": "Pisahkan jeda dengan memotong di antara kata. Jika namanya terdengar asing, rekam ulang hanya kalimat itu."
+    },
+    {
+      "title": "Sinkronkan mulut hanya saat terlihat",
+      "purpose": "Uji satu close-up sebelum memproses semua baris. Model dapat mengubah gaya gambar anime.",
+      "tool": "Higgsfield Lipsync Studio + Resolve",
+      "input": "Tujuh klip dialog dengan jeda",
+      "actions": [
+        "Pilih model di Lipsync Studio yang menerima video dan audio. Unggah potongan S03 dan dialog Bima yang sudah diberi hening sesuai awal shot. Periksa pratinjau biaya. Jika model hanya mendukung foto, gunakan cara manual.",
+        "Selaraskan hasil di V2 dengan V1. Cek bibir saat mengucapkan “mana”. Jika garis dagu berubah, siapkan gambar mulut tertutup, terbuka dan bulat dari BF. Di Fusion gunakan Merge, mask kecil dan Tracker untuk menempelkan tiga pose bergantian mengikuti waveform. S06 cukup memakai suara di luar layar."
+      ],
+      "prompt": "Dari BF buat tiga varian wajah Bima dengan posisi kepala persis sama untuk lip sync. Gambar satu per satu. Ubah hanya mulut menjadi tertutup untuk m, terbuka untuk a, lalu bulat untuk u. Pertahankan garis rahang dan warna pipi.",
+      "output": "Enam shot dialog terlihat dan satu dialog di luar layar",
+      "check": "Bibir menutup saat bunyi m, tidak ada gerak selama jeda, dan warna kulit tidak berdenyut.",
+      "fix": "Gunakan pose mulut manual atau potong ke tangan saat suku kata sulit."
+    },
+    {
+      "title": "Samakan warna, suara dan hasil ekspor",
+      "purpose": "Periksa film dari sudut pandang penonton di layar kecil.",
+      "tool": "DaVinci Resolve · Color, Fairlight dan Deliver",
+      "input": "Enam shot dialog terlihat dan satu dialog di luar layar",
+      "actions": [
+        "Gunakan still S02 sebagai acuan peron dan S07 untuk gerbong. Sejajarkan eksposur lewat waveform dan bandingkan warna jaket lewat vectorscope. Pertahankan perbedaan cahaya antarset.",
+        "Letakkan ambience peron di A3 dan gesekan kartu di A4. Mulai dengung gerbong sedikit sebelum detik 25. Turunkan ambience saat dialog masuk. Impor dialog.srt ke subtitle track, periksa waktu dan judul.",
+        "Di Deliver pilih MP4 H.264, 24 fps, audio AAC, resolusi sesuai sumber terendah yang layak. Tambahkan ke render queue. Putar ulang file di HP dengan dan tanpa suara."
+      ],
+      "prompt": "Audit cut {{PROYEK}} dari timecode, tangkapan scopes dan cue audio yang saya berikan. Laporkan apakah tujuh dialog terbaca, perpindahan 25 detik masuk akal dan judul tidak tertutup subtitle. Tandai pemeriksaan yang membutuhkan pemutaran asli.",
+      "output": "kereta-terakhir.mp4 dan subtitle",
+      "check": "Durasi 00:00:45:00 pada 24 fps. Tidak ada frame hitam di cut atau suara pecah.",
+      "fix": "Jika gambar tersendat, cocokkan frame rate sumber dan timeline lalu ekspor ulang rentang dua detik yang bermasalah."
     }
   ],
   "shots": [
     {
-      "time": "0–13 dtk",
-      "visual": "Dua penumpang terakhir",
-      "camera": "Lebar, sejajar mata",
-      "motion": "Lara berjalan, lalu berhenti",
-      "audio": "Suasana peron opsional",
-      "prompt": "Kenalkan {{DETAIL}} dari peron senja dengan kaki pada garis lantai yang sama."
+      "time": "0–4 dtk",
+      "visual": "S01 · Kereta masuk di belakang Lara dan Bima",
+      "camera": "Wide 35 mm, diam",
+      "motion": "Lampu melintas ke kanan",
+      "audio": "Rem dan judul di edit",
+      "prompt": "Wide 16:9 di {{LOKASI}}. Lara di kiri, Bima di kanan, keduanya di belakang garis aman. Kereta melintas ke kanan di belakang mereka. Kamera diam, tanpa tulisan."
     },
     {
-      "time": "13–25 dtk",
-      "visual": "Karcis diangkat, sisi hijau terlihat",
-      "camera": "Potongan dekat tanpa membalik arah",
-      "motion": "Bima membalik karcis pada detik 22–23",
-      "audio": "Sisakan jeda",
-      "prompt": "Dekatkan dua tokoh {{PROYEK}}. Pertahankan sisi tas saat wajah masuk bingkai."
+      "time": "4–8 dtk",
+      "visual": "S02 · Lara melihat pintu",
+      "camera": "Medium dekat, sisi kanan wajah",
+      "motion": "Tatapan beralih satu kali",
+      "audio": "4–7 Lara, “Itu kereta terakhir kita!”",
+      "prompt": "{{LARA}}. Kamera diam, dada ke atas, tiga perempat menghadap kanan layar. Mata melirik ke arah kereta, syal terangkat satu kali, kepala berhenti. Mulut rileks untuk dubbing."
     },
     {
-      "time": "25–45 dtk",
-      "visual": "Jendela dan bangku gerbong",
-      "camera": "Kembali lebar",
-      "motion": "Gedung melintas di belakang",
-      "audio": "Dengung roda opsional",
-      "prompt": "Akhiri {{PROYEK}} dengan dua tokoh tetap berdiri dan satu kalimat penutup."
+      "time": "8–13 dtk",
+      "visual": "S03 · Bima kehilangan kartu",
+      "camera": "Reverse medium ke kiri",
+      "motion": "Menepuk saku satu kali",
+      "audio": "8–12 Bima, “Tunggu, kartuku di mana?”",
+      "prompt": "{{BIMA}} menghadap kiri layar. Tangan kiri menepuk saku depan satu kali, alis cemas. Tahan tangan kosong di akhir. Kamera diam, pinggang ke atas."
+    },
+    {
+      "time": "13–17 dtk",
+      "visual": "S04 · Lara memberi petunjuk",
+      "camera": "Close-up, mata di sepertiga atas",
+      "motion": "Dagunya menunjuk ke bawah",
+      "audio": "13,4–16,8 Lara, “Coba cek kantong depan.”",
+      "prompt": "{{LARA}} melihat saku di kanan bawah layar. Dagu turun sedikit lalu berhenti. Pertahankan dua jepit. Cahaya tepi senja dari belakang kanan."
+    },
+    {
+      "time": "17–21.5 dtk",
+      "visual": "S05 · Karcis krem di depan dada",
+      "camera": "Medium, fokus ke tangan",
+      "motion": "Bima mengangkat karcis",
+      "audio": "18–21,3 Bima, “Hanya ada karcis bioskop.”",
+      "prompt": "{{BIMA}}. Tangan kiri mengangkat karcis krem setinggi dada. Kartu hijau tetap tersembunyi di belakangnya. Tahan sejenak. Kamera diam."
+    },
+    {
+      "time": "21.5–25 dtk",
+      "visual": "S06 · Kartu terselip di balik karcis",
+      "camera": "Insert rapat, tanpa muka",
+      "motion": "Balik pada detik 22–23",
+      "audio": "21,6–24,8 Lara di luar layar, “Balik karcisnya, Bim.”",
+      "prompt": "Jaga letak ibu jari kiri dan lengan jaket teal. Putar karcis dan kartu bersama-sama satu kali pada sumbu vertikal. Tunjukkan kartu hijau mint, lalu tahan pergelangan. Kamera diam."
+    },
+    {
+      "time": "25–30 dtk",
+      "visual": "S07 · Masuk gerbong dengan kartu di tangan",
+      "camera": "Medium ke kiri, match cut",
+      "motion": "Bima menurunkan kartu",
+      "audio": "25,4–29,4 Bima, “Oh, kartunya terselip!”",
+      "prompt": "{{BIMA}} di dalam gerbong, kartu mint yang sama di tangan kiri setinggi dada. Buang napas, turunkan kartu sekali. Cahaya plafon dingin dan pantulan jingga dari jendela."
+    },
+    {
+      "time": "30–37 dtk",
+      "visual": "S08 · Lara menahan tawa",
+      "camera": "Dekat, kamera sejajar mata",
+      "motion": "Pipi terangkat, bahu turun",
+      "audio": "31–35,5 Lara, “Lain kali kita jalan kaki, ya?”",
+      "prompt": "{{LARA}} di gerbong, menghadap Bima di kanan layar. Senyum tipis muncul perlahan. Jaga titik pipi, warna jaket dan arah tali. Bahu bergerak sedikit."
+    },
+    {
+      "time": "37–45 dtk",
+      "visual": "S09 · Dua sahabat pulang",
+      "camera": "Wide simetris dari lorong",
+      "motion": "Gedung bergerak ke kiri",
+      "audio": "Roda kereta dan teks penutup dari SRT",
+      "prompt": "Wide dari lorong gerbong. Lara di kiri, Bima di kanan. Tas di pinggul kanan. Gedung bergeser ke kiri di balik jendela. Kosongkan sepertiga atas untuk judul akhir."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Bima tampak lebih pendek",
-      "cause": "Kedua kepala dipaksa sejajar",
-      "fix": "Pulihkan faktor skala 1,12.",
-      "fallback": "Pakai garis lantai sebagai acuan tinggi."
+      "symptom": "Wajah berubah di tengah klip",
+      "cause": "Terjadi putaran besar dengan satu referensi depan.",
+      "fix": "Pilih master tiga perempat, pangkas sudut putar dan buat ulang hanya shot itu.",
+      "fallback": "Potong antara dua sudut yang sudah lolos uji."
     },
     {
-      "symptom": "Warna tas berbeda",
-      "cause": "Salinan karakter diedit sendiri",
-      "fix": "Gunakan DATA.tas untuk Lara di seluruh shot.",
-      "fallback": "Batalkan perubahan lokal pada fungsi tokoh."
+      "symptom": "Warna jaket makin kusam",
+      "cause": "Frame hasil kompresi dipakai sebagai acuan berkali-kali.",
+      "fix": "Kembali ke PNG master dan plate asli. Samakan pencahayaan di tahap grading.",
+      "fallback": "Simpan satu still acuan warna per lokasi."
     },
     {
-      "symptom": "Perpindahan terasa seperti wajah ganda",
-      "cause": "Dua skala ditumpuk",
-      "fix": "Gunakan potongan langsung.",
-      "fallback": "Sisipkan tanda peron di antara dua sudut."
+      "symptom": "Aksesori berpindah sisi",
+      "cause": "Arah kanan layar tertukar dengan kanan anatomi.",
+      "fix": "Beri sketsa posisi terpisah lalu uji satu gambar netral.",
+      "fallback": "Tutup bagian yang memang berada di belakang kepala."
+    },
+    {
+      "symptom": "Bibir bergerak saat orang lain berbicara",
+      "cause": "Dua wajah diproses bersamaan.",
+      "fix": "Potong hanya wajah pembicara dan gunakan audio dialog tunggal.",
+      "fallback": "Pertahankan wide tanpa lip sync dan sisipkan reaksi."
     }
   ],
   "delivery": [
-    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
-    "Lampirkan empat PNG sambungan dan teks penutup. Kalau menambah suara, pakai rekaman suasana milikmu.",
-    "Kalimat sudah ada di layar. Jangan menumpuk dialog.srt lagi. Untuk versi bersuara, rekam dialog dan suasana milikmu sepanjang 45 detik ke suara.wav lalu jalankan node suara.mjs hasil.mp4 suara.wav film.mp4."
+    "Simpan master video bersih dan versi bersubtitle. Jika memakai subtitle terpisah, sertakan SRT dengan nama yang sama dengan MP4.",
+    "Arsipkan still, prompt, versi model, izin suara dan keputusan per shot. Pisahkan rekaman privat dari folder publik."
   ],
   "advanced": [
-    "Tambahkan satu shot pintu menutup memakai lapisan terpisah. Cek pintu tidak menutup wajah sebelum kedua tokoh terbaca."
+    "Jika dua wajah terlihat bersamaan, pisahkan performa tiap orang dengan mask lembut di track berbeda. Periksa rambut yang saling menutupi frame demi frame sebelum menyatukannya."
   ],
   "sources": [
     {
-      "title": "MDN · Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
-    },
-    {
-      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "title": "ChatGPT Images · Membuat dan mengedit gambar",
       "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
     },
     {
-      "title": "Playwright · Pilihan browser",
-      "url": "https://playwright.dev/docs/browsers"
+      "title": "Runway · Gen-4 Image References",
+      "url": "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
     },
     {
-      "title": "FFmpeg · Opsi video dan audio",
-      "url": "https://ffmpeg.org/ffmpeg.html"
+      "title": "Kling 4.0 di Higgsfield · References, Frames dan Edit",
+      "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling"
+    },
+    {
+      "title": "Higgsfield · Paket dan kredit",
+      "url": "https://higgsfield.ai/pricing"
+    },
+    {
+      "title": "Runway · Gen-4.5 dan tarif per detik",
+      "url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5"
+    },
+    {
+      "title": "Runway · Paket",
+      "url": "https://runwayml.com/pricing"
+    },
+    {
+      "title": "Higgsfield · Lipsync Studio",
+      "url": "https://higgsfield.ai/lipsync-studio"
+    },
+    {
+      "title": "ElevenLabs · Text to Speech",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech"
+    },
+    {
+      "title": "ElevenLabs · Paket dan hak penggunaan",
+      "url": "https://elevenlabs.io/pricing"
+    },
+    {
+      "title": "Blackmagic Design · Pelatihan penyuntingan, Fusion, Color dan Fairlight",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    },
+    {
+      "title": "Google AI Studio · Gemini Omni",
+      "url": "https://aistudio.google.com/docs/omni"
+    },
+    {
+      "title": "Google Cloud · Veo 3.1",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate"
+    },
+    {
+      "title": "ComfyUI · Wan 2.2 dan contoh workflow",
+      "url": "https://docs.comfy.org/tutorials/video/wan/wan2_2"
+    },
+    {
+      "title": "Wan 2.2 · Kebutuhan perangkat dan model",
+      "url": "https://github.com/Wan-Video/Wan2.2"
+    },
+    {
+      "title": "OpenAI · GPT Image lewat API",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation/"
     }
   ],
   "related": [
+    62,
     2,
     3,
-    7
+    4,
+    39
   ]
 }

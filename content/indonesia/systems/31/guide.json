@@ -1,8 +1,8 @@
 {
   "id": 31,
   "slug": "uji-ai-lokal-laptop",
-  "title": "Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas",
-  "description": "Jalankan tiga ringkasan bahasa Indonesia per model lewat Ollama. Simpan respons asli dan median waktu ke JSON sebelum membandingkan akurasi.",
+  "title": "Cara Menjalankan AI Lokal di Laptop Spek Terbatas",
+  "description": "Mulai dari model 0,5B di CPU. Bandingkan waktu muat, kecepatan keluaran, RAM dan tiga fakta penting sebelum mengunduh model lebih besar.",
   "category": "experimental",
   "minutes": 35,
   "related": [
@@ -18,37 +18,40 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser",
-    "Node.js",
-    "Ollama"
+    "Ollama",
+    "Node.js"
   ],
-  "optionalTools": [],
+  "optionalTools": [
+    "Browser"
+  ],
   "setup": 20,
   "processing": "Unduhan sekitar 398 MB dan 986 MB untuk model. Setiap percobaan punya batas 180 detik.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "cost": "Ollama dan kedua model dijalankan lokal tanpa biaya API. Pengunduhan awal sekitar 398 MB dan 986 MB di luar aplikasi.",
   "paid": false,
   "subscriptions": "Ollama menjalankan kedua model di laptop. Tidak perlu akun chat atau API berbayar. Periksa lisensi model sebelum penggunaan komersial.",
   "hardware": "Sediakan setidaknya 7 GB ruang kosong untuk instalasi dan dua model. Kebutuhan RAM aktual bergantung sistem, aplikasi lain dan konteks.",
   "coding": false,
   "inputs": [
-    "tugas.txt berisi catatan toko dan skrip ukur.mjs dari paket"
+    "Ollama, tugas.txt dan lembar-uji.csv",
+    "Skrip ukur.mjs serta ruang unduhan untuk model yang akan diuji"
   ],
   "outputs": [
+    "JSON",
     "CSV",
-    "JSON"
+    "TXT"
   ],
   "preview": "Lembar ukur kosong yang bisa diisi. Tidak ada hasil inferensi yang diklaim sebelum pengukuran.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Respons tiruan menguji enam permintaan, dua JSON dan median. Formulir CSV menolak kolom kosong. Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur.",
+  "tested": "Respons tiruan menguji permintaan loopback, dua JSON dan median. Formulir CSV menolak isian kosong. Belum menjalankan model pada Ollama asli. Tidak ada angka kinerja yang diklaim. Puncak RAM diukur manual.",
   "prerequisites": [
     "Pasang Ollama dan Node.js 24 dari situs resmi. Di Windows gunakan Windows 10 22H2 atau lebih baru. Buka Ollama. Ekstrak ZIP ke folder baru.",
     "Buka terminal di folder ukur.mjs. Jalankan node --version lalu ollama --version. Buka tugas.txt dan baca tiga fakta sumber. Isi maksimal 500 karakter.",
     "Jangan masukkan data pelanggan. Periksa ruang dan kuota internet sebelum mengunduh model."
   ],
   "paths": [
-    "Uji 0.5B dulu. Hentikan jika sistem mulai tidak responsif.",
-    "Lanjutkan ke 1.5B jika ada ruang. Kualitas ditentukan dari bukti, bukan ukuran unduhan."
+    "Jika RAM sempit, uji satu model kecil terlebih dahulu. Simpan JSON meskipun model kedua belum bisa dijalankan.",
+    "Untuk pembandingan lengkap gunakan dua model dari keluarga sama. Pertahankan prompt, aplikasi latar, sumber listrik dan konteks saat mengulang."
   ],
   "variables": {
     "TUGAS": "ringkas catatan toko dalam satu kalimat bahasa Indonesia",
@@ -59,10 +62,10 @@
       "title": "Cek ruang sebelum unduh",
       "purpose": "Ukuran paket tidak sama dengan RAM aktif.",
       "tool": "Terminal",
-      "input": "Laptop dan tugas.txt",
+      "input": "Ollama, tugas.txt dan lembar-uji.csv",
       "actions": [
-        "Tutup aplikasi berat. Buka pengelola tugas di bagian Performa lalu Memori. Catat RAM sistem sebelum mulai.",
-        "Jalankan perintah berikut setelah memastikan kuota internet. Model pertama berukuran sekitar 398 MB. Periksa hasil ollama list."
+        "Tutup aplikasi berat, buka Task Manager dan catat Memori sebelum inferensi. Bandingkan ukuran unduhan dengan ruang kosong. Gunakan Ollama lokal.",
+        "Jalankan perintah lalu buka ollama run qwen2.5:0.5b. Kirim satu kalimat nonrahasia untuk memeriksa bahwa model berjalan. Dari terminal lain cek ollama ps untuk melihat pembagian CPU atau GPU. Keluar dengan /bye lalu jalankan ollama stop qwen2.5:0.5b sebelum pengukuran."
       ],
       "prompt": "Siapkan tabel uji {{TUGAS}}. Pisahkan RAM awal, puncak sistem yang terlihat, waktu, teks keluaran dan tiga fakta. Biarkan sel kosong sampai ada pengukuran.",
       "output": "Model 0.5B siap",
@@ -71,28 +74,43 @@
       "command": "ollama pull qwen2.5:0.5b\nollama list"
     },
     {
-      "title": "Ukur percobaan pertama",
-      "purpose": "Batas keluaran dan konteks harus sama.",
-      "tool": "Node.js",
+      "title": "Pisahkan waktu memuat dari kecepatan menjawab",
+      "purpose": "Model kecil yang cepat mulai belum tentu cepat menghasilkan teks.",
+      "tool": "Node.js dan Ollama",
       "input": "Model 0.5B siap",
       "actions": [
-        "Jalankan perintah sekali. Skrip memeriksa daftar model di 127.0.0.1 port 11434 lalu mengirim tiga permintaan berurutan. Suhu 0, konteks 1024, batas keluaran 80 token. Model dilepas tiap selesai.",
-        "Catat puncak RAM sistem yang terlihat selama tiga percobaan. Buka uji-0.5b-*.json. Beri satu poin untuk masing-masing fakta Jumat, 13.00 dan 24 buku. Catat skor terendah dan cek tambahan palsu."
+        "Baca tugas.txt dan ukur.mjs. Satu eksekusi mengirim tiga permintaan ke 127.0.0.1:11434. Temperature 0, konteks 1024, maksimal 80 token dan keep_alive 0 membuat model dilepas setiap selesai.",
+        "Periksa JSON. detik mengukur seluruh permintaan. muat_ms berasal dari load_duration. token_per_detik membagi eval_count dengan eval_duration dalam detik. Catat nilai kosong jika server tidak memberikan metrik.",
+        "Di lembar-uji.csv catat RAM tertinggi yang sempat terlihat pada setiap ulangan. Pengamatan visual tidak menjamin puncak sesungguhnya tertangkap."
+      ],
+      "prompt": "Periksa JSON untuk {{TUGAS}}. Bedakan waktu seluruh permintaan, durasi muat dan laju token. Jelaskan satuan tiap kolom. Biarkan metrik tidak tersedia tetap kosong.",
+      "output": "Tiga respons 0,5B beserta median",
+      "check": "Masing-masing keluaran berisi teks sumber, durasi dan alasan berhenti jika tersedia.",
+      "fix": "Jika lama memuat, periksa memori dan proses lain. Hindari membandingkan respons hangat dengan hasil yang harus memuat ulang model.",
+      "command": "node ukur.mjs qwen2.5:0.5b"
+    },
+    {
+      "title": "Nilai ketepatan sebelum meningkatkan ukuran",
+      "purpose": "Ringkasan singkat tetap harus mempertahankan waktu dan stok.",
+      "tool": "Editor teks",
+      "input": "Tiga respons 0,5B beserta median",
+      "actions": [
+        "Buka ketiga respons. Beri satu poin masing-masing untuk Jumat, pukul 13.00 dan 24 buku. Catat informasi tambahan sebagai kesalahan terpisah meskipun skor 3.",
+        "Periksa apakah jawaban terpotong oleh batas token. Gunakan kasus kedua di uji-lanjutan.txt bila ingin menguji kemampuan membaca koreksi."
       ],
       "prompt": "Nilai ringkasan dengan fakta {{FAKTA}}. Beri satu poin per fakta benar, maksimal tiga. Tandai detail tambahan yang tidak ada di sumber. Jangan tebak waktu atau penggunaan memori.",
-      "output": "JSON dengan tiga respons dan median 0.5B",
-      "check": "Setiap keluaran punya nama model, detik dan teks.",
-      "fix": "Jika layanan menolak koneksi, buka aplikasi Ollama dan periksa ollama list sebelum mencoba sekali lagi.",
-      "command": "node ukur.mjs qwen2.5:0.5b"
+      "output": "Skor fakta terendah beserta catatan kesalahan",
+      "check": "Setiap skor merujuk teks asli dan tambahan palsu tidak dianggap benar.",
+      "fix": "Jika tugas sering terpotong, persingkat instruksi dan ulangi semua percobaan dengan versi prompt baru."
     },
     {
       "title": "Bandingkan model kedua",
       "purpose": "Satu variabel berubah agar perbandingan masuk akal.",
       "tool": "Terminal",
-      "input": "JSON dengan tiga respons dan median 0.5B",
+      "input": "Skor fakta terendah beserta catatan kesalahan",
       "actions": [
-        "Bila laptop tetap responsif dan tersedia cukup ruang, unduh model kedua. Jangan mengubah tugas.txt. Jalankan skrip sekali untuk tiga percobaan baru.",
-        "Buka uji-1.5b-*.json. Cocokkan median dengan angka tengah setelah mengurutkan tiga waktu. Catat RAM tertinggi yang terlihat dan skor terendah seperti sebelumnya."
+        "Lanjutkan hanya jika sistem tetap responsif dan ruang cukup. Jalankan perintah berikut tanpa mengubah tugas.txt. Tunggu tiga respons dan buka JSON 1.5b.",
+        "Bandingkan median dan skor terendah. Nilai kecepatan per token hanya bila hasil kedua model memenuhi syarat fakta. Jika memori tidak cukup, hentikan dan arsipkan pengukuran pertama."
       ],
       "prompt": "Dari tiga catatan per model untuk {{TUGAS}}, hitung median durasi, puncak RAM yang terlihat dan skor fakta terendah. Jangan gabungkan percobaan gagal dengan percobaan berhasil.",
       "output": "Ringkasan dua ukuran",
@@ -139,9 +157,13 @@
     "Simpan satu JSON berisi tiga respons untuk setiap model, CSV, versi Ollama dan catatan RAM awal. Pastikan respons terbaik tetap memuat Jumat, pukul 13.00 dan 24 buku."
   ],
   "advanced": [
-    "Tambahkan contoh bahasa percakapan dan singkatan. Nilai dengan rubrik fakta yang sama di kedua model."
+    "Bandingkan kasus koreksi dan informasi kosong di uji-lanjutan.txt. Simpan setiap prompt sebagai eksperimen terpisah dengan jatah token dan model sama. Periksa apakah model menolak menebak stok yang tidak disebutkan."
   ],
   "sources": [
+    {
+      "title": "Memeriksa penggunaan CPU atau GPU",
+      "url": "https://docs.ollama.com/faq"
+    },
     {
       "title": "Unduh Ollama",
       "url": "https://ollama.com/download"

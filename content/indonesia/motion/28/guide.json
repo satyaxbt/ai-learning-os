@@ -1,8 +1,8 @@
 {
   "id": 28,
   "slug": "undangan-pernikahan-vertikal",
-  "title": "Video Undangan Pernikahan Sinematik",
-  "description": "Rangkai undangan vertikal 18 detik dengan nama, jam dan alamat yang tetap terbaca tanpa audio. Sisakan satu kartu lengkap untuk disimpan tamu.",
+  "title": "Cara Bikin Video Undangan Pernikahan Cinematic",
+  "description": "Susun video vertikal 18 detik untuk Naya dan Dipa. Padukan gerak cahaya, monogram dan kartu acara yang tetap terbaca setelah dikompresi.",
   "category": "video",
   "tags": [
     "Undangan",
@@ -11,45 +11,41 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser",
-    "Node.js",
-    "Playwright",
-    "FFmpeg"
+    "DaVinci Resolve"
   ],
   "optionalTools": [
-    "ChatGPT"
+    "ChatGPT",
+    "Higgsfield",
+    "Kling AI"
   ],
   "setup": 20,
-  "minutes": 35,
-  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
-  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "minutes": 90,
+  "processing": "Sisihkan waktu tambahan untuk pemeriksaan hasil, antrean layanan yang dipakai dan ekspor.",
+  "cost": "Gratis dengan rekaman sendiri dan Resolve. Untuk latar AI, cek biaya satu klip lima detik di Higgsfield.",
   "paid": false,
-  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
-  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
-  "coding": true,
+  "subscriptions": "Gunakan ChatGPT Images sesuai kuota dan Kling 4.0 hanya bila perlu latar bergerak. Jangan unggah alamat privat.",
+  "hardware": "Laptop untuk editing, koneksi stabil dan ruang untuk file asli serta cache. Generasi di cloud. Cek dukungan GPU editor sebelum mengunduhnya.",
+  "coding": false,
   "inputs": [
-    "Data acara yang disepakati",
-    "Warna dan ornamen"
+    "Data acara yang disetujui",
+    "Rekaman dekorasi atau still"
   ],
   "outputs": [
     "MP4",
-    "HTML",
-    "PNG"
+    "PNG",
+    "JSON"
   ],
   "preview": "Tiga frame dari undangan contoh Naya dan Dipa. Tidak ada acara nyata atau pengiriman undangan.",
-  "status": "End-to-end tested",
+  "status": "Requires external access",
   "lastVerified": "2026-12-31",
   "tested": "JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai. Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis.",
   "prerequisites": [
-    "Nama, alamat dan acara di demo fiktif. Minta pasangan mengonfirmasi penulisan nama, zona waktu, hari dan lokasi lewat satu catatan. Jangan kirim data asli ke layanan eksternal tanpa izin.",
-    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
-    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
-    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Ekstrak paket dan buka acara.json. Gunakan file milik sendiri atau materi yang boleh diproses.",
+    "LATIHAN-LOKAL.md menjelaskan contoh terpisah di index.html. Siapkan akun dan periksa kuota sebelum mengunggah file ke layanan AI."
   ],
   "paths": [
-    "Isi acara.json dengan data lokal dan simpan satu kartu PNG melalui pemutar.",
-    "Pakai ChatGPT dengan nama samaran untuk mengecek tata baca. Ganti data asli di komputer sendiri setelah peninjauan."
+    "Untuk jalur gratis, rekam kain tipis di dekat jendela dengan eksposur terkunci. Buat slow push lewat keyframe Zoom dari 1 ke 1,04.",
+    "Untuk latar generatif, buat still di ChatGPT lalu pilih Kling 4.0 Frames di Higgsfield. Gunakan still itu sebagai Start dan prompt cahaya di latar.txt."
   ],
   "variables": {
     "PROYEK": "Naya & Dipa",
@@ -57,77 +53,60 @@
   },
   "steps": [
     {
-      "title": "Buat satu sumber kebenaran",
-      "purpose": "Salah satu angka saja bisa membuat tamu datang terlambat.",
-      "tool": "Browser dan ChatGPT opsional",
-      "input": "Data acara yang disepakati",
+      "title": "Pisahkan data dan desain",
+      "purpose": "Salah satu angka dapat membuat seluruh undangan perlu dikirim ulang.",
+      "tool": "Editor teks",
+      "input": "Data acara yang disetujui · Rekaman dekorasi atau still",
       "actions": [
-        "Isi konfirmasi.txt dengan ejaan resmi. Cocokkan tanggal dengan hari pada kalender, jam dengan zona waktu lokasi dan gedung dengan jalan lengkap. Jangan menyalin tautan peta yang belum dibuka.",
-        "Masukkan nilai ke nama, hari, jam, gedung dan alamat dalam DATA. Pertahankan teks CONTOH sampai draf disetujui."
+        "Buka acara.json. Ganti nama, hari, jam, zona waktu, gedung dan alamat. Cocokkan dengan kalender serta dokumen acara.",
+        "Simpan persetujuan kedua pihak di konfirmasi.txt. Gunakan nama samaran bila meminta bantuan AI."
       ],
-      "prompt": "Bandingkan dua versi teks undangan {{PROYEK}}. Cocokkan {{DETAIL}} tanpa menerka. Keluarkan tabel perbedaan, termasuk ampersand, singkatan zona waktu dan nomor gedung.",
-      "output": "Data acara disetujui",
-      "check": "Setiap baris bisa dibandingkan dengan pesan pasangan.",
-      "fix": "Tampilkan tanda belum pasti pada catatan internal dan hentikan pengiriman.",
-      "command": "npm install --prefix . --no-save playwright@1.66.1"
+      "prompt": "Periksa susunan undangan {{PROYEK}} untuk {{DETAIL}}. Buat daftar hal yang perlu dikonfirmasi pasangan. Jangan menebak alamat, peta atau RSVP.",
+      "output": "Data acara versi 1",
+      "check": "Tanggal, waktu dan zona muncul satu kali dengan ejaan seragam.",
+      "fix": "Tunda pengiriman sampai kedua pihak menyetujui."
     },
     {
-      "title": "Bangun urutan baca",
-      "purpose": "Mata perlu tahu siapa yang mengundang sebelum mencari alamat.",
-      "tool": "Browser",
-      "input": "Data acara disetujui",
+      "title": "Buat satu motif cahaya",
+      "purpose": "Gerakan kecil di tepi memberi ruang untuk nama.",
+      "tool": "Kamera atau ChatGPT Images",
+      "input": "Data acara versi 1",
       "actions": [
-        "Buka index.html lalu pilih Muat acara.json. Pastikan muncul Data siap. Perhatikan nama di posisi y 504. Waktu masuk antara detik 3 dan 4. Alamat muncul pada detik 7–8. Sisakan sepuluh detik untuk membaca semua data.",
-        "Cek nama terpanjang pada lebar 360 piksel. Batas lebar nama 625 px pada video. Turunkan ukuran huruf dari 97 ke 84 jika terlalu rapat."
+        "Rekam kain atau buat still dari prompt. Arahkan cahaya dari kiri, kosongkan bagian tengah. Buat satu klip pembuka dengan jalur yang dipilih.",
+        "Simpan frame tenang terakhir sebagai dasar kartu berikutnya agar pencahayaan menyambung."
       ],
-      "prompt": "Atur hierarki baca {{PROYEK}} dalam 720 × 1280 piksel. Utamakan nama, lalu {{DETAIL}} dan alamat. Jangan menambah kalimat berbunga atau mengubah ejaan.",
-      "output": "Kartu waktu",
-      "check": "Jam dan tanggal bisa dibaca sekaligus.",
-      "fix": "Pisahkan gedung dari alamat jalan agar baris pendek."
+      "prompt": "Latar editorial vertikal 9:16, kertas gading, bayangan daun bergerak di tepi kiri, cahaya sore, bagian tengah bersih. Tanpa nama, teks, manusia atau ornamen di tengah.",
+      "output": "Klip lima detik dan still",
+      "check": "Tidak ada bayangan kuat di posisi nama.",
+      "fix": "Pindahkan motif ke tepi atau beri bidang warna di bawah teks."
     },
     {
-      "title": "Batasi gerak ke tepi",
-      "purpose": "Ornamen jangan melintas di atas jam acara.",
-      "tool": "Browser",
-      "input": "Kartu waktu",
+      "title": "Atur tiga jarak baca",
+      "purpose": "Nama, waktu, dan petunjuk lokasi punya durasi berbeda.",
+      "tool": "Resolve · Edit",
+      "input": "Klip lima detik dan still",
       "actions": [
-        "Lihat kelompok tangkai di sudut atas dan bawah. Keduanya bergeser tipis. Nama, hari dan jam diam. Simpan PNG pada frame 300.",
-        "Tutup suara. Minta pembaca kedua menyalin kembali rincian dari layar HP tanpa melihat naskah asal.",
-        "Pindah ke f300 dengan penggeser dan tombol panah. Klik Simpan PNG. Namai kartu-draf.png. Bandingkan setiap baris dengan konfirmasi.txt."
+        "Buat timeline vertikal 24 fps. Potong pembuka di detik 3. Pasang still lanjutan sampai detik 18. Tambahkan Text+ terpisah untuk nama, waktu dan lokasi.",
+        "Buka nama dengan opacity selama 8 frame. Tampilkan hari dan jam pada detik 3. Pertahankan kartu lengkap tanpa gerak dari detik 8. Masukkan bunyi kain lembut dari rekaman sendiri."
       ],
-      "prompt": "Periksa gambar undangan {{PROYEK}} di HP. Catat baris yang bersentuhan dengan bunga dan apakah {{DETAIL}} dapat disalin tanpa jeda tambahan.",
-      "output": "Bukti baca PNG",
-      "check": "Tidak ada daun menutup teks saat gerak mencapai puncak.",
-      "fix": "Kurangi panjang tangkai atau jarak antardaun."
+      "prompt": "Susun tiga blok teks {{PROYEK}} untuk layar HP. Dahulukan nama, tampilkan {{DETAIL}} lalu alamat di kartu terakhir. Pertahankan semua angka dan gunakan baris pendek.",
+      "output": "Rough cut 432 frame",
+      "check": "Alamat bisa disalin dengan menjeda satu kali.",
+      "fix": "Hapus dekorasi terlebih dulu sebelum memperkecil huruf."
     },
     {
-      "title": "Minta dua persetujuan",
-      "purpose": "Pemilik acara yang menentukan versi siap kirim.",
-      "tool": "Browser",
-      "input": "Bukti baca PNG",
+      "title": "Periksa versi kirim di HP",
+      "purpose": "Uji file yang sudah melewati kompresi aplikasi tujuan.",
+      "tool": "Resolve · Deliver",
+      "input": "Rough cut 432 frame",
       "actions": [
-        "Bandingkan hasil salinan pembaca kedua dengan konfirmasi.txt. Cek nama satu per satu lalu alamat dan jam. Setelah pasangan menyetujui, ubah disetujui dari false menjadi true tanpa tanda kutip di acara.json. Muat ulang file itu dan cek judul UNDANGAN PERNIKAHAN. Ambil PNG final pada f300.",
-        "Simpan versi final secara terpisah. Jangan menaruh nomor pribadi atau lokasi rumah di pratinjau publik."
+        "Ekspor MP4 H.264 1080 × 1920 jika sumber mendukung. Simpan kartu terakhir sebagai PNG. Kirim ke ruang uji pribadi hanya dengan izin atau gunakan versi data fiktif.",
+        "Minta pasangan membaca ulang nama, tanggal, jam dan alamat dari hasil ekspor. Catat persetujuan desain dan izin distribusi secara terpisah."
       ],
-      "prompt": "Susun daftar pemeriksaan {{PROYEK}}. Pisahkan verifikasi data {{DETAIL}} dan persetujuan desain. Jangan kirim apa pun atau mengisi persetujuan atas nama pasangan.",
-      "output": "Versi siap tinjau",
-      "check": "Kedua persetujuan merujuk nomor file yang sama.",
-      "fix": "Setiap perubahan jam atau alamat perlu pemeriksaan ulang."
-    },
-    {
-      "title": "Render 18 detik dan cek hasilnya",
-      "purpose": "Baca semua data pada detik 12 tanpa audio.",
-      "input": "Versi siap tinjau",
-      "tool": "Node.js, Playwright dan FFmpeg",
-      "actions": [
-        "Simpan acara.json di samping render.mjs. Jalankan perintah berikut. Pastikan terminal menulis Memakai acara.json. Putar dari nol untuk memeriksa apakah nama dan tanggal sesuai draf yang disetujui.",
-        "Berhenti di detik 12,5. Cocokkan dengan kartu PNG final. Jika teks terpotong, singkat hanya rincian yang sudah disetujui. Ulangi konfirmasi sebelum membagikan hasil."
-      ],
-      "command": "node render.mjs 0 undangan.mp4",
-      "prompt": "Baca kartu undangan fiktif {{PROYEK}} pada frame 300 seperti tamu yang menerimanya di HP. Salin nama, tanggal, jam, zona waktu, gedung dan alamat. Bandingkan dengan {{DETAIL}}. Tandai karakter yang sulit dibaca dan jangan mengisi alamat yang tidak terlihat.",
-      "output": "undangan.mp4",
-      "check": "Video berdurasi 18 detik. Baca semua data pada detik 12 tanpa audio.",
-      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+      "prompt": "Cocokkan transkripsi kartu final {{PROYEK}} dengan acara.json. Tunjukkan perbedaan karakter demi karakter untuk tanggal dan jam. Tandai kolom yang belum disetujui.",
+      "output": "MP4 dan kartu acara",
+      "check": "File kirim terbaca di layar kecil tanpa memperbesar.",
+      "fix": "Kirim kartu PNG pendamping jika kompresi merusak detail."
     }
   ],
   "shots": [
@@ -158,52 +137,51 @@
   ],
   "troubleshooting": [
     {
-      "symptom": "Jam sulit dibaca",
-      "cause": "Kontras terlalu rendah",
-      "fix": "Pakai hijau tua pada latar krem.",
-      "fallback": "Matikan ornamen sekitar jam."
+      "symptom": "Huruf bergetar",
+      "cause": "Bobot terlalu tipis.",
+      "fix": "Naikkan ketebalan teks.",
+      "fallback": "Gunakan gambar kartu pendamping."
     },
     {
-      "symptom": "Nama terlalu padat",
-      "cause": "Batas lebar memampatkan teks",
-      "fix": "Kecilkan ukuran huruf.",
-      "fallback": "Pecah nama menjadi dua baris atas persetujuan."
+      "symptom": "Alamat salah",
+      "cause": "Dua versi data aktif.",
+      "fix": "Baca ulang sumber tunggal.",
+      "fallback": "Tahan distribusi."
     },
     {
-      "symptom": "Alamat salah versi",
-      "cause": "Ada dua catatan sumber",
-      "fix": "Sepakati satu konfirmasi.txt.",
-      "fallback": "Minta konfirmasi ulang untuk baris berbeda."
+      "symptom": "Latar patah",
+      "cause": "Klip diulang terbalik.",
+      "fix": "Bekukan frame akhir.",
+      "fallback": "Ganti dengan still."
     }
   ],
   "delivery": [
-    "Hasil dasar berupa MP4 tanpa audio, 720 × 1280 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
-    "Sertakan PNG lengkap dan teks acara untuk aksesibilitas. Cek berkas di HP penerima uji. Minta izin sebelum membagikan.",
-    "Untuk versi dengan suara pasangan yang direkam sendiri, simpan suara.wav sepanjang 18 detik lalu jalankan node suara.mjs undangan.mp4 suara.wav undangan-suara.mp4."
+    "Serahkan MP4 dan PNG akhir secara privat kepada pasangan, lalu hapus salinan data sementara."
   ],
   "advanced": [
-    "Buat turunan layar lebar untuk proyektor dengan menyusun lagi posisi teks. Hindari memperlebar video secara paksa."
+    "Pisahkan versi publik tanpa alamat lengkap dari versi privat untuk tamu."
   ],
   "sources": [
     {
-      "title": "MDN · Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
-    },
-    {
-      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "title": "ChatGPT Images · Membuat dan mengedit gambar",
       "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
     },
     {
-      "title": "Playwright · Pilihan browser",
-      "url": "https://playwright.dev/docs/browsers"
+      "title": "Kling 4.0 di Higgsfield · References, Frames dan Edit",
+      "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling"
     },
     {
-      "title": "FFmpeg · Opsi video dan audio",
-      "url": "https://ffmpeg.org/ffmpeg.html"
+      "title": "Higgsfield · Paket dan kredit",
+      "url": "https://higgsfield.ai/pricing"
+    },
+    {
+      "title": "Blackmagic Design · Pelatihan penyuntingan, Fusion, Color dan Fairlight",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
     }
   ],
   "related": [
-    6,
-    40
+    7,
+    39,
+    6
   ]
 }

@@ -1,0 +1,5 @@
+"masuk","keluar_eksklusif","fps","detik_masuk","detik_keluar","visual","kamera","gerak","audio"
+"0","21","24","0.000","0.875","Gerak mundur","Kunci kamera","Progres negatif, minimum f20","Ketuk f6"
+"21","43","24","0.875","1.792","Laju meningkat","Posisi X menjadi sudut","Progres melewati 0,5 pada f42","Sapu f22"
+"43","68","24","1.792","2.833","Melewati target","Perbesar radius tanpa zoom kamera","Puncak f67 mencapai sekitar 1,0716","Aksen f51 dan f63"
+"68","144","24","2.833","6.000","Pantulan mengecil","Frame stabil","Panah menyusul tiap dua indeks","Ketuk f78 lalu sapu f99"

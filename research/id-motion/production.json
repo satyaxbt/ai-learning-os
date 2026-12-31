@@ -1,0 +1,637 @@
+[
+  {
+    "id": 1,
+    "kind": "film",
+    "heading": "Character bible · Kereta Terakhir",
+    "columns": [
+      "Acuan",
+      "Identitas tetap",
+      "Perubahan yang diizinkan"
+    ],
+    "rows": [
+      [
+        "Lara · L0",
+        "Bob gelap, dua jepit emas dan titik di pipi kanan",
+        "Alis cemas berubah menjadi senyum. Syal merah terangkat saat kereta datang."
+      ],
+      [
+        "Bima · B0",
+        "Jaket teal, syal oranye, tinggi 1,12 kali Lara",
+        "Bahu turun saat kartu ditemukan. Karcis tetap di tangan kiri."
+      ],
+      [
+        "Peron · P0",
+        "Lara di kiri, pilar biru di kanan",
+        "Cahaya senja dari belakang kanan, kereta masuk ke kanan."
+      ],
+      [
+        "Gerbong · G0",
+        "Posisi tokoh tetap, kartu hijau terlihat",
+        "Lampu atas lebih dingin. Gedung bergerak ke kiri."
+      ]
+    ],
+    "resources": [
+      "character-bible.md",
+      "prompt-produksi.md",
+      "environment.txt",
+      "storyboard.csv",
+      "shot-list.csv",
+      "continuity.csv"
+    ],
+    "models": [
+      "ChatGPT",
+      "Kling",
+      "Higgsfield",
+      "Gemini",
+      "Runway",
+      "ElevenLabs"
+    ],
+    "access": [
+      "credits",
+      "subscription",
+      "service"
+    ],
+    "label": "Ilustrasi & animatik"
+  },
+  {
+    "id": 2,
+    "kind": "design",
+    "heading": "Bagian wajah yang perlu dibandingkan",
+    "columns": [
+      "Angle target",
+      "Yang boleh berubah",
+      "Tanda perlu revisi"
+    ],
+    "rows": [
+      [
+        "0–20°",
+        "Lebar pipi kanan dan kiri mulai berbeda",
+        "Titik bertukar sisi"
+      ],
+      [
+        "40–65°",
+        "Hidung menutup sebagian mata jauh",
+        "Poni atau bentuk dagu ikut berganti"
+      ],
+      [
+        "90°",
+        "Satu mata benar-benar hilang",
+        "Model menambah mata kedua atau menghapus jepit di sisi dekat"
+      ]
+    ],
+    "resources": [
+      "sudut.txt",
+      "cek-angle.csv",
+      "contoh/ukur.png",
+      "contoh/bersih.png"
+    ],
+    "models": [
+      "ChatGPT",
+      "Runway"
+    ],
+    "access": [
+      "freemium",
+      "phone",
+      "noGPU",
+      "service"
+    ],
+    "label": "Studi sudut"
+  },
+  {
+    "id": 3,
+    "kind": "design",
+    "heading": "Isi folder referensi Lara",
+    "columns": [
+      "Folder",
+      "Isi",
+      "Dipakai saat"
+    ],
+    "rows": [
+      [
+        "01_identity",
+        "Crop netral dan wajah 45°",
+        "Close-up dan dialog"
+      ],
+      [
+        "02_body",
+        "Depan, serong, profil, belakang",
+        "Shot berjalan dan berbalik"
+      ],
+      [
+        "03_action",
+        "Khawatir, lega dan tes halte",
+        "Menyetujui ekspresi dan cahaya"
+      ]
+    ],
+    "resources": [
+      "inventaris.csv",
+      "log-halte.csv",
+      "contoh/acuan.png",
+      "contoh/tes-halte.png"
+    ],
+    "models": [
+      "ChatGPT",
+      "Runway"
+    ],
+    "access": [
+      "freemium",
+      "noGPU",
+      "service"
+    ],
+    "label": "Lembar acuan"
+  },
+  {
+    "id": 4,
+    "kind": "film",
+    "heading": "Batas potongan · 24 fps",
+    "columns": [
+      "Frame asal",
+      "Fungsi",
+      "Tindakan"
+    ],
+    "rows": [
+      [
+        "48–71",
+        "Konteks sebelum",
+        "Simpan gambar asli"
+      ],
+      [
+        "72–119",
+        "Kerusakan",
+        "Pakai mask pada V2"
+      ],
+      [
+        "120–143",
+        "Konteks sesudah",
+        "Kembalikan V1"
+      ]
+    ],
+    "resources": [
+      "rentang.csv",
+      "contoh/isi.mp4",
+      "contoh/sambungan.mp4",
+      "tambal.mjs"
+    ],
+    "models": [
+      "Runway",
+      "Higgsfield",
+      "Kling"
+    ],
+    "access": [
+      "credits",
+      "service"
+    ],
+    "label": "Latihan tambalan"
+  },
+  {
+    "id": 5,
+    "kind": "research",
+    "heading": "Dari bukti visual ke keputusan syuting",
+    "columns": [
+      "Yang terlihat",
+      "Dugaan",
+      "Cara menguji"
+    ],
+    "rows": [
+      [
+        "Ukuran subjek bertambah",
+        "Kamera mendekat",
+        "Bandingkan paralaks latar"
+      ],
+      [
+        "Pusat tetap, bilah berubah",
+        "Subjek berputar",
+        "Tandai poros di lima frame"
+      ],
+      [
+        "Akhir ditahan",
+        "Ruang untuk membaca",
+        "Uji penutup tiga detik tanpa suara"
+      ]
+    ],
+    "resources": [
+      "take-plan.csv",
+      "shot.csv",
+      "bedah.mjs",
+      "contoh/versi-1.mp4"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "service"
+    ],
+    "label": "Animatik perbandingan"
+  },
+  {
+    "id": 6,
+    "kind": "motion",
+    "heading": "Timing logo Simpul",
+    "columns": [
+      "Waktu",
+      "Gerak",
+      "Kontrol bentuk"
+    ],
+    "rows": [
+      [
+        "0–1,8 dtk",
+        "Tujuh mask terbuka bergiliran",
+        "Kontur SVG menjadi batas tetap"
+      ],
+      [
+        "1,8–3,2 dtk",
+        "Kilau bergerak melintasi isi",
+        "Jangan mengubah lubang tengah"
+      ],
+      [
+        "3,2–5 dtk",
+        "Diam untuk pengenalan merek",
+        "Bandingkan siluet pada frame 119"
+      ]
+    ],
+    "resources": [
+      "serah-terima.csv",
+      "simpul.svg",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "source",
+      "service"
+    ],
+    "label": "Render SVG"
+  },
+  {
+    "id": 7,
+    "kind": "film",
+    "heading": "Tiga lintasan untuk satu gerobak",
+    "columns": [
+      "Gerak",
+      "Motivasi",
+      "Bukti di layar"
+    ],
+    "rows": [
+      [
+        "Dolly in",
+        "Mendekat ke detail",
+        "Jarak relatif lampion berubah"
+      ],
+      [
+        "Orbit kecil",
+        "Mengungkap sisi",
+        "Sisi gerobak yang semula tertutup terlihat"
+      ],
+      [
+        "Tracking",
+        "Mengikuti perjalanan",
+        "Gerobak stabil, kios bergeser"
+      ]
+    ],
+    "resources": [
+      "gerak.txt",
+      "kamera.csv",
+      "contoh/awal.png"
+    ],
+    "models": [
+      "Runway",
+      "ChatGPT",
+      "Kling",
+      "Higgsfield"
+    ],
+    "access": [
+      "credits",
+      "subscription",
+      "service"
+    ],
+    "label": "Simulasi lintasan"
+  },
+  {
+    "id": 26,
+    "kind": "film",
+    "heading": "Rencana iklan · 20 detik",
+    "columns": [
+      "Durasi",
+      "Lapisan yang dibuat AI",
+      "Bukti asli"
+    ],
+    "rows": [
+      [
+        "0–5 detik",
+        "Host tanpa barang",
+        "Foto terpisah dan label afiliasi"
+      ],
+      [
+        "5–13 detik",
+        "Bayangan jendela",
+        "Gagang dari crop foto asli"
+      ],
+      [
+        "13–20 detik",
+        "Tanpa generasi tambahan",
+        "Foto utuh dan ajakan memeriksa varian"
+      ]
+    ],
+    "resources": [
+      "bukti.csv",
+      "produk.jpg",
+      "naskah.txt",
+      "prompt-scene.txt",
+      "potongan.csv"
+    ],
+    "models": [
+      "ChatGPT",
+      "Higgsfield",
+      "Kling",
+      "ElevenLabs"
+    ],
+    "access": [
+      "credits",
+      "service"
+    ],
+    "label": "Iklan latihan"
+  },
+  {
+    "id": 27,
+    "kind": "research",
+    "heading": "Peta bukti Gereja Blenduk",
+    "columns": [
+      "Klaim",
+      "Rujukan",
+      "Batas visual"
+    ],
+    "rows": [
+      [
+        "Bangunan awal 1753",
+        "Catatan Pemkot dan kajian Marzuki",
+        "Jangan memberi label 1753 pada foto masa kini"
+      ],
+      [
+        "Pemugaran 1894–1895",
+        "Bandingkan kedua bagian sejarah",
+        "Tandai sebagai rentang, bukan satu tanggal"
+      ],
+      [
+        "Tampilan bangunan",
+        "Foto dengan asal dan tanggal jelas",
+        "Sketsa tidak membuktikan detail fasad"
+      ]
+    ],
+    "resources": [
+      "klaim.csv",
+      "naskah.txt",
+      "contoh/versi-0.mp4"
+    ],
+    "models": [
+      "ChatGPT",
+      "ElevenLabs"
+    ],
+    "access": [
+      "free",
+      "service"
+    ],
+    "label": "Ilustrasi sejarah"
+  },
+  {
+    "id": 28,
+    "kind": "film",
+    "heading": "Undangan Naya dan Dipa",
+    "columns": [
+      "Waktu",
+      "Pusat perhatian",
+      "Keputusan edit"
+    ],
+    "rows": [
+      [
+        "0–3 detik",
+        "Nama pasangan",
+        "Cahaya bergerak hanya di pinggir"
+      ],
+      [
+        "3–8 detik",
+        "Hari, jam dan zona waktu",
+        "Satu peralihan lembut ke still"
+      ],
+      [
+        "8–18 detik",
+        "Gedung dan alamat lengkap",
+        "Kunci gambar selama sepuluh detik"
+      ]
+    ],
+    "resources": [
+      "acara.json",
+      "konfirmasi.txt",
+      "latar.txt"
+    ],
+    "models": [
+      "ChatGPT",
+      "Kling",
+      "Higgsfield"
+    ],
+    "access": [
+      "free",
+      "service"
+    ],
+    "label": "Undangan contoh"
+  },
+  {
+    "id": 30,
+    "kind": "design",
+    "heading": "Uji pelafalan dengan kalimat cadangan",
+    "columns": [
+      "Bagian",
+      "Versi pembanding",
+      "Yang diperiksa"
+    ],
+    "rows": [
+      [
+        "Yogyakarta",
+        "Rekaman asli",
+        "Jumlah suku kata dan tekanan"
+      ],
+      [
+        "KRL",
+        "ka er el",
+        "Tiga huruf terdengar terpisah"
+      ],
+      [
+        "07.15",
+        "tujuh lewat lima belas menit",
+        "Makna waktu tetap sama"
+      ]
+    ],
+    "resources": [
+      "uji-suara.csv",
+      "siapkan.mjs",
+      "skrip.txt",
+      "index.html"
+    ],
+    "models": [
+      "ElevenLabs"
+    ],
+    "access": [
+      "subscription",
+      "credits",
+      "noGPU"
+    ],
+    "label": "Alat uji A/B"
+  },
+  {
+    "id": 37,
+    "kind": "motion",
+    "heading": "Timing aksi dan reaksi",
+    "columns": [
+      "Detik",
+      "Aksi utama",
+      "Risiko"
+    ],
+    "rows": [
+      [
+        "0–3",
+        "Perkenalkan bola dan kursi",
+        "Teks menutupi roda"
+      ],
+      [
+        "3–6",
+        "Bola dan kursi berpisah",
+        "Dekorasi ikut bergerak dan mengaburkan arah"
+      ],
+      [
+        "6–9",
+        "Pindah ke roket",
+        "Sumbu bergerak sebelum objek terbaca"
+      ],
+      [
+        "9–12",
+        "Gas turun, roket naik",
+        "Panah terlalu cepat menghilang"
+      ]
+    ],
+    "resources": [
+      "uji-gaya.csv",
+      "naskah.txt",
+      "pesan.json",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "source",
+      "noGPU",
+      "service"
+    ],
+    "label": "Tiga render"
+  },
+  {
+    "id": 39,
+    "kind": "motion",
+    "heading": "Cue sheet · Sektor 07",
+    "columns": [
+      "Detik",
+      "Lapisan",
+      "Tujuan"
+    ],
+    "rows": [
+      [
+        "0,35–1,85",
+        "Dua ping dekat",
+        "Kenalkan bunyi yang nanti akan kembali"
+      ],
+      [
+        "4,4–6,5",
+        "Alarm",
+        "Tumpuk sebentar dengan sonar kedua"
+      ],
+      [
+        "12,61–16",
+        "Ruang menghilang",
+        "Berikan jeda sebelum balasan"
+      ],
+      [
+        "16–17,5",
+        "Balasan jauh",
+        "Kembalikan perhatian ke layar"
+      ]
+    ],
+    "resources": [
+      "foley.txt",
+      "cue.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT",
+      "ElevenLabs"
+    ],
+    "access": [
+      "free",
+      "source",
+      "noGPU",
+      "service"
+    ],
+    "label": "Audio A/B"
+  },
+  {
+    "id": 62,
+    "kind": "film",
+    "heading": "Kiriman Pagi · Pilih acuan untuk tiap cut",
+    "columns": [
+      "Situasi",
+      "Pilihan",
+      "Batasnya"
+    ],
+    "rows": [
+      [
+        "Sudut baru",
+        "References dengan M0 dan plate sesuai lokasi",
+        "Model bebas mengubah komposisi. Periksa arah tatapan."
+      ],
+      [
+        "Posisi tangan penting",
+        "Image-to-video dengan still awal S07",
+        "Bentuk bisa melenceng setelah awal yang tepat."
+      ],
+      [
+        "Amplop menyentuh meja",
+        "First dan last frame S08",
+        "Periksa frame tengah. Dua pose jauh bisa melebur."
+      ],
+      [
+        "Kamera tetap bergerak",
+        "PNG terakhir yang tajam dari take yang sama",
+        "Jangan lanjutkan jika alis, tas atau cahaya sudah berubah."
+      ],
+      [
+        "Pindah ruangan",
+        "Kembali ke master dan plate B",
+        "Potong saat kusen menutupi layar untuk menyamarkan perubahan."
+      ]
+    ],
+    "resources": [
+      "storyboard.svg",
+      "shot-list.csv",
+      "sambungan.csv",
+      "biaya.csv",
+      "prompt-video.txt",
+      "prompt-produksi.md"
+    ],
+    "models": [
+      "ChatGPT",
+      "Kling",
+      "Higgsfield",
+      "Runway",
+      "Gemini"
+    ],
+    "access": [
+      "credits",
+      "subscription",
+      "service"
+    ],
+    "label": "Storyboard"
+  }
+]

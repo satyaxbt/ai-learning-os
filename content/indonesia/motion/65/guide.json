@@ -1,0 +1,224 @@
+{
+  "id": 65,
+  "slug": "explainer-3d-threejs",
+  "title": "Cara Bikin Video Explainer 3D dengan Three.js",
+  "description": "Bongkar kipas aksial dalam satu gerakan kamera. Perlihatkan hubungan motor, poros dan bilah, lalu uji apakah arah udara bisa dipahami tanpa narasi.",
+  "category": "video",
+  "tags": [
+    "Three.js",
+    "Explainer",
+    "WebGL",
+    "3D"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Three.js",
+    "Node.js",
+    "Browser",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "Claude Code"
+  ],
+  "setup": 25,
+  "minutes": 135,
+  "processing": "240 frame WebGL. Kecepatan render bergantung pada dukungan grafis dan pemindahan frame dari Chrome.",
+  "cost": "Gratis untuk scene lokal. Tidak memerlukan akun render. Penggunaan Claude Code opsional mengikuti paket atau tarif API.",
+  "paid": false,
+  "subscriptions": "Render contoh bisa dijalankan tanpa layanan cloud. Sesi Claude Code opsional memerlukan akses paket atau biaya API tersendiri.",
+  "hardware": "Komputer dengan Chrome desktop yang mendukung WebGL 2, Node.js 24, npm dan FFmpeg dengan libx264. Akselerasi grafis disarankan.",
+  "coding": true,
+  "inputs": [
+    "Skema komponen dan arah gerak",
+    "Dimensi ilustratif motor, poros dan pelindung",
+    "Efek WAV"
+  ],
+  "outputs": [
+    "MP4",
+    "Scene Three.js",
+    "Studio lokal",
+    "Timing CSV"
+  ],
+  "preview": "Render WebGL dari geometri Three.js. Arah udara ditunjukkan dengan panah ilustratif.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Scene 3D dirender dari Chrome melalui Playwright pada 240 frame. Jarak kamera dan garis penunjuk diubah agar label Pelindung bebas dari model. Ilustrasi edukasi dengan bentuk sederhana. Panah tidak mengukur debit udara dan bukan hasil simulasi fluida.",
+  "prerequisites": [
+    "Pasang Node.js 24, Google Chrome desktop dan FFmpeg. Pastikan node --version, npm --version dan ffmpeg -encoders berfungsi. File studio.html perlu dijalankan lewat server lokal karena memakai modul JavaScript.",
+    "Ekstrak ZIP. Buka terminal di folder package.json. Gunakan contoh ilustratif dulu. Untuk perangkat klien, cocokkan arah putar, posisi pelindung dan ukuran dari sumber teknis yang disetujui."
+  ],
+  "paths": [
+    "Pakai server lokal di studio.mjs untuk menyusun shot tanpa merekam layar. render.mjs membuka server tersendiri saat ekspor.",
+    "Untuk review kode, jalankan Claude Code dari folder salinan, minta membaca skills/explainer-3d-threejs/SKILL.md lalu batasi edit ke kipas.mjs."
+  ],
+  "variables": {
+    "PROYEK": "Cara kerja kipas aksial",
+    "DETAIL": "tujuh bilah jingga, motor abu-abu dan dua pelindung yang terbuka pada satu sumbu"
+  },
+  "steps": [
+    {
+      "title": "Rumuskan satu hubungan sebab-akibat",
+      "purpose": "Video sepuluh detik cukup untuk satu mekanisme yang bisa dilihat.",
+      "tool": "Three.js dan Node.js",
+      "input": "Skema komponen dan arah gerak",
+      "actions": [
+        "Tulis kalimat uji. Motor memutar poros, poros memutar bilah, bilah menggerakkan udara ke kanan. Buat daftar bagian yang harus tetap diam.",
+        "Jalankan perintah di bawah, buka http://127.0.0.1:4338. Putar dari nol lalu jeda saat f140. Bandingkan bentuk awal dengan posisi komponen saat terurai. Gunakan Ctrl+C untuk menutup Studio."
+      ],
+      "output": "Peta empat kelompok objek",
+      "prompt": "Baca kipas.mjs untuk {{PROYEK}}. Pisahkan motor, bilah dan dua pelindung dari {{DETAIL}}. Buat tabel bagian, sumbu, gerak dan manfaat geraknya bagi penonton.",
+      "check": "Bilah berputar, sementara motor dan pelindung tidak ikut berputar.",
+      "fix": "Jika layar kosong, periksa konsol Chrome untuk dukungan WebGL 2. Gunakan alamat server yang dicetak terminal.",
+      "command": "npm install\nnpm run studio"
+    },
+    {
+      "title": "Tempatkan pivot sebelum memoles bentuk",
+      "purpose": "Satu titik rotasi menghindari bilah terlihat mengorbit poros.",
+      "tool": "Three.js",
+      "input": "Peta empat kelompok objek",
+      "actions": [
+        "Di kipas.mjs lihat motor, kipas, depan dan belakang sebagai saudara di bawah rak. Semua bergeser di sumbu X. Pasang tujuh Shape yang diekstrusi pada sudut 2πj/N di bawah grup kipas.",
+        "Ubah N dari 7 ke 5 untuk uji. Muat ulang dan bandingkan siluet. Periksa perbedaan bahan abu-abu, rangka gelap dan bilah jingga. Lampu utama datang dari depan atas. Cahaya dingin menandai sisi belakang."
+      ],
+      "output": "Rig kipas dengan pivot yang benar",
+      "prompt": "Tinjau hierarki objek {{PROYEK}} dan jelaskan cara menambah bilah tanpa mengubah pusat poros. Cari rotasi yang salah bila rangka ikut berputar. Jangan mengganti material seluruh scene.",
+      "check": "Ujung poros tetap di pusat bilah sewaktu diputar dalam kondisi terpasang.",
+      "fix": "Jika bentuk bergeser, pulihkan transform grup rak dan pindahkan hanya mesh bilah dari pusat."
+    },
+    {
+      "title": "Koreografikan pembukaan dan kamera",
+      "purpose": "Gerakan mekanis membutuhkan penghentian yang mudah dibaca.",
+      "tool": "Three.js dan Claude Code opsional",
+      "input": "Rig kipas dengan pivot yang benar",
+      "actions": [
+        "Di frame, s memakai kurva 3t²−2t³. Pelindung depan mundur 0,08 unit pada f39–48 sebagai antisipasi. Motor dan bilah kemudian menjauh. Offset pelindung depan f54 dan belakang f58 memisahkan gerak.",
+        "Gunakan PerspectiveCamera 36° dengan jarak orbit horizontal 11,35. Periksa f84 dan f139. Jangan menambahkan spring pada poros karena pantulan dapat membuat sambungan terlihat longgar. Untuk memberi aksen, pantulkan hanya ikon di luar model."
+      ],
+      "output": "Gerak terurai dengan jarak aman",
+      "prompt": "Periksa f48, f84 dan f139 untuk {{PROYEK}}. Tunjukkan overlap pelindung dan bilah saat kamera berubah. Usulkan satu perubahan radius orbit yang mempertahankan {{DETAIL}}.",
+      "check": "Siluet motor, bilah dan dua pelindung terpisah saat kamera diam.",
+      "fix": "Jika arah gerak berubah tiba-tiba, cek urutan lepas dan tutup sebelum menggeser kamera."
+    },
+    {
+      "title": "Hubungkan label ke dunia 3D",
+      "purpose": "Garis penunjuk tidak boleh tertinggal saat bagian bergerak.",
+      "tool": "Three.js dan Canvas",
+      "input": "Gerak terurai dengan jarak aman",
+      "actions": [
+        "Setelah cam.updateMatrixWorld, gunakan Vector3.project pada posisi bagian dan petakan hasil ke 1280 × 720. Proyek bekerja karena rak berada di titik asal. Bila rak dipindah, gunakan getWorldPosition sebelum proyeksi.",
+        "Hadirkan label motor, bilah dan pelindung bertahap. Periksa f139. Uji awal memperlihatkan teks Pelindung tertutup tepi rangka. Posisi teks akhir sekarang y654 dan garis berhenti di y617."
+      ],
+      "output": "Label terikat dan aliran terbaca",
+      "prompt": "Audit label {{PROYEK}} pada f139. Cari bagian dengan ruang label kurang dari tinggi satu baris, lalu hitung kembali posisi garis dan teks. Jangan menempelkan label ke koordinat layar statis.",
+      "check": "Panah dan label terlihat bersama tanpa menimpa bilah.",
+      "fix": "Turunkan ukuran huruf hanya sesudah menata ulang jarak kamera dan posisi garis."
+    },
+    {
+      "title": "Render frame pasti dan uji pemahaman",
+      "purpose": "Hasil ekspor harus memiliki durasi yang sama di perangkat cepat maupun lambat.",
+      "tool": "Playwright dan FFmpeg",
+      "input": "Label terikat dan aliran terbaca",
+      "actions": [
+        "Tutup Studio jika sudah selesai. npm run render menghasilkan kipas.mp4 tanpa audio. Perintah kedua memasang efek.wav. Cek aksen pembukaan sekitar f53 dan penutupan sekitar f198.",
+        "Tonton aliran.mp4 tanpa suara sekali. Minta penonton menunjukkan bagian berputar dan arah aliran. Jika panah sulit dibaca, besarkan ConeGeometry sedikit serta tambah waktu kamera diam setelah f107."
+      ],
+      "output": "aliran.mp4 pada 24 fps",
+      "prompt": "Dari urutan frame {{PROYEK}}, jelaskan hubungan motor ke udara dalam satu kalimat. Tandai apakah ada dasar visual untuk menyimpulkan laju aliran. Bedakan gerak ilustrasi dari hasil pengukuran.",
+      "check": "10 detik dengan 240 frame. Panah bergerak ke kanan sampai kipas terpasang lagi.",
+      "fix": "Jika ekspor berhenti, cek libx264 dan simpan kipas.mp4 lama di lokasi lain sebelum mengulang.",
+      "command": "npm run render\nffmpeg -n -i kipas.mp4 -i efek.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k aliran.mp4"
+    }
+  ],
+  "shots": [
+    {
+      "time": "f0–47",
+      "visual": "Kipas utuh",
+      "camera": "Orbit dari arah depan",
+      "motion": "Pelindung sedikit mundur pada f39",
+      "audio": "Sapuan awal",
+      "prompt": "Bangun siluet utuh {{PROYEK}} sebelum memisahkan komponen."
+    },
+    {
+      "time": "f48–107",
+      "visual": "Empat bagian terpisah",
+      "camera": "Kamera menuju samping",
+      "motion": "Motor lebih dulu, pelindung f54 dan f58",
+      "audio": "Aksen f53 dan f85",
+      "prompt": "Urutkan empat grup {{PROYEK}} agar poros tidak kehilangan pusat."
+    },
+    {
+      "time": "f108–179",
+      "visual": "Bilah dan panah udara",
+      "camera": "Orbit ditahan",
+      "motion": "Label bertahap dan panah bergerak ke kanan",
+      "audio": "Sapuan f101 lalu f172",
+      "prompt": "Periksa hubungan panah dengan bilah {{PROYEK}} tanpa mengklaim perhitungan fluida."
+    },
+    {
+      "time": "f180–239",
+      "visual": "Perakitan kembali",
+      "camera": "Kembali tiga perempat",
+      "motion": "Smoothstep hingga f221, tanpa spring poros",
+      "audio": "Sapu f198",
+      "prompt": "Akhiri {{PROYEK}} dengan arah aliran tetap terbaca saat rangka terpasang."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Objek terbalik",
+      "cause": "X dan Z tertukar",
+      "fix": "Periksa rotasi silinder 90 derajat di Z.",
+      "fallback": "Mulai dari satu poros."
+    },
+    {
+      "symptom": "Nama pelindung tertutup",
+      "cause": "Kamera terlalu dekat",
+      "fix": "Perbesar radius horizontal.",
+      "fallback": "Periksa label pada f139."
+    },
+    {
+      "symptom": "Panah menipu pembaca",
+      "cause": "Terlalu cepat muncul",
+      "fix": "Mulai panah setelah komponen terbuka.",
+      "fallback": "Ganti jumlah panah dan uji ulang."
+    }
+  ],
+  "delivery": [
+    "Sertakan aliran.mp4 dan scene sumber. Cantumkan penjelasan bahwa gerak udara bersifat ilustratif. Untuk revisi suara, ubah bunyi.mjs lalu jalankan node bunyi.mjs."
+  ],
+  "advanced": [
+    "Kalau mengganti ilustrasi dengan CAD yang disetujui, pertahankan pusat poros sebagai pivot. Cek kembali skala, satuan model dan label menggunakan world position."
+  ],
+  "sources": [
+    {
+      "title": "Three.js · Kamera perspektif",
+      "url": "https://threejs.org/docs/pages/PerspectiveCamera.html"
+    },
+    {
+      "title": "Three.js · Material fisik",
+      "url": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+    },
+    {
+      "title": "Three.js · Pencahayaan",
+      "url": "https://threejs.org/manual/pages/lights.html"
+    },
+    {
+      "title": "Playwright · Screenshots",
+      "url": "https://playwright.dev/docs/screenshots"
+    },
+    {
+      "title": "FFmpeg · Pemilihan stream dan codec",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    }
+  ],
+  "related": [
+    67,
+    64,
+    68
+  ]
+}

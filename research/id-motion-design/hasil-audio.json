@@ -1,0 +1,42 @@
+[
+  {
+    "id": 36,
+    "peakDbFS": -5.4,
+    "rmsDbFS": -29.1
+  },
+  {
+    "id": 38,
+    "peakDbFS": -5.6,
+    "rmsDbFS": -29.9
+  },
+  {
+    "id": 40,
+    "peakDbFS": -5.2,
+    "rmsDbFS": -27.9
+  },
+  {
+    "id": 64,
+    "peakDbFS": -5.9,
+    "rmsDbFS": -25.7
+  },
+  {
+    "id": 65,
+    "peakDbFS": -6.6,
+    "rmsDbFS": -29.1
+  },
+  {
+    "id": 66,
+    "peakDbFS": -6.9,
+    "rmsDbFS": -31.3
+  },
+  {
+    "id": 67,
+    "peakDbFS": -6.2,
+    "rmsDbFS": -26.8
+  },
+  {
+    "id": 68,
+    "peakDbFS": -7.3,
+    "rmsDbFS": -27.4
+  }
+]

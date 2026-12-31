@@ -4,8 +4,6 @@ import Link from "next/link";
 import {
   Download,
   ArrowLeft,
-  ArrowDown,
-  Undo2,
   RotateCcw,
   Check,
   ChevronDown,
@@ -13,6 +11,9 @@ import {
 } from "lucide-react";
 import { Saved } from "../studio/controls";
 import {
+  duration,
+  costName,
+  type Production,
   level,
   verification,
   type Guide,
@@ -29,6 +30,7 @@ import {
   CopyText,
   Media,
 } from "./components";
+import { Board, Files } from "./board";
 import { fill, master } from "./instructions";
 import s from "./workflows.module.css";
 function Code({ value, label }: { value: string; label: string }) {
@@ -48,7 +50,13 @@ export function Reader({
   related,
   demo,
 }: {
-  practical: { start: string; finish: string; proof: string; limit: string };
+  practical: {
+    production: Production;
+    start: string;
+    finish: string;
+    proof: string;
+    limit: string;
+  };
   demo?: boolean;
   g: Guide;
   video: boolean;
@@ -87,6 +95,7 @@ export function Reader({
     window.addEventListener("message", escapeDemo);
     return () => window.removeEventListener("message", escapeDemo);
   }, []);
+  const b = practical.production;
   const slides = g.slug === "presentasi-profesional-codex";
   const [values, set] = useState(g.variables),
     progress = useLocal("nurai:workflow:" + g.slug);
@@ -95,8 +104,10 @@ export function Reader({
     invalid = vars.some((k) => !values[k].trim());
   const sections = [
     ["overview", "Ringkasan"],
+    ["production", b.heading.split(" · ")[0]],
+    ["files", "File proyek"],
     ["tools", "Alat & persiapan"],
-    ["map", "Diagram alur"],
+    ["map", "Daftar langkah"],
     ["variables", "Sesuaikan prompt"],
     ...(g.shots ? [["shots", "Daftar adegan"]] : []),
     ["instructions", "Langkah kerja"],
@@ -145,14 +156,18 @@ export function Reader({
           ) : (
             <Code value={fill(text, values)} label="Salin prompt" />
           )}
-          <details>
-            <summary>Templat kosong</summary>
-            <Code value={text} label="Salin templat" />
-          </details>
-          <details>
-            <summary>Contoh awal</summary>
-            <Code value={fill(text, g.variables)} label="Salin contoh" />
-          </details>
+          {text.includes("{{") && (
+            <>
+              <details>
+                <summary>Templat kosong</summary>
+                <Code value={text} label="Salin templat" />
+              </details>
+              <details>
+                <summary>Contoh awal</summary>
+                <Code value={fill(text, g.variables)} label="Salin contoh" />
+              </details>
+            </>
+          )}
         </div>
       </details>
     );
@@ -185,8 +200,8 @@ export function Reader({
           <h1>{g.title}</h1>
           <p>{g.description}</p>
           <div className={s.metrics}>
-            {g.minutes} menit aktif <b>·</b> {level[g.difficulty]} <b>·</b>{" "}
-            {g.paid ? "Berbayar" : "Contoh gratis"}
+            {duration(g.minutes)} aktif <b>·</b> {level[g.difficulty]} <b>·</b>{" "}
+            {costName(b.access)}
           </div>
           <div className={s.buttons}>
             {demo && (
@@ -197,10 +212,18 @@ export function Reader({
                   modal.current?.showModal();
                 }}
               >
-                Coba demo <ArrowUpRight size={16} />
+                {[1, 2, 3, 4, 5, 7, 22, 26, 27, 28, 36, 38, 40].includes(g.id)
+                  ? "Buka latihan"
+                  : [15, 16, 63].includes(g.id)
+                    ? "Mainkan"
+                    : "Coba demo"}{" "}
+                <ArrowUpRight size={16} />
               </button>
             )}
             {download}
+            <a className={s.button} href="#instructions">
+              Mulai panduan
+            </a>
             <a className={s.button} href={url + ".md"} download>
               Markdown
             </a>
@@ -248,7 +271,7 @@ export function Reader({
               referrerPolicy="no-referrer"
               srcDoc={
                 '<!doctype html><meta charset="utf-8">' +
-                `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; form-action 'none'; base-uri 'none'"><script>document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('nurai:close-example','*')})</script>` +
+                `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; form-action 'none'; base-uri 'none'"><script>document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('nurai:close-example','*')})</script>` +
                 source.replace(/<!doctype html>/i, "")
               }
             />
@@ -271,7 +294,11 @@ export function Reader({
           <section id="overview">
             <h2>Ringkasan</h2>
             <div className={s.quickstart}>
-              <h3>Mulai dari ZIP</h3>
+              <h3>
+                {b.access.includes("credits")
+                  ? "Uji sebelum memakai kredit"
+                  : "Mulai di sini"}
+              </h3>
               <p>{practical.start}</p>
               <h3>Cek hasil akhir</h3>
               <p>{practical.finish}</p>
@@ -279,9 +306,9 @@ export function Reader({
             <dl className={s.facts}>
               {[
                 ["Persiapan awal", g.setup + " menit"],
-                ["Waktu pengerjaan", g.minutes + " menit aktif"],
+                ["Waktu pengerjaan", duration(g.minutes) + " aktif"],
                 ["Pemrosesan", g.processing],
-                ["Biaya per hasil", g.cost],
+                ["Perkiraan biaya", g.cost],
                 ["Langganan", g.subscriptions],
                 ["Perangkat", g.hardware],
                 ["Coding", g.coding ? "Perlu edit kode" : "Tanpa kode"],
@@ -310,6 +337,8 @@ export function Reader({
               )}
             </div>
           </section>
+          <Board b={b} />
+          <Files b={b} url={url} />
           <section id="tools">
             <h2>Alat & persiapan</h2>
             <p>
@@ -322,7 +351,9 @@ export function Reader({
                   <ToolIcon tool={t.name} />
                   {t.name}{" "}
                   <small>
-                    {g.requiredTools.includes(t.name) ? "Wajib" : "Opsional"}
+                    {g.requiredTools.includes(t.name)
+                      ? "Jalur utama"
+                      : "Opsional"}
                   </small>
                   <ChevronDown size={16} />
                 </summary>
@@ -360,22 +391,11 @@ export function Reader({
             {list(g.paths)}
           </section>
           <section id="map">
-            <h2>Diagram alur</h2>
-            <ol className={s.diagram}>
+            <h2>Daftar langkah</h2>
+            <ol className={s.shortcuts}>
               {g.steps.map((step, i) => (
                 <li key={step.title}>
-                  <a href={"#step-" + (i + 1)}>
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <small>{step.input}</small>
-                      <strong>{step.title}</strong>
-                      <p>{step.output}</p>
-                    </div>
-                  </a>
-                  <div>
-                    <Undo2 size={14} /> Ulangi bila belum sesuai{" "}
-                    {i !== g.steps.length - 1 && <ArrowDown size={16} />}
-                  </div>
+                  <a href={"#step-" + (i + 1)}>{step.title}</a>
                 </li>
               ))}
             </ol>
@@ -383,8 +403,8 @@ export function Reader({
           <section id="variables">
             <h2>Sesuaikan prompt</h2>
             <p>
-              Ubah isian untuk menyesuaikan semua prompt di bawah. Isian hanya
-              berlaku di tab ini. File unduhan tetap berisi contoh awal.
+              Isian akan mengubah bagian prompt yang memakai variabel. Isian
+              hanya berlaku di tab ini. File unduhan tetap berisi contoh awal.
             </p>
             {slides && (
               <div className={s.buttons}>

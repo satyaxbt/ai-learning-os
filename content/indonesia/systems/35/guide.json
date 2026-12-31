@@ -1,55 +1,63 @@
 {
   "id": 35,
   "slug": "animasi-produk-terurai",
-  "title": "Animasi Komponen Produk dalam Tampilan Terurai",
-  "description": "Geser tutup, perapat dan saringan dalam satu sumbu, beri label lalu rakit lagi. Wadah tetap di titik awal.",
+  "title": "Cara Bikin Animasi 3D Exploded View Produk",
+  "description": "Buka tutup, angkat perapat dan perlihatkan 37 lubang saringan. Atur jeda, orbit kamera serta label langsung di proyek Blender yang bisa kamu edit.",
   "category": "video",
-  "minutes": 30,
+  "minutes": 95,
   "related": [
     32,
     6,
     38
   ],
   "tags": [
-    "animasi produk",
-    "Canvas",
-    "exploded view"
+    "Blender",
+    "EEVEE",
+    "exploded view",
+    "animasi produk 3D",
+    "keyframe"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser"
+    "Blender",
+    "FFmpeg"
   ],
   "optionalTools": [
-    "Codex"
+    "Codex",
+    "DaVinci Resolve",
+    "Browser"
   ],
-  "setup": 5,
-  "processing": "Satu siklus berdurasi enam detik. Tunggu unduhan selesai sebelum menutup tab.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "setup": 20,
+  "processing": "Render uji 150 frame di Blender 5.2.3 EEVEE selesai sekitar 2 menit 24 detik pada GTX 1650. Durasi berubah sesuai GPU, kualitas dan ukuran scene.",
+  "cost": "Blender dan FFmpeg tersedia gratis. Gunakan perangkat sendiri. Render farm, model CAD berbayar dan sesi Codex opsional dikenakan biaya terpisah.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
-  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
-  "coding": true,
+  "subscriptions": "Proyek BLEND bisa disunting langsung tanpa agen atau API. Codex opsional untuk revisi skrip. Periksa kuota sebelum meminta varian.",
+  "hardware": "Desktop dengan GPU dan driver yang mendukung Blender 5.2 EEVEE. Contoh dirender pada GTX 1650 dengan VRAM 4 GB. Sisakan setidaknya 1 GB untuk PNG, proyek dan revisi.",
+  "coding": false,
   "inputs": [
-    "lapisan.csv dan ilustrasi wadah di index.html"
+    "kira.blend dan timing.csv",
+    "Referensi berizin atau CAD berkomponen jika mengganti produk"
   ],
   "outputs": [
-    "HTML",
+    "BLEND",
+    "PNG",
     "MP4",
-    "WEBM",
+    "PY",
     "CSV"
   ],
-  "preview": "Ilustrasi potongan 2D dari komponen rekaan. Video contoh.mp4 tersedia di ZIP. Tidak ada mesh 3D atau klaim konstruksi produk nyata.",
+  "preview": "Hasil render EEVEE 1280 × 720, 25 fps, enam detik tanpa suara. KIRA 04 adalah wadah bumbu fiktif yang dibuat dari mesh 3D.",
   "status": "End-to-end tested",
   "lastVerified": "2026-12-31",
-  "tested": "Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai. Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM.",
+  "tested": "Blender 5.2.3 EEVEE merender 150 frame 3D. FFprobe memastikan H.264 1280 × 720, 25 fps dan enam detik. Produk dirancang untuk demonstrasi visual. Geometri tidak diuji sebagai desain pabrik. Video tanpa audio.",
   "prerequisites": [
-    "Siapkan diagram produk berizin jika ingin mengganti bentuk. Jangan menebak komponen internal. Buka lapisan.csv untuk acuan koordinat.",
-    "Ekstrak ZIP. Buka index.html di Chrome yang mendukung WebM. Siapkan empat nama komponen pendek sesuai urutan dari bawah.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Ekstrak ZIP dan salin kira.blend ke direktori kerja kosong. Buka studio-3d.md. Periksa Blender 5.2 serta FFmpeg dengan encoder libx264.",
+    "Di PowerShell, jika blender tidak tersedia di PATH, ganti kata blender dengan & \"C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe\" sesuai instalasi.",
+    "Untuk produk asli, minta referensi tiap komponen dan izin menggunakannya. Jangan mengarang komponen tersembunyi dari foto kemasan."
   ],
   "paths": [
-    "Gunakan contoh.mp4 sebagai acuan gerak.",
-    "Untuk video baru, gunakan kotak nama dan Rekam WebM di Chrome tanpa perekam layar terpisah."
+    "Buka kira.blend untuk menyunting 3D tanpa coding. File sudah berisi kamera, material, lampu, grup komponen dan animasi.",
+    "Untuk desain parametrik, buka salinan kira.py di direktori baru. Minta Codex mengubah satu parameter dan periksa diff. Bangun ulang dengan perintah studio-3d.md.",
+    "Gunakan index.html, lapisan.csv dan contoh.mp4 hanya jika ingin membuat diagram 2D untuk menyepakati urutan sebelum memodelkan."
   ],
   "variables": {
     "PRODUK": "wadah bumbu empat bagian",
@@ -57,120 +65,166 @@
   },
   "steps": [
     {
-      "title": "Urutkan lapisan",
-      "purpose": "Komponen yang salah urut membuat demonstrasi membingungkan.",
-      "tool": "Editor teks",
-      "input": "lapisan.csv dan ilustrasi wadah di index.html",
+      "title": "Kenali bentuk yang perlu dipisah",
+      "purpose": "Satu model utuh tidak bisa melepaskan saringan tanpa memisahkan geometri.",
+      "tool": "Blender",
+      "input": "kira.blend dan timing.csv",
       "actions": [
-        "Baca empat baris lapisan.csv dari wadah ke tutup. Cek nilai pusat_x 305 untuk semuanya. Angka y makin kecil berarti posisi makin tinggi."
+        "Buka salinan kira.blend. Di Outliner cari empat Empty bernomor 01 sampai 04. Geser timeline dari frame 1 ke 75. Putar tampilan untuk melihat sisi belakang dan bagian dalam.",
+        "Saat mengganti produk, pisahkan mesh menurut fungsi, tentukan origin setiap bagian dan kelompokkan detail kecil pada parent yang tepat. Cocokkan ukuran mulut wadah dan disk sebelum menambah animasi."
       ],
-      "prompt": "Tulis tabel {{PRODUK}} dari acuan. Bedakan komponen terbukti, urutan dan dugaan. Pertahankan satu pusat horizontal.",
-      "output": "Daftar bagian",
-      "check": "Wadah berada paling bawah.",
-      "fix": "Cek urutan sebelum mengubah gerak."
+      "prompt": "Audit {{PRODUK}} terhadap referensi yang dilampirkan. Daftar komponen, koneksi, sumbu lepas dan detail yang tidak terlihat. Jangan menyimpulkan kekuatan sambungan dari render.",
+      "output": "Empat grup dengan pivot dan pose awal",
+      "check": "Pada frame 1, lis saringan, cincin dan grip mengikuti induknya. Pada frame 75 terlihat rongga dan lubang tembus.",
+      "fix": "Buka tampak samping. Perbaiki parent dan transform sebelum menyentuh keyframe."
     },
     {
-      "title": "Tentukan jarak",
-      "purpose": "Ruang antarbenda harus cukup untuk label.",
-      "tool": "Browser",
-      "input": "Daftar bagian",
+      "title": "Bentuk siluet dengan material dan lampu",
+      "purpose": "Logam, silikon dan keramik perlu respons cahaya yang berbeda.",
+      "tool": "Blender",
+      "input": "Empat grup dengan pivot dan pose awal",
       "actions": [
-        "Di kotak nama masukkan Botol,Ring,Karet,Tutup. Empat label harus sesuai urutan dari bawah ke atas, maksimal 14 karakter per nama. CSV berfungsi sebagai catatan geometri.",
-        "Geser Jarak antarbagian ke 100. Badan tetap pada y 535. Tiga bagian lain naik 90, 180 dan 270 piksel."
+        "Bandingkan refleksi lampu kiri yang lebar dan lampu tepi kanan yang sempit pada frame 75. Sisakan sorotan tipis pada sisi tutup.",
+        "Saringan memakai 37 potongan Boolean dan bevel 0,007 unit. Pertahankan lubang tembus ketika mengganti warna. Di Shader Editor ubah hanya Base Color enamel untuk varian baru."
       ],
-      "prompt": "Periksa perpindahan {{PRODUK}} pada posisi terbuka. Sebutkan koordinat akhir dan bagian yang menyentuh label.",
-      "output": "Pose terbuka",
-      "check": "Pusat tutup berawal pada garis y 380 dan berakhir di 110.",
-      "fix": "Kurangi jarak jika tutup terpotong."
+      "prompt": "Tinjau material {{PRODUK}} di kira.py. Usulkan satu perubahan warna enamel tanpa mengubah geometri, intensitas area light atau roughness logam. Kembalikan diff minimal.",
+      "output": "Tampilan material yang disetujui",
+      "check": "Logam masih memantulkan area light dan tepi cincin terbaca dari atas.",
+      "fix": "Jika objek terasa rata, putar lampu tepi sebelum menaikkan kekuatan lampu utama."
     },
     {
-      "title": "Susun tempo",
-      "purpose": "Jeda membantu penonton membaca nama bagian.",
-      "tool": "Canvas",
-      "input": "Pose terbuka",
+      "title": "Atur jeda antarkomponen",
+      "purpose": "Penonton perlu melihat urutan gerak dan memahami fungsi setiap bagian.",
+      "tool": "Blender",
+      "input": "Tampilan material yang disetujui",
       "actions": [
-        "Klik Putar 6 detik. Fungsi progress menahan awal setengah detik, membuka dua detik, berhenti satu detik lalu merakit lagi. Kurva halus memakai a²(3−2a)."
+        "Di Dope Sheet pilih parent tutup. Bandingkan frame 12 dan 47. Tutup bergerak 2,81 unit pada Z dan berputar 58°. Perapat mulai di frame 19 dan saringan di 26.",
+        "Di Graph Editor gunakan kurva Bézier dengan transisi halus. Hindari pantulan pegas yang membuat potongan keras saling menembus. Saat menutup, balik urutan sehingga bagian terbawah mendarat lebih dulu."
       ],
-      "prompt": "Audit fungsi progress untuk {{DURASI}}. Pastikan awal dan akhir identik, kecepatan mendekati nol saat berhenti dan wadah tidak bergeser.",
-      "output": "Siklus buka dan tutup",
-      "check": "Posisi akhir 0% terbuka.",
-      "fix": "Jika slider disentuh, mulai ulang pemutaran."
+      "prompt": "Hitung ulang timing {{DURASI}} pada 25 fps dari timing.csv. Tunjukkan urutan pembukaan, rentang semua bagian diam dan jarak minimum yang harus saya periksa.",
+      "output": "Kurva buka dan tutup 150 frame",
+      "check": "Semua grup bergerak sudah mencapai puncak di frame 61. Saringan kembali di 125, perapat di 132 dan tutup di 139.",
+      "fix": "Ubah waktu parent saja. Jangan menganimasikan detail kecil satu per satu."
     },
     {
-      "title": "Periksa hasil",
-      "purpose": "Bandingkan susunan saat diam dan bergerak.",
-      "tool": "Browser",
-      "input": "Siklus buka dan tutup",
+      "title": "Koreografikan orbit dan label",
+      "purpose": "Gerakan kamera perlu menjaga siluet tetap terbaca saat tinggi produk hampir dua kali lipat.",
+      "tool": "Blender",
+      "input": "Kurva buka dan tutup 150 frame",
       "actions": [
-        "Klik Rekam WebM dan biarkan tab aktif selama enam detik. Setelah lapisan.webm tersimpan, buka di browser.",
-        "Jeda di detik 3. Periksa label terbaru dan ruang antarkomponen. Bandingkan pose akhir dengan awal dan lihat contoh.mp4 jika gerak terasa patah."
+        "Masuk ke tampilan kamera. Orthographic Scale bergerak dari 7,2 ke 12,44 lalu kembali. Periksa ruang di atas tutup selama frame 28–45.",
+        "Label berinduk pada kamera. Ganti teks lewat Edit Mode pada objek font dan cek pin. Kemunculan label diselang tiga frame. Sisakan pose terbuka agar mata bisa menelusuri empat nomor."
       ],
-      "prompt": "Beri catatan pemeriksaan {{PRODUK}} pada detik 0, 3 dan 6. Tunjukkan jika posisi akhir tidak kembali ke acuan.",
-      "output": "lapisan.webm 720 × 840",
-      "check": "Tidak ada bagian mengambang setelah tutup kembali.",
-      "fix": "Periksa ulang koefisien setiap lapisan."
+      "prompt": "Dari frame 1, 35, 75 dan 150, tandai batas layar, label terhalang dan perubahan skala {{PRODUK}}. Usulkan penyesuaian angka hanya bila gambar memperlihatkan masalah.",
+      "output": "Empat frame uji kamera",
+      "check": "Keempat label dapat dibaca pada frame 75. Bagian atas dan bawah tetap masuk bingkai.",
+      "fix": "Geser pin mengikuti posisi akhir produk dan gunakan skala kamera yang sama untuk dua sisi loop.",
+      "command": "blender -b kira.blend -f 1,35,75,150"
+    },
+    {
+      "title": "Render urutan PNG lalu kemas MP4",
+      "purpose": "Menyimpan tiap frame membuat revisi dan pemulihan render lebih mudah.",
+      "tool": "Blender dan FFmpeg",
+      "input": "Empat frame uji kamera",
+      "actions": [
+        "Gunakan folder frames kosong untuk versi baru. Untuk melanjutkan pengaturan yang sama, simpan frame uji yang sudah benar. Jalankan dua perintah pertama dari folder salinan.",
+        "Jalankan FFprobe. Putar MP4 berulang dan periksa transisi akhir ke awal. Bandingkan dengan preview.mp4 di akar paket."
+      ],
+      "prompt": "Audit keluaran FFprobe untuk {{DURASI}}. Cocokkan resolusi, jumlah frame dan durasi. Bedakan metadata yang bisa diperiksa dari kesinambungan visual yang harus dilihat langsung.",
+      "output": "kira.mp4 dan urutan PNG",
+      "check": "1280 × 720, 150 frame, 25 fps dan durasi 6 detik.",
+      "fix": "Jika hasil berhenti terlalu cepat, cari nomor PNG yang hilang atau rusak lalu render frame tersebut di folder baru.",
+      "command": "blender -b kira.blend -s 1 -e 150 -a\nffmpeg -n -framerate 25 -start_number 1 -i \"frames/kira-%04d.png\" -frames:v 150 -an -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart kira.mp4\nffprobe -v error -show_entries stream=width,height,duration,nb_frames -of json kira.mp4"
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Tutup keluar",
-      "cause": "Jarak berlebihan",
-      "fix": "Turunkan amplitudo.",
-      "fallback": "Kembali ke 270."
+      "symptom": "Tutup keluar dari bingkai",
+      "cause": "Kamera terlambat menjauh",
+      "fix": "Naikkan Orthographic Scale di frame 29 dan 122. Cek beberapa frame sebelum serta sesudahnya.",
+      "fallback": "Kurangi jarak gerak tutup dan sesuaikan pin."
     },
     {
-      "symptom": "Label bertumpuk",
-      "cause": "Tinggi lapisan berubah",
-      "fix": "Geser titik label.",
-      "fallback": "Persingkat nama."
+      "symptom": "Perapat melintasi saringan",
+      "cause": "Dua komponen punya waktu atau pivot yang salah",
+      "fix": "Cek nilai Z parent di tampak samping. Bandingkan awal dan akhir timing.csv.",
+      "fallback": "Pulihkan empat grup dari salinan sumber."
     },
     {
-      "symptom": "CSV diubah tanpa efek",
-      "cause": "CSV hanya menjadi acuan geometri",
-      "fix": "Ubah empat nama melalui kotak teks di index.html. Untuk bentuk baru salin HTML dan sesuaikan nilai pada fungsi frame.",
-      "fallback": "Gunakan bentuk bawaan dan ubah hanya label."
+      "symptom": "Render menunjukkan versi lama",
+      "cause": "Nama PNG sudah ada dan overwrite dimatikan",
+      "fix": "Arahkan Output ke folder frames baru untuk setiap revisi.",
+      "fallback": "Untuk resume tanpa perubahan, pertahankan folder lama dan periksa PNG yang terputus."
+    },
+    {
+      "symptom": "Tulisan sulit dibaca",
+      "cause": "Pin berada di latar dengan kontras rendah",
+      "fix": "Gunakan material tinta terang untuk label 03 dan 04. Periksa frame 75 pada ukuran kecil.",
+      "fallback": "Gunakan teks terpisah di editor video."
     }
   ],
   "delivery": [
-    "Simpan lapisan.webm beserta urutan nama terbaru dalam salinan lapisan.csv. Contoh MP4 memakai 25 fps. Rekaman lokal memakai WebM tanpa audio."
+    "Kirim kira.mp4 dan frame 75 untuk persetujuan visual. Arsipkan BLEND, skrip pembangun, versi Blender dan catatan timing. Simpan PNG terpisah untuk revisi.",
+    "Bila memakai model klien, serahkan sumber 3D hanya sesuai izin. Periksa apakah warna, sambungan dan urutan perakitan telah disetujui."
   ],
   "advanced": [
-    "Gunakan model CAD berizin jika perlu rotasi kamera dan permukaan belakang. Kunci sumbu lokal setiap objek sebelum menambah keyframe."
+    "Pisahkan render lapisan produk dan grafis untuk versi bahasa lain. Jika mengubah lensa atau ukuran produk, sesuaikan pin yang terikat pada kamera satu per satu.",
+    "Untuk suara opsional di DaVinci Resolve, tandai frame 125, 132 dan 139 pada timeline 25 fps. Sinkronkan klik mekanis milik sendiri dengan saat komponen mendarat."
   ],
   "sources": [
     {
-      "title": "Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      "title": "Blender EEVEE",
+      "url": "https://docs.blender.org/manual/en/5.0/render/eevee/introduction.html"
     },
     {
-      "title": "Merekam Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
+      "title": "Menyusun keyframe",
+      "url": "https://docs.blender.org/manual/id/5.1/animation/keyframes/introduction.html"
+    },
+    {
+      "title": "Render animasi dan urutan gambar",
+      "url": "https://docs.blender.org/manual/en/latest/render/output/animation.html"
+    },
+    {
+      "title": "Argumen terminal Blender",
+      "url": "https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html"
+    },
+    {
+      "title": "Urutan gambar di FFmpeg",
+      "url": "https://ffmpeg.org/ffmpeg-formats.html#image2-1"
     }
   ],
   "shots": [
     {
-      "time": "0–2,5 dtk",
-      "visual": "Susunan utuh",
-      "camera": "Tetap",
-      "motion": "Naik vertikal",
-      "audio": "Hening",
-      "prompt": "Pisahkan {{PRODUK}} tanpa rotasi."
+      "time": "1–11",
+      "visual": "Wadah utuh",
+      "camera": "Kamera ortografis mendekat pada kemasan",
+      "motion": "Orbit kecil, semua komponen diam",
+      "audio": "Tanpa suara",
+      "prompt": "Jaga logo {{PRODUK}} tetap terlihat pada pose pembuka."
     },
     {
-      "time": "2,5–3,5 dtk",
-      "visual": "Nama empat bagian",
-      "camera": "Tetap",
-      "motion": "Diam",
-      "audio": "Hening",
-      "prompt": "Jaga seluruh label {{PRODUK}} terbaca."
+      "time": "12–61",
+      "visual": "Tutup berputar, disusul perapat dan saringan",
+      "camera": "Kamera menjauh sambil mengikuti kenaikan titik tengah",
+      "motion": "Awal tiap gerak terpaut tujuh frame",
+      "audio": "Gesekan opsional saat tutup mulai berputar",
+      "prompt": "Analisis jarak antarbagian {{PRODUK}} saat frame 26–47. Pertahankan wadah di lantai."
     },
     {
-      "time": "3,5–6 dtk",
-      "visual": "Perakitan",
-      "camera": "Tetap",
-      "motion": "Turun lalu diam",
-      "audio": "Hening",
-      "prompt": "Tutup siklus {{DURASI}} pada susunan awal."
+      "time": "62–89",
+      "visual": "Empat label dan potongan melayang",
+      "camera": "Orbit dangkal, skala 12,44",
+      "motion": "Label terakhir mencapai ukuran penuh di frame 67",
+      "audio": "Hening agar penonton membaca",
+      "prompt": "Bandingkan ruang baca label 02 dan 03 untuk potongan {{DURASI}}."
+    },
+    {
+      "time": "90–150",
+      "visual": "Komponen kembali ke posisi awal",
+      "camera": "Kembali ke sudut dan skala pembuka",
+      "motion": "Saringan mendarat lebih dulu, tutup terakhir",
+      "audio": "Klik opsional pada tiga titik kontak",
+      "prompt": "Periksa sambungan loop {{DURASI}} dengan mencocokkan frame pertama dan terakhir."
     }
   ]
 }

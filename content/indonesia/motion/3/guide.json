@@ -1,8 +1,8 @@
 {
   "id": 3,
   "slug": "lembar-tokoh-produksi",
-  "title": "Lembar Referensi Karakter untuk Video AI",
-  "description": "Satukan tampak tubuh, ekspresi, ukuran tas dan warna di satu halaman. Uji hasilnya di adegan halte yang belum dilihat ilustrator.",
+  "title": "Cara Bikin Character Sheet untuk Video AI",
+  "description": "Susun tampak badan, ekspresi dan kartu warna Lara. Uji apakah desainnya masih terbaca saat berpindah dari studio ke halte.",
   "category": "design",
   "tags": [
     "Character sheet",
@@ -11,39 +11,39 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser"
-  ],
-  "optionalTools": [
     "ChatGPT"
   ],
-  "setup": 5,
-  "minutes": 45,
-  "processing": "Langsung di browser",
-  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "optionalTools": [
+    "Runway",
+    "Browser"
+  ],
+  "setup": 15,
+  "minutes": 75,
+  "processing": "Antrean gambar bergantung pada kuota dan jumlah revisi.",
+  "cost": "Mulai dari kuota gratis ChatGPT Images bila tersedia. Hitung setiap versi gagal sebagai percobaan tambahan.",
   "paid": false,
-  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
-  "hardware": "Laptop dengan browser modern dan ruang kosong 50 MB.",
+  "subscriptions": "Jika memakai Runway, cek tarif pembuatan gambar dan saldo. Akses aplikasi ChatGPT tidak mencakup tagihan API.",
+  "hardware": "HP atau laptop dengan browser untuk layanan cloud. Laptop memudahkan pemeriksaan detail.",
   "coding": false,
   "inputs": [
-    "Dua gambar badan, tiga wajah dan satu pose uji",
-    "Warna, ukuran dan atribut karakter"
+    "Desain karakter orisinal",
+    "Satu palet netral"
   ],
   "outputs": [
     "PNG",
-    "HTML"
+    "CSV"
   ],
   "preview": "Lembar karakter asli. Tombol Tes halte membuka adegan pembanding dari gambar berbasis kode.",
-  "status": "End-to-end tested",
+  "status": "Requires external access",
   "lastVerified": "2026-12-31",
   "tested": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah. Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto.",
   "prerequisites": [
-    "Pilih satu karakter orisinal dan satu properti yang sering muncul. Sediakan catatan ukuran relatif, bukan perkiraan sentimeter.",
-    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
-    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI."
+    "Ekstrak paket dan buka inventaris.csv. Gunakan file milik sendiri atau materi yang boleh diproses.",
+    "LATIHAN-LOKAL.md menjelaskan contoh terpisah di index.html. Siapkan akun dan periksa kuota sebelum mengunggah file ke layanan AI."
   ],
   "paths": [
-    "Gunakan template lokal untuk merakit dan menguji lembar yang sudah memiliki pose.",
-    "Gunakan acuan ini saat meminta ChatGPT membuat studi adegan baru. Catat perubahan saat membandingkan hasil."
+    "Di ChatGPT, unggah gambar yang sudah disetujui lalu minta perubahan terpisah untuk setiap pose. Simpan versi asli setiap kali selesai.",
+    "Jika memakai Runway, pilih Gen-4 Image dan tambahkan maksimal tiga References. Pilih foto wajah, gambar kostum dan sketsa posisi. Beri nama masing-masing agar peran acuan jelas."
   ],
   "variables": {
     "PROYEK": "Kartu produksi Lara",
@@ -51,101 +51,105 @@
   },
   "steps": [
     {
-      "title": "Tetapkan satuan badan",
-      "purpose": "Aksesori bisa terlihat lebih besar saat kamera mendekat.",
-      "tool": "Browser dan ChatGPT opsional",
-      "input": "Desain karakter milik sendiri",
+      "title": "Kunci siluet dan atribut",
+      "purpose": "Pilih satu karakter tanpa latar yang mengganggu.",
+      "tool": "ChatGPT Images",
+      "input": "Desain karakter orisinal · Satu palet netral",
       "actions": [
-        "Di index.html pilih Lembar acuan. Baca tinggi 409 unit dari puncak rambut sampai alas kaki. Lebar tas 97 unit atau sekitar seperempat tinggi. Gunakan satu skala untuk seluruh badan.",
-        "Siapkan dua gambar transparan 440 × 950 untuk badan depan dan serong. Samakan garis telapak kaki. Contoh/depan.png dan contoh/serong.png memperlihatkan jarak ke tepi. Di index.html masukkan dua file lewat Badan depan dan Badan serong."
+        "Buat atau unggah tampak depan. Catat ukuran kepala sebagai satu unit dan tandai bahu, pinggul serta sepatu. Gunakan ukuran relatif saat berganti resolusi.",
+        "Simpan MASTER.png dan warna dasar pakaian dari bidang datar. Dalam contoh, ukuran tas memakai unit ilustrasi."
       ],
-      "prompt": "Susun spesifikasi {{PROYEK}} berdasarkan {{DETAIL}}. Bandingkan ukuran tas dengan tinggi badan 409 unit dan beri toleransi visual untuk pose miring.",
-      "output": "Tabel ukuran relatif",
-      "check": "Tinggi kaki sampai rambut sama pada dua tampak.",
-      "fix": "Pindahkan perubahan ukuran ke fungsi at yang membungkus seluruh badan."
+      "prompt": "Buat {{PROYEK}} dari satu tampak depan penuh. Lara dewasa mengenakan jaket kuning dengan {{DETAIL}}. Berdiri di lantai rata dengan tangan terbuka, latar polos, cahaya netral.",
+      "output": "MASTER.png dan inventaris",
+      "check": "Tas terlihat dari sisi depan dan tidak menutupi batas pinggul.",
+      "fix": "Pisahkan tali dari jahitan dengan mengganti nilai terang gelap."
     },
     {
-      "title": "Pisahkan warna tetap dari cahaya",
-      "purpose": "Gambar malam perlu tetap dikenali walau palet tampilan lebih gelap.",
-      "tool": "Browser",
-      "input": "Tabel ukuran relatif",
+      "title": "Susun turnaround tanpa menukar sisi",
+      "purpose": "Acuan bagian belakang perlu menjelaskan kelanjutan tali.",
+      "tool": "Gen-4 References atau ChatGPT Images",
+      "input": "MASTER.png dan inventaris",
       "actions": [
-        "Isi Nama. Dari gambar asal, catat warna jaket, tas dan syal. Klik tiga kontrol warna lalu masukkan nilai sesuai desain. Kotak palet mengikuti nilai itu. Foto impor mempertahankan warna aslinya.",
-        "Isi Catatan dengan ukuran tas dan tinggi desainmu, misalnya Tas 97 × 67 • Tinggi 409 unit. Jika sudut badan tampak lebih kecil, sesuaikan Ukuran dan Geser Y sampai kaki kedua pose sejajar."
+        "Beri nama master dan sketsa pose. Untuk tiap tampak, unggah kembali master. Buat serong, samping dan belakang satu per satu. Samakan garis lantai dan tinggi puncak kepala.",
+        "Pilih hasil yang menjelaskan sambungan kerah, ujung lengan dan tali. Tolak tambahan saku yang tidak ada."
       ],
-      "prompt": "Buat kartu warna {{PROYEK}}. Tulis nilai heksadesimal untuk jaket, tas dan syal sesuai data. Pertahankan {{DETAIL}} di bawah cahaya sore.",
-      "output": "Tiga warna dasar",
-      "check": "Kode di bawah setiap kotak sesuai benda yang ditunjuk.",
-      "fix": "Gunakan satu nilai DATA untuk bentuk dan label."
+      "prompt": "Buat satu tampak belakang berdasarkan MASTER untuk {{PROYEK}}. Pertahankan panjang jaket dan syal. Tali mulai dari bahu kiri anatomis menuju pinggul kanan. Wajah tidak terlihat.",
+      "output": "Empat sudut badan",
+      "check": "Dua ujung tali mengarah ke sisi tubuh yang sama di depan dan belakang.",
+      "fix": "Gambar garis panduan terpisah untuk tali sebelum membuat angle baru."
     },
     {
-      "title": "Uji ekspresi dari bentuk netral",
-      "purpose": "Karakter harus tetap dikenali ketika tersenyum atau khawatir.",
-      "tool": "Browser",
-      "input": "Tiga warna dasar",
+      "title": "Bangun ekspresi dari satu crop",
+      "purpose": "Pisahkan bentuk kepala dari emosi.",
+      "tool": "ChatGPT Images",
+      "input": "Empat sudut badan",
       "actions": [
-        "Siapkan tiga wajah persegi dengan arah cahaya sama. Isikan khawatir.png, netral.png dan senyum.png ke slotnya. Di contoh, semua gambar ini dibuat dari karakter orisinal yang sama. Periksa setiap slot terisi sebelum ekspor.",
-        "Bandingkan tiga kepala di kanan atas. Geser alis dan sudut bibir saja. Jarak jepit terhadap rambut dan ukuran mata harus tetap. Simpan PNG sebagai acuan.png."
+        "Potong wajah netral MASTER. Minta khawatir dan lega sebagai dua edit terpisah. Pertahankan tinggi mata. Uji pose mulut tertutup dan terbuka untuk kebutuhan dialog.",
+        "Buka index.html untuk merakit dua tampak badan, tiga ekspresi dan satu latar latihan. Gunakan PNG transparan untuk tokoh. Simpan profil dan belakang terpisah."
       ],
-      "prompt": "Bandingkan tiga ekspresi {{PROYEK}}. Sebutkan apa yang bergerak dan apa yang harus tetap pada {{DETAIL}}. Usulkan koreksi terkecil untuk ciri yang hilang.",
-      "output": "Lembar acuan PNG",
-      "check": "Perubahan ekspresi tidak mengganti bentuk rambut.",
-      "fix": "Salin kepala netral lalu ubah parameter senyum saja."
+      "prompt": "Dari crop netral, buat ekspresi khawatir untuk {{PROYEK}}. Angkat bagian dalam alis dan rapatkan bibir. Jangan menambah garis usia. Pertahankan poni dan titik pipi kanan.",
+      "output": "Tiga crop emosi",
+      "check": "Saat dua versi ditumpuk, telinga dan dagu tidak bergeser.",
+      "fix": "Perkecil area edit menjadi alis dan mulut saja."
     },
     {
-      "title": "Pindahkan tokoh ke halte",
-      "purpose": "Tes produksi harus dilakukan di latar berbeda.",
-      "tool": "Browser",
-      "input": "Lembar acuan PNG",
+      "title": "Uji perubahan cahaya di halte",
+      "purpose": "Latar baru adalah ujian pertama sebelum membuat video.",
+      "tool": "ChatGPT Images",
+      "input": "Tiga crop emosi",
       "actions": [
-        "Buat pose keempat dari acuan.png, kali ini menunggu bus. Tampilkan badan penuh di atas transparansi. Untuk versi AI, gunakan prompt tahap ini dengan acuan.png dan minta satu pose tanpa latar. Untuk latihan, ambil contoh/halte.png.",
-        "Lihat kedua hasil di ukuran kecil. Tulis bagian yang gagal sebelum memperbaiki contoh.",
-        "Masukkan pose ke slot Pose halte lalu klik Tes halte. Geser Y sampai telapak di lantai. Klik Simpan PNG dan namai tes-halte.png. Bandingkan dengan acuan.png sebelum menutup halaman. Tombol Kembali ke Lara akan mengosongkan pilihan gambar."
+        "Unggah master, crop khawatir dan plate halte kosong. Minta satu frame senja. Periksa arah bayangan pada ubin dan tas. Catat perubahan di log-halte.csv.",
+        "Simpan hasil uji dan bandingkan dengan contoh/tes-halte.png yang memperlihatkan penempatan karakter. Gunakan PNG tunggal saat memasukkan ke video."
       ],
-      "prompt": "Buat satu frame lebar {{PROYEK}} di halte nomor 12. Cahaya rata dari kiri. Tampilkan seluruh badan dan pertahankan {{DETAIL}} dari acuan. Jangan tambah properti atau tulisan lain.",
-      "output": "Frame uji dan catatan revisi",
-      "check": "Nomor halte, jepit dan tas masih terlihat.",
-      "fix": "Kurangi keramaian latar dan ulangi hanya adegan uji."
+      "prompt": "Tempatkan Lara sesuai MASTER di halte selepas hujan. Lampu dari kiri, pantulan dingin dari lantai. Pertahankan {{DETAIL}} dan panjang badan. Satu tokoh saja, tatapan ke ujung jalan.",
+      "output": "Reference pack yang sudah diuji di satu set",
+      "check": "Ciri tokoh tetap terbaca meski saturasi jaket berubah di bawah lampu.",
+      "fix": "Jika muncul tiga Lara, ganti lembar gabungan dengan satu gambar per fungsi."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Warna kotak terbalik",
-      "cause": "Urutan data swatch tertukar",
-      "fix": "Samakan urutan jaket, tas, syal.",
-      "fallback": "Tulis nama di bawah kode."
+      "symptom": "Wajah berubah di tengah klip",
+      "cause": "Terjadi putaran besar dengan satu referensi depan.",
+      "fix": "Pilih master tiga perempat, pangkas sudut putar dan buat ulang hanya shot itu.",
+      "fallback": "Potong antara dua sudut yang sudah lolos uji."
     },
     {
-      "symptom": "Tas melebar saat bergerak",
-      "cause": "Tas memakai skala berbeda",
-      "fix": "Gambar tas dalam transformasi badan.",
-      "fallback": "Kunci rasio lebar 97 terhadap 409."
+      "symptom": "Warna jaket makin kusam",
+      "cause": "Frame hasil kompresi dipakai sebagai acuan berkali-kali.",
+      "fix": "Kembali ke PNG master dan plate asli. Samakan pencahayaan di tahap grading.",
+      "fallback": "Simpan satu still acuan warna per lokasi."
     },
     {
-      "symptom": "Ekspresi tampak seperti orang lain",
-      "cause": "Ukuran wajah berubah",
-      "fix": "Koreksi hanya alis dan mulut.",
-      "fallback": "Mulai ulang dari kepala netral."
+      "symptom": "Aksesori berpindah sisi",
+      "cause": "Arah kanan layar tertukar dengan kanan anatomi.",
+      "fix": "Beri sketsa posisi terpisah lalu uji satu gambar netral.",
+      "fallback": "Tutup bagian yang memang berada di belakang kepala."
     }
   ],
   "delivery": [
-    "Sertakan acuan.png dan tes-halte.png 1280 × 720. Tambahkan versi, tanggal, kredit pembuat dan aturan penggunaan karakter."
+    "Serahkan seluruh pose tunggal dan satu contact sheet berlabel versi. Cantumkan pemegang hak gambar."
   ],
   "advanced": [
-    "Gunakan satu lembar tambahan untuk tampak belakang. Cek arah tali tas dan sambungan syal sebelum menyetujui pose baru."
+    "Untuk serial, simpan satu set per kostum. Gunakan crop wajah yang sama sebagai penghubung seluruh set."
   ],
   "sources": [
     {
-      "title": "MDN · Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      "title": "ChatGPT Images · Membuat dan mengedit gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
     },
     {
-      "title": "ChatGPT · Membuat dan menyunting gambar",
-      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      "title": "Runway · Gen-4 Image References",
+      "url": "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+    },
+    {
+      "title": "Runway · Paket",
+      "url": "https://runwayml.com/pricing"
     }
   ],
   "related": [
+    2,
     1,
-    2
+    62
   ]
 }

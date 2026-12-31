@@ -1,0 +1,52 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tur ruang 3D</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#f6e4ca;font-family:Arial,sans-serif;color:#321c14}canvas{width:100%;height:100%;display:block;touch-action:none}header{position:absolute;top:5%;left:4%;pointer-events:none}h1{font-size:clamp(28px,4.85vw,75px);font-weight:500;letter-spacing:-.05em;line-height:1.05;max-width:7em;font-family:Georgia,serif;margin:.15em 0}small{font:600 13px/1.4 Arial}section{position:absolute;bottom:4%;left:4%;right:4%;display:flex;flex-flow:row wrap;gap:10px;justify-content:space-between;align-items:center}button{font:600 15px Arial;color:inherit;border:1px solid #52382a66;border-radius:24px;padding:12px 17px;margin:2px;background:#fff8eb}button[aria-pressed=true]{background:#243930;color:#ffebc4}aside{position:absolute;top:4%;right:4%;font:15px monospace}#info{max-width:34ch}#set{display:none}div{display:flex;flex-wrap:wrap;gap:6px}#nama{white-space:pre-line} @media(max-width:670px){aside{top:28%;left:4%}button{padding:9px 13px;font-size:13px}small{font-size:11px}header{top:3%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<canvas aria-label="Penampil model 3D"></canvas><header><small id="asal">Memuat Three.js dari jsDelivr</small><h1 id="nama"></h1></header><aside id="info">Menghubungkan…</aside>
+<section><nav></nav><div id="set"><button id="ubah">Simpan posisi</button><button id="ambil">Unduh sudut</button></div><small>Geser untuk orbit · Cubit untuk zoom</small></section>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=s=>document.querySelector(s);
+try{
+const data=await (await fetch('sudut.json')).json();
+$('#nama').textContent=data.judul;$('#asal').textContent=data.catatan;
+const r=new T.WebGLRenderer({canvas:$('canvas'),antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.7));
+const scene=new T.Scene();scene.background=new T.Color('#f6e4ca');
+const camera=new T.PerspectiveCamera(37,1,.01,250);
+const g=await new GLTFLoader().loadAsync('warkop.glb');
+const root=g.scene,box=new T.Box3().setFromObject(root),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
+const factor=6/Math.max(size.x,size.y,size.z);
+if(!Number.isFinite(factor))throw Error('Model tidak berdimensi');
+const stage=new T.Group();stage.add(root);stage.scale.setScalar(factor);stage.position.set(-center.x*factor,-box.min.y*factor,-center.z*factor);
+scene.add(stage);const hemi=new T.HemisphereLight(0xfffaf0,0xfbc2a6,1.83);scene.add(hemi);
+const key=new T.DirectionalLight(0xfff2de,2.48);key.position.set(4,8,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0004;
+scene.add(key);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+root.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true}});
+const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.15}));floor.rotation.x=-Math.PI/2;floor.position.y=-.002;floor.receiveShadow=true;scene.add(floor);
+const c=new OrbitControls(camera,r.domElement);c.enableDamping=true;c.minDistance=.27;c.maxDistance=42;c.maxPolarAngle=Math.PI*.495;
+let aktif=0,tween;
+function pindah(i,langsung=false){
+ aktif=i;
+ const p=data.sudut[i],a=new T.Vector3(...p.arah),m=new T.Vector3(...p.mata);
+ if(i===0&&innerWidth<innerHeight)m.sub(a).multiplyScalar(Math.min(2.24,innerHeight/innerWidth*1.33)).add(a);
+ tween=langsung?null:{start:performance.now(),dari:camera.position.clone(),asal:c.target.clone(),a,m};
+ if(langsung){camera.position.copy(m);c.target.copy(a)}
+ document.querySelectorAll('nav button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+}
+data.sudut.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.nama;b.onclick=()=>pindah(i);$('nav').append(b)});
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();r.setSize(innerWidth,innerHeight,false)}
+resize();addEventListener('resize',resize);pindah(0,true);c.addEventListener('start',()=>tween=null);
+if(new URLSearchParams(location.search).has('edit'))$('#set').style.display='flex';
+$('#ubah').onclick=()=>{const p=data.sudut[aktif];p.mata=camera.position.toArray();p.arah=c.target.toArray();$('#info').textContent=p.nama+' tersimpan di memori.'};
+$('#ambil').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sudut.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+function gambar(t){
+ if(tween){const u=Math.min(1,Math.max(0,(t-tween.start)/850)),k=u*u*(3-2*u);camera.position.lerpVectors(tween.dari,tween.m,k);c.target.lerpVectors(tween.asal,tween.a,k);if(u>=1)tween=null}
+ c.update();r.render(scene,camera);requestAnimationFrame(gambar)
+}
+let tris=0;root.traverse(n=>{if(n.isMesh)tris+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3});
+gambar(performance.now());$('#info').textContent=tris.toLocaleString('id-ID')+' segitiga · GLB';
+}catch(e){$('#info').textContent='Periksa GLB, WebGL dan koneksi. '+e.message}
+</script></html>

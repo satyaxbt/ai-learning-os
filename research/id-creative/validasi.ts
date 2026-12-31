@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { schema } from "../../src/workflows/schema";
 import { fill, prompts } from "../../src/workflows/instructions";
-const ids = [...Array.from({ length: 14 }, (_, i) => i + 8), 29];
+const ids = [...Array.from({ length: 14 }, (_, i) => i + 8), 29, 63];
 const slugs = new Set(),
   texts = new Set();
 for (const id of ids) {
@@ -25,7 +25,7 @@ for (const id of ids) {
     assert(!text.includes("{{"));
     texts.add(text);
   }
-  assert(g.related.every((x) => x !== id && x > 0 && x <= 61));
+  assert(g.related.every((x) => x !== id && x > 0 && x <= 63));
   assert(fs.statSync(root + "preview.webp").size > 5000);
   assert(fs.statSync(root + "files/index.html").size > 1000);
   console.log(

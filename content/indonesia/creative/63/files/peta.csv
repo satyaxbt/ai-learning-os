@@ -1,0 +1,11 @@
+id,x,z,lebar,kedalaman,aturan
+pemain,0,6,0.6,0.6,mulai menghadap utara
+bunga_barat,-6,1.72,2.56,2.38,jarak petik kurang dari 1.9
+bunga_timur,6,1.72,2.56,2.38,jarak petik kurang dari 1.9
+pintu,0,-2.95,1.84,0.22,bukaan tanpa collider
+dinding_barat,-3,-5.42,0.22,5,solid
+dinding_timur,3,-5.42,0.22,5,solid
+dinding_belakang,0,-7.9,6.1,0.23,solid
+meja,0,-6.35,1.5,1.5,interaksi kurang dari 2.27 di dalam pondok
+kincir,8,-8.5,1.88,1.88,solid
+lokasi_baru,,,,,cek lintasan dan sudut kamera

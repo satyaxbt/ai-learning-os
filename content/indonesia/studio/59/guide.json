@@ -1,14 +1,14 @@
 {
   "id": 59,
   "slug": "agen-kerja-malam",
-  "title": "Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman",
-  "description": "Proses catatan menjadi draf lokal satu per satu, lewati sumber yang sudah selesai dan baca log pagi. Pasang jadwal Windows setelah uji di terminal.",
-  "minutes": 80,
+  "title": "Cara Menjadwalkan Draf Otomatis dengan Ollama di Windows",
+  "description": "Siapkan antrean, uji pemicu Windows, lalu jalankan model lokal untuk menulis draf dari catatan baru tanpa menimpa revisi editor.",
+  "minutes": 90,
   "category": "business",
   "related": [
+    31,
     24,
-    47,
-    56
+    22
   ],
   "tags": [
     "agen redaksi sif malam",
@@ -19,20 +19,20 @@
   ],
   "difficulty": "Advanced",
   "requiredTools": [
-    "Browser",
-    "Node.js"
+    "Node.js",
+    "Ollama"
   ],
   "optionalTools": [
-    "Codex",
-    "Ollama"
+    "Browser",
+    "Codex"
   ],
   "setup": 20,
   "processing": "Skrip lokal berjalan dalam hitungan detik pada contoh kecil. Waktu menunggu layanan, model atau jadwal terpisah.",
   "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Model opsional perlu ruang disk dan daya komputasi tambahan.",
   "paid": false,
   "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
-  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan. Pasang Node.js 24 untuk skrip lokal. Langkah jadwal memakai Windows.",
-  "coding": false,
+  "hardware": "Windows dengan Task Scheduler, Node.js 24 dan RAM yang cukup untuk model pilihan. Sediakan ruang untuk bobot model. Komputer harus aktif.",
+  "coding": true,
   "inputs": [
     "ID sumber, catatan teks, batas draf dan satu folder yang bisa ditulis"
   ],
@@ -48,7 +48,8 @@
   "prerequisites": [
     "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
     "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. ID sumber, catatan teks, batas draf dan satu folder yang bisa ditulis.",
-    "Pasang Node.js 24 dari nodejs.org. Buka folder hasil ekstraksi di File Explorer, klik kanan area kosong, pilih Buka di Terminal dan ketik node --version. Periksa bahwa hasil dimulai dengan v24. Baca skrip sebelum menjalankannya."
+    "Pasang Node.js 24 dari nodejs.org. Buka folder hasil ekstraksi di File Explorer, klik kanan area kosong, pilih Buka di Terminal dan ketik node --version. Periksa bahwa hasil dimulai dengan v24. Baca skrip sebelum menjalankannya.",
+    "Ikuti panduan AI lokal untuk memasang Ollama dan menguji satu model. Gunakan model lokal yang sudah bisa menjawab sebelum memasang jadwal."
   ],
   "paths": [
     "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
@@ -68,7 +69,7 @@
         "Buka index.html. Isi satu baris per sumber dengan ID | isi catatan. Gunakan huruf Latin, angka, garis bawah atau tanda hubung pada ID. Batasi satu draf per putaran untuk uji pertama.",
         "Unduh tugas.json. Di salinan folder kerja ganti file bernama sama di sebelah malam.mjs. Kosongkan data pelanggan dari sumber."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa tugas.json dan malam.mjs. Cari ID ganda tanpa membedakan kapital serta catatan kosong. Simpan usulan koreksi di berkas terpisah.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Periksa tugas.json dan malam.mjs. Cari ID ganda tanpa membedakan kapital serta catatan kosong. Simpan usulan koreksi di berkas terpisah.",
       "output": "tugas.json dengan dua pekerjaan",
       "check": "A12 dan C30 berbeda. Batas pada properti max adalah 1.",
       "fix": "Gunakan ID baru untuk revisi sumber. Dua ID yang hanya berbeda kapital dianggap sama."
@@ -83,7 +84,7 @@
         "Buka riwayat.txt. Pastikan A12 selesai dan C30 belum diproses. Tambahkan catatan editor pada A12 lalu simpan."
       ],
       "command": "node malam.mjs",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Baca draf/post-A12.md. Tunjukkan bagian yang diekstrak persis dari sumber dan bagian yang berupa pertanyaan editor. Cocokkan batas putaran dengan log.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Baca draf/post-A12.md. Tunjukkan bagian yang diekstrak persis dari sumber dan bagian yang berupa pertanyaan editor. Cocokkan batas putaran dengan log.",
       "output": "Satu draf dan catatan eksekusi",
       "check": "Keluaran awal berlabel Ekstraksi aturan lokal dan memuat kalimat tentang judul yang terpotong.",
       "fix": "Jika folder tidak bisa ditulis, pindahkan salinan ke folder dokumen sendiri dan buka terminal di sana."
@@ -98,7 +99,7 @@
         "Untuk AI lokal, ikuti workflow 31 dahulu. Tambahkan ID baru, jalankan ollama list dan isi variabel NURAI_MODEL dengan nama model lokal persis seperti yang terpasang. Baris opsional di bawah memakai PowerShell dan layanan Ollama lokal aktif."
       ],
       "command": "ollama list\n$env:NURAI_MODEL = \"GANTI_NAMA_MODEL_LOKAL\"\nnode malam.mjs --ollama",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Buat pengujian untuk dua kali jalan, file lama berisi koreksi dan respons Ollama yang kosong. Gunakan fixture lokal. Verifikasi draf lama tetap utuh.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Buat pengujian untuk dua kali jalan, file lama berisi koreksi dan respons Ollama yang kosong. Gunakan fixture lokal. Verifikasi draf lama tetap utuh.",
       "output": "Arsip draf unik dan riwayat pengulangan",
       "check": "Dua sumber lama tetap memiliki dua file. Jalur model yang berhasil berlabel Draf model lokal.",
       "fix": "Jika layanan belum siap, jalankan tanpa --ollama. Jika aktif.lock tertinggal, pastikan proses lama benar-benar berhenti sebelum memindahkan kuncinya."
@@ -113,10 +114,25 @@
         "Isi Program dengan lokasi node.exe. Pada Add arguments masukkan alamat lengkap malam.mjs diapit tanda kutip. Isi Start in dengan folder kerja tanpa kutip. Simpan saat login, tambah satu ID baru lalu periksa log setelah pemicu. Bila lulus, ubah jam ke malam. Gunakan Disable untuk menjeda."
       ],
       "command": "(Get-Command node).Source\n(Resolve-Path .\\malam.mjs).Path\n(Get-Location).Path",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Susun konfigurasi penjadwalan Windows dari lokasi yang saya berikan. Jangan memasang tugas. Tulis prosedur uji lima menit ke depan, cara mengenali entri log UTC dan cara menonaktifkan pemicu.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Susun konfigurasi penjadwalan Windows dari lokasi yang saya berikan. Jangan memasang tugas. Tulis prosedur uji lima menit ke depan, cara mengenali entri log UTC dan cara menonaktifkan pemicu.",
       "output": "Pemicu harian yang bisa dihentikan",
       "check": "Ada satu entri Selesai untuk ID baru pada waktu uji. Tanggal log menggunakan UTC.",
       "fix": "Jika tidak muncul, klik Run di Task Scheduler dan periksa lokasi, izin tulis serta kondisi daya. Jalur terjadwal awal menggunakan mode aturan."
+    },
+    {
+      "title": "Aktifkan model untuk sesi terjadwal",
+      "tool": "Ollama dan Task Scheduler",
+      "purpose": "Proses terjadwal harus tahu model yang akan dipakai meski terminal lama sudah ditutup.",
+      "actions": [
+        "Di jadwal.cmd ganti nilai GANTI_NAMA_MODEL_LOKAL di baris set saja dengan nama model lokal yang sudah terpasang dari ollama list. Pastikan model tersebut berjalan lokal dan layanan aktif. Buat ID baru di tugas.json. Jalankan .\\jadwal.cmd di PowerShell dan cek label Draf model lokal pada file baru.",
+        "Ubah aksi tugas uji ke program cmd.exe. Isi argumen /d /c jadwal.cmd dan Start in dengan folder proyek tanpa kutip. Pilih akun yang sama saat login. Tambahkan ID baru lagi dan jadwalkan lima menit ke depan. Pastikan log dan file baru muncul setelah jendela terminal ditutup.",
+        "Baca draf berdampingan dengan sumber. Jika respons kosong atau mengarang angka, tandai untuk koreksi manual. Nonaktifkan pemicu bila komputer dipakai bersama."
+      ],
+      "prompt": "Bandingkan draf Ollama dengan isi tugas.json untuk {{PROYEK}}. Kutip kalimat pendukung tiap angka. Tandai klaim tanpa sumber dan rekomendasikan satu koreksi. Jangan menerbitkan draf.",
+      "input": "Pemicu harian yang bisa dihentikan",
+      "output": "Draf dari model lokal dan bukti pemicu",
+      "check": "Draf tertulis “Draf model lokal”, tanggal log UTC cocok dengan pemicu dan file sebelumnya tetap utuh.",
+      "fix": "Jika node tidak dikenali, tulis lokasi penuh node.exe dalam tanda kutip di jadwal.cmd. Periksa ollama list, ID baru dan layanan sebelum mengulangi."
     }
   ],
   "troubleshooting": [

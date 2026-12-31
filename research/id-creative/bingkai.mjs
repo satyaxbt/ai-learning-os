@@ -32,7 +32,14 @@ try {
     p.setDefaultTimeout(4500);
     p.on("pageerror", (e) => err.push(e.message));
     const source = fs
-      .readFileSync(path.join(dir, id + "/files/index.html"), "utf8")
+      .readFileSync(
+        path.join(
+          dir,
+          id +
+            (id === 8 ? "/files/latihan/meja-karya.html" : "/files/index.html"),
+        ),
+        "utf8",
+      )
       .replace(/<!doctype html>/i, "");
     try {
       await p.route("https://proyek.test/", (r) =>

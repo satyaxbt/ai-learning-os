@@ -1,8 +1,8 @@
 {
   "id": 13,
   "slug": "landing-page-saas-interaktif",
-  "title": "Landing Page SaaS dengan Animasi Interaktif",
-  "description": "Buat landing page kalkulator kerja dengan merek sendiri. Pengunjung dapat mengatur beban kerja, melihat grafik dan mengunduh rencana Senin–Jumat.",
+  "title": "Cara Bikin Landing Page SaaS dengan Kalkulator Interaktif",
+  "description": "Tunjukkan manfaat produk lewat perhitungan kapasitas kerja. Sambungkan input dan animasi grafik ke satu rumus yang bisa diverifikasi.",
   "category": "web",
   "tags": [
     "SaaS",
@@ -10,7 +10,7 @@
     "kalkulator",
     "animasi"
   ],
-  "difficulty": "Beginner",
+  "difficulty": "Intermediate",
   "requiredTools": [
     "Browser"
   ],
@@ -18,17 +18,18 @@
     "ChatGPT",
     "Codex"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 70,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
     "uji.csv dan aturan kapasitas",
-    "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan."
+    "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan.",
+    "spesifikasi-interaksi.md"
   ],
   "outputs": [
     "HTML",
@@ -39,12 +40,11 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, kapasitas diubah ke dua jam sehari. Beban 15 jam menghasilkan kelebihan lima jam di TXT. Contoh bawaan juga dicek pada batas persis. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP dan buka uji.csv di editor teks. Tulis keputusan yang seharusnya bisa dibuat calon pengguna dalam satu menit. Contoh BagiHari menjawab apakah revisi tambahan masih muat.",
+    "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan."
   ],
   "paths": [
-    "Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil. Pilih Lihat hasil lalu Unduh hasil. Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
+    "Ubah contoh untuk memakai merek dan satuan sendiri. Gunakan spesifikasi-interaksi.md saat memindahkan komponen ke landing page produk.",
     "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
   ],
   "variables": {
@@ -95,10 +95,25 @@
       "fix": "Pulihkan pemanggilan hitung untuk kedua penggeser. Hapus animasi yang berjalan memakai timer terpisah."
     },
     {
+      "title": "Beri animasi satu sumber data",
+      "tool": "Codex",
+      "purpose": "Grafik dan ringkasan teks harus tetap setuju saat input berubah cepat.",
+      "actions": [
+        "Cek spesifikasi-interaksi.md dan fungsi hitung. Gunakan total jam yang sama untuk output, lima lebar batang, teks kelebihan dan isi unduhan. Jangan membaca lebar batang yang masih bertransisi sebagai hasil hitungan.",
+        "Ubah penggeser berturut-turut dari 3 ke 5 lalu 4 jam. Animasi berhenti pada angka terakhir. Saat pengurangan gerak aktif, isi tetap diperbarui meskipun transisi 280 ms hilang.",
+        "Minta agen merekam kondisi di mana lead tidak tahu arti warna oranye. Tambahkan penjelasan teks dan satu tindakan berguna seperti unduhan jadwal, bukan tombol pendaftaran palsu."
+      ],
+      "prompt": "Tinjau komponen {{PRODUK}} dengan kapasitas {{BATAS}}. Jadikan total jam sumber tunggal untuk output, isi batang dan TXT. Siapkan tiga tes 15 → 25 → 20 jam dalam satu detik. Pastikan tidak ada timeout yang menimpa nilai terakhir, dan reduced motion tidak mengubah hasil hitung.",
+      "output": "Spesifikasi interaksi dan uji input cepat",
+      "check": "Setelah 5 × 4, semua hari penuh, status Sisa 0 dan berkas juga memuat 20 jam.",
+      "fix": "Pisahkan angka hasil hitung dari nilai interpolasi CSS. Hapus callback animasi yang menulis hasil bisnis.",
+      "input": "Dua kondisi kapasitas"
+    },
+    {
       "title": "Uji layar kecil",
       "purpose": "Orang yang melihat grafik harus tetap tahu angka aslinya.",
       "tool": "Browser",
-      "input": "Dua kondisi kapasitas",
+      "input": "Spesifikasi interaksi dan uji input cepat",
       "actions": [
         "Atur delapan video dan enam jam. Cocokkan kelebihan 28 dengan uji.csv. Di HP penggeser muncul di atas grafik setelah lebar turun ke 720 piksel.",
         "Pakai Tab dan panah untuk mengubah kedua nilai. Pastikan judul tidak mengalahkan akses ke kontrol."
@@ -110,7 +125,7 @@
     },
     {
       "title": "Hitung kapasitas studio",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Isi kapasitas yang benar-benar tersedia setiap hari selama lima hari, setelah mengurangi rapat dan jeda. Masukkan jumlah hasil dan waktu rata-rata yang dibutuhkan untuk masing-masing.",
+      "purpose": "Isi kapasitas yang benar-benar tersedia setiap hari selama lima hari, setelah mengurangi rapat dan jeda. Masukkan jumlah hasil dan waktu rata-rata yang dibutuhkan untuk masing-masing.",
       "tool": "Browser",
       "input": "Landing page siap demo",
       "actions": [
@@ -125,19 +140,18 @@
       "fix": "Periksa apakah yang diisi jam per hari atau per pekan. Pakai angka bulat 1–12 dan bedakan jumlah hasil dari jam kerja."
     },
     {
-      "title": "Ekspor dan buka kapasitas.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Periksa jadwal yang diterima calon pengguna",
+      "purpose": "Rencana yang bisa dibawa pulang memberi bukti langsung bahwa fitur berguna.",
       "tool": "Browser",
       "input": "Pratinjau kapasitas.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk kapasitas-proyek.html. Tekan Unduh hasil untuk kapasitas.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin kapasitas.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Simpan kapasitas.html dari editor lalu buka kembali. Coba 5 pekerjaan masing-masing 5 jam pada kapasitas 4 jam sehari, kemudian unduh jadwal sebelum mengubah input.",
         "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk kapasitas.html milik {{PRODUK}}. Fokus pada {{BATAS}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Kapasitas pada grafik sama dengan jam harian dikali lima. Kelebihan selalu tercantum meski semua batang penuh.",
+      "prompt": "Audit rencana.txt keluaran {{PRODUK}}. Verifikasi total jam, kapasitas {{BATAS}}, sisa atau kelebihan dan alokasi Senin sampai Jumat. Tandai jam yang tidak tertampung, jangan memasukkannya ke hari fiktif.",
       "output": "kapasitas.html dan rencana.txt",
-      "check": "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
-      "fix": "Buka kapasitas-proyek.html lalu klik Ubah contoh. Periksa apakah yang diisi jam per hari atau per pekan. Pakai angka bulat 1–12 dan bedakan jumlah hasil dari jam kerja. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan kapasitas.html, hasil uji di bawah dan di atas batas, serta rencana.txt dari kondisi yang sudah disepakati. Halaman ini menunjukkan satu fitur tanpa akun atau backend.",
+      "fix": "Jika jumlah per hari berbeda, pastikan grafik memakai kapasitas harian dan total yang sama dengan teks unduhan."
     }
   ],
   "troubleshooting": [
@@ -161,9 +175,7 @@
     }
   ],
   "delivery": [
-    "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
-    "Simpan kapasitas-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
+    "Serahkan kapasitas.html, hasil uji di bawah dan di atas batas, serta rencana.txt dari kondisi yang sudah disepakati. Halaman ini menunjukkan satu fitur tanpa akun atau backend."
   ],
   "advanced": [
     "Ubah kapasitas tiap hari menjadi array. Hitung lebar relatif terhadap kapasitas hari itu dan perlakukan hari libur sebagai kapasitas nol."

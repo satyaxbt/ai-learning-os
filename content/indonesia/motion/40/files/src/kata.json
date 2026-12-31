@@ -1,0 +1,32 @@
+[
+  {
+    "teks": "Pulang",
+    "masuk": 15,
+    "akhir": 54
+  },
+  {
+    "teks": "lewat",
+    "masuk": 60,
+    "akhir": 96
+  },
+  {
+    "teks": "jembatan",
+    "masuk": 102,
+    "akhir": 192
+  },
+  {
+    "teks": "kecil",
+    "masuk": 204,
+    "akhir": 246
+  },
+  {
+    "teks": "saat",
+    "masuk": 252,
+    "akhir": 297
+  },
+  {
+    "teks": "senja",
+    "masuk": 309,
+    "akhir": 429
+  }
+]

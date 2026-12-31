@@ -1,180 +1,230 @@
 {
   "id": 38,
   "slug": "balapan-grafik-penjualan",
-  "title": "Dari Spreadsheet ke Video Peringkat dengan Grafik Batang",
-  "description": "Lima menu saling mendahului selama dua belas bulan. Uji nilai seri dan data kosong lalu simpan video vertikal dengan sumber angka di sampingnya.",
+  "title": "Cara Bikin Animasi Data Penjualan dari Spreadsheet",
+  "description": "Ubah 60 angka pesanan menjadi bar chart race 14 detik. Pisahkan nilai yang benar-benar tercatat dari nilai peralihan dan tangani posisi seri tanpa mengarang selisih.",
   "category": "video",
-  "minutes": 30,
-  "related": [
-    33,
-    35,
-    37
-  ],
   "tags": [
-    "bar chart race",
-    "CSV",
-    "penjualan",
-    "WebM"
+    "Data visualization",
+    "Spreadsheet",
+    "Remotion",
+    "Bar chart race"
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser"
+    "Remotion",
+    "Node.js"
   ],
   "optionalTools": [
-    "Codex"
+    "Claude Code",
+    "Browser"
   ],
-  "setup": 5,
-  "processing": "Rekaman lokal sekitar 12 detik ditambah penyimpanan berkas.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "setup": 15,
+  "minutes": 90,
+  "processing": "14 detik video, 420 frame pada 30 fps. Render contoh skala ini biasanya memerlukan beberapa menit.",
+  "cost": "Rp0 untuk data contoh dan render lokal jika masuk lisensi gratis Remotion. Audit dengan Claude Code opsional menggunakan akses akun masing-masing.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
-  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
-  "coding": false,
+  "subscriptions": "Remotion gratis untuk individu atau organisasi sampai tiga orang. Tim lebih besar perlu mengecek lisensi perusahaan. Claude Code memakai kuota akun yang mendukungnya atau tagihan API terpisah.",
+  "hardware": "Komputer dengan Node.js 24 dan npm. Gunakan editor CSV atau spreadsheet yang mengekspor CSV UTF-8.",
+  "coding": true,
   "inputs": [
-    "menu.csv berisi 12 bulan dan lima menu rekaan"
+    "menu.csv berisi angka pesanan",
+    "Definisi satuan dan aturan saat seri"
   ],
   "outputs": [
-    "WEBM",
     "MP4",
-    "CSV"
+    "CSV peringkat",
+    "JSON",
+    "React"
   ],
-  "preview": "Grafik bulan Agustus dari data fiktif. Panel kanan berisi sumber angka. Video hanya merekam kanvas.",
+  "preview": "Render aktual dari 12 bulan data rekaan. Posisi di tengah transisi merupakan interpolasi visual.",
   "status": "End-to-end tested",
   "lastVerified": "2026-12-31",
-  "tested": "Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran. Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik.",
+  "tested": "60 nilai dibaca, tabel peringkat dihitung, hasil seri Mei dan urutan Desember diperiksa. Remotion merender 420 frame dengan audio. Lima menu, dua belas bulan, CSV sederhana tanpa koma dalam nama. Perubahan di antara dua bulan merupakan interpolasi, bukan data transaksi harian.",
   "prerequisites": [
-    "Gunakan browser dengan MediaRecorder untuk mengekspor WebM. Sediakan tabel angka bulanan, tanpa tanda ribuan dan tanpa data pribadi.",
-    "Ekstrak ZIP lalu buka menu.csv dan index.html berdampingan. Pastikan judul memuat tahun dan sumber boleh disertakan dalam video.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Ekstrak proyek lalu buka terminal di folder yang berisi menu.csv. Gunakan Node.js 24 dengan npm. Cadangkan data organisasi sebelum mengganti latihan.",
+    "Gunakan data agregat yang boleh ditampilkan. Label Data latihan tertanam di src/index.jsx. Ganti dengan sumber dan satuan resmi bila menggunakan data nyata."
   ],
   "paths": [
-    "Pakai contoh MP4 untuk menunjukkan hasil tanpa merekam.",
-    "Untuk data sendiri tempel CSV lalu rekam WebM. Jaga tab tetap aktif selama perekaman."
+    "Produksi utama memakai menu.csv → siapkan.mjs → src/data.json → Remotion. Grafik dapat dirender lagi untuk toko lain dengan struktur yang sama.",
+    "Buka index.html hanya untuk latihan grafik terdahulu. Untuk memeriksa aturan seri dan nilai peralihan, gunakan komposisi Peringkat di Studio."
   ],
   "variables": {
-    "UNIT": "porsi per bulan",
-    "TAHUN": "2026"
+    "PROYEK": "Laporan pesanan Kedai Merapi",
+    "DETAIL": "5 menu, 12 bulan dan perubahan pemimpin tanpa mengubah skala batang"
   },
   "steps": [
     {
-      "title": "Siapkan tabel",
-      "purpose": "Satu bulan hilang bisa menggeser seluruh cerita.",
-      "tool": "Editor teks",
-      "input": "menu.csv berisi 12 bulan dan lima menu rekaan",
+      "title": "Pastikan apa yang dihitung",
+      "purpose": "Peringkat berubah makna jika pendapatan tercampur dengan unit terjual.",
+      "tool": "Spreadsheet atau editor teks",
+      "input": "menu.csv berisi angka pesanan",
       "actions": [
-        "Buka menu.csv. Pertahankan judul Bulan dan lima nama unik hingga 12 karakter. Awali nama dengan huruf. Gunakan angka utuh 0–9999.",
-        "Tempel tabel di index.html. Ganti Judul dan tahun serta Unit dan sumber supaya video mencantumkan asal data yang benar. Coba Toko Utara 2027 dan Porsi tiap bulan."
+        "Buka menu.csv. Baris pertama harus dimulai Bulan diikuti lima nama unik, masing-masing maksimal delapan karakter. Isi angka bulat 0–9999. Urutan bulan Jan hingga Des mengikuti file contoh.",
+        "Bedakan 0 pesanan dengan data belum ada. Bila ada sel kosong, cari sumbernya dahulu. Ekspor CSV UTF-8 berpemisah koma tanpa pemisah ribuan. Hindari koma dalam nama."
       ],
-      "prompt": "Audit tabel {{TAHUN}} dalam {{UNIT}}. Laporkan sel kosong, nama ganda, bulan hilang dan angka seri. Jangan mengisi angka yang tidak diketahui.",
-      "output": "CSV bersih",
-      "check": "Ada 60 angka penjualan.",
-      "fix": "Minta ulang sumber jika nilai kosong. Nol hanya untuk penjualan nol."
+      "output": "CSV satuan pesanan",
+      "prompt": "Review struktur CSV {{PROYEK}} menggunakan {{DETAIL}}. Tandai sel kosong, duplikasi nama dan percampuran unit. Jangan mengisi nilai hilang dengan nol.",
+      "check": "Ada 12 baris data dan enam kolom. Januari punya 62 Kopi dan 48 Teh untuk contoh.",
+      "fix": "Kalau semua data masuk satu kolom, pilih koma sebagai pemisah saat ekspor."
     },
     {
-      "title": "Tes dua menu seri",
-      "purpose": "Peringkat harus bisa dijelaskan saat nilainya identik.",
-      "tool": "Browser",
-      "input": "CSV bersih",
+      "title": "Buktikan siapa yang memimpin",
+      "purpose": "Data harus benar dulu sebelum menentukan animasi.",
+      "tool": "Node.js dan Claude Code opsional",
+      "input": "CSV satuan pesanan",
       "actions": [
-        "Tempel tabel di index.html. Mei memperlihatkan Kopi dan Teh sama-sama 92. Jika seri, kolom kiri tampil lebih dulu. Hapus satu nilai untuk memastikan pemutar berhenti lalu pulihkan."
+        "Jalankan perintah di bawah. siapkan.mjs memvalidasi input lalu menulis src/data.json dan peringkat.csv. Buka hasil CSV dan periksa Mei. Kopi dan Teh sama-sama 92. Urutan kolom hanya menentukan baris tampilan saat seri.",
+        "Periksa Juli dan Agustus. Teh 90 memimpin Juli, sementara Jus naik jadi 95 di Agustus. Gunakan Claude Code di folder proyek untuk mengaudit salinan data yang diizinkan. Minta agen membaca skills/balapan-grafik-penjualan/SKILL.md dan skrip pengurut."
       ],
-      "prompt": "Hitung urutan Mei dan Agustus {{TAHUN}} berdasarkan {{UNIT}}. Gunakan urutan kolom untuk memecah seri dan tampilkan angka asal.",
-      "output": "Urutan terverifikasi",
-      "check": "Agustus dipimpin Jus dengan 95.",
-      "fix": "Jika salah, cek angka bulanan dan angka kumulatif."
+      "output": "Peringkat bulanan yang sudah dicocokkan",
+      "prompt": "Baca menu.csv, peringkat.csv dan siapkan.mjs untuk {{PROYEK}}. Verifikasi nilai Mei, pergantian pemimpin Juli ke Agustus dan urutan Desember. Jelaskan aturan tie-break dalam satu kalimat dan uji satu baris cacat pada salinan terpisah.",
+      "check": "Dalam peringkat.csv ada 60 baris data. Dua nilai 92 tetap ditulis 92.",
+      "fix": "Jika validasi gagal, ikuti nama bulan pada pesan kesalahan. Jangan menghapus validasi agar render jalan.",
+      "command": "npm install\nnode siapkan.mjs"
     },
     {
-      "title": "Sinkronkan angka dan label",
-      "purpose": "Data asli perlu dibedakan dari transisi.",
-      "tool": "Canvas",
-      "input": "Urutan terverifikasi",
+      "title": "Buat dua gerak dari satu waktu",
+      "purpose": "Panjang batang dan posisi baris harus mencapai data tujuan di frame yang sama.",
+      "tool": "Remotion Studio",
+      "input": "Peringkat bulanan yang sudah dicocokkan",
       "actions": [
-        "Geser Posisi waktu ke awal tiap detik. Nama ikut batangnya. Selama 0,55 detik pertama nilai tetap, lalu interpolasi 0,45 detik. Jeda di awal detik untuk audit."
+        "Buka Peringkat di Studio. Nilai dan urutan memakai p yang sama. Posisi bulan ke-k dikunci pada 30 + 30k. Periksa f30, f150 dan f360. Hold berlangsung sampai empat frame setelah titik kunci.",
+        "Skala tetap memakai maksimum tahunan yang dibulatkan ke atas per 25. Dari 139 didapat 150, sehingga satu pesanan memakai 630/150 = 4,2 piksel. Jangan menghitung maksimum dari satu bulan saja."
       ],
-      "prompt": "Tinjau fungsi frame. Pastikan warna selalu mengikuti menu, skala memakai maksimum setahun dan angka transisi tidak dianggap observasi baru untuk {{TAHUN}}.",
-      "output": "Animasi 12 detik",
-      "check": "Desember memperlihatkan Kopi 139.",
-      "fix": "Jika dua label bertumpuk saat melintas, bandingkan saat jeda."
+      "output": "Tiga frame bernilai tepat",
+      "prompt": "Periksa fungsi Gerak untuk {{PROYEK}}. Hitung posisi dan panjang Kopi pada Mei dari {{DETAIL}}. Bandingkan skala global dengan skala berganti bulanan dan sebutkan pembacaan keliru yang mungkin timbul.",
+      "check": "Pada f150 kedua batang teratas sama panjang. Pada f360 Kopi menjadi 139.",
+      "fix": "Kalau baris Januari langsung bergerak, cek nilai p dan batas clamp.",
+      "command": "npm run studio"
     },
     {
-      "title": "Rekam hasil",
-      "purpose": "Penonton cukup melihat video, editor tetap membutuhkan tabel.",
-      "tool": "Browser",
-      "input": "Animasi 12 detik",
+      "title": "Atur pergantian posisi tanpa benturan angka",
+      "purpose": "Jaga mata penonton pada warna menu ketika baris bersilang.",
+      "tool": "React dan Remotion",
+      "input": "Tiga frame bernilai tepat",
       "actions": [
-        "Klik Simpan CSV, lalu Rekam WebM. Biarkan tab aktif selama 12 detik. Buka menu.webm dan cek judul, tahun, satuan serta sumber di layar.",
-        "Bandingkan Januari, Agustus dan Desember dengan menu-final.csv. Bila hasil patah, tutup aplikasi berat lalu ulangi perekaman."
+        "Kurva Bézier 0.42,0,0.58,1 menghaluskan perubahan antarbulan. Di intro, geser awal tiap menu tiga frame. Saat jarak baris kurang dari 0,56 slot, fungsi rapat meredupkan teks dan angka sebentar.",
+        "Spring dengan damping 14 dan stiffness 143 hanya untuk kartu simpulan. Jangan memberi spring pada data karena overshoot akan membuat nilai lebih tinggi dari catatan. Kamera tetap, label bulan menjadi penanda waktu."
       ],
-      "prompt": "Susun catatan pengantar grafik {{TAHUN}}. Sebutkan {{UNIT}}, sumber dan satu nilai seri. Hindari kesimpulan sebab-akibat.",
-      "output": "menu-final.csv dan menu.webm",
-      "check": "File vertikal memuat kedua belas bulan.",
-      "fix": "Jika browser tak mendukung WebM, simpan HTML bersama CSV dan gunakan contoh MP4 sebagai acuan."
-    }
-  ],
-  "troubleshooting": [
-    {
-      "symptom": "CSV ditolak",
-      "cause": "Pemisah titik koma",
-      "fix": "Ekspor dengan koma.",
-      "fallback": "Ikuti menu.csv."
+      "output": "Animasi lintasan dengan nilai terjaga",
+      "prompt": "Tinjau transisi Juli–Agustus pada {{PROYEK}}. Verifikasi label Transisi saat nilai belum tepat. Sarankan perbaikan tabrakan teks tanpa mengubah angka, skala atau urutan sumber.",
+      "check": "Angka resmi bisa dibaca lagi sesudah dua baris berpisah.",
+      "fix": "Bila nama delapan huruf tetap bertabrakan, kecilkan font label di sebelah kiri atau singkat berdasarkan kesepakatan."
     },
     {
-      "symptom": "Rekaman patah",
-      "cause": "Tab tidak aktif",
-      "fix": "Tutup tab berat dan ulangi.",
-      "fallback": "Putar HTML langsung."
-    },
-    {
-      "symptom": "Tahun keliru",
-      "cause": "Kolom Judul dan tahun masih memakai nilai awal",
-      "fix": "Isi Judul dan tahun serta Unit dan sumber sebelum mengulang rekaman.",
-      "fallback": "Simpan CSV final terlebih dahulu supaya data tidak hilang saat memuat ulang."
-    }
-  ],
-  "delivery": [
-    "Simpan menu-final.csv bersama menu.webm. Catat sumber dan tahun yang dipakai. Contoh MP4 memakai 25 fps. Perekam WebM meminta 30 fps tanpa audio."
-  ],
-  "advanced": [
-    "Tambahkan catatan sumber dan tahun dinamis pada judul. Periksa label panjang dengan measureText sebelum ekspor."
-  ],
-  "sources": [
-    {
-      "title": "Animasi Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
-    },
-    {
-      "title": "Merekam Canvas",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
-    },
-    {
-      "title": "Perekam browser",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+      "title": "Uji jawaban penonton dan ekspor",
+      "purpose": "Gunakan data sebagai kunci jawaban, bukan urutan animasi.",
+      "tool": "Remotion CLI",
+      "input": "Animasi lintasan dengan nilai terjaga",
+      "actions": [
+        "Render film dan cek aksen f90, f150 serta f240. Ubah cue ketuk di bunyi.mjs jika bulan penting berubah, lalu jalankan npm run suara sebelum render ulang.",
+        "Tonton tanpa suara. Tanyakan dua menu yang seri pada Mei dan pemimpin Desember. Jika hold terlalu pendek, ubah awal interpolasi dari 34+i*30 ke 41+i*30. Pertahankan waktu akhir dan cek ulang kecenderungan grafik."
+      ],
+      "output": "film.mp4 dan peringkat.csv",
+      "prompt": "Bandingkan still f150 dan f360 untuk {{PROYEK}} dengan CSV. Tulis satu kalimat kesimpulan Desember dan satu hal yang tidak boleh disimpulkan dari dua bulan itu. Jangan menyamakan peringkat pesanan dengan laba.",
+      "check": "Hasil Desember berurutan 139, 118, 116, 105, 93 untuk contoh.",
+      "fix": "Jika pemenang salah, buat ulang data dengan node siapkan.mjs. Periksa src/data.json sebelum merender.",
+      "command": "npm run render"
     }
   ],
   "shots": [
     {
-      "time": "0–4 dtk",
-      "visual": "Jan–Apr",
-      "camera": "Tetap",
-      "motion": "Batang beralih",
-      "audio": "Hening",
-      "prompt": "Jaga lima nama menu tetap terlihat untuk {{TAHUN}}."
+      "time": "f0–29",
+      "visual": "Lima menu dan skala",
+      "camera": "Kamera tetap",
+      "motion": "Stagger tiga frame per baris",
+      "audio": "Sapuan f12",
+      "prompt": "Jelaskan aturan warna lima kategori {{PROYEK}} tanpa legenda tambahan."
     },
     {
-      "time": "4–8 dtk",
-      "visual": "Mei–Agu",
-      "camera": "Tetap",
-      "motion": "Urutan berubah",
-      "audio": "Hening",
-      "prompt": "Perlihatkan nilai seri dalam {{UNIT}}."
+      "time": "f30–149",
+      "visual": "Kopi dan Teh berganti posisi",
+      "camera": "Bulan di kanan",
+      "motion": "Hold empat frame, lalu Bézier simetris",
+      "audio": "Ketukan saat Maret",
+      "prompt": "Uji apakah perubahan pemimpin {{PROYEK}} masih terbaca pada f90."
     },
     {
-      "time": "8–12 dtk",
-      "visual": "Sep–Des",
-      "camera": "Tetap",
-      "motion": "Tahan hasil",
-      "audio": "Hening",
-      "prompt": "Berhenti pada angka Desember {{TAHUN}}."
+      "time": "f150–239",
+      "visual": "Nilai seri lalu Jus naik",
+      "camera": "Pertahankan titik nol",
+      "motion": "Baris meredup ketika berpotongan",
+      "audio": "Penanda Mei dan Agustus",
+      "prompt": "Beri pemeriksaan eksplisit untuk dua angka sama di {{PROYEK}}."
+    },
+    {
+      "time": "f240–359",
+      "visual": "Akhir tahun",
+      "camera": "Skala tidak berubah",
+      "motion": "Gerak lanjut tiap 30 frame",
+      "audio": "Aksen sebelum Oktober",
+      "prompt": "Bandingkan posisi Jus dan Kopi {{PROYEK}} pada f240 dan f300."
+    },
+    {
+      "time": "f360–419",
+      "visual": "Simpulan Desember",
+      "camera": "Tahan kamera",
+      "motion": "Spring hanya pada kartu hasil",
+      "audio": "Hantam ringan f362",
+      "prompt": "Periksa apakah kartu akhir {{PROYEK}} menyebut angka dan unit secara tepat."
     }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Urutan seri tidak konsisten",
+      "cause": "Tidak ada kunci kedua",
+      "fix": "Gunakan indeks kolom sumber.",
+      "fallback": "Simpan urutan tampilan di CSV."
+    },
+    {
+      "symptom": "Batang melampaui sumbu",
+      "cause": "Overshoot pada angka",
+      "fix": "Kembalikan interpolasi terjepit 0–1.",
+      "fallback": "Pindahkan pantulan ke kartu akhir."
+    },
+    {
+      "symptom": "Laporan lama masih tampil",
+      "cause": "JSON belum diperbarui",
+      "fix": "Jalankan node siapkan.mjs sesudah mengubah CSV.",
+      "fallback": "Bandingkan waktu perubahan dua file."
+    }
+  ],
+  "delivery": [
+    "Kirim film.mp4, menu.csv yang boleh dibagikan, peringkat.csv dan keterangan angka interpolasi. Untuk klien, sertakan tanggal pengambilan serta definisi unit."
+  ],
+  "advanced": [
+    "Jika peringkat akhir seri, ubah kartu akhir agar menampilkan semua menu dengan maksimum yang sama. Indeks awal hanya menyelesaikan posisi visual. Jangan menyebut satu pemenang jika datanya seri."
+  ],
+  "sources": [
+    {
+      "title": "Remotion · Mengatur frame",
+      "url": "https://www.remotion.dev/docs/interpolate"
+    },
+    {
+      "title": "Remotion · Spring",
+      "url": "https://www.remotion.dev/docs/spring"
+    },
+    {
+      "title": "Remotion · Studio",
+      "url": "https://www.remotion.dev/docs/cli/studio"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    },
+    {
+      "title": "Remotion · Render CLI",
+      "url": "https://www.remotion.dev/docs/cli/render"
+    },
+    {
+      "title": "Remotion · Lisensi untuk tim",
+      "url": "https://www.remotion.dev/docs/license/faq"
+    }
+  ],
+  "related": [
+    64,
+    68,
+    36
   ]
 }
