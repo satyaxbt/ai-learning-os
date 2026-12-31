@@ -1,0 +1,153 @@
+{
+  "id": 55,
+  "slug": "personal-brand-dari-nol",
+  "title": "Bangun personal brand dari eksperimen yang lo kerjakan sendiri",
+  "description": "Mulai dari tiga rekaman yang sudah ada di laptop. Susun seri konten dengan ciri khas yang bisa dikenal tanpa melihat nama akun.",
+  "minutes": 35,
+  "category": "business",
+  "related": [
+    25,
+    37,
+    52
+  ],
+  "tags": [
+    "catatan kreator video Indonesia",
+    "tiga post dari satu eksperimen intro produk",
+    "personal branding"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Satu eksperimen, tiga pengamatan, penanda waktu dan batas kesimpulan"
+  ],
+  "outputs": [
+    "Markdown",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Percobaan baru tampil dalam ekspor Markdown. Berkas penelusuran bukti diunduh terpisah.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Satu eksperimen, tiga pengamatan, penanda waktu dan batas kesimpulan."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "catatan kreator video Indonesia",
+    "TARGET": "tiga post dari satu eksperimen intro produk"
+  },
+  "steps": [
+    {
+      "title": "Pilih orang yang mengalami masalah serupa",
+      "purpose": "Audiens yang sempit memudahkan memilih cerita.",
+      "tool": "Browser dan editor teks",
+      "input": "Satu eksperimen, tiga pengamatan, penanda waktu dan batas kesimpulan",
+      "actions": [
+        "Tulis untuk siapa seri ini dibuat. Pilih satu pekerjaan yang punya arsip beberapa versi. Contoh awalnya menguji tiga pembuka demo kasir untuk editor pemula.",
+        "Isi Percobaan dengan frasa kerja yang bisa mengikuti kalimat “Gue coba”. Catat apa yang belum sempat diukur di kolom terakhir."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Rumuskan satu janji editorial dari arsip saya. Tunjukkan dua hal yang bisa dibuktikan dan satu hal yang belum layak saya ajarkan.",
+      "output": "Fokus satu eksperimen dan batas klaim",
+      "check": "Pembaca dapat mengulangi satu tindakan dengan alat yang mereka punya.",
+      "fix": "Ganti janji menaikkan penjualan dengan tindakan yang terlihat di rekaman."
+    },
+    {
+      "title": "Pasangkan ucapan dengan adegan",
+      "purpose": "Tiga video tidak otomatis membuktikan mana yang paling efektif.",
+      "tool": "Browser dan editor teks",
+      "input": "Fokus satu eksperimen dan batas klaim",
+      "actions": [
+        "Jeda rekaman A saat tindakan pertama tampak. Tulis pengamatan | nama rekaman, detik. Lakukan hal yang sama untuk kesalahan di B dan perbaikannya di C.",
+        "Periksa ulang adegan B dan C pada detik yang sama. Unduh bukti-editor.txt."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Pisahkan pengamatan di layar, preferensi kreatif dan klaim performa. Tandai setiap klaim yang butuh data penonton. Jangan membuat angka keterlibatan.",
+      "output": "Tiga catatan dengan rujukan waktu",
+      "check": "Setiap baris mengarah ke adegan yang membuktikan kalimat di sebelah kiri.",
+      "fix": "Jika sumber hilang, rekam ulang atau ganti pengamatan."
+    },
+    {
+      "title": "Buat tiga tulisan yang beda fungsi",
+      "purpose": "Pembaca perlu mendapat manfaat berbeda dari tiap post.",
+      "tool": "Browser dan editor teks",
+      "input": "Tiga catatan dengan rujukan waktu",
+      "actions": [
+        "Unduh seri-konten.md dan buka di editor teks. Tambahkan satu detail pilihan kreatif pada post pertama, dampak kesalahan pada post kedua dan instruksi perbaikan pada post ketiga.",
+        "Ganti pertanyaan penutup dengan pertanyaan yang cocok untuk eksperimen sendiri. Cek kembali bahwa metrik yang belum diuji tetap disebut sebagai hal terbuka."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis tiga draf 90 kata dalam bahasa Indonesia. Mulai setiap post dengan momen di layar dan akhiri dengan percobaan singkat. Pertahankan istilah yang saya gunakan sendiri.",
+      "output": "Tiga draf beserta batas kesimpulan",
+      "check": "Masing-masing draf bisa dibaca sendiri tanpa mengulang kalimat pembuka.",
+      "fix": "Jika ketiganya terasa sama, pakai satu adegan dan satu pertanyaan per tulisan."
+    },
+    {
+      "title": "Uji ciri tulisan",
+      "purpose": "Ciri khas terlihat dari cara berpikir dan memilih contoh.",
+      "tool": "Browser dan editor teks",
+      "input": "Tiga draf beserta batas kesimpulan",
+      "actions": [
+        "Hilangkan nama akun sementara. Minta pembaca menandai detail yang cuma bisa ditulis orang yang melakukan percobaan itu.",
+        "Bandingkan setiap kalimat faktual dengan bukti-editor.txt. Simpan perbaikan ke seri-final.md. Simpan arsip bukti untuk diri sendiri."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Dari catatan pembaca, rangkum dua kebiasaan bahasa dan satu kebiasaan memilih contoh. Beri bukti dari dua draf berbeda untuk setiap kebiasaan.",
+      "output": "Naskah seri final dan arsip bukti",
+      "check": "Ketiga tulisan menyebut kejadian yang dapat ditunjuk ulang.",
+      "fix": "Jika suara masih generik, ambil satu kalimat alami dari catatan kerja sendiri dan baca draf keras-keras."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Draf menyebut paling laku",
+      "cause": "Preferensi berubah jadi klaim penjualan",
+      "fix": "Tulis alasan visual pribadi.",
+      "fallback": "Ajukan pertanyaan kepada pembaca."
+    },
+    {
+      "symptom": "Isinya berulang",
+      "cause": "Hanya kalimat pembuka yang berubah",
+      "fix": "Tetapkan pertanyaan pembaca berbeda per post.",
+      "fallback": "Gabungkan dua post serupa."
+    },
+    {
+      "symptom": "Ciri khas cuma slang",
+      "cause": "Kalimat meniru tren",
+      "fix": "Pertahankan cara membuktikan gagasan.",
+      "fallback": "Rekam penjelasan lisan sendiri dulu."
+    }
+  ],
+  "delivery": [
+    "seri-konten.md memuat tiga tulisan. bukti-editor.txt menghubungkan setiap tulisan dengan potongan sumber.",
+    "Ketiga tulisan menyebut kejadian yang dapat ditunjuk ulang.",
+    "Kerangka teks lokal perlu disunting dengan gaya sendiri. Respons pembaca dan performa unggahan belum diukur.",
+    "Arsipkan isian-55.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Tukar urutan contoh dan lihat apakah orang masih mengenali cara lo menjelaskan. Simpan pola yang efektif sebagai kartu gaya."
+  ],
+  "sources": [
+    {
+      "title": "Struktur halaman yang bisa dinavigasi",
+      "url": "https://www.w3.org/WAI/tutorials/page-structure/"
+    },
+    {
+      "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+    }
+  ]
+}

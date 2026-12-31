@@ -1,0 +1,10 @@
+{
+  "nomor": 58,
+  "isian": [
+    "Baca laporan penjualan kasir",
+    "Check your daily sales",
+    8,
+    15,
+    "0 | 3 | Buka laporan penjualan. | Open the sales report.\n3 | 5 | Coba lihat omzet hari ini. | Check today’s sales.\n5 | 8 | Pilih “Kopi Susu”. | Select “Kopi Susu”."
+  ]
+}

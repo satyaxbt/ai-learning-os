@@ -1,0 +1,1220 @@
+[
+  {
+    "id": 2,
+    "title": "Animate a conference opener and reusable speaker titles",
+    "category": "video",
+    "problem": "Dozens of speakers need titles with different line lengths and the same cadence.",
+    "output": "Opener and replaceable speaker lower third",
+    "audience": "Event editors",
+    "evidence": "Editors ask about mass-producing names and fitting two lines. Coding assistants often produce stiff reveals.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1qsdwml",
+      "https://www.reddit.com/r/AfterEffects/comments/11rsinw",
+      "https://www.reddit.com/r/claudeskills/comments/1yqmajb/how_are_people_making_smooth_motion_graphics/"
+    ],
+    "dates": [
+      "11 months ago (relative)",
+      "3.8 years ago (relative)",
+      "last week (relative)"
+    ],
+    "solution": "Duplicating motion comps",
+    "weakness": "Late name corrections break geometry.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Data fitting and deterministic timing transfer to any event."
+  },
+  {
+    "id": 4,
+    "title": "Keep one character consistent through three camera cuts",
+    "category": "video",
+    "problem": "The costume and face change between takes.",
+    "output": "Three-cut character sequence",
+    "audience": "Independent animators",
+    "evidence": "Directors report face and wardrobe drift. A comics tool user requests the same identity across panels.",
+    "urls": [
+      "https://www.reddit.com/r/aifilmmaking/comments/1ysxhae/what_i_learned_about_keeping_ai_characters/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1w484j8/what_i_learned_about_character_consistency_while/",
+      "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory/discussions/161"
+    ],
+    "dates": [
+      "6 days ago (relative)",
+      "4 months ago (relative)",
+      "2023-09-15"
+    ],
+    "solution": "Reference-only generation",
+    "weakness": "Even a good still cannot lock later frames.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A single articulated drawing gives checkable landmarks."
+  },
+  {
+    "id": 5,
+    "title": "Cut a launch trailer from one working interface",
+    "category": "video",
+    "problem": "Screen tours meander through loading states before showing the outcome.",
+    "output": "Product demo MP4",
+    "audience": "Indie founders",
+    "evidence": "A developer seeks more deliberate launches. HN and an open tool document friction with recording and editing.",
+    "urls": [
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvtexj/how_are_you_creating_visually_impressive_product/",
+      "https://news.ycombinator.com/item?id=48119092",
+      "https://github.com/siddharthvaddem/openscreen"
+    ],
+    "dates": [
+      "2 days ago (relative)",
+      null,
+      null
+    ],
+    "solution": "One continuous screen capture",
+    "weakness": "No visual hierarchy or early payoff.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Real interface states and edit points make the cut auditable."
+  },
+  {
+    "id": 6,
+    "title": "Animate an exploded view of a three-part lens",
+    "category": "video",
+    "problem": "Moving pieces obscure the assembly order and hide small details.",
+    "output": "Annotated assembly shot",
+    "audience": "Product artists",
+    "evidence": "A client asks for labeled layer separation. A Blender artist shares an exploded assembly study.",
+    "urls": [
+      "https://www.upwork.com/freelance-jobs/apply/Exploded-View-Animation-Hardwood-Sports-Floor-System-from-Revit-BIM_~022132550360508145067/",
+      "https://www.reddit.com/r/blender/comments/10rlrxx",
+      "https://www.reddit.com/r/blender/comments/s9hwde"
+    ],
+    "dates": [
+      null,
+      "3.9 years ago (relative)",
+      "4.9 years ago (relative)"
+    ],
+    "solution": "Manually keyframing each part",
+    "weakness": "Individual objects drift off axis and collide.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      4,
+      4,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "An axial rig is visually clear enough to grade without CAD."
+  },
+  {
+    "id": 7,
+    "title": "Cut a screen recording into a zoomed software tutorial",
+    "category": "video",
+    "problem": "Small click targets disappear in raw screen recordings.",
+    "output": "Annotated walkthrough",
+    "audience": "Trainers",
+    "evidence": "Training authors ask for zooms and annotations. Several open tools target explicit zoom control.",
+    "urls": [
+      "https://www.reddit.com/r/instructionaldesign/comments/1rq88sp/screen_recording_workflow_for_software_training/",
+      "https://www.reddit.com/r/macapps/comments/1wxe619/os_openscreen_20_a_screen_studio_alternative/",
+      "https://news.ycombinator.com/item?id=51117169"
+    ],
+    "dates": [
+      "9 months ago (relative)",
+      "2 months ago (relative)",
+      "yesterday (relative)"
+    ],
+    "solution": "Manual scale keyframes",
+    "weakness": "Retiming an edit breaks the callouts.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Using source times and destination times separately keeps corrections local."
+  },
+  {
+    "id": 8,
+    "title": "Draw a documentary route across a dated map",
+    "category": "video",
+    "problem": "People want moving routes without paying for a specialist plug-in.",
+    "output": "Annotated route clip",
+    "audience": "Documentary editors",
+    "evidence": "Creators ask how to make travel and history routes. A browser tool demonstrates this approach.",
+    "urls": [
+      "https://www.reddit.com/r/YouTubeCreators/comments/1yr8fkk/how_can_i_make_highquality_map_animation_videos/",
+      "https://www.reddit.com/r/davinciresolve/comments/1yiqxl9/best_map_animating_app/",
+      "https://www.reddit.com/r/TravelTubers/comments/1v3nqot/how_do_you_create_maps_and_route_graphics_for/",
+      "https://github.com/rampeled1/map-animator"
+    ],
+    "dates": [
+      "last week (relative)",
+      "2 weeks ago (relative)",
+      "5 months ago (relative)",
+      null
+    ],
+    "solution": "Animated screenshots",
+    "weakness": "Unclear attribution and arbitrary timing can mislead.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "A schematic with a source key makes approximation explicit."
+  },
+  {
+    "id": 9,
+    "title": "Time kinetic type to a spoken line",
+    "category": "video",
+    "problem": "Words land late and animated captions reflow between beats.",
+    "output": "Word-timed type animation",
+    "audience": "Social editors",
+    "evidence": "Editors struggle with word entrances and efficient caption production. A GitHub issue asks about preserving word times.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1wwggo7/am_i_dumb_i_dont_understand_text_animation/",
+      "https://www.reddit.com/r/premiere/comments/1yceo07/how_is_this_text_effect_done_efficiently/",
+      "https://github.com/SubtitleEdit/subtitleedit/issues/8908"
+    ],
+    "dates": [
+      "2 months ago (relative)",
+      "3 weeks ago (relative)",
+      "2024-10-14"
+    ],
+    "solution": "A separate layer for each word",
+    "weakness": "Edits displace later cues.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A cue sheet keeps layout and timing independently reviewable."
+  },
+  {
+    "id": 10,
+    "title": "Measure a reference transition and build an original match cut",
+    "category": "video",
+    "problem": "A cut feels wrong even with two similarly shaped props.",
+    "output": "Matched original transition",
+    "audience": "Assistant editors",
+    "evidence": "Two editors ask for frame-matched transitions and receive framing advice.",
+    "urls": [
+      "https://www.reddit.com/r/VideoEditors/comments/1xz7aup/need_help/",
+      "https://www.reddit.com/r/VideoEditors/comments/1sh5b8w/how_can_i_recreate_this_match_cut_effect_so/"
+    ],
+    "dates": [
+      "last month (relative)",
+      "8 months ago (relative)"
+    ],
+    "solution": "Generic transition presets",
+    "weakness": "Alignment still has to happen in the source shots.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Measuring screen coordinates teaches a transferable craft with original artwork."
+  },
+  {
+    "id": 11,
+    "title": "Make a four-second brand loop with an invisible seam",
+    "category": "video",
+    "problem": "Looping footage catches at the restart.",
+    "output": "Four-second brand ident",
+    "audience": "Identity designers",
+    "evidence": "Editors describe resets and endpoint ambiguity. A recent design critique includes a looping shape.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1htcku8",
+      "https://www.reddit.com/r/AfterEffects/comments/199yvlw",
+      "https://www.reddit.com/r/AfterEffects/comments/1yvjust/test_task_for_a_motion_design_job_got_not_quite/"
+    ],
+    "dates": [
+      "2.0 years ago (relative)",
+      "3.0 years ago (relative)",
+      "2 days ago (relative)"
+    ],
+    "solution": "Repeating the initial keyframe",
+    "weakness": "Double exposure of the endpoint introduces a pause.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "An exact periodic sample solves a visible error."
+  },
+  {
+    "id": 12,
+    "title": "Turn a microfiction into a 24-second silent film",
+    "category": "video",
+    "problem": "A written story has no immediate translation into producible shots.",
+    "output": "Narrative short",
+    "audience": "First-time filmmakers",
+    "evidence": "Filmmakers ask how to build shots from scripts and whether to approve stills before animation.",
+    "urls": [
+      "https://www.reddit.com/r/aifilmmaking/comments/1yqx017/how_do_you_make_an_al_video_from_a_script/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1yknj1q/do_you_storyboard_with_still_images_first_or_go/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1ydanqa/what_type_of_storyboarding_do_you_do_if_at_all/"
+    ],
+    "dates": [
+      "last week (relative)",
+      "2 weeks ago (relative)",
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Rendering each paragraph as a scene",
+    "weakness": "Textual backstory does not translate into visible action.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "An original silent short forces a visible cause and consequence."
+  },
+  {
+    "id": 37,
+    "title": "Cut two complete vertical clips from one interview",
+    "category": "content",
+    "problem": "Automated highlights omit the question or remove qualifying context.",
+    "output": "Two portrait shorts",
+    "audience": "Podcast editors",
+    "evidence": "Podcasters struggle to select coherent clips efficiently and repurpose remote interviews.",
+    "urls": [
+      "https://www.reddit.com/r/podcasting/comments/1ylgfho/how_do_you_get_6_good_clips_out_of_a_2hour/",
+      "https://www.reddit.com/r/podcasting/comments/1yb8zh6/how_do_you_make_engaging_shortform_clips_from/",
+      "https://www.reddit.com/r/podcasting/comments/1xib1df/shortform_clips_creation/"
+    ],
+    "dates": [
+      "2 weeks ago (relative)",
+      "4 weeks ago (relative)",
+      "2 months ago (relative)"
+    ],
+    "solution": "Automated highlight rankings",
+    "weakness": "A catchy fragment can reverse the speaker’s meaning.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "An edit-decision list makes both selection and framing reviewable."
+  },
+  {
+    "id": 38,
+    "title": "Turn a research note into a five-slide data carousel",
+    "category": "content",
+    "problem": "Chart labels and denominators get lost between slides.",
+    "output": "Five linked PNG panels",
+    "audience": "Research communicators",
+    "evidence": "Creators flag time-consuming research, visual clutter and inconsistent slide templates. Products offer automated alternatives.",
+    "urls": [
+      "https://www.reddit.com/r/content_marketing/comments/1wscdze/how_long_does_copywriting_for_linkedin_take_you/",
+      "https://www.reddit.com/r/learndesign/comments/1yqplhi/any_tips_on_how_to_make_an_infographic_for_a/",
+      "https://www.reddit.com/r/AgenticEntrepreneur/comments/1y83co2/carousels_from_slide_templates_that_the_agent/",
+      "https://www.producthunt.com/products/carousels-generator?launch=carousels-generator"
+    ],
+    "dates": [
+      "3 months ago (relative)",
+      "last week (relative)",
+      "last month (relative)",
+      "8 months ago (relative)"
+    ],
+    "solution": "Independent image generations",
+    "weakness": "Fonts and numerical labels drift.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A shared scale and cited source values make the chart checkable."
+  },
+  {
+    "id": 39,
+    "title": "Build a writing style guide and test it on held-out work",
+    "category": "content",
+    "problem": "Drafts resemble the author for a paragraph then revert to stock phrases.",
+    "output": "Style card and comparison sheet",
+    "audience": "Writers and editors",
+    "evidence": "Authors ask how to use their own sample documents and prevent style drift in longer drafts.",
+    "urls": [
+      "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1xho4y3/how_to_get_cgpt_to_write_in_my_voicestyle_using/",
+      "https://www.reddit.com/r/VoiceAutomationAI/comments/1x0p6a0/how_do_you_get_ai_to_write_in_your_own_voice/",
+      "https://www.reddit.com/r/WritingWithAI/comments/1ydpl1g/how_to_get_ai_agent_to_work/"
+    ],
+    "dates": [
+      "2 months ago (relative)",
+      "2 months ago (relative)",
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Pasting all previous writing into one chat",
+    "weakness": "No independent sample remains for evaluation.",
+    "tools": [
+      "Browser",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      2,
+      5
+    ],
+    "selected": true,
+    "rationale": "A held-out passage and observable features constrain subjective judgment."
+  },
+  {
+    "id": 40,
+    "title": "Produce a reusable visual lesson without a presenter",
+    "category": "content",
+    "problem": "The explanation mentions things that are absent from the screen.",
+    "output": "Narration-ready animated lesson",
+    "audience": "Educators",
+    "evidence": "Teachers seek a faceless format. Editors describe visuals diverging from speech. An open guide structures a narration-first workflow.",
+    "urls": [
+      "https://www.reddit.com/r/FacelessVideos/comments/1u1zx8m/not_sure_how_to_make_faceless_educational_videos/",
+      "https://www.reddit.com/r/FacelessVideos/comments/1ymg81l/one_thing_i_wish_i_understood_earlier_about/",
+      "https://github.com/vargHQ/awesome-ai-video-agents/blob/main/how-to/make-a-faceless-youtube-video.md"
+    ],
+    "dates": [
+      "6 months ago (relative)",
+      "2 weeks ago (relative)",
+      null
+    ],
+    "solution": "Stock B-roll over an essay",
+    "weakness": "Viewers cannot compare related concepts in a single frame.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      5,
+      5,
+      4,
+      5,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "A prediction pause and controlled reveal distinguish teaching from illustration."
+  },
+  {
+    "id": 48,
+    "title": "Turn an original three-panel comic into a motion sequence",
+    "category": "experimental",
+    "problem": "Moving every panel simultaneously disrupts reading order.",
+    "output": "Motion comic MP4",
+    "audience": "Comic artists",
+    "evidence": "Artists request panel animation methods. A designer demonstrates sequential holds. A tutorial describes a multi-app workflow.",
+    "urls": [
+      "https://www.reddit.com/r/animation/comments/1nzhkmh",
+      "https://www.reddit.com/r/MotionDesign/comments/1y16002/my_first_experiment_with_a_panelbypanel_motion/",
+      "https://www.youtube.com/watch?v=TokO-g6Gd_Q"
+    ],
+    "dates": [
+      "1.2 years ago (relative)",
+      "last month (relative)",
+      "1.4 years ago (relative)"
+    ],
+    "solution": "Flattened page pans",
+    "weakness": "Readers see the punch line too early.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Layered ink, timed dialogue and panel reveals adapt print without regenerating it."
+  },
+  {
+    "id": 52,
+    "title": "Animate a batch of CSV line graphs",
+    "category": "video",
+    "problem": "Hand-keyed chart points disagree with source data.",
+    "output": "Metric reveal MP4",
+    "audience": "Finance editors",
+    "evidence": "Motion artists discuss import and template reuse for changing figures.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/194ubgz",
+      "https://www.reddit.com/r/AfterEffects/comments/rs38jk"
+    ],
+    "dates": [
+      "3.0 years ago (relative)",
+      "5.0 years ago (relative)"
+    ],
+    "solution": "Manual chart masks",
+    "weakness": "Easy to reveal data out of order.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "A static data carousel provides more time to inspect values."
+  },
+  {
+    "id": 54,
+    "title": "Record a continuity ledger for character dialogue",
+    "category": "video",
+    "problem": "Spoken performances change between shots.",
+    "output": "Voice continuity sheet",
+    "audience": "Directors",
+    "evidence": "Limited evidence from one multilingual production.",
+    "urls": [
+      "https://www.reddit.com/r/comfyui/comments/1ycbbwd/creating_an_aiassisted_action_thriller_series/"
+    ],
+    "dates": [
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Voice reference per shot",
+    "weakness": "Casting and consent are external dependencies.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      2,
+      4,
+      4,
+      3,
+      2,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Requires access to approved actors."
+  },
+  {
+    "id": 55,
+    "title": "Build a storyboard of annotated support screenshots",
+    "category": "video",
+    "problem": "Recording an entire demo for a small support issue takes too long.",
+    "output": "Numbered screenshot guide",
+    "audience": "Support teams",
+    "evidence": "Two tools expose annotation and capture needs. Demand is inferred.",
+    "urls": [
+      "https://github.com/Side-Products/tutorials-kit",
+      "https://news.ycombinator.com/item?id=48119092"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Capturing the full screen",
+    "weakness": "Redacting private fields remains manual.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "The tutorial covers the more difficult moving case."
+  },
+  {
+    "id": 56,
+    "title": "Show an assembly path as a controllable browser scrub",
+    "category": "video",
+    "problem": "Assembly video moves too fast to inspect each layer.",
+    "output": "Interactive parts scrubber",
+    "audience": "Technical sales teams",
+    "evidence": "A client wants to explain layers and a seller offers interactive assembly. Scrubbing demand is indirect.",
+    "urls": [
+      "https://www.upwork.com/freelance-jobs/apply/Exploded-View-Animation-Hardwood-Sports-Floor-System-from-Revit-BIM_~022132550360508145067/",
+      "https://www.upwork.com/services/product/development-it-an-interactive-3d-exploded-view-of-your-product-built-with-three-js-2118928861989036463"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Embedded video player",
+    "weakness": "Small components disappear on phones.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      4
+    ],
+    "selected": false,
+    "rationale": "Overlaps the lens cutaway and scroll experience."
+  },
+  {
+    "id": 57,
+    "title": "Generate a paper training guide from recorded actions",
+    "category": "video",
+    "problem": "Teams need both stills and a training handout.",
+    "output": "Printable annotated PDF",
+    "audience": "Instructional designers",
+    "evidence": "The training discussion highlights annotation overhead and a public repo generates guides.",
+    "urls": [
+      "https://github.com/Side-Products/tutorials-kit",
+      "https://www.reddit.com/r/instructionaldesign/comments/1rq88sp/screen_recording_workflow_for_software_training/"
+    ],
+    "dates": [
+      null,
+      "9 months ago (relative)"
+    ],
+    "solution": "Frame grabs pasted into a document",
+    "weakness": "No link to later content updates.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Document reflow needs separate print QA."
+  },
+  {
+    "id": 58,
+    "title": "Turn a GPS track into an elevation flyover",
+    "category": "video",
+    "problem": "Flat route lines omit elevation changes.",
+    "output": "Virtual terrain flyover",
+    "audience": "Travel filmmakers",
+    "evidence": "Limited evidence from route tools with track import and flyovers.",
+    "urls": [
+      "https://github.com/luke-mapbox/flyover_routes",
+      "https://github.com/rgiq2024/Map-Animator"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Online terrain tile renderer",
+    "weakness": "Usage and geometry access vary.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Terrain provider fees vary by project",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      2,
+      3,
+      3,
+      3,
+      2,
+      5,
+      4
+    ],
+    "selected": false,
+    "rationale": "Terrain licensing and subscriptions weaken reproducibility."
+  },
+  {
+    "id": 59,
+    "title": "Repair drift in imported subtitle files",
+    "category": "video",
+    "problem": "Transcription timestamps slip only partway through a recording.",
+    "output": "Corrected SRT and drift log",
+    "audience": "Caption editors",
+    "evidence": "A support discussion traces local drift and an issue requests word-based alignment.",
+    "urls": [
+      "https://github.com/SubtitleEdit/subtitleedit/discussions/13801",
+      "https://github.com/SubtitleEdit/subtitleedit/issues/8908"
+    ],
+    "dates": [
+      "2026-08-17",
+      "2024-10-14"
+    ],
+    "solution": "Shifting every cue equally",
+    "weakness": "Nonlinear errors survive.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      4,
+      5,
+      3,
+      5,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Useful, but the kinetic project also covers cue testing."
+  },
+  {
+    "id": 60,
+    "title": "Create a typeface morph transition",
+    "category": "video",
+    "problem": "Digit transformations produce folds at unmatched vertices.",
+    "output": "Path morph interstitial",
+    "audience": "Motion designers",
+    "evidence": "Editors ask why outlines deform unexpectedly during interpolation.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1y51ibp/how_can_i_recreate_this_text_morph_animation/",
+      "https://www.reddit.com/r/AfterEffects/comments/1xhmzmo/please_help_the_shape_doesnt_morph_right/"
+    ],
+    "dates": [
+      "last month (relative)",
+      "2 months ago (relative)"
+    ],
+    "solution": "Automatic path tween",
+    "weakness": "Topology and point order change between glyphs.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      5,
+      3
+    ],
+    "selected": false,
+    "rationale": "Font dependencies make this fragile."
+  },
+  {
+    "id": 61,
+    "title": "Export a loading spinner as vector curves",
+    "category": "video",
+    "problem": "A spinner loops poorly in a product interface.",
+    "output": "Inline animated SVG",
+    "audience": "Interface designers",
+    "evidence": "A designer requests a reusable spinner. Loop boundary issues recur elsewhere.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/dsio7r",
+      "https://www.reddit.com/r/AfterEffects/comments/1htcku8"
+    ],
+    "dates": [
+      "7.2 years ago (relative)",
+      "2.0 years ago (relative)"
+    ],
+    "solution": "Rendered spinner GIF",
+    "weakness": "Poor scaling and large files.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Narrower than the brand loop."
+  },
+  {
+    "id": 62,
+    "title": "Lay out a film blocking map",
+    "category": "video",
+    "problem": "Shot instructions leave eyelines inconsistent.",
+    "output": "Printable overhead floor plan",
+    "audience": "Assistant directors",
+    "evidence": "A continuity discussion recommends spatial plans. Filmmakers report wrong facing between cuts.",
+    "urls": [
+      "https://www.reddit.com/r/aifilmmaking/comments/1ysxhae/what_i_learned_about_keeping_ai_characters/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1yknj1q/do_you_storyboard_with_still_images_first_or_go/"
+    ],
+    "dates": [
+      "6 days ago (relative)",
+      "2 weeks ago (relative)"
+    ],
+    "solution": "Rereading scene descriptions",
+    "weakness": "Descriptions fail to preserve coordinates.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Camera-side planning fits inside the character guide."
+  },
+  {
+    "id": 87,
+    "title": "Mark removable pauses in an interview",
+    "category": "content",
+    "problem": "Deleting every pause makes speakers sound unnatural.",
+    "output": "Audition list of candidate cuts",
+    "audience": "Podcast producers",
+    "evidence": "Podcasters discuss filler removal and reviewing automated deletions.",
+    "urls": [
+      "https://www.reddit.com/r/podcasting/comments/1pu3uv3/do_you_edit_out_all_the_uhms/",
+      "https://www.reddit.com/r/podcasting/comments/1vxjbrs/new_podcast_need_help_with_audio_editing/"
+    ],
+    "dates": [
+      "last year (relative)",
+      "4 months ago (relative)"
+    ],
+    "solution": "Automatic filler removal",
+    "weakness": "Room tone and breaths disappear.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "The editorial decision requires the original performance."
+  },
+  {
+    "id": 88,
+    "title": "Distill newsletter findings into one tall infographic",
+    "category": "content",
+    "problem": "A long post looks cluttered when squeezed into a single image.",
+    "output": "Editorial infographic",
+    "audience": "Newsletter editors",
+    "evidence": "Limited evidence from one layout discussion.",
+    "urls": [
+      "https://www.reddit.com/r/learndesign/comments/1yqplhi/any_tips_on_how_to_make_an_infographic_for_a/"
+    ],
+    "dates": [
+      "last week (relative)"
+    ],
+    "solution": "Template infographic",
+    "weakness": "Long labels quickly collide.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      2,
+      4,
+      5,
+      3,
+      4,
+      4,
+      2
+    ],
+    "selected": false,
+    "rationale": "Multiple pages offer clearer separation."
+  },
+  {
+    "id": 89,
+    "title": "Create a reusable social caption phrase bank",
+    "category": "content",
+    "problem": "Repeated writing assignments encourage stock phrasing.",
+    "output": "Approved phrase examples",
+    "audience": "Brand writers",
+    "evidence": "Questions cover author voice, while demand for a phrase bank is indirect.",
+    "urls": [
+      "https://www.reddit.com/r/VoiceAutomationAI/comments/1x0p6a0/how_do_you_get_ai_to_write_in_your_own_voice/",
+      "https://www.reddit.com/r/WritingWithAI/comments/1ydpl1g/how_to_get_ai_agent_to_work/"
+    ],
+    "dates": [
+      "2 months ago (relative)",
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Keeping a prompt full of examples",
+    "weakness": "Phrases get repeated verbatim.",
+    "tools": [
+      "Browser",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      2,
+      3,
+      5,
+      3,
+      3,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "The holdout test is more defensible."
+  },
+  {
+    "id": 90,
+    "title": "Convert lesson text to a visual coverage checklist",
+    "category": "content",
+    "problem": "Script revisions leave explanatory visuals missing.",
+    "output": "Timing and coverage spreadsheet",
+    "audience": "Course editors",
+    "evidence": "Creators report mismatches and a public guide supports scripting first.",
+    "urls": [
+      "https://www.reddit.com/r/FacelessVideos/comments/1ymg81l/one_thing_i_wish_i_understood_earlier_about/",
+      "https://github.com/vargHQ/awesome-ai-video-agents/blob/main/how-to/make-a-faceless-youtube-video.md"
+    ],
+    "dates": [
+      "2 weeks ago (relative)",
+      null
+    ],
+    "solution": "Stock scene search",
+    "weakness": "Abstract phrases yield unrelated footage.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Useful as a step in the lesson."
+  },
+  {
+    "id": 98,
+    "title": "Freeze live gameplay into illustrated recap panels",
+    "category": "experimental",
+    "problem": "Recorded footage lacks a readable summary.",
+    "output": "Comic recap page",
+    "audience": "Indie studios",
+    "evidence": "Limited evidence from one artist's experiment with an original game.",
+    "urls": [
+      "https://www.reddit.com/r/MotionDesign/comments/1y16002/my_first_experiment_with_a_panelbypanel_motion/"
+    ],
+    "dates": [
+      "last month (relative)"
+    ],
+    "solution": "Screenshots per level",
+    "weakness": "Inconsistent visual scale and unreadable UI.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "selected": false,
+    "rationale": "Requires original gameplay rights and assets."
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "id": 47,
+  "slug": "asisten-telegram-bisnis",
+  "title": "Bikin asisten bisnis di Telegram yang tahu kapan lo penuh",
+  "description": "Cek sisa waktu setelah ada tawaran mendadak. Uji penghitungan di laptop, lalu hubungkan bot pribadi agar perintah /pagi bisa membaca jadwal terbaru.",
+  "minutes": 85,
+  "category": "business",
+  "related": [
+    44,
+    56,
+    59
+  ],
+  "tags": [
+    "asisten studio melalui Telegram",
+    "ringkasan pagi dan deteksi jadwal bentrok",
+    "AI chief of staff",
+    "operasional"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "Codex",
+    "Telegram"
+  ],
+  "setup": 20,
+  "processing": "Skrip lokal berjalan dalam hitungan detik pada contoh kecil. Waktu menunggu layanan, model atau jadwal terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Bot langsung perlu komputer aktif dan internet.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Jalur pesan langsung memerlukan akun Telegram dan bot pribadi.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan. Pasang Node.js 24 untuk skrip lokal.",
+  "coding": false,
+  "inputs": [
+    "Jadwal, jam terkunci tiap proyek, bahan, permintaan baru dan kode tagihan"
+  ],
+  "outputs": [
+    "JSON",
+    "TXT"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Enam pemeriksaan lokal lulus. Uji jam tersedia dari tujuh ke sembilan mengubah bentrok dua jam menjadi sisa nol.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Jadwal, jam terkunci tiap proyek, bahan, permintaan baru dan kode tagihan.",
+    "Pasang Node.js 24 dari nodejs.org. Buka folder hasil ekstraksi di File Explorer, klik kanan area kosong, pilih Buka di Terminal dan ketik node --version. Periksa bahwa hasil dimulai dengan v24. Baca skrip sebelum menjalankannya.",
+    "Pengaturan token di tahap ketiga memakai PowerShell 7. Batasi data bot ke jadwal uji tanpa nama atau informasi klien asli."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan Codex, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "asisten studio melalui Telegram",
+    "TARGET": "ringkasan pagi dan deteksi jadwal bentrok"
+  },
+  "steps": [
+    {
+      "title": "Isi jadwal operasional",
+      "purpose": "Jam yang dipesan tetap terkunci sampai ada pembatalan.",
+      "tool": "Browser dan editor teks",
+      "input": "Jadwal, jam terkunci tiap proyek, bahan, permintaan baru dan kode tagihan",
+      "actions": [
+        "Buka index.html dan isi tanggal. Gunakan satu proyek per baris dengan format nama | jam | kurang atau lengkap. Biarkan 7 jam tersedia dan 4 jam order baru.",
+        "Unduh agenda.txt untuk pembanding dan jadwal.json untuk bot. Taruh hasil JSON tepat di samping bot.mjs dengan nama jadwal.json."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Bandingkan fungsi agenda dalam bot.mjs dengan jadwal.json. Buat tabel uji jam pecahan, nilai negatif, tanggal kosong dan status bahan yang salah. Gunakan data sintetis tanpa token.",
+      "output": "jadwal.json untuk satu hari",
+      "check": "Tiga jam Rintik ditambah dua jam Sela tetap terpesan meski bahan Rintik belum lengkap.",
+      "fix": "Periksa ekstensi tersembunyi atau akhiran (1) pada unduhan."
+    },
+    {
+      "title": "Uji tanpa token",
+      "purpose": "Hitungan harus benar sebelum ada percakapan yang menerima data.",
+      "tool": "Node.js dan terminal",
+      "input": "jadwal.json untuk satu hari",
+      "actions": [
+        "Buka terminal di folder bot.mjs. Jalankan pengujian lalu baca agenda lewat dua perintah di bawah.",
+        "Ganti 7 ke 9 pada Jam tersedia, simpan ulang jadwal.json pada salinan kerja lalu jalankan lagi perintah kedua."
+      ],
+      "command": "node bot.mjs --test\nnode bot.mjs",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa perhitungan 7 dikurangi 5 dan 4. Usulkan slot alternatif tanpa mengubah janji atau menganggap tagihan sudah dibayar. Ulangi untuk 9 jam.",
+      "output": "Ringkasan terminal dan enam uji lokal",
+      "check": "Bentrok 2 jam berubah menjadi Sisa 0 jam dan invoice S-08 masih tercantum.",
+      "fix": "Jika berkas tidak terbaca, kembalikan jadwal contoh dan pastikan terminal berada di folder yang benar."
+    },
+    {
+      "title": "Kenali percakapan sendiri",
+      "purpose": "Kode sementara menghubungkan ID dengan percakapan uji milik sendiri.",
+      "tool": "Node.js dan Telegram",
+      "input": "Ringkasan terminal dan enam uji lokal",
+      "actions": [
+        "Untuk jalur online, buat bot baru lewat /newbot di @BotFather resmi. Buka PowerShell 7 di folder proyek dan jalankan baris pertama. Tempel token hanya ke masukan tersembunyi.",
+        "Di chat pribadi bot baru, kirim /start diikuti spasi dan enam digit pilihan sendiri. Ganti 123456 pada baris kedua dengan kode tadi. Salin ID yang muncul ke baris ketiga menggantikan 123456789."
+      ],
+      "command": "$env:TELEGRAM_BOT_TOKEN = Read-Host \"Token bot\" -MaskInput\nnode bot.mjs --kenali 123456\n$env:ALLOWED_CHAT_ID = \"123456789\"",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Baca cabang --kenali dan --live pada bot.mjs tanpa menjalankan jaringan. Buat uji lokal untuk pesan pribadi, grup, kode yang ambigu dan perintah dari ID yang tidak terdaftar.",
+      "output": "ID pribadi dan token di lingkungan proses",
+      "check": "Hanya satu percakapan yang cocok dengan kode yang baru dikirim.",
+      "fix": "Gunakan kode baru dan satu pembaca untuk bot khusus uji. Jika token bocor, cabut di BotFather."
+    },
+    {
+      "title": "Minta agenda lewat chat",
+      "purpose": "Gunakan satu proses untuk membaca pesan bot.",
+      "tool": "Node.js dan Telegram",
+      "input": "ID pribadi dan token di lingkungan proses",
+      "actions": [
+        "Di terminal yang sama jalankan mode --live. Kirim /pagi di percakapan terdaftar, cek jumlah jam dan kode tagihan dengan hasil terminal. Uji dengan data fiktif dahulu.",
+        "Tekan Ctrl+C untuk berhenti. Tutup terminal untuk melepas variabel sesi. Simpan offset.txt hanya di folder bot itu agar pembaruan lama tidak diproses ulang."
+      ],
+      "command": "node bot.mjs --live",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa kapan offset disimpan. Uraikan risiko jika proses mati setelah mengirim pesan tetapi sebelum mencatat offset. Uji dengan respons buatan dan jangan mengirim pesan.",
+      "output": "Agenda lokal atau balasan pribadi /pagi",
+      "check": "Pesan biasa diabaikan. Menjalankan ulang tidak menghapus proyek.",
+      "fix": "Jika tidak dibalas, periksa koneksi, ID, dan apakah bot sudah memakai webhook. Gunakan bot baru untuk mode polling."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Jadwal terlihat kosong",
+      "cause": "Order tanpa logo dianggap batal",
+      "fix": "Pertahankan slot sampai ada pembatalan eksplisit.",
+      "fallback": "Blokir penerimaan order baru sementara."
+    },
+    {
+      "symptom": "Bot diam",
+      "cause": "Proses lain masih membaca pembaruan",
+      "fix": "Jalankan hanya satu pembaca dan cek konfigurasi webhook sebelum memilih polling.",
+      "fallback": "Pakai simulasi lokal tanpa token."
+    },
+    {
+      "symptom": "Pengingat muncul dua kali",
+      "cause": "Offset hilang setelah mulai ulang",
+      "fix": "Simpan offset sesudah pemrosesan berhasil.",
+      "fallback": "Hentikan penjadwal dan pakai perintah manual."
+    }
+  ],
+  "delivery": [
+    "Terminal membaca jadwal pilihan. Setelah koneksi diaktifkan sendiri, /pagi ditujukan hanya untuk chat pribadi yang terdaftar.",
+    "Pesan biasa diabaikan. Menjalankan ulang tidak menghapus proyek.",
+    "Bot API langsung dan token pengguna belum dicoba. Kalender dan pembayaran tidak diubah.",
+    "Arsipkan isian-47.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Uji kegagalan tepat setelah balasan terkirim dan sebelum offset disimpan. Bandingkan ID pembaruan untuk melacak kemungkinan pengulangan."
+  ],
+  "sources": [
+    {
+      "title": "Membuat bot uji Telegram",
+      "url": "https://core.telegram.org/bots/tutorial"
+    },
+    {
+      "title": "Referensi Telegram Bot API",
+      "url": "https://core.telegram.org/bots/api"
+    },
+    {
+      "title": "Codex untuk proyek lokal",
+      "url": "https://developers.openai.com/codex/quickstart/"
+    },
+    {
+      "title": "Memasang Node.js",
+      "url": "https://nodejs.org/en/download"
+    }
+  ]
+}

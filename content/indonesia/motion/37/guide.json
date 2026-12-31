@@ -1,0 +1,223 @@
+{
+  "id": 37,
+  "slug": "roket-tiga-gaya",
+  "title": "Bikin tiga versi motion graphics dari satu naskah",
+  "description": "Uji satu penjelasan 12 detik dalam tiga gaya. Berhenti di detik kelima dan ganti tampilan tanpa menggeser waktu untuk melihat arah gerak yang paling jelas.",
+  "category": "video",
+  "tags": [
+    "Roket",
+    "Motion graphics",
+    "Piksel",
+    "Edukasi"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 50,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Naskah empat aksi",
+    "Pilihan gaya"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Tiga gambar asli dari frame 120, masing-masing dengan gaya berbeda. Kertas dibuat dari bentuk dan bayangan digital.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil. Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi.",
+  "prerequisites": [
+    "Siapkan kalimat pendek tentang benda yang bergerak berlawanan arah. Contoh memakai kursi beroda dan bola sebagai analogi. Angka perpindahan disusun untuk keterbacaan, bukan simulasi fisika kuantitatif.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Pilih Piksel, Diagram atau Kertas di pemutar yang sama. Semua memakai jam dan titik awal bersama.",
+    "Berikan prompt pada ChatGPT untuk mengulas tiga hasil tanpa mengubah cerita. Jangan meminta gerakan tambahan sebelum arah gerak utama jelas."
+  ],
+  "variables": {
+    "PROYEK": "Bola, kursi dan roket",
+    "DETAIL": "bola ke kanan, kursi ke kiri, gas ke bawah, roket ke atas"
+  },
+  "steps": [
+    {
+      "title": "Bagi 12 detik menjadi empat kata kerja",
+      "purpose": "Cerita harus tetap sama agar perbandingan gaya adil.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Naskah empat aksi",
+      "actions": [
+        "Baca naskah.txt. Bagi menjadi empat bagian, masing-masing tiga detik. Tandai titik awal kursi di x 313 dan arah bola ke kanan. Untuk roket gunakan arah vertikal.",
+        "Cocokkan analogi dengan penjelasan dorongan pada sumber NASA. Jangan menyamakan jarak gerak ilustrasi dengan besaran fisik.",
+        "Edit pesan.json untuk empat teks pada layar. Gunakan satu kalimat singkat per bagian dan jaga urutan awal, aksi, alih, akhir. Muat file lewat Muat pesan.json di index.html. Cek kecocokan kalimat pertama di detik nol."
+      ],
+      "prompt": "Tulis empat arahan visual untuk {{PROYEK}} selama 12 detik. Kunci {{DETAIL}}. Hindari klaim massa atau jarak yang tidak ada datanya.",
+      "output": "Empat aksi jelas",
+      "check": "Setiap bagian punya satu kejadian yang mudah disebut.",
+      "fix": "Hapus gerak kamera yang tidak membantu arah.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Hubungkan tiga gaya ke satu waktu",
+      "purpose": "Satu penggeser mencegah tiap versi bergerak dengan ritme sendiri.",
+      "tool": "Browser",
+      "input": "Empat aksi jelas",
+      "actions": [
+        "Di paint, p berasal dari E(t,3,6) dan r dari E(t,9,12). Pilihan mode hanya mengubah bentuk, warna dan arsiran. Uji ganti gaya ketika video masih berjalan.",
+        "Kunci kamera. Gaya piksel memakai kotak, diagram memakai kisi, kertas memakai bayangan jatuh. Jangan mengubah koordinat demi dekorasi.",
+        "Sesuaikan arah gerak bila perlu. Dalam contoh, posisi kursi dihitung dengan 313-147*p dan bola dengan 448+165*p. Kurangi 147 dan 165 untuk gerak lebih pendek, lalu uji kembali ketiga gaya agar jarak tetap sama."
+      ],
+      "prompt": "Audit logika {{PROYEK}} agar perpindahan gaya tidak mengulang waktu. Daftar apa saja yang boleh berubah dan variabel posisi yang harus sama untuk {{DETAIL}}.",
+      "output": "Tiga gaya sinkron",
+      "check": "Tidak ada lompatan kembali ke frame nol.",
+      "fix": "Pisahkan perubahan mode dari fungsi Ulang."
+    },
+    {
+      "title": "Bekukan detik kelima",
+      "purpose": "Gambar yang menarik belum tentu menjelaskan hubungan gerak.",
+      "tool": "Browser",
+      "input": "Tiga gaya sinkron",
+      "actions": [
+        "Geser ke frame 120. Ambil PNG untuk setiap tombol. Tutup tulisan bagian bawah dan tunjukkan ketiga gambar tanpa penjelasan. Tanya ke mana kursi dan bola bergerak.",
+        "Garis putus menandai posisi awal. Cek apakah garis masih terlihat di versi Kertas. Catat kesalahan baca, jangan menebak pilihan penonton."
+      ],
+      "prompt": "Bandingkan tiga PNG {{PROYEK}} di frame 120. Catat arah bola dan kursi berdasarkan posisi terhadap garis awal. Laporkan jika {{DETAIL}} tidak dapat disimpulkan dari gambar tertentu.",
+      "output": "Tiga PNG serentak",
+      "check": "Kursi di kiri garis awal dan bola di kanan pada ketiganya.",
+      "fix": "Perbesar tanda awal atau kurangi bayangan pada gaya yang rancu."
+    },
+    {
+      "title": "Pindahkan penjelasan ke roket",
+      "purpose": "Bagian akhir perlu menjawab hubungan antara dua contoh.",
+      "tool": "Browser",
+      "input": "Tiga PNG serentak",
+      "actions": [
+        "Pada detik enam ganti adegan ke roket. Tahan tiga detik. Baru sesudah detik sembilan roket naik dan gas turun. Bandingkan frame 220 dan 275.",
+        "Jika ingin narasi, baca naskah sendiri menggunakan empat batas waktu tadi. Rekam terpisah dan jaga agar kata naik muncul saat roket bergerak."
+      ],
+      "prompt": "Periksa dua frame terakhir {{PROYEK}}. Pastikan {{DETAIL}} terbaca dan tidak ada panah yang bertentangan. Sarankan satu perubahan pada penanda arah.",
+      "output": "Rangkaian 12 detik",
+      "check": "Arah dorongan masih terbaca pada lebar HP.",
+      "fix": "Buat panah lebih panjang sebelum menambah label baru."
+    },
+    {
+      "title": "Render tiga gaya dengan satu sumber teks",
+      "purpose": "Cek arah gerak di frame 120 dan 275.",
+      "input": "Rangkaian 12 detik",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Simpan pesan.json di samping render.mjs. Jalankan satu per satu dari terminal yang sama. Versi 0 untuk Piksel, 1 untuk Diagram dan 2 untuk Kertas. Cek baris Memakai pesan.json setiap kali memulai.",
+        "Jeda ketiga video pada detik 5 dan 11. Samakan arah bola dan roket. Cek bingkai pertama serta terakhir. Nama hasil tidak boleh menimpa file lain."
+      ],
+      "command": "node render.mjs 0 hasil.mp4\nnode render.mjs 1 diagram.mp4\nnode render.mjs 2 kertas.mp4",
+      "prompt": "Tinjau gambar f120 dan f275 dari Piksel, Diagram dan Kertas untuk {{PROYEK}}. Tebak arah kursi, bola, semburan dan roket hanya dari visual, kemudian cocokkan dengan {{DETAIL}}. Sarankan satu perbaikan pada gaya yang paling membingungkan.",
+      "output": "hasil.mp4, diagram.mp4 dan kertas.mp4",
+      "check": "Video berdurasi 12 detik. Cek arah gerak di frame 120 dan 275.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–3 dtk",
+      "visual": "Kursi dan bola",
+      "camera": "Tetap",
+      "motion": "Tahan awal",
+      "audio": "Pegang bola",
+      "prompt": "Mulai {{PROYEK}} dengan kursi tepat pada garis."
+    },
+    {
+      "time": "3–6 dtk",
+      "visual": "Bola dilempar",
+      "camera": "Tanpa zoom",
+      "motion": "Dua arah",
+      "audio": "Lempar ke kanan",
+      "prompt": "Animasikan bagian kursi dari {{DETAIL}} dengan titik awal tetap."
+    },
+    {
+      "time": "6–9 dtk",
+      "visual": "Roket",
+      "camera": "Sumbu vertikal",
+      "motion": "Potong langsung",
+      "audio": "Lihat roket",
+      "prompt": "Alihkan {{PROYEK}} ke landasan dengan arah atas jelas."
+    },
+    {
+      "time": "9–12 dtk",
+      "visual": "Roket dan gas",
+      "camera": "Tetap",
+      "motion": "Menjauh vertikal",
+      "audio": "Gas turun",
+      "prompt": "Selesaikan {{DETAIL}} pada tiga gaya dengan waktu yang sama."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Waktu terulang",
+      "cause": "Pemilih memanggil Ulang",
+      "fix": "Ganti mode lalu gambar frame yang aktif.",
+      "fallback": "Jeda sebelum membandingkan."
+    },
+    {
+      "symptom": "Kursi sulit dilihat",
+      "cause": "Bayangan terlalu tebal",
+      "fix": "Turunkan shadowOffsetY.",
+      "fallback": "Pilih Diagram."
+    },
+    {
+      "symptom": "Roket muncul sebelum bola dilepas",
+      "cause": "Batas waktu t salah",
+      "fix": "Pulihkan pemisah enam detik.",
+      "fallback": "Uji dua bagian secara terpisah."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 720 × 1280 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Ketiga versi pembanding lengkap ada di folder contoh. Taruh rekaman suara lo sepanjang 12 detik di suara.wav. Untuk versi Kertas bersuara, jalankan node suara.mjs kertas.mp4 suara.wav kertas-final.mp4. Gunakan rekaman yang sama pada gaya lain agar tempo bisa dibandingkan."
+  ],
+  "advanced": [
+    "Acak urutan tampilan untuk tiga penonton. Catat gaya yang paling jarang disalahpahami dan pisahkan dari pilihan warna favorit."
+  ],
+  "sources": [
+    {
+      "title": "NASA JPL · Simple Rocket Science",
+      "url": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/simple-rocket-science/"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    36,
+    38,
+    40
+  ]
+}

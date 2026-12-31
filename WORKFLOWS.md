@@ -1,0 +1,51 @@
+# Merawat koleksi workflow NuraiLabs
+
+## Menjalankan situs
+
+Gunakan Node.js 24 dengan lockfile proyek. Di folder yang memuat package.json jalankan perintah berikut.
+
+```sh
+npm ci
+npm run dev
+```
+
+Buka /pustaka/workflow dan pilih edisi 2027. Alamat langsungnya /pustaka/workflow/2027. Hentikan server pengembangan sebelum membuat build karena keduanya memakai .next.
+
+## Mengubah panduan
+
+1. Edit guide.json di content/indonesia/{kelompok}/{nomor}. Ikuti src/workflows/schema.ts atau research/workflow-schema.json. Pertahankan nomor dan slug jika topiknya tetap sama. Perubahan slug perlu diperiksa bersama research/id/previous.json, tautan lama dan bookmark.
+2. Masukkan berkas kerja mandiri di files/. Buka dari salinan baru. Demo di situs memuat index.html dalam iframe yang mengizinkan skrip dan unduhan. Jangan bergantung pada akses ke jaringan, penyimpanan browser, halaman induk atau file tetangga dari dalam demo. Untuk alat yang memerlukan terminal, jelaskan perintah lokal dan batas demo.
+3. Tambahkan preview.webp dari hasil yang sebenarnya. Bila tersedia, gunakan preview.mp4 H.264 yuv420p untuk cuplikan. Simpan media sumber dan pemberitahuan lisensi yang diperlukan di files/. Jangan memasukkan rahasia akun, node_modules, arsip tambahan, atau data klien.
+4. Untuk setiap tahap tulis tindakan, hasil, cara memeriksa, perbaikan dan prompt spesifik. Nilai input tahap lanjutan sama dengan output tahap sebelumnya. Cek angka yang berubah saat materi diganti. Semua variabel prompt harus punya nilai contoh.
+5. Perbarui satu entri di research/id-{kelompok}/audit.json. Field before menjelaskan kekurangan versi lama untuk laporan internal. Field start, finish, proof dan limit muncul di halaman, Markdown, README paket dan metadata. Tuliskan dengan jelas tes lokal, data pengganti, kebutuhan perangkat, biaya serta tindakan eksternal yang belum dilakukan.
+6. Periksa nama alat dan sumber. scripts/workflows/tools-id.mjs menggabungkan research/tool-verification.json dan research/id-systems/tools.json dengan data alat dalam skrip. Pilih status sesuai apa yang sudah diuji. Terbitkan hasil lengkap untuk jalur yang bisa direproduksi.
+7. Jalankan npm run workflows. Hasil berupa src/workflows/index.json, src/workflows/results.json, laporan di research/id, skema dan public/workflow-kits. Folder publik diabaikan Git dan dibangun ulang melalui predev, pretest, prereview dan prebuild. Jangan edit ZIP atau laporan turunan langsung.
+8. Untuk edisi baru, sesuaikan jumlah ID di scripts/workflows/export.ts dan scripts/workflows/check-kits.py, asal topik, dokumen, tautan koleksi dan pemeriksaan antarmuka. Edisi ini memvalidasi ID 1–61.
+
+## Pengujian
+
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+python scripts/workflows/check-kits.py
+npm run preview -- -H 127.0.0.1 -p 3211
+```
+
+Saat pratinjau berjalan, gunakan terminal kedua dengan Chrome terpasang. Skrip ZIP memerlukan Python 3 dan ffprobe. Pengujian browser situs utama menerima variabel CHANNEL=chrome. Bila port situs berbeda, sesuaikan BASE_URL.
+
+```sh
+npm run audit:build
+npm run browser
+npm run test:workflows
+node research/id-studio/terima.mjs
+```
+
+Lihat [catatan uji](research/id/QA.md) beserta tautan ke prosedur tiap kelompok. Gunakan salinan kerja terpisah untuk pengujian yang membuat ulang media. Generator research/id-studio/kit.mjs menulis ulang 14 editor formulir. Nomor 49 dan 50 memakai HTML khusus yang diedit langsung. Nomor 61 memakai research/id/slides.mjs untuk menulis ulang templat, JSON dan CSV. Setelah mengubah sumber, jalankan node research/id/verify-slides.mjs untuk memeriksa dua versi dan mencetak PDF. Ulangi npm run workflows setelah mengubah bahan.
+
+## Asal topik
+
+Basis awal [100 kandidat](research/candidate-workflows.json) dan [50 pilihan awal](research/selected-workflows.json) memakai [rubrik riset](research/demand-research.md). Simpan sebagai riwayat keputusan editorial. Daftar aktif [61 topik Indonesia](research/id/selection.json) mengikuti pilihan pengguna dan revisi bisnis solo. Skor kandidat lama tidak berlaku otomatis pada edisi aktif. Referensi teknis tidak menyatakan besarnya permintaan pasar.
+
+Perintah node scripts/workflows/research.mjs menggabungkan catatan kandidat dan alat dari empat folder riset awal dengan rujukan panduan aktif. Jalankan hanya saat memperbarui basis riset, lalu jalankan npm run workflows. Periksa tanggal, ketentuan dan biaya produk sebelum publikasi.

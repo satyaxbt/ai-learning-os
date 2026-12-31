@@ -1,0 +1,341 @@
+[
+  {
+    "name": "Git",
+    "url": "https://git-scm.com/download",
+    "version": "2.98.0 di situs, 2.49.0.windows.1 di mesin uji",
+    "capabilities": "Memisahkan pohon kerja dan memeriksa perubahan tiap cabang.",
+    "pricing": "Gratis untuk kerja lokal.",
+    "api": "Perintah lokal tanpa tagihan API.",
+    "export": "Patch dan riwayat lokal, tanpa watermark.",
+    "commercial": "GPL untuk perangkat lunak. Cek lisensi kode yang diproses.",
+    "hardware": "Komputer dengan terminal dan ruang untuk dua salinan kerja.",
+    "sources": [
+      "https://git-scm.com/docs/git-worktree",
+      "https://git-scm.com/about/free-and-open-source"
+    ],
+    "regions": "Jalur lokal. Ketersediaan unduhan dapat berbeda di tiap wilayah.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Claude Code",
+    "url": "https://code.claude.com/docs/en/setup",
+    "version": "Rilis yang terpantau 2.1.358. Cek claude --version sebelum mulai.",
+    "capabilities": "Membaca proyek dan mengusulkan perubahan kode atau pengujian.",
+    "pricing": "Perlu akses akun yang mencakup Claude Code atau pembayaran sesuai pemakaian. Biaya tergantung paket, model dan volume.",
+    "api": "Tagihan API terpisah dari paket percakapan. Cek sumber tagihan sebelum menjalankan sesi.",
+    "export": "Berkas lokal, tanpa proses ekspor video.",
+    "commercial": "Periksa syarat akun dan izin materi proyek.",
+    "hardware": "CPU x64 atau ARM64, RAM 4 GB atau lebih dan internet.",
+    "sources": [
+      "https://code.claude.com/docs/en/setup",
+      "https://code.claude.com/docs/en/costs",
+      "https://www.anthropic.com/supported-countries",
+      "https://github.com/anthropics/claude-code/releases/latest"
+    ],
+    "regions": "Indonesia tercantum dalam wilayah layanan. Ketersediaan paket tetap bergantung akun.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Ollama",
+    "url": "https://ollama.com/download",
+    "version": "0.40.26 pada daftar rilis. Contoh memakai qwen2.5:0.5b dan qwen2.5:1.5b.",
+    "capabilities": "Menjalankan model kecil lokal. /api/generate mengembalikan teks dan catatan durasi.",
+    "pricing": "Pemrosesan lokal tidak memakai kredit layanan. Model contoh berukuran sekitar 398 dan 986 MB.",
+    "api": "API lokal di port 11434. Tidak perlu mengaktifkan layanan cloud.",
+    "export": "Teks dan JSON lokal. Tidak ada tahap watermark gambar.",
+    "commercial": "Periksa izin model yang dipakai secara terpisah dari aplikasi.",
+    "hardware": "Windows 10 22H2 atau lebih baru, ruang 4 GB untuk aplikasi ditambah model. Ukuran unduhan berbeda dari RAM aktif.",
+    "sources": [
+      "https://ollama.com/library/qwen2.5:0.5b",
+      "https://ollama.com/library/qwen2.5:1.5b",
+      "https://docs.ollama.com/api/generate",
+      "https://docs.ollama.com/windows",
+      "https://github.com/ollama/ollama/releases/latest"
+    ],
+    "regions": "Jalur lokal. Ketersediaan unduhan dapat berbeda di tiap wilayah.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Blender",
+    "url": "https://www.blender.org/download/",
+    "version": "5.3.0 pada halaman unduhan yang terindeks. Skrip menargetkan seri 5.x.",
+    "capabilities": "Menyusun geometri, kamera, material dan gambar render lewat Python.",
+    "pricing": "Gratis untuk render lokal.",
+    "api": "Python internal tanpa tagihan API.",
+    "export": "Berkas .blend dan PNG tanpa watermark bawaan.",
+    "commercial": "Blender berlisensi GPL. Periksa aset tambahan secara terpisah.",
+    "hardware": "Cek persyaratan resmi. Acuan desktop minimum RAM 8 GB dan VRAM 2 GB dengan GPU yang didukung.",
+    "sources": [
+      "https://www.blender.org/download/requirements/",
+      "https://www.blender.org/about/license/",
+      "https://github.com/blender/blender",
+      "https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html",
+      "https://docs.blender.org/api/main/bpy.ops.mesh.html"
+    ],
+    "regions": "Jalur lokal. Ketersediaan unduhan dapat berbeda di tiap wilayah.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Krita",
+    "url": "https://krita.org/en/download/",
+    "version": "5.3.5 di halaman unduhan umum. Lini 6.0.1 atau lebih baru diperlukan untuk plugin yang dibahas.",
+    "capabilities": "Menyimpan gambar berlapis dan menyiapkan sketsa.",
+    "pricing": "Unduhan desktop resmi gratis.",
+    "api": "Penyuntingan lokal tidak perlu API.",
+    "export": "KRA dan PNG tanpa watermark bawaan.",
+    "commercial": "Aplikasi GPL v3. Pastikan hak aset, kuas dan model.",
+    "hardware": "RAM minimal 4 GB, anjuran 16 GB. Plugin butuh perangkat tambahan.",
+    "sources": [
+      "https://krita.org/en/download/",
+      "https://github.com/Acly/krita-ai-diffusion"
+    ],
+    "regions": "Jalur lokal. Ketersediaan unduhan dapat berbeda di tiap wilayah.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Krita AI Diffusion",
+    "url": "https://github.com/Acly/krita-ai-diffusion",
+    "version": "2.1.0. Panduan proyek meminta Krita 6.0.1 atau lebih baru.",
+    "capabilities": "Live Painting menginterpretasikan kanvas saat pengguna melukis.",
+    "pricing": "Plugin gratis dengan server lokal. Model perlu diunduh. Layanan cloud opsional dapat berbayar.",
+    "api": "Server lokal bisa dikonfigurasi dari panel plugin. Jangan aktifkan penyedia berbayar untuk latihan.",
+    "export": "Simpan hasil pilihan lewat Krita. Periksa batas keluaran model yang dipilih.",
+    "commercial": "Plugin GPL v3. Hak komersial hasil bergantung pada model dan aset.",
+    "hardware": "Pengembang menganjurkan GPU NVIDIA dengan VRAM minimal 6 GB untuk server lokal. CPU jauh lebih lambat.",
+    "sources": [
+      "https://github.com/Acly/krita-ai-diffusion",
+      "https://github.com/Acly/krita-ai-diffusion/releases/latest",
+      "https://github.com/Acly/krita-ai-diffusion/blob/main/LICENSE"
+    ],
+    "regions": "Jalur lokal. Ketersediaan unduhan dapat berbeda di tiap wilayah.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Browser VTuber",
+    "url": "https://github.com/Galantryas/browser-vtuber",
+    "version": "1.0.0 di package.json. Proyek contoh, belum diuji dengan kamera asli.",
+    "capabilities": "Pelacakan wajah memakai MediaPipe dan pemetaan gerak ke avatar VRM di peramban.",
+    "pricing": "Uji lokal memakai avatar sendiri tanpa layanan pembuatan avatar.",
+    "api": "Tidak perlu kunci API untuk memasukkan VRM sendiri. Pembuatan avatar lewat penyedia lain tidak dicakup.",
+    "export": "Tampilan di peramban. Periksa hasil rekaman sendiri sebelum dipakai.",
+    "commercial": "Lisensi distribusi aplikasi belum terkonfirmasi. Jangan kemas ulang aplikasi atau avatar tanpa izin.",
+    "hardware": "Webcam, peramban dengan WebGL, Node.js dan koneksi untuk unduhan awal.",
+    "sources": [
+      "https://raw.githubusercontent.com/Galantryas/browser-vtuber/main/README.md",
+      "https://raw.githubusercontent.com/Galantryas/browser-vtuber/main/package.json"
+    ],
+    "regions": "Jalur lokal. Ketersediaan unduhan dapat berbeda di tiap wilayah.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Scaniverse Classic",
+    "url": "https://support.nianticspatial.com/hc/en-us/articles/59149506486683-Scaniverse-Classic-Guide-FAQ-Processing-Modes-Editing-Sharing-Exports",
+    "version": "Mode Classic di aplikasi Scaniverse. Nomor versi bergantung toko aplikasi.",
+    "capabilities": "Pemindaian Mesh untuk ruangan dan ekspor OBJ atau GLB.",
+    "pricing": "Classic mendukung satu pemindaian lokal gratis tanpa akun.",
+    "api": "Tidak memerlukan API. Fitur cloud terpisah tidak dipakai.",
+    "export": "Ekspor mesh lokal. Tidak ada klaim mengenai watermark video.",
+    "commercial": "Minta izin pemilik lokasi dan cek syarat penggunaan sebelum tujuan komersial.",
+    "hardware": "Ponsel kompatibel, izin kamera dan ruang penyimpanan. Mode Area mendukung perkiraan kedalaman tanpa LiDAR.",
+    "sources": [
+      "https://support.nianticspatial.com/hc/en-us/articles/59149506486683-Scaniverse-Classic-Guide-FAQ-Processing-Modes-Editing-Sharing-Exports"
+    ],
+    "regions": "Ketersediaan mengikuti toko aplikasi perangkat.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Browser",
+    "version": "Chrome desktop 159 di Windows untuk uji lokal.",
+    "url": "https://www.chromium.org/Home/",
+    "capabilities": "Buka file HTML, uji input, unduh hasil dan cetak halaman.",
+    "pricing": "Gratis untuk penggunaan lokal. Siapkan penyimpanan dan perangkat yang sesuai.",
+    "api": "Proses lokal tanpa tagihan API.",
+    "export": "Hasil lokal tanpa watermark bawaan.",
+    "commercial": "Gunakan bahan milik sendiri atau yang boleh dipakai.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Laptop dengan browser modern. Aktifkan akselerasi grafis untuk contoh 3D.",
+    "sources": [
+      "https://chromium.googlesource.com/chromium/src/+/main/LICENSE",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
+      "https://developer.chrome.com/docs/web-platform/chrome-release-channels"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Node.js",
+    "version": "24.24.0 di lingkungan uji.",
+    "url": "https://nodejs.org/en/download",
+    "capabilities": "Jalankan skrip JavaScript dan proses berkas di folder kerja.",
+    "pricing": "Gratis untuk penggunaan lokal. Siapkan penyimpanan dan perangkat yang sesuai.",
+    "api": "Proses lokal tanpa tagihan API.",
+    "export": "Hasil lokal tanpa watermark bawaan.",
+    "commercial": "Periksa lisensi paket yang ikut didistribusikan.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Komputer dengan terminal.",
+    "sources": [
+      "https://nodejs.org/api/",
+      "https://nodejs.org/en/about/previous-releases",
+      "https://github.com/nodejs/node/blob/main/LICENSE"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Playwright",
+    "version": "Pustaka JavaScript 1.66.1.",
+    "url": "https://playwright.dev/docs/library",
+    "capabilities": "Uji interaksi browser dan ambil gambar halaman.",
+    "pricing": "Gratis untuk penggunaan lokal. Siapkan penyimpanan dan perangkat yang sesuai.",
+    "api": "Proses lokal tanpa tagihan API.",
+    "export": "Hasil lokal tanpa watermark bawaan.",
+    "commercial": "Periksa izin konten yang direkam.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Node.js dan browser yang sesuai.",
+    "sources": [
+      "https://github.com/microsoft/playwright/releases",
+      "https://playwright.dev/docs/intro",
+      "https://playwright.dev/docs/browsers",
+      "https://playwright.dev/docs/screenshots",
+      "https://playwright.dev/docs/test-snapshots",
+      "https://github.com/microsoft/playwright"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "FFmpeg",
+    "version": "8.1.2 pada Windows di lingkungan uji.",
+    "url": "https://ffmpeg.org/download.html",
+    "capabilities": "Mengodekan video, memotong klip dan menggabungkan audio.",
+    "pricing": "Gratis untuk penggunaan lokal. Siapkan penyimpanan dan perangkat yang sesuai.",
+    "api": "Proses lokal tanpa tagihan API.",
+    "export": "Hasil lokal tanpa watermark bawaan.",
+    "commercial": "Lisensi build serta codec bisa berbeda. Cek halaman legal sebelum mendistribusikan.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Periksa daftar codec di build lokal dan ruang untuk berkas sementara.",
+    "sources": [
+      "https://ffmpeg.org/ffmpeg.html",
+      "https://ffmpeg.org/ffmpeg-filters.html",
+      "https://ffmpeg.org/legal.html"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "ChatGPT",
+    "version": "Aplikasi web. Pilihan model mengikuti akun.",
+    "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+    "capabilities": "Menyusun, mengulas, dan memperbaiki materi sesuai input yang bisa dibaca.",
+    "pricing": "Kuota gratis terbatas. Periksa sisa akses di akun sebelum unggah atau membuat gambar.",
+    "api": "Penagihan API terpisah dari kuota aplikasi.",
+    "export": "Buka dan cek hasil secara manual. Batas ukuran, ekspor, dan penanda asal media dapat berubah.",
+    "commercial": "Cek ketentuan layanan serta hak atas materi.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Browser dan koneksi internet.",
+    "sources": [
+      "https://help.openai.com/en/articles/7947663-chatgpt-supported-countries",
+      "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+      "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "https://openai.com/policies/terms-of-use/",
+      "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Codex",
+    "version": "Aplikasi desktop atau CLI sesuai akses akun.",
+    "url": "https://developers.openai.com/codex/quickstart/",
+    "capabilities": "Mengerjakan dan menguji berkas di folder proyek sesuai izin.",
+    "pricing": "Gunakan kuota akun jika tersedia. Batas bergantung paket dan ukuran tugas.",
+    "api": "Mode API memakai tagihan API tersendiri.",
+    "export": "Periksa berkas sumber dan hasil ekspor di folder yang dipilih.",
+    "commercial": "Tinjau lisensi kode, pustaka, font dan aset sebelum distribusi.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Folder kerja lokal, perangkat yang didukung dan internet untuk model.",
+    "sources": [
+      "https://developers.openai.com/codex/prompting/",
+      "https://developers.openai.com/codex/pricing/",
+      "https://openai.com/policies/terms-of-use/"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Three.js",
+    "version": "0.188.0 untuk contoh WebGL.",
+    "url": "https://threejs.org/",
+    "capabilities": "Menampilkan objek 3D, kamera dan kontrol di browser.",
+    "pricing": "Gratis untuk penggunaan lokal. Siapkan penyimpanan dan perangkat yang sesuai.",
+    "api": "Proses lokal tanpa tagihan API.",
+    "export": "Hasil lokal tanpa watermark bawaan.",
+    "commercial": "Lisensi MIT. Sertakan pemberitahuan lisensi saat menyertakan pustaka.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Browser dengan WebGL 2 dan akselerasi grafis.",
+    "sources": [
+      "https://threejs.org/docs/pages/WebGLRenderer.html",
+      "https://github.com/mrdoob/three.js/blob/dev/LICENSE"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "ElevenLabs",
+    "version": "Instant Voice Cloning di ElevenCreative.",
+    "url": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning",
+    "capabilities": "Membuat suara dari rekaman sendiri dan memeriksa hasil pelafalan.",
+    "pricing": "Pembuatan klon instan perlu paket yang mendukungnya, seperti Starter. Cek harga dan kredit saat masuk.",
+    "api": "Periksa kuota API di akun ElevenLabs. Tidak ada panggilan otomatis dari contoh.",
+    "export": "Periksa format dan batas unduhan pada paket yang aktif.",
+    "commercial": "Gunakan suara sendiri. Periksa hak penggunaan hasil sesuai paket dan izin materi.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Mikrofon, browser dan akses internet.",
+    "sources": [
+      "https://elevenlabs.io/pricing"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Telegram",
+    "version": "Bot API melalui HTTPS.",
+    "url": "https://core.telegram.org/bots/tutorial",
+    "capabilities": "Menerima perintah dan membalas percakapan yang diizinkan.",
+    "pricing": "Uji lokal gratis. Biaya perangkat aktif dan jaringan terpisah.",
+    "api": "Token bot diperlukan untuk koneksi nyata. Simpan di lingkungan server.",
+    "export": "agenda.txt bisa dibaca offline. Mode --live mengirim ringkasan ke percakapan pribadi terdaftar.",
+    "commercial": "Jangan teruskan percakapan ke pihak lain tanpa izin.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Server atau komputer yang aktif dan internet untuk bot sungguhan.",
+    "sources": [
+      "https://core.telegram.org/bots/api"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Runway",
+    "version": "Gen-4.5 di web.",
+    "url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
+    "capabilities": "Mengubah gambar awal dan instruksi gerak atau deskripsi adegan menjadi klip pendek.",
+    "pricing": "Dokumentasi mencantumkan Standard ke atas dan 12 kredit per detik. Periksa tarif di akun sebelum mencoba.",
+    "api": "Jalur web. Contoh lokal tidak memanggil API.",
+    "export": "Klip 2–10 detik, 720p, 24 atau 25 fps. Periksa hasil sebelum mengolah klip berikutnya.",
+    "commercial": "Gunakan gambar berizin. Cek ketentuan paket sebelum menyerahkan video komersial.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Browser desktop, koneksi internet, akun dengan akses model.",
+    "sources": [
+      "https://runwayml.com/pricing"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Kling AI",
+    "version": "Video Generation di web sesuai pilihan akun.",
+    "url": "https://app.klingai.com/",
+    "capabilities": "Membuat gerak dari deskripsi atau gambar referensi untuk dipakai sebagai latar.",
+    "pricing": "Cek Billing Rules dan kredit sebelum memulai. Tarif bergantung pilihan model.",
+    "api": "Contoh lokal tidak memakai API Kling.",
+    "export": "Unduh klip jika tersedia di akun dan cek durasi, format serta watermark sebelum impor.",
+    "commercial": "Periksa izin gambar, penggunaan hasil dan ketentuan akun sebelum membuat materi afiliasi.",
+    "regions": "Periksa ketersediaan layanan atau unduhan di wilayah akun sebelum mulai.",
+    "hardware": "Browser dan internet. Siapkan gambar berizin dan ruang penyimpanan video.",
+    "sources": [
+      "https://app.klingai.com/llms.txt"
+    ],
+    "checked": "2026-12-31"
+  }
+]

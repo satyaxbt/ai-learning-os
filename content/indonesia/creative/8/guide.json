@@ -1,0 +1,193 @@
+{
+  "id": 8,
+  "slug": "portofolio-meja-karya",
+  "title": "Bikin portofolio interaktif pakai AI",
+  "description": "Susun portofolio dua karya dengan kamera pemutar film dan buku ilustrasi. Keduanya bisa dibuka langsung dari satu HTML.",
+  "category": "web",
+  "tags": [
+    "portfolio",
+    "film",
+    "ilustrasi",
+    "HTML"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "brief.txt dan dua karya",
+    "Siapkan satu klip MP4 atau WebM, satu gambar JPG, PNG atau WebP dan izin tayangnya. Lihat brief.txt kalau ingin latihan dulu."
+  ],
+  "outputs": [
+    "HTML"
+  ],
+  "preview": "Meja karya Sari dengan kamera dan buku. Film contoh berupa animasi SVG empat detik tanpa suara.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Di Chrome, satu MP4 uji dan satu gambar lokal ditanam di HTML. Video diputar, dilepas saat dialog ditutup dan gambar dibuka lewat buku. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Siapkan satu klip MP4 atau WebM, satu gambar JPG, PNG atau WebP dan izin tayangnya. Lihat brief.txt kalau ingin latihan dulu.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya. Pilih Lihat hasil lalu Unduh hasil. Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.",
+    "Gunakan satu klip MP4 atau WebM hingga 10 MB dan satu gambar hingga 4 MB. Kodek perlu didukung perangkat penerima."
+  ],
+  "variables": {
+    "NAMA": "Sari",
+    "KARYA": "Fajar di Teluk"
+  },
+  "steps": [
+    {
+      "title": "Pasangkan benda dengan hasil",
+      "purpose": "Pengunjung perlu tahu apa yang bisa dibuka tanpa menerka arti gambar.",
+      "tool": "Browser",
+      "input": "brief.txt dan dua karya",
+      "actions": [
+        "Baca brief.txt lalu klik kamera dan buku. Tulis empat kolom berisi nama benda, teks tombol, judul dan tindakan. Kamera membuka film. Buku membuka ilustrasi.",
+        "Cari data-work di index.html. Angka 0 dan 1 menunjuk dua entri berurutan dalam works. Pertahankan hubungan itu kalau lo mengganti urutan benda."
+      ],
+      "prompt": "Rancang meja portofolio {{NAMA}}. Pasangkan {{KARYA}} dan satu ilustrasi dengan dua benda. Balas dalam tabel berisi label tindakan maksimal tiga kata, judul dan apa yang muncul sesudah diklik.",
+      "output": "Peta dua karya",
+      "check": "Putar film membuka Fajar di Teluk. Buka sketsa menampilkan Burung air.",
+      "fix": "Kalau tertukar, betulkan indeks di tombol. Nggak perlu menggambar ulang ikon."
+    },
+    {
+      "title": "Atur ruang di meja",
+      "purpose": "Benda harus tetap gampang disentuh setelah layarnya mengecil.",
+      "tool": "Browser",
+      "input": "Peta dua karya",
+      "actions": [
+        "Kecilkan jendela browser. Di bawah 531 piksel kedua benda berpindah menjadi satu kolom.",
+        "Tekan Tab. Garis fokus harus mengelilingi tiap benda dan label tindakannya."
+      ],
+      "prompt": "Periksa tata letak meja {{NAMA}} di 1280 dan 360 piksel. Sebutkan elemen yang bertumpuk dan usulkan revisi CSS terkecil tanpa mengubah urutan fokus.",
+      "output": "Meja responsif",
+      "check": "Teks tombol utuh, gambar tidak saling menutupi dan tiap benda bisa dicapai dengan Tab.",
+      "fix": "Kalau sudut buku terpotong, kurangi rotasi dulu sebelum mengecilkan area klik."
+    },
+    {
+      "title": "Kenali dua wadah karya",
+      "purpose": "Karya perlu konteks singkat setelah benda dipilih.",
+      "tool": "Browser",
+      "input": "Meja responsif",
+      "actions": [
+        "Klik Putar film. Animasi matahari hanya mengisi tempat film selama belum ada klip sendiri. Catat panjang deskripsi yang muat di dialog.",
+        "Tekan Tutup, lalu pilih Buka sketsa. Catat perbedaan judul dan gambar yang harus diganti. Untuk hasil akhir, siapkan nama, peran dan tahun karya masing-masing."
+      ],
+      "prompt": "Buat pengantar {{KARYA}} maksimal 140 karakter. Bedakan peran {{NAMA}} dalam produksi film dan ilustrasi.",
+      "output": "Dialog berisi karya",
+      "check": "Dua wadah menampilkan judul yang berbeda.",
+      "fix": "Kalau layar kosong, kembalikan isi works. Uji satu entri setiap kali. Hindari memasukkan HTML dari sumber asing."
+    },
+    {
+      "title": "Uji jalan pulang",
+      "purpose": "Pengunjung harus bisa kembali tanpa kehilangan posisi.",
+      "tool": "Browser",
+      "input": "Dialog berisi karya",
+      "actions": [
+        "Tekan Tab sampai kamera terpilih. Tekan Enter, baca catatannya, lalu Escape. Ulangi lewat buku dan tombol Tutup. Aktifkan pengurangan gerak perangkat lalu muat ulang.",
+        "Buka versi lokal saat internet mati. Kalau mengganti film, uji ulang file MP4 dan teks pendampingnya."
+      ],
+      "prompt": "Buat matriks uji portofolio {{NAMA}} meliputi dua karya, keyboard, tutup dialog dan pengurangan gerak. Tulis hasil yang diharapkan terpisah dari hasil yang benar-benar diamati.",
+      "output": "Portofolio siap ditinjau",
+      "check": "Fokus kembali ke benda yang tadi dipilih. Dengan pengurangan gerak, matahari langsung terlihat di posisi akhir.",
+      "fix": "Gunakan showModal dan close pada dialog asli. Jangan menyembunyikan panel hanya lewat warna transparan."
+    },
+    {
+      "title": "Pasang film dan gambar",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Unggah media yang boleh dibagikan. Jika kosong, benda menampilkan ilustrasi bawaan. Selalu coba putar klip di browser penerima.",
+      "tool": "Browser",
+      "input": "Portofolio siap ditinjau",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.",
+        "Di Film, pilih klip lokal. Tunggu keterangan bahwa berkas sudah dibaca. Tambahkan ringkasan dan transkrip apabila ada dialog.",
+        "Di Gambar, pilih ilustrasi hingga gambar mini muncul. Isi judul, deskripsi dan kredit. Jangan biarkan teks Sari tertinggal di karya sendiri.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Susun kredit film {{KARYA}} milik {{NAMA}} beserta ringkasan dua kalimat dan teks pendamping bagi penonton tanpa suara. Tanyakan informasi yang belum tersedia.",
+      "output": "Pratinjau meja-karya.html",
+      "check": "Kamera membuka kontrol video, buku menampilkan gambar baru, dan suara berhenti saat dialog ditutup.",
+      "fix": "Coba MP4 yang bisa diputar langsung di Chrome. Ganti gambar dengan JPG lebih kecil."
+    },
+    {
+      "title": "Ekspor dan buka meja-karya.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau meja-karya.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk meja-karya-proyek.html. Tekan Unduh hasil untuk meja-karya.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin meja-karya.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk meja-karya.html milik {{NAMA}}. Fokus pada {{KARYA}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Kamera membuka kontrol video, buku menampilkan gambar baru, dan suara berhenti saat dialog ditutup.",
+      "output": "meja-karya.html",
+      "check": "Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.",
+      "fix": "Buka meja-karya-proyek.html lalu klik Buat versi lo. Coba MP4 yang bisa diputar langsung di Chrome. Ganti gambar dengan JPG lebih kecil. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Judul tertukar",
+      "cause": "Indeks dan isi works berbeda urutan",
+      "fix": "Samakan data-work dengan indeks karya",
+      "fallback": "Kembali ke dua entri contoh"
+    },
+    {
+      "symptom": "Film langsung diam",
+      "cause": "Pengurangan gerak perangkat aktif",
+      "fix": "Periksa preferensi dan pertahankan gambar akhir yang informatif",
+      "fallback": "Tambahkan tombol putar atas permintaan"
+    },
+    {
+      "symptom": "Film sendiri gagal dibuka",
+      "cause": "Nama atau lokasi MP4 berubah",
+      "fix": "Unggah ulang di kolom Film dan cek batas 10 MB",
+      "fallback": "Pakai ilustrasi diam beserta keterangan sementara"
+    }
+  ],
+  "delivery": [
+    "Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.",
+    "Simpan meja-karya-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Gunakan satu klip MP4 atau WebM hingga 10 MB dan satu gambar hingga 4 MB. Kodek perlu didukung perangkat penerima."
+  ],
+  "advanced": [
+    "Tambahkan daftar teks di bawah meja agar karya dapat ditemukan lewat judul. Untuk film berdialog, sertakan takarir dan transkrip."
+  ],
+  "sources": [
+    {
+      "title": "Dialog HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+    },
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "Mengikuti pengaturan gerak pengguna",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+    },
+    {
+      "title": "Pemutar audio di browser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+    }
+  ],
+  "related": [
+    9,
+    10,
+    36
+  ]
+}

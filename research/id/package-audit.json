@@ -1,0 +1,954 @@
+[
+  {
+    "id": 1,
+    "slug": "anime-krl-terakhir",
+    "files": 12,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 9,
+    "steps": 5,
+    "video": true,
+    "preview": "Cuplikan animatik orisinal. Dua tokoh digambar ulang oleh kode yang sama di setiap shot.",
+    "tested": "Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video. Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu."
+  },
+  {
+    "id": 2,
+    "slug": "uji-lima-sudut-wajah",
+    "files": 14,
+    "formats": [
+      "PNG",
+      "HTML"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Lima potret ilustratif dari bentuk gambar yang sama. Angka sudut adalah target pose, bukan hasil pemindaian.",
+    "tested": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome. Lo perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis."
+  },
+  {
+    "id": 3,
+    "slug": "lembar-tokoh-produksi",
+    "files": 15,
+    "formats": [
+      "PNG",
+      "HTML"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Lembar karakter asli. Tombol Tes halte membuka adegan pembanding dari gambar berbasis kode.",
+    "tested": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah. Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto."
+  },
+  {
+    "id": 4,
+    "slug": "tambal-dua-detik-video",
+    "files": 14,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 9,
+    "steps": 5,
+    "video": true,
+    "preview": "Simulasi distorsi yang disengaja. Cuplikan berpindah dari Rusak ke Tambalan dan Tumpuk. Ini demonstrasi teknis.",
+    "tested": "Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak. Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan."
+  },
+  {
+    "id": 5,
+    "slug": "bedah-ritme-video",
+    "files": 22,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG",
+      "CSV"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 10,
+    "steps": 5,
+    "video": true,
+    "preview": "Kincir latihan. Pilih Konsep baru di pemutar untuk melihat ritme yang sama diterapkan ke jam.",
+    "tested": "Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV. Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting."
+  },
+  {
+    "id": 6,
+    "slug": "logo-simpul-tanpa-distorsi",
+    "files": 11,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 9,
+    "steps": 5,
+    "video": true,
+    "preview": "Logo Simpul sesudah sorotan melintas. Tersedia mode Acuan dan Uji selisih di dalam demo.",
+    "tested": "SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame. Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML."
+  },
+  {
+    "id": 7,
+    "slug": "kamera-pasar-malam",
+    "files": 14,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 10,
+    "steps": 6,
+    "video": true,
+    "preview": "Tiga potongan simulasi kamera dari proyeksi titik. Objek tetap berupa ilustrasi datar.",
+    "tested": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihan lo."
+  },
+  {
+    "id": 8,
+    "slug": "portofolio-meja-karya",
+    "files": 8,
+    "formats": [
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Meja karya Sari dengan kamera dan buku. Film contoh berupa animasi SVG empat detik tanpa suara.",
+    "tested": "Di Chrome, satu MP4 uji dan satu gambar lokal ditanam di HTML. Video diputar, dilepas saat dialog ditutup dan gambar dibuka lewat buku. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 9,
+    "slug": "cerita-gulir-bawah-laut",
+    "files": 8,
+    "formats": [
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Bab pembuka Selat Sunyi. Semua elemen air, pari dan menara berupa ilustrasi SVG berlapis.",
+    "tested": "Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 10,
+    "slug": "screenshot-jadi-situs",
+    "files": 9,
+    "formats": [
+      "HTML",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Katalog dengan dua filter dan tiga kelas. acuan.png diambil dari hasil jadi untuk latihan membaca ulang desain.",
+    "tested": "Dari salinan baru di Chrome, satu gambar acuan dimuat lokal dan nama kelas diubah. Permintaan baru tersimpan di TXT. Filter hari dan kondisi kosong juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 11,
+    "slug": "kamera-analog-threejs",
+    "files": 9,
+    "formats": [
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Kamera saku dari geometri tiga dimensi. Efek optik dijelaskan dengan ilustrasi SVG sederhana, tanpa foto asli.",
+    "tested": "Dari salinan baru di Chrome, tiga gambar uji berbeda dimasukkan dan dilihat ulang di HTML mandiri. Setiap tombol menampilkan gambar dan label yang tepat. Klik lensa pada kanvas juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 12,
+    "slug": "desktop-warnet-retro",
+    "files": 8,
+    "formats": [
+      "HTML",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Desktop warnet dengan dua jendela aktif. Kaset adalah gambar. Pilih audio dari perangkat lo untuk memutar rekaman.",
+    "tested": "Dari salinan baru di Chrome, catatan awal diubah dan WAV uji tanpa suara berdurasi satu detik terbaca di HTML baru. Simpan lokal, muat ulang dan unduhan TXT diuji terpisah. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 13,
+    "slug": "landing-page-saas-interaktif",
+    "files": 8,
+    "formats": [
+      "HTML",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "BagiHari menampilkan lima batang kerja yang bereaksi terhadap jumlah video dan jam edit. Semua hitungan lokal.",
+    "tested": "Dari salinan baru di Chrome, kapasitas diubah ke dua jam sehari. Beban 15 jam menghasilkan kelebihan lima jam di TXT. Contoh bawaan juga dicek pada batas persis. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 14,
+    "slug": "poster-jadi-jadwal-festival",
+    "files": 9,
+    "formats": [
+      "HTML",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Gelombang adalah festival rekaan dengan empat sesi dan dua panggung. Jadwal pilihan bisa disimpan sebagai TXT.",
+    "tested": "Dari salinan baru di Chrome, jam terbalik ditolak. Dua sesi buatan yang bertumpang tindih mengunci tombol simpan. Setelah salah satunya dilepas, rute TXT berhasil diunduh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 15,
+    "slug": "game-kurir-satu-tombol",
+    "files": 8,
+    "formats": [
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Kurir Kilat adalah game orisinal satu layar. Dua pemain bergantian memakai perangkat yang sama.",
+    "tested": "Di Chrome, nama pemain baru muncul di HTML mandiri. Lima lompatan dengan tombol layar menghasilkan status Terkirim. Tabrakan, pergantian giliran dan spasi juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 16,
+    "slug": "desa-pohon-threejs",
+    "files": 9,
+    "formats": [
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Desa pohon Pucuk Senja memakai geometri 3D sederhana, lima posisi tetap dan pencahayaan sore hingga malam.",
+    "tested": "Dari salinan baru di Chrome, tugas tengah diubah dan terlihat di HTML baru. Mulai ulang mengembalikan progres ke nol. Rute tiga rumah dan cahaya malam juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 17,
+    "slug": "karakter-2d-ke-3d",
+    "files": 9,
+    "formats": [
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Si Lentera adalah robot orisinal yang dibangun dari bentuk 3D dan sendi Bone. Tubuhnya terdiri atas bagian kaku.",
+    "tested": "Dari salinan baru di Chrome, lebar dada diubah menjadi 150. Badan hasil ekspor memuat geometri ekstrusi. Tombol Lari serta perpindahan dengan Shift dan panah diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 18,
+    "slug": "sepuluh-aset-warung",
+    "files": 9,
+    "formats": [
+      "HTML",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Sepuluh model benda warung dengan lima bahan. Alas pameran membantu membaca skala dan tidak masuk file ekspor.",
+    "tested": "Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 19,
+    "slug": "racik-gaya-visual",
+    "files": 8,
+    "formats": [
+      "SVG",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Lampu, botol dan mangkuk memakai palet senja serta arsiran yang sama. Ketiga sumber contoh digambar khusus untuk latihan.",
+    "tested": "Dari salinan baru di Chrome, satu nama objek berisi tanda & berhasil diekspor sebagai teks SVG. Palet alternatif dan ukuran 1080 piksel diperiksa. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 20,
+    "slug": "dua-puluh-gaya-logo",
+    "files": 8,
+    "formats": [
+      "SVG",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Papan empat kolom lima baris dengan satu siluet Pijar dalam 20 perlakuan grafis. Kaca dan bordir adalah interpretasi vektor.",
+    "tested": "Dari salinan baru di Chrome, tag SVG mentah ditolak. Logo wajik baru muncul pada 20 petak ekspor dengan bayangannya. Lebar papan SVG 1000 piksel. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 21,
+    "slug": "ikon-transit-kota",
+    "files": 8,
+    "formats": [
+      "SVG",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Dua puluh empat ikon orisinal untuk aplikasi transportasi. Pilihan ukuran mengubah seluruh papan serentak.",
+    "tested": "Dari salinan baru di Chrome, ikon pertama diganti Rumah dan ID baru muncul di ekspor. Jumlah 24 simbol dan lebar 16 pada SVG tunggal juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 22,
+    "slug": "claude-code-dan-codex",
+    "files": 11,
+    "formats": [
+      "MJS",
+      "TXT",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Simulasi filter di browser. Tiga tes Node terpisah tersedia dalam paket.",
+    "tested": "Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu. Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna."
+  },
+  {
+    "id": 23,
+    "slug": "skill-poster-kedai",
+    "files": 10,
+    "formats": [
+      "MD",
+      "PNG"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Poster Kopi gula aren dari kanvas lokal dengan pemeriksaan lebar teks.",
+    "tested": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan. Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief."
+  },
+  {
+    "id": 24,
+    "slug": "agen-riset-x-dan-web",
+    "files": 11,
+    "formats": [
+      "TXT",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Contoh pembanding lokal dengan satu tautan X yang sengaja ditandai gagal. Ini simulasi, bukan pembacaan timeline langsung.",
+    "tested": "Dua entri JSON Feed publik terbaca. Mode lokal membedakan Baru, Sama dan Berubah. Laporan TXT berhasil diunduh. Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji."
+  },
+  {
+    "id": 25,
+    "slug": "panduan-gaya-dari-postingan",
+    "files": 8,
+    "formats": [
+      "TXT",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Perbandingan dua teks rekaan di editor lokal. Jumlah kata dan pertanyaan dipakai buat bahan diskusi.",
+    "tested": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan. Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis."
+  },
+  {
+    "id": 26,
+    "slug": "video-afiliasi-shopee-foto",
+    "files": 17,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 9,
+    "steps": 5,
+    "video": false,
+    "preview": "Tiga frame iklan latihan dari foto cangkir Douglas Perkins berlisensi CC0. Tidak ada produk Shopee yang diuji.",
+    "tested": "Foto cangkir CC0 dipasang di browser dan dirender ke MP4 20 detik. Jalur latar bergerak diuji dengan MP4 gradasi lokal. Kling AI, pembuatan gambar eksternal dan pengiriman afiliasi belum dilakukan."
+  },
+  {
+    "id": 27,
+    "slug": "dokumenter-kota-lama-semarang",
+    "files": 12,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 11,
+    "steps": 5,
+    "video": true,
+    "preview": "Kartu pemugaran dari animasi 60 detik. Gambar bangunan adalah tafsir grafis, bukan foto atau rekonstruksi terukur.",
+    "tested": "Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil. Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi."
+  },
+  {
+    "id": 28,
+    "slug": "undangan-pernikahan-vertikal",
+    "files": 12,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 9,
+    "steps": 5,
+    "video": false,
+    "preview": "Tiga frame dari undangan contoh Naya dan Dipa. Tidak ada acara nyata atau pengiriman undangan.",
+    "tested": "JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai. Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis."
+  },
+  {
+    "id": 29,
+    "slug": "patungan-foto-struk",
+    "files": 10,
+    "formats": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 7,
+    "steps": 6,
+    "video": false,
+    "preview": "Empat orang, lima menu dan biaya tambahan menghasilkan total contoh Rp116.726. Foto tampil sebagai acuan. Pembacaan memakai AI opsional atau input manual.",
+    "tested": "Dari salinan baru di Chrome, nama pertama diganti, foto lokal dimuat dan dua menu dimasukkan tanpa JSON. Total 12000 ditolak, 12001 diterima. Porsi pertama Rp5.501 tersimpan di TXT. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji."
+  },
+  {
+    "id": 30,
+    "slug": "uji-klon-suara-sendiri",
+    "files": 9,
+    "formats": [
+      "MP3",
+      "TXT",
+      "HTML"
+    ],
+    "verificationStatus": "Requires external access",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Alat pembanding lokal. Kedua pemutar sengaja kosong. Tidak ada rekaman suara manusia atau klon di paket.",
+    "tested": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal. Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon."
+  },
+  {
+    "id": 31,
+    "slug": "uji-ai-lokal-laptop",
+    "files": 9,
+    "formats": [
+      "CSV",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Lembar ukur kosong yang bisa diisi. Tidak ada hasil inferensi yang diklaim sebelum pengukuran.",
+    "tested": "Respons tiruan menguji enam permintaan, dua JSON dan median. Formulir CSV menolak kolom kosong. Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur."
+  },
+  {
+    "id": 32,
+    "slug": "studio-blender-lewat-agen",
+    "files": 10,
+    "formats": [
+      "BLEND",
+      "PNG",
+      "PY"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Render asli Blender 5.2.3 dengan bahan hijau laut dan merah bata. Kamera 57 mm, 32 sampel Cycles dan posisi lampu sama.",
+    "tested": "Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung. Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan."
+  },
+  {
+    "id": 33,
+    "slug": "carousel-tujuh-slide",
+    "files": 8,
+    "formats": [
+      "PNG",
+      "ZIP",
+      "TXT",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Editor lokal menampilkan tujuh slide dengan warna dan nomor urut tetap.",
+    "tested": "Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor. Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP."
+  },
+  {
+    "id": 34,
+    "slug": "pemotong-klip-wawancara",
+    "files": 11,
+    "formats": [
+      "MP4",
+      "SRT",
+      "HTML"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 7,
+    "steps": 4,
+    "video": false,
+    "preview": "Pemilih klip dengan transkrip simulasi. Kotak warna menandai area teks. Video uji di paket memakai bentuk geometris tanpa audio.",
+    "tested": "Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25. Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin."
+  },
+  {
+    "id": 35,
+    "slug": "animasi-produk-terurai",
+    "files": 9,
+    "formats": [
+      "HTML",
+      "MP4",
+      "WEBM",
+      "CSV"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 8,
+    "steps": 4,
+    "video": false,
+    "preview": "Ilustrasi potongan 2D dari komponen rekaan. Video contoh.mp4 tersedia di ZIP. Tidak ada mesh 3D atau klaim konstruksi produk nyata.",
+    "tested": "Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai. Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM."
+  },
+  {
+    "id": 36,
+    "slug": "rekam-prompt-lab-peluncuran",
+    "files": 18,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 9,
+    "steps": 5,
+    "video": true,
+    "preview": "Rekaman ulang interaksi memakai tangkapan Prompt Lab lokal. Kursor oranye dianimasikan terpisah. Tidak ada klaim bahwa slide selesai dibuat.",
+    "tested": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame. Kursor dianimasikan di atas tangkapan asli. Untuk situs lain lo perlu menentukan posisi klik dan mengambil tiga PNG sendiri."
+  },
+  {
+    "id": 37,
+    "slug": "roket-tiga-gaya",
+    "files": 14,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 10,
+    "steps": 5,
+    "video": false,
+    "preview": "Tiga gambar asli dari frame 120, masing-masing dengan gaya berbeda. Kertas dibuat dari bentuk dan bayangan digital.",
+    "tested": "Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil. Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi."
+  },
+  {
+    "id": 38,
+    "slug": "balapan-grafik-penjualan",
+    "files": 9,
+    "formats": [
+      "WEBM",
+      "MP4",
+      "CSV"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 8,
+    "steps": 4,
+    "video": false,
+    "preview": "Grafik bulan Agustus dari data fiktif. Panel kanan berisi sumber angka. Video hanya merekam kanvas.",
+    "tested": "Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran. Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik."
+  },
+  {
+    "id": 39,
+    "slug": "tegang-dari-desain-suara",
+    "files": 16,
+    "formats": [
+      "WAV",
+      "MP4",
+      "HTML"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 10,
+    "steps": 5,
+    "video": true,
+    "preview": "Tampilan radar yang sama dipakai untuk semua campuran. Pratinjau kartu bisu. Tekan Putar di demo untuk mendengar efek.",
+    "tested": "Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC. Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio."
+  },
+  {
+    "id": 40,
+    "slug": "lirik-ikuti-vokal",
+    "files": 13,
+    "formats": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 10,
+    "steps": 5,
+    "video": true,
+    "preview": "Gerak kata latihan di atas latar senja. Cuplikan bisu ini tidak menguji kecocokan dengan vokal tertentu.",
+    "tested": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal. Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audio lo."
+  },
+  {
+    "id": 41,
+    "slug": "bisnis-satu-orang",
+    "files": 11,
+    "formats": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Tiga slot tersedia untuk empat pesanan. Formulir hasil ekspor dibuka ulang, tujuh kolom diisi dan isi brief diperiksa."
+  },
+  {
+    "id": 42,
+    "slug": "mencari-klien-pertama",
+    "files": 10,
+    "formats": [
+      "TXT",
+      "Markdown",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Nama pengirim baru masuk ke berkas. Baris duplikat ditolak dan status tunggu menahan draf."
+  },
+  {
+    "id": 43,
+    "slug": "enam-bot-satu-kreator",
+    "files": 10,
+    "formats": [
+      "TXT",
+      "JSON",
+      "MD"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Papan persetujuan lokal berdasarkan studi kasus Satya. Uji artikel dan hasil slide di sini bersifat simulasi.",
+    "tested": "Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran. Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten."
+  },
+  {
+    "id": 44,
+    "slug": "voice-note-jadi-proposal",
+    "files": 11,
+    "formats": [
+      "HTML",
+      "TXT",
+      "PDF",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Pilihan dua bahasa menggandakan baris keluaran menjadi empat dan menambah biaya adaptasi satu kali."
+  },
+  {
+    "id": 45,
+    "slug": "coretan-jadi-concept-art",
+    "files": 7,
+    "formats": [
+      "SVG",
+      "KRA",
+      "PNG"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Studi vektor interaktif buatan sendiri. Ini acuan komposisi sebelum menggunakan model gambar.",
+    "tested": "Goresan baru masuk ke ilustrasi. Ekspor SVG dan PNG serta pembatalan goresan berhasil diuji. Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji."
+  },
+  {
+    "id": 46,
+    "slug": "avatar-vtuber-webcam",
+    "files": 9,
+    "formats": [
+      "SVG",
+      "CSV",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Robot 2D dengan tiga kontrol manual dan tombol untuk memuat pelacak ekspresi. Kamera tetap mati sampai pengguna menyalakannya.",
+    "tested": "MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil. Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio."
+  },
+  {
+    "id": 47,
+    "slug": "asisten-telegram-bisnis",
+    "files": 12,
+    "formats": [
+      "JSON",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Enam pemeriksaan lokal lulus. Uji jam tersedia dari tujuh ke sembilan mengubah bentrok dua jam menjadi sisa nol."
+  },
+  {
+    "id": 48,
+    "slug": "tur-warkop-3d",
+    "files": 8,
+    "formats": [
+      "OBJ",
+      "HTML"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Diorama 3D orisinal dari bidang sederhana. Ini bukan pemindaian lokasi nyata. Penampil latihan tidak membaca tekstur.",
+    "tested": "OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan. Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang."
+  },
+  {
+    "id": 49,
+    "slug": "jual-produk-digital",
+    "files": 9,
+    "formats": [
+      "PNG",
+      "ZIP",
+      "HTML",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Contoh tampilan editor tujuh slide pada materi kedua.",
+    "tested": "Kedua ZIP diekstrak. Dimensi tujuh PNG, nama merek saat dibuka ulang dan pemuatan contoh kedua diperiksa."
+  },
+  {
+    "id": 50,
+    "slug": "micro-saas-solo",
+    "files": 11,
+    "formats": [
+      "JSON",
+      "TXT"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Pemutar lokal dengan catatan yang bisa diklik pada detik kedua.",
+    "tested": "Pemutar melompat ke detik 2 setelah impor ulang. v2 menolak JSON v1 dan daftar tetap kosong."
+  },
+  {
+    "id": 51,
+    "slug": "agensi-kreatif-solo",
+    "files": 10,
+    "formats": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Jam kerja diubah menjadi sepuluh dan tiga file tinjauan diekspor. Nama klien ketiga tidak muncul di file pertama."
+  },
+  {
+    "id": 52,
+    "slug": "media-ai-mandiri",
+    "files": 10,
+    "formats": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Waktu 60 ke 48 detik menghasilkan penurunan durasi 20%. Status Belum dibaca menonaktifkan ekspor."
+  },
+  {
+    "id": 53,
+    "slug": "validasi-sebelum-coding",
+    "files": 11,
+    "formats": [
+      "CSV",
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Uji perubahan ambang dan penolakan ID ganda lulus. Data awal berisi lima masalah, tiga contoh dan satu kehadiran."
+  },
+  {
+    "id": 54,
+    "slug": "kursus-interaktif-sendiri",
+    "files": 10,
+    "formats": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Kelas hasil ekspor dibuka ulang di Chrome. Jawaban salah menahan tugas dan tiga jawaban benar membukanya."
+  },
+  {
+    "id": 55,
+    "slug": "personal-brand-dari-nol",
+    "files": 10,
+    "formats": [
+      "Markdown",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Percobaan baru tampil dalam ekspor Markdown. Berkas penelusuran bukti diunduh terpisah."
+  },
+  {
+    "id": 56,
+    "slug": "sistem-operasional-bisnis",
+    "files": 10,
+    "formats": [
+      "HTML",
+      "JSON"
+    ],
+    "verificationStatus": "End-to-end tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Filter satu ID diuji. Dua proyek lain hilang dari tampilan HTML tetapi ketiga proyek tetap ada di ekspor JSON."
+  },
+  {
+    "id": 57,
+    "slug": "brand-produk-fisik",
+    "files": 10,
+    "formats": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Angka pesanan diubah dari 17 ke 30. Dokumen vendor diekspor terpisah dan diperiksa agar batas biaya internal tidak muncul."
+  },
+  {
+    "id": 58,
+    "slug": "youtube-multibahasa",
+    "files": 12,
+    "formats": [
+      "VTT",
+      "TXT",
+      "JSON"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Dua cue baru diekspor dan terjemahan dibaca ulang. Waktu tumpang tindih ditolak sebelum unduh."
+  },
+  {
+    "id": 59,
+    "slug": "agen-kerja-malam",
+    "files": 12,
+    "formats": [
+      "JSON",
+      "Markdown",
+      "TXT"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Skrip dijalankan ulang dengan data ekspor. Berkas yang sudah ada dilewati dan log menyatakan tidak ada bahan baru."
+  },
+  {
+    "id": 60,
+    "slug": "repositori-menjadi-saas",
+    "files": 11,
+    "formats": [
+      "JSON",
+      "Markdown"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 5,
+    "steps": 4,
+    "video": false,
+    "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+    "tested": "Sembilan pemeriksaan HTTP lulus, termasuk kunci salah, data rusak, akses antar-tim dan batas tiga pekerjaan."
+  },
+  {
+    "id": 61,
+    "slug": "presentasi-profesional-codex",
+    "files": 12,
+    "formats": [
+      "HTML",
+      "PDF",
+      "JSON",
+      "CSV"
+    ],
+    "verificationStatus": "Partially tested",
+    "prompts": 6,
+    "steps": 5,
+    "video": false,
+    "preview": "Sampul dari contoh bisnis. Coba demo untuk mengganti jalur ke Pelajar, membuka catatan, dan mengedit isi.",
+    "tested": "Dua PDF enam halaman dibuat di Chrome. Judul tersimpan saat dibuka ulang. Impor JSON valid, penolakan data rusak dan perubahan grafik diuji untuk kedua jalur."
+  }
+]

@@ -1,0 +1,13 @@
+Buka index.html. Tempel transkrip atau muat TXT. Coba ganti Bahasa dari Belum jelas ke Indonesia dan Inggris.
+
+Transkrip dan pertanyaan konfirmasi — Bahasa Inggris yang baru ditanyakan belum menambah biaya.
+
+Matriks rasio, bahasa dan biaya — Dua rasio kali dua bahasa menghasilkan empat file dengan satu biaya adaptasi.
+
+Ruang lingkup dan jadwal — Contoh dua rasio dua bahasa menampilkan lima hari kerja.
+
+Proposal cetak dan catatan konfirmasi — Harga dasar ditambah kedua komponen sama dengan angka di bagian atas.
+
+proposal.html memuat empat keluaran MP4 dan rincian Rp1.800.000 pada contoh dua bahasa. catatan-brief.txt menyimpan bahan internal.
+
+Transkripsi dan keputusan lingkup dilakukan manusia. Tanggal, tarif dan asumsi hari kerja harus disetujui sendiri.

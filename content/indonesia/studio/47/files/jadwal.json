@@ -1,0 +1,18 @@
+{
+  "hari": "Kamis",
+  "jam": 7,
+  "proyek": [
+    {
+      "nama": "Rintik",
+      "jam": 3,
+      "bahan": "kurang"
+    },
+    {
+      "nama": "Sela",
+      "jam": 2,
+      "bahan": "lengkap"
+    }
+  ],
+  "baru": 4,
+  "invoice": "S-08"
+}

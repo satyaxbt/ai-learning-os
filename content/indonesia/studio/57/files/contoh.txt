@@ -1,0 +1,13 @@
+Buka index.html. Pakai 17 pesanan dan minimum vendor 24 unit. Masukkan ongkir sebelum memutuskan berapa yang bisa dicetak.
+
+Spesifikasi siap dimintakan penawaran — Vendor punya satuan jelas untuk memeriksa hasil potong dan letak motif.
+
+Rincian total batch dan stok tersisa — 24 unit memerlukan Rp1.128.000 sebelum ongkir, menyisakan tujuh unit. Tambahan Rp50.000 melewati batas Rp28.000.
+
+Dokumen vendor tanpa catatan anggaran — Batas biaya hanya muncul sebagai selisih di arsip internal.
+
+Keputusan menahan, merevisi atau meninjau batch — Sampel belum ada atau biaya melebihi batas tetap menahan keputusan.
+
+permintaan-vendor.html berisi permintaan sampel dan spesifikasi. biaya-internal.txt menyimpan kebutuhan dana serta sisa stok.
+
+Harga contoh fiktif. Produksi fisik, permintaan ke vendor dan pemeriksaan sampel perlu dilakukan sendiri.

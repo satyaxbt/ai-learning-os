@@ -1,0 +1,13 @@
+Buka index.html dan pilih wawancara.csv lewat Muat berkas teks. Tetapkan target tiga kehadiran sebelum melihat keputusan.
+
+CSV per orang — Urutan 1,1,0 berarti mengalami masalah dan membawa contoh tetapi belum hadir.
+
+Ringkasan perilaku yang dapat dihitung ulang — Data awal menampilkan 8, 5, 3, 1 secara berurutan.
+
+Catatan sesi dan daftar tindak lanjut — ID yang sudah hadir hilang dari tindak-lanjut.txt.
+
+Memo keputusan dan daftar tindak lanjut — Hasil awal Tunda coding berubah menjadi Lanjut ke prototipe terbatas jika tiga peserta hadir.
+
+memo-validasi.html menampilkan hasil dari delapan responden. tindak-lanjut.txt hanya mencantumkan pemberi contoh yang belum hadir.
+
+Respons contoh fiktif. Kesediaan datang perlu dibuktikan di lapangan dan belum menunjukkan kesediaan membayar.

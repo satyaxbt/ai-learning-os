@@ -1,12 +1,4 @@
-import { Suspense } from "react";
-import { Browse } from "@/studio/browse";
-import { meta } from "@/studio/catalog";
-
-export const metadata = meta("Workflow", "/workflows");
+import { redirect } from "next/navigation";
 export default function Page() {
-  return (
-    <Suspense fallback={<p>Memuat…</p>}>
-      <Browse title="Workflow" />
-    </Suspense>
-  );
+  redirect("/pustaka/workflow/2027");
 }

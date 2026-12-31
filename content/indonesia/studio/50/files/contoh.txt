@@ -1,0 +1,13 @@
+Buka index.html, pilih Versi 1 dan muat v1.mp4. Putar sampai detik kedua, lalu klik Jeda dan catat.
+
+Catatan pertama pada v1 — Klik catatan. Pemutar berhenti di adegan semula.
+
+Dua pasang catatan versi — Satu catatan terlihat pada masing-masing versi tanpa saling menimpa.
+
+Paket video dan catatan yang cocok — Entri identik muncul sekali dan detik komentar bisa dicari tanpa mengetik angka.
+
+Pemutar revisi lokal, arsip catatan dan hasil uji — Semua koreksi bisa direproduksi setelah tab pertama ditutup.
+
+Klik catatan untuk kembali ke adegan. catatan-v1.json bisa diimpor pada video yang cocok, sedangkan v2 menyimpan daftar terpisah.
+
+Prototipe berjalan lokal. Belum ada penyimpanan daring, akun, penagihan atau tautan bersama.

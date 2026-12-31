@@ -1,3 +1,4 @@
+import { workflowCards } from "../workflows/catalog";
 import { directory } from "./directory";
 import headings from "@/data/headings.json";
 import ideas from "@/data/ideas.json";
@@ -233,7 +234,13 @@ export const library: Card[] = [
   })),
   ...tutorials.filter((t) => !resources.some((r) => r.id === t.id)),
 ];
-export const catalog = [...library, ...articles, ...modules, ...terms];
+export const catalog = [
+  ...library,
+  ...articles,
+  ...modules,
+  ...terms,
+  ...workflowCards,
+];
 export const siteURL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.nurailabs.xyz";
 export const meta = (title: string, href: string, description?: string) => ({

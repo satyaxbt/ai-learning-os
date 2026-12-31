@@ -1,0 +1,2283 @@
+[
+  {
+    "id": 1,
+    "slug": "anime-krl-terakhir",
+    "title": "Bikin film pendek anime dengan karakter yang konsisten",
+    "description": "Animasikan kisah dua penumpang KRL yang hampir tertinggal karena satu kartu terselip. Jaga posisi tas dan jepit, lalu render film pendek 45 detik.",
+    "category": "video",
+    "tags": [
+      "Anime",
+      "Kontinuitas",
+      "Film pendek"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 95,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Karakter orisinal Lara dan Bima atau desain lo",
+      "Tiga potongan cerita dan naskah dialog"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/1"
+  },
+  {
+    "id": 2,
+    "slug": "uji-lima-sudut-wajah",
+    "title": "Jaga wajah karakter tetap sama dari berbagai sudut kamera",
+    "description": "Bandingkan lima gambar karakter dari depan sampai profil. Gunakan garis mata, pipi dan dagu untuk menandai bagian yang bergeser.",
+    "category": "design",
+    "tags": [
+      "Karakter",
+      "Sudut wajah",
+      "Anime"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Lima potret karakter PNG atau JPEG",
+      "Catatan ciri wajah"
+    ],
+    "outputs": [
+      "PNG",
+      "HTML"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/motion/2"
+  },
+  {
+    "id": 3,
+    "slug": "lembar-tokoh-produksi",
+    "title": "Bikin lembar referensi karakter untuk produksi video AI",
+    "description": "Satukan tampak tubuh, ekspresi, ukuran tas dan warna di satu halaman. Uji hasilnya di adegan halte yang belum dilihat ilustrator.",
+    "category": "design",
+    "tags": [
+      "Character sheet",
+      "Aset produksi",
+      "Palet"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 45,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Dua gambar badan, tiga wajah dan satu pose uji",
+      "Warna, ukuran dan atribut karakter"
+    ],
+    "outputs": [
+      "PNG",
+      "HTML"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/motion/3"
+  },
+  {
+    "id": 4,
+    "slug": "tambal-dua-detik-video",
+    "title": "Perbaiki satu adegan AI yang rusak tanpa mengulang seluruh video",
+    "description": "Tandai dua detik bermasalah di tengah klip delapan detik. Ganti interval itu dan bandingkan kedua sambungan tanpa membuat ulang adegan yang sudah benar.",
+    "category": "video",
+    "tags": [
+      "Koreksi video",
+      "FFmpeg",
+      "Inpainting"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 50,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "MP4 sumber dengan fps tetap",
+      "Take pengganti berdimensi sama",
+      "Indeks masuk dan keluar"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/4"
+  },
+  {
+    "id": 5,
+    "slug": "bedah-ritme-video",
+    "title": "Bedah video referensi jadi rencana syuting",
+    "description": "Baca potongan, skala dan arah putar dalam referensi 15 detik. Pindahkan ritmenya ke konsep jam meja dengan daftar syuting sendiri.",
+    "category": "video",
+    "tags": [
+      "Shot list",
+      "Storyboard",
+      "Penyutradaraan"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 45,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Video 15 detik yang boleh dianalisis",
+      "Ide benda baru"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG",
+      "CSV"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/5"
+  },
+  {
+    "id": 6,
+    "slug": "logo-simpul-tanpa-distorsi",
+    "title": "Animasikan logo tanpa merusak bentuk aslinya",
+    "description": "Buka logo lewat tujuh potongan cahaya. Bandingkan siluet terakhir dengan jalur SVG asli sebelum menyetujui ekspor.",
+    "category": "video",
+    "tags": [
+      "SVG",
+      "Animasi logo",
+      "Masking"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 40,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Logo SVG satu jalur",
+      "Warna merek"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/6"
+  },
+  {
+    "id": 7,
+    "slug": "kamera-pasar-malam",
+    "title": "Atur gerak kamera sinematik di video AI",
+    "description": "Bandingkan dorongan kamera, orbit pendek, dan gerak mengikuti gerobak di pasar malam. Tentukan gerak mana yang membantu penonton membaca adegan.",
+    "category": "video",
+    "tags": [
+      "Kamera",
+      "Paralaks",
+      "Sinematik"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Runway"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Sketsa pasar",
+      "Posisi kamera"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/7"
+  },
+  {
+    "id": 8,
+    "slug": "portofolio-meja-karya",
+    "title": "Bikin portofolio interaktif pakai AI",
+    "description": "Susun portofolio dua karya dengan kamera pemutar film dan buku ilustrasi. Keduanya bisa dibuka langsung dari satu HTML.",
+    "category": "web",
+    "tags": [
+      "portfolio",
+      "film",
+      "ilustrasi",
+      "HTML"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "brief.txt dan dua karya",
+      "Siapkan satu klip MP4 atau WebM, satu gambar JPG, PNG atau WebP dan izin tayangnya. Lihat brief.txt kalau ingin latihan dulu."
+    ],
+    "outputs": [
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/8"
+  },
+  {
+    "id": 9,
+    "slug": "cerita-gulir-bawah-laut",
+    "title": "Bikin website sinematik yang ceritanya bergerak saat di-scroll",
+    "description": "Ganti narasi dan warna untuk membuat cerita tiga bab di bawah laut. Guliran pembaca menggerakkan pari dan membuka pemandangan kota.",
+    "category": "web",
+    "tags": [
+      "scroll",
+      "paralaks",
+      "web",
+      "sinematik"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "alur.txt dan tiga bab",
+      "Siapkan tiga kalimat dengan satu kejadian setiap bab. Baca urutan pose di alur.txt."
+    ],
+    "outputs": [
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/9"
+  },
+  {
+    "id": 10,
+    "slug": "screenshot-jadi-situs",
+    "title": "Ubah screenshot jadi website yang benar-benar berfungsi",
+    "description": "Bangun ulang tampilan katalog kelas dari screenshot acuan. Pengunjung dapat mencari kelas, memilih jadwal dan menyimpan permintaan dalam TXT.",
+    "category": "web",
+    "tags": [
+      "screenshot",
+      "UI",
+      "responsif",
+      "formulir"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "acuan.png dan perilaku.txt",
+      "Siapkan screenshot katalog berizin atau acuan.png. Tulis tiga judul kelas, hari, jam, tempat dan petunjuk konfirmasi."
+    ],
+    "outputs": [
+      "HTML",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/10"
+  },
+  {
+    "id": 11,
+    "slug": "kamera-analog-threejs",
+    "title": "Bikin website 3D interaktif dengan Three.js",
+    "description": "Rakit tur kamera 3D di Three.js. Ganti warna badan, atur sudut awal, pasang tiga foto sendiri, lalu simpan website yang bisa dibuka tanpa internet.",
+    "category": "web",
+    "tags": [
+      "WebGL",
+      "kamera",
+      "raycasting",
+      "3D"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser",
+      "Three.js"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "komponen.txt dan gambar acuan milik lo",
+      "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan."
+    ],
+    "outputs": [
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/11"
+  },
+  {
+    "id": 12,
+    "slug": "desktop-warnet-retro",
+    "title": "Bikin sistem operasi retro di dalam browser",
+    "description": "Buat desktop retro dengan catatan yang bisa diunduh dan rekaman sendiri yang ikut terbawa dalam satu HTML.",
+    "category": "web",
+    "tags": [
+      "retro",
+      "desktop",
+      "audio",
+      "localStorage"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "latihan.txt dan audio milik sendiri",
+      "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman."
+    ],
+    "outputs": [
+      "HTML",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/12"
+  },
+  {
+    "id": 13,
+    "slug": "landing-page-saas-interaktif",
+    "title": "Bikin landing page SaaS dengan animasi khusus",
+    "description": "Buat landing page kalkulator kerja dengan merek sendiri. Pengunjung dapat mengatur beban kerja, melihat grafik dan mengunduh rencana Senin–Jumat.",
+    "category": "web",
+    "tags": [
+      "SaaS",
+      "landing page",
+      "kalkulator",
+      "animasi"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "uji.csv dan aturan kapasitas",
+      "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan."
+    ],
+    "outputs": [
+      "HTML",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/13"
+  },
+  {
+    "id": 14,
+    "slug": "poster-jadi-jadwal-festival",
+    "title": "Ubah desain statis jadi pengalaman interaktif",
+    "description": "Ubah jadwal festival satu hari menjadi poster interaktif. Pengunjung memilih rute bebas bentrok dan membawa berkas jadwal sendiri.",
+    "category": "web",
+    "tags": [
+      "festival",
+      "poster",
+      "jadwal",
+      "interaksi"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "poster.svg dan jadwal.csv",
+      "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi."
+    ],
+    "outputs": [
+      "HTML",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/14"
+  },
+  {
+    "id": 15,
+    "slug": "game-kurir-satu-tombol",
+    "title": "Bikin game browser sampai bisa dimainkan bareng teman bergantian",
+    "description": "Buat gim kurir dua pemain dengan nama, warna dan tempo pilihan. Main bergantian lewat tombol, sentuhan atau spasi.",
+    "category": "creative",
+    "tags": [
+      "game",
+      "arcade",
+      "dua pemain",
+      "Canvas"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "level.json dan aturan giliran",
+      "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut."
+    ],
+    "outputs": [
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/15"
+  },
+  {
+    "id": 16,
+    "slug": "desa-pohon-threejs",
+    "title": "Bangun dunia 3D yang santai di Three.js",
+    "description": "Bangun desa pohon 3D dengan tiga misi sendiri. Tentukan suasana awal, atur warna rumah dan tampilkan pesan penutup setelah semua lampu menyala.",
+    "category": "creative",
+    "tags": [
+      "Three.js",
+      "dunia 3D",
+      "desa",
+      "interaktif"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser",
+      "Three.js"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "peta.txt dan tiga tugas",
+      "Gunakan peta.txt untuk memberi tiga rumah fungsi berbeda. Siapkan satu kegiatan per rumah dan satu pesan penutup."
+    ],
+    "outputs": [
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/16"
+  },
+  {
+    "id": 17,
+    "slug": "karakter-2d-ke-3d",
+    "title": "Ubah karakter 2D jadi karakter 3D yang bisa dimainkan",
+    "description": "Terjemahkan sketsa robot 2D menjadi karakter Three.js. Bentuk badan dari empat ukuran, pasang warna dan kendalikan lewat keyboard.",
+    "category": "creative",
+    "tags": [
+      "rig",
+      "Three.js",
+      "karakter",
+      "animasi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser",
+      "Three.js"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "sketsa.svg dan daftar gerak",
+      "Mulai dengan sketsa.svg. Untuk sketsa sendiri, pakai tampak depan setinggi sekitar 500 piksel dengan titik bahu hingga panggul yang jelas."
+    ],
+    "outputs": [
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/17"
+  },
+  {
+    "id": 18,
+    "slug": "sepuluh-aset-warung",
+    "title": "Bikin satu set aset 3D untuk satu dunia game",
+    "description": "Buat satu set 10 model warung. Gunakan bangku nyata sebagai patokan skala dan ekspor grup Three.js JSON dengan warna pilihan.",
+    "category": "creative",
+    "tags": [
+      "Three.js",
+      "aset 3D",
+      "warung",
+      "JSON"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser",
+      "Three.js"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "acuan.txt dan ukuran acuan",
+      "Ukur bangku dari lantai ke permukaan duduk. Siapkan empat warna dan periksa konvensi meter di acuan.txt."
+    ],
+    "outputs": [
+      "HTML",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/18"
+  },
+  {
+    "id": 19,
+    "slug": "racik-gaya-visual",
+    "title": "Gabungkan beberapa referensi jadi satu gaya visual baru",
+    "description": "Satukan pilihan warna, arsiran, bayangan dan horizon untuk tiga ilustrasi. Simpan hasil sebagai satu berkas SVG.",
+    "category": "design",
+    "tags": [
+      "referensi",
+      "gaya visual",
+      "SVG",
+      "art direction"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "acuan.svg dan tiga subjek",
+      "Buka acuan.svg atau siapkan gambar berizin. Catat tiga warna, nama benda dan jalur SVG jika ingin mengganti siluet."
+    ],
+    "outputs": [
+      "SVG",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/19"
+  },
+  {
+    "id": 20,
+    "slug": "dua-puluh-gaya-logo",
+    "title": "Eksplorasi satu logo dalam 20 gaya visual",
+    "description": "Pakai kontur logo sendiri di 20 versi grafis. Simpan seluruh papan sebagai SVG atau ambil petak yang dipilih.",
+    "category": "design",
+    "tags": [
+      "logo",
+      "material",
+      "eksplorasi",
+      "SVG"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "pijar.svg dan bentuk logo orisinal",
+      "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya."
+    ],
+    "outputs": [
+      "SVG",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/20"
+  },
+  {
+    "id": 21,
+    "slug": "ikon-transit-kota",
+    "title": "Bikin satu paket ikon yang konsisten",
+    "description": "Buat paket 24 ikon aplikasi. Sesuaikan nama, jalur, tebal serta warna, lalu unduh SVG tunggal atau pustaka simbol.",
+    "category": "design",
+    "tags": [
+      "ikon",
+      "transportasi",
+      "SVG",
+      "UI"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "aturan.txt dan daftar fungsi aplikasi",
+      "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah."
+    ],
+    "outputs": [
+      "SVG",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/21"
+  },
+  {
+    "id": 22,
+    "slug": "claude-code-dan-codex",
+    "title": "Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa",
+    "description": "Pisahkan implementasi dan tes pencarian menu, lalu gabungkan hasil kedua agen jadi aplikasi terminal dengan laporan tes.",
+    "category": "automation",
+    "tags": [
+      "Git",
+      "worktree",
+      "agen coding",
+      "pengujian"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 40,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "Git",
+      "Claude Code",
+      "Codex"
+    ],
+    "paid": true,
+    "coding": true,
+    "inputs": [
+      "Folder fitur dan uji dari paket, plus repositori latihan terpisah"
+    ],
+    "outputs": [
+      "MJS",
+      "TXT",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/22"
+  },
+  {
+    "id": 23,
+    "slug": "skill-poster-kedai",
+    "title": "Ubah pekerjaan berulang jadi skill AI sendiri",
+    "description": "Ambil aturan poster kedai yang sering lo ketik ulang. Simpan sebagai skill dan tes apakah agen berhenti saat harga belum ada.",
+    "category": "automation",
+    "tags": [
+      "Agent Skills",
+      "poster",
+      "SKILL.md",
+      "otomasi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 25,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Catatan menu, harga dan waktu promo"
+    ],
+    "outputs": [
+      "MD",
+      "PNG"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/23"
+  },
+  {
+    "id": 24,
+    "slug": "agen-riset-x-dan-web",
+    "title": "Bikin agen riset yang memantau X dan web",
+    "description": "Pantau JSON Feed lewat satu perintah, bandingkan perubahan dengan arsip dan tambahkan satu postingan X lewat API resmi jika punya akses.",
+    "category": "research",
+    "tags": [
+      "X",
+      "riset",
+      "monitoring",
+      "perubahan"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "contoh-feed.json, sumber.json dan alamat feed publik yang diizinkan"
+    ],
+    "outputs": [
+      "TXT",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/24"
+  },
+  {
+    "id": 25,
+    "slug": "panduan-gaya-dari-postingan",
+    "title": "Bikin AI menulis seperti lo dari postingan lama",
+    "description": "Simpan satu post buat tes akhir. Pakai tiga post lain untuk menyusun panduan gaya dan menulis topik baru tanpa mengarang pengalaman.",
+    "category": "content",
+    "tags": [
+      "gaya tulisan",
+      "postingan",
+      "penyuntingan"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Empat tulisan milik sendiri dan satu topik baru"
+    ],
+    "outputs": [
+      "TXT",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/25"
+  },
+  {
+    "id": 26,
+    "slug": "video-afiliasi-shopee-foto",
+    "title": "Bikin video affiliate Shopee dari foto produk tanpa beli barangnya",
+    "description": "Bikin draf promosi 20 detik dari satu foto produk berizin. Susun tiga potongan, tampilkan hubungan afiliasi dan cek tiap klaim sebelum dikirim ke penjual.",
+    "category": "video",
+    "tags": [
+      "Shopee",
+      "Affiliate",
+      "Foto produk",
+      "9:16"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 50,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Kling AI"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Foto asli berizin dalam JPG atau PNG",
+      "Catatan penjual",
+      "Bukti izin"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/motion/26"
+  },
+  {
+    "id": 27,
+    "slug": "dokumenter-kota-lama-semarang",
+    "title": "Bikin dokumenter pendek sejarah Indonesia dengan AI",
+    "description": "Susun dokumenter satu menit tentang Gereja Blenduk di Kota Lama Semarang. Kaitkan setiap klaim ke sumber dan bedakan bangunan awal dari tahap pemugaran.",
+    "category": "video",
+    "tags": [
+      "Dokumenter",
+      "Sejarah Indonesia",
+      "Semarang"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 95,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Dua sumber sejarah",
+      "Teks narasi",
+      "Ilustrasi"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/27"
+  },
+  {
+    "id": 28,
+    "slug": "undangan-pernikahan-vertikal",
+    "title": "Bikin video undangan pernikahan sinematik",
+    "description": "Rangkai undangan vertikal 18 detik dengan nama, jam dan alamat yang tetap terbaca tanpa audio. Sisakan satu kartu lengkap untuk disimpan tamu.",
+    "category": "video",
+    "tags": [
+      "Undangan",
+      "Pernikahan",
+      "Tipografi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Data acara yang disepakati",
+      "Warna dan ornamen"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/motion/28"
+  },
+  {
+    "id": 29,
+    "slug": "patungan-foto-struk",
+    "title": "Bikin aplikasi patungan dari foto struk",
+    "description": "Buat kalkulator empat orang dari foto struk. Ketik baris menu tanpa JSON, cocokkan pajak dan layanan, lalu simpan rincian TXT dan JSON.",
+    "category": "web",
+    "tags": [
+      "struk",
+      "patungan",
+      "OCR",
+      "pembulatan",
+      "JSON"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "struk.png, contoh.json dan daftar pemesan",
+      "Siapkan foto struk PNG atau JPEG yang jelas, nama panggilan empat orang dan catatan siapa memesan apa. Untuk latihan pakai struk.png dan contoh.json."
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/creative/29"
+  },
+  {
+    "id": 30,
+    "slug": "uji-klon-suara-sendiri",
+    "title": "Bikin klon suara sendiri dengan ElevenLabs",
+    "description": "Buat klon suara lo sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
+    "category": "content",
+    "tags": [
+      "ElevenLabs",
+      "Suara sendiri",
+      "Narasi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 40,
+    "requiredTools": [
+      "Browser",
+      "ElevenLabs"
+    ],
+    "optionalTools": [
+      "ChatGPT",
+      "Node.js",
+      "FFmpeg"
+    ],
+    "paid": true,
+    "coding": false,
+    "inputs": [
+      "Rekaman suara sendiri",
+      "Kalimat uji",
+      "Akses Instant Voice Cloning"
+    ],
+    "outputs": [
+      "MP3",
+      "TXT",
+      "HTML"
+    ],
+    "status": "Requires external access",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/motion/30"
+  },
+  {
+    "id": 31,
+    "slug": "uji-ai-lokal-laptop",
+    "title": "Jalankan AI lokal di laptop spek rendah",
+    "description": "Jalankan tiga ringkasan bahasa Indonesia per model lewat Ollama. Simpan respons asli dan median waktu ke JSON sebelum membandingkan akurasi.",
+    "category": "experimental",
+    "tags": [
+      "Ollama",
+      "model lokal",
+      "Qwen",
+      "RAM"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Ollama"
+    ],
+    "optionalTools": [],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "tugas.txt berisi catatan toko dan skrip ukur.mjs dari paket"
+    ],
+    "outputs": [
+      "CSV",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/31"
+  },
+  {
+    "id": 32,
+    "slug": "studio-blender-lewat-agen",
+    "title": "Kendalikan Blender lewat agen AI",
+    "description": "Minta agen menyusun dua silinder, lantai dan dua lampu. Ganti warna badan produk tanpa menggeser sudut kamera.",
+    "category": "creative",
+    "tags": [
+      "Blender",
+      "Python",
+      "produk",
+      "agen coding"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 45,
+    "requiredTools": [
+      "Browser",
+      "Blender"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "studio.py dan Blender yang bisa dipanggil dari terminal"
+    ],
+    "outputs": [
+      "BLEND",
+      "PNG",
+      "PY"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/32"
+  },
+  {
+    "id": 33,
+    "slug": "carousel-tujuh-slide",
+    "title": "Bikin carousel Instagram pakai Claude Code atau Codex",
+    "description": "Ubah naskah jadi tujuh PNG. Ganti judul seri sekali lalu cek apakah kata terpanjang masih muat di layar HP.",
+    "category": "design",
+    "tags": [
+      "carousel",
+      "Instagram",
+      "Canvas",
+      "PNG"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Claude Code",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Naskah asli tujuh baris"
+    ],
+    "outputs": [
+      "PNG",
+      "ZIP",
+      "TXT",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/33"
+  },
+  {
+    "id": 34,
+    "slug": "pemotong-klip-wawancara",
+    "title": "Bikin mesin pemotong klip sendiri dengan agen AI",
+    "description": "Pilih jawaban beserta pertanyaannya, atur ulang waktu subtitle, lalu ekspor klip vertikal enam detik dari terminal.",
+    "category": "video",
+    "tags": [
+      "FFmpeg",
+      "SRT",
+      "wawancara",
+      "klip"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 40,
+    "requiredTools": [
+      "Browser",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "sumber.mp4 dan transkrip.txt atau wawancara berizin"
+    ],
+    "outputs": [
+      "MP4",
+      "SRT",
+      "HTML"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/34"
+  },
+  {
+    "id": 35,
+    "slug": "animasi-produk-terurai",
+    "title": "Bikin animasi produk terurai lapis demi lapis",
+    "description": "Geser tutup, perapat dan saringan dalam satu sumbu, beri label lalu rakit lagi. Wadah tetap di titik awal.",
+    "category": "video",
+    "tags": [
+      "animasi produk",
+      "Canvas",
+      "exploded view"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "lapisan.csv dan ilustrasi wadah di index.html"
+    ],
+    "outputs": [
+      "HTML",
+      "MP4",
+      "WEBM",
+      "CSV"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/35"
+  },
+  {
+    "id": 36,
+    "slug": "rekam-prompt-lab-peluncuran",
+    "title": "Ubah website yang sudah jadi ke video peluncuran 15 detik",
+    "description": "Ubah satu interaksi nyata Prompt Lab menjadi trailer 15 detik. Tampilkan keadaan awal, klik dan hasil dengan susunan khusus untuk layar lebar dan vertikal.",
+    "category": "video",
+    "tags": [
+      "Peluncuran produk",
+      "Playwright",
+      "NuraiLabs",
+      "Reels"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Tiga keadaan antarmuka",
+      "Alur produk lokal"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/36"
+  },
+  {
+    "id": 37,
+    "slug": "roket-tiga-gaya",
+    "title": "Bikin tiga versi motion graphics dari satu naskah",
+    "description": "Uji satu penjelasan 12 detik dalam tiga gaya. Berhenti di detik kelima dan ganti tampilan tanpa menggeser waktu untuk melihat arah gerak yang paling jelas.",
+    "category": "video",
+    "tags": [
+      "Roket",
+      "Motion graphics",
+      "Piksel",
+      "Edukasi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 50,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Naskah empat aksi",
+      "Pilihan gaya"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/motion/37"
+  },
+  {
+    "id": 38,
+    "slug": "balapan-grafik-penjualan",
+    "title": "Ubah spreadsheet jadi video grafik balapan",
+    "description": "Lima menu saling mendahului selama dua belas bulan. Uji nilai seri dan data kosong lalu simpan video vertikal dengan sumber angka di sampingnya.",
+    "category": "video",
+    "tags": [
+      "bar chart race",
+      "CSV",
+      "penjualan",
+      "WebM"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "menu.csv berisi 12 bulan dan lima menu rekaan"
+    ],
+    "outputs": [
+      "WEBM",
+      "MP4",
+      "CSV"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/38"
+  },
+  {
+    "id": 39,
+    "slug": "tegang-dari-desain-suara",
+    "title": "Bikin penonton tegang lewat suara dari satu adegan yang sama",
+    "description": "Dengar satu adegan radar dalam beberapa campuran. Matikan suara ruang, sonar atau alarm, lalu uji apakah jeda sebelum balasan mengubah rasa tegang.",
+    "category": "video",
+    "tags": [
+      "Efek suara",
+      "Web Audio",
+      "Mixing",
+      "Kapal selam"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 50,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Daftar kejadian 20 detik",
+      "Efek suara orisinal"
+    ],
+    "outputs": [
+      "WAV",
+      "MP4",
+      "HTML"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/39"
+  },
+  {
+    "id": 40,
+    "slug": "lirik-ikuti-vokal",
+    "title": "Bikin video lirik yang gerak hurufnya mengikuti vokal",
+    "description": "Susun dua animasi huruf untuk vokal orisinal 15 detik. Koreksi waktu awal dan akhir kata panjang sambil memutar rekaman lo sendiri.",
+    "category": "video",
+    "tags": [
+      "Lirik",
+      "Tipografi kinetik",
+      "Sinkronisasi vokal"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 50,
+    "requiredTools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": true,
+    "inputs": [
+      "Rekaman vokal orisinal 15 detik",
+      "Teks dari pembuat lagu",
+      "Daftar waktu"
+    ],
+    "outputs": [
+      "MP4",
+      "HTML",
+      "PNG"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": true,
+    "demo": true,
+    "dir": "content/indonesia/motion/40"
+  },
+  {
+    "id": 41,
+    "slug": "bisnis-satu-orang",
+    "title": "Bangun bisnis satu orang dengan AI sampai siap terima order",
+    "description": "Jual satu paket video demo aplikasi. Hitung berapa pesanan yang muat minggu ini, buat halaman jasa dan tangani brief pertama dari sisi pelanggan dan pemilik.",
+    "category": "business",
+    "tags": [
+      "Studio Sela, studio video satu orang",
+      "demo fitur 15 detik untuk founder aplikasi lokal",
+      "founder",
+      "one person company",
+      "bisnis sendiri"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 75,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Nama studio, paket jasa, jam bersih, tarif, kontak dan contoh karya"
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/41"
+  },
+  {
+    "id": 42,
+    "slug": "mencari-klien-pertama",
+    "title": "Cari calon klien pertama meski followers masih sedikit",
+    "description": "Coba fitur produk sebelum menawarkan jasa. Susun sketsa demo 15 detik dan pisahkan draf yang punya bukti dari calon yang masih perlu dicek.",
+    "category": "business",
+    "tags": [
+      "jasa video demo fitur",
+      "tiga draf pendek untuk calon klien yang berbeda",
+      "prospek",
+      "freelance"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 40,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Catatan uji produk bertanggal, nama tim, pertanyaan calon pengguna dan identitas pengirim"
+    ],
+    "outputs": [
+      "TXT",
+      "Markdown",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/42"
+  },
+  {
+    "id": 43,
+    "slug": "enam-bot-satu-kreator",
+    "title": "Bikin tim konten enam bot buat satu kreator",
+    "description": "Ubah satu catatan bukti menjadi brief enam peran. Jalankan tiap peran di Ollama bila tersedia, lalu tahan draf sampai peninjau memeriksa klaim.",
+    "category": "automation",
+    "tags": [
+      "tim konten",
+      "alur persetujuan",
+      "agen",
+      "Satya"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "Ollama",
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Satu ide, catatan bukti dan peran.md"
+    ],
+    "outputs": [
+      "TXT",
+      "JSON",
+      "MD"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/43"
+  },
+  {
+    "id": 44,
+    "slug": "voice-note-jadi-proposal",
+    "title": "Ubah voice note klien jadi proposal dan rincian harga",
+    "description": "Kalimat “sekalian versi Inggris” mengubah jumlah file. Uji apakah harga dan jadwal ikut berubah saat permintaan klien bertambah.",
+    "category": "business",
+    "tags": [
+      "video produk Kasir Rintik",
+      "penawaran satu halaman tanpa menebak isi brief",
+      "voice note",
+      "quotation"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 30,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Transkrip berizin, daftar rasio, bahasa, tenggat, tarif dasar dan tarif tambahan"
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "PDF",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/44"
+  },
+  {
+    "id": 45,
+    "slug": "coretan-jadi-concept-art",
+    "title": "Ubah coretan jadi concept art sambil menggambar",
+    "description": "Gambar pantulan cahaya di gang selepas hujan, geser gerobak dan ekspor konsep jadi SVG serta PNG. Coba Live Painting bila versi Krita cocok.",
+    "category": "design",
+    "tags": [
+      "Krita",
+      "sketsa",
+      "Live Painting",
+      "concept art"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 50,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Krita",
+      "Krita AI Diffusion"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Sketsa sendiri atau studi gang di index.html"
+    ],
+    "outputs": [
+      "SVG",
+      "KRA",
+      "PNG"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/45"
+  },
+  {
+    "id": 46,
+    "slug": "avatar-vtuber-webcam",
+    "title": "Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam",
+    "description": "Hubungkan webcam ke robot 2D lewat MediaPipe di browser. Uji kemiringan kepala, mata dan mulut, lalu simpan pose sebagai SVG tanpa video wajah.",
+    "category": "experimental",
+    "tags": [
+      "VRM",
+      "webcam",
+      "avatar",
+      "ekspresi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "Browser VTuber",
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "index.html, kamera.mjs, tes-kamera.csv dan webcam pribadi untuk mode langsung"
+    ],
+    "outputs": [
+      "SVG",
+      "CSV",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/46"
+  },
+  {
+    "id": 47,
+    "slug": "asisten-telegram-bisnis",
+    "title": "Bikin asisten bisnis di Telegram yang tahu kapan lo penuh",
+    "description": "Cek sisa waktu setelah ada tawaran mendadak. Uji penghitungan di laptop, lalu hubungkan bot pribadi agar perintah /pagi bisa membaca jadwal terbaru.",
+    "category": "business",
+    "tags": [
+      "asisten studio melalui Telegram",
+      "ringkasan pagi dan deteksi jadwal bentrok",
+      "AI chief of staff",
+      "operasional"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 85,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "Codex",
+      "Telegram"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Jadwal, jam terkunci tiap proyek, bahan, permintaan baru dan kode tagihan"
+    ],
+    "outputs": [
+      "JSON",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/47"
+  },
+  {
+    "id": 48,
+    "slug": "tur-warkop-3d",
+    "title": "Ubah warkop asli jadi tur 3D di browser",
+    "description": "Buka mesh OBJ dari lokasi berizin, atur tiga sudut lewat penggeser lalu kirim satu tur HTML yang sudah memuat modelnya.",
+    "category": "creative",
+    "tags": [
+      "Scaniverse",
+      "OBJ",
+      "warkop",
+      "pemindaian 3D"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 75,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Scaniverse Classic",
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "warkop.obj untuk latihan atau mesh pemindaian berizin"
+    ],
+    "outputs": [
+      "OBJ",
+      "HTML"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/systems/48"
+  },
+  {
+    "id": 49,
+    "slug": "jual-produk-digital",
+    "title": "Kemas workflow carousel jadi produk digital yang bisa dijual",
+    "description": "Uji apakah pembeli baru bisa membuat tujuh slide tanpa chat dengan pembuatnya. Bikin paket mandiri dari workflow yang selama ini cuma jalan di laptop lo.",
+    "category": "business",
+    "tags": [
+      "paket carousel tujuh slide",
+      "satu ZIP yang bisa diuji pembeli baru",
+      "digital product",
+      "template"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Merek, warna dan tujuh pasang judul serta isi singkat"
+    ],
+    "outputs": [
+      "PNG",
+      "ZIP",
+      "HTML",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/49"
+  },
+  {
+    "id": 50,
+    "slug": "micro-saas-solo",
+    "title": "Bikin prototipe micro-SaaS untuk revisi video bertanda waktu",
+    "description": "Ubah komentar “bagian tadi dibesarin” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
+    "category": "business",
+    "tags": [
+      "Ruang Revisi, aplikasi ulasan video",
+      "komentar pada waktu yang benar dan batas proyek gratis",
+      "micro saas",
+      "solo founder"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 120,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Dua ekspor video MP4 atau WebM dan catatan revisi"
+    ],
+    "outputs": [
+      "JSON",
+      "TXT"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/50"
+  },
+  {
+    "id": 51,
+    "slug": "agensi-kreatif-solo",
+    "title": "Kelola tiga klien agensi kreatif seorang diri",
+    "description": "Saat dua revisi menyela hari produksi, hitung klien mana yang masih bisa dilayani. Pisahkan berkas dan standar persetujuan tiap merek.",
+    "category": "business",
+    "tags": [
+      "agensi Reels tiga klien",
+      "antrean produksi terpisah untuk Rintik, Kopi Sore dan Roda Dua",
+      "creative agency",
+      "agensi"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Jam tersedia, waktu revisi dan satu baris per order beserta peninjau"
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/51"
+  },
+  {
+    "id": 52,
+    "slug": "media-ai-mandiri",
+    "title": "Jalankan media teknologi sendiri dengan bantuan AI",
+    "description": "Ubah satu pengumuman produk jadi berita pendek yang bisa dipertanggungjawabkan. Tunjukkan apa yang lo coba sendiri dan apa yang masih sebatas klaim pembuatnya.",
+    "category": "business",
+    "tags": [
+      "buletin Alat Jumat",
+      "satu edisi dengan bukti dan catatan koreksi",
+      "media company",
+      "newsletter"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 45,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Sumber bertanggal, metode uji, dua waktu ekspor jika tersedia dan riwayat koreksi"
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/52"
+  },
+  {
+    "id": 53,
+    "slug": "validasi-sebelum-coding",
+    "title": "Uji ide startup sebelum nulis kode",
+    "description": "Cari tahu apakah calon pengguna mau membawa masalah nyata ke sesi uji. Bandingkan jumlah orang yang bilang tertarik dengan yang benar-benar hadir.",
+    "category": "business",
+    "tags": [
+      "layanan revisi video manual",
+      "uji minat dengan bukti perilaku delapan editor",
+      "validasi startup",
+      "MVP"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "CSV wawancara anonim, kriteria hadir dan batas jumlah peserta"
+    ],
+    "outputs": [
+      "CSV",
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/53"
+  },
+  {
+    "id": 54,
+    "slug": "kursus-interaktif-sendiri",
+    "title": "Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP",
+    "description": "Mulai dari satu soal fotografi produk. Siswa memilih tindakan untuk mengurangi silau pada label botol, lalu membuktikannya dengan foto kedua.",
+    "category": "business",
+    "tags": [
+      "kelas foto produk pakai HP",
+      "pelajaran singkat dengan tiga keadaan dan umpan balik berbeda",
+      "kursus",
+      "online course"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 60,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Satu keterampilan, pilihan tindakan, soal, alasan dan tugas praktik"
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/54"
+  },
+  {
+    "id": 55,
+    "slug": "personal-brand-dari-nol",
+    "title": "Bangun personal brand dari eksperimen yang lo kerjakan sendiri",
+    "description": "Mulai dari tiga rekaman yang sudah ada di laptop. Susun seri konten dengan ciri khas yang bisa dikenal tanpa melihat nama akun.",
+    "category": "business",
+    "tags": [
+      "catatan kreator video Indonesia",
+      "tiga post dari satu eksperimen intro produk",
+      "personal branding"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Satu eksperimen, tiga pengamatan, penanda waktu dan batas kesimpulan"
+    ],
+    "outputs": [
+      "Markdown",
+      "TXT",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/55"
+  },
+  {
+    "id": 56,
+    "slug": "sistem-operasional-bisnis",
+    "title": "Satukan order, revisi dan bukti pembayaran dalam satu dashboard",
+    "description": "Satukan brief, status produksi dan invoice dalam satu ID proyek. Cek kenapa proyek yang hasilnya sudah disetujui belum boleh masuk arsip.",
+    "category": "business",
+    "tags": [
+      "panel operasional Studio Sela",
+      "memisahkan persetujuan kreatif dari status pembayaran",
+      "business operating system",
+      "dashboard"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 90,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Tiga tabel teks berisi ID order, versi terakhir dan referensi pembayaran"
+    ],
+    "outputs": [
+      "HTML",
+      "JSON"
+    ],
+    "status": "End-to-end tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/56"
+  },
+  {
+    "id": 57,
+    "slug": "brand-produk-fisik",
+    "title": "Rancang brand produk fisik sampai siap menguji sampel",
+    "description": "Bangun merek tote bag lokal dari brief, spesifikasi bahan dan jumlah pesanan. Cek berapa tas yang belum punya pembeli saat vendor menetapkan minimum produksi.",
+    "category": "business",
+    "tags": [
+      "tas kanvas Kopi Jalan",
+      "satu sampel dan keputusan jumlah cetak pertama",
+      "produk fisik",
+      "brand",
+      "merchandise"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 65,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Spesifikasi fisik, jumlah pesanan, minimum vendor, tarif, biaya tambahan dan hasil ukur"
+    ],
+    "outputs": [
+      "HTML",
+      "TXT",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/57"
+  },
+  {
+    "id": 58,
+    "slug": "youtube-multibahasa",
+    "title": "Bikin subtitle Indonesia dan Inggris untuk satu video YouTube",
+    "description": "Siapkan judul, deskripsi dan subtitle bahasa Inggris. Uji apakah penonton sempat membaca terjemahan sebelum tampilan layar berganti.",
+    "category": "business",
+    "tags": [
+      "tutorial aplikasi kasir berbahasa Indonesia",
+      "paket lokalisasi Indonesia dan Inggris untuk satu video",
+      "YouTube",
+      "multilingual"
+    ],
+    "difficulty": "Intermediate",
+    "minutes": 55,
+    "requiredTools": [
+      "Browser"
+    ],
+    "optionalTools": [
+      "ChatGPT"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Video, judul dua bahasa, durasi detik dan pasangan terjemahan"
+    ],
+    "outputs": [
+      "VTT",
+      "TXT",
+      "JSON"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/58"
+  },
+  {
+    "id": 59,
+    "slug": "agen-kerja-malam",
+    "title": "Jadwalkan agen malam yang menyiapkan draf saat lo tidur",
+    "description": "Proses catatan menjadi draf lokal satu per satu, lewati sumber yang sudah selesai dan baca log pagi. Pasang jadwal Windows setelah uji di terminal.",
+    "category": "business",
+    "tags": [
+      "agen redaksi sif malam",
+      "satu ringkasan lokal per ID tanpa publikasi otomatis",
+      "agent",
+      "otomasi",
+      "jadwal"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 80,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "Codex",
+      "Ollama"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "ID sumber, catatan teks, batas draf dan satu folder yang bisa ditulis"
+    ],
+    "outputs": [
+      "JSON",
+      "Markdown",
+      "TXT"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/59"
+  },
+  {
+    "id": 60,
+    "slug": "repositori-menjadi-saas",
+    "title": "Uji ide layanan berbayar dari proyek open source dengan dua akun lokal",
+    "description": "Coba konversi CSV untuk dua tim yang punya daftar hasil dan kuota masing-masing. Gunakan temuan uji untuk menilai apakah fitur tim layak ditawarkan.",
+    "category": "business",
+    "tags": [
+      "layanan konversi berkas tim",
+      "prototipe layanan dengan batas penggunaan dan catatan asal kode",
+      "open source",
+      "SaaS"
+    ],
+    "difficulty": "Advanced",
+    "minutes": 100,
+    "requiredTools": [
+      "Browser",
+      "Node.js"
+    ],
+    "optionalTools": [
+      "Codex"
+    ],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "CSV sederhana, identitas proyek dasar, catatan izin dan kebutuhan tim"
+    ],
+    "outputs": [
+      "JSON",
+      "Markdown"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/60"
+  },
+  {
+    "id": 61,
+    "slug": "presentasi-profesional-codex",
+    "title": "Bikin presentasi profesional pakai Codex untuk bisnis atau tugas kelas",
+    "description": "Punya catatan mentah dan lima menit buat presentasi? Pilih pitch satu video untuk calon klien atau materi statistika untuk kelas. Edit enam slide, cek hitungan, lalu ekspor PDF tanpa menyertakan catatan pembicara.",
+    "category": "content",
+    "tags": [
+      "presentasi",
+      "powerpoint",
+      "slide profesional",
+      "pitch deck",
+      "kuliah",
+      "tugas sekolah",
+      "PPT",
+      "statistika",
+      "proposal",
+      "belajar"
+    ],
+    "difficulty": "Beginner",
+    "minutes": 35,
+    "requiredTools": [
+      "Browser",
+      "Codex"
+    ],
+    "optionalTools": [],
+    "paid": false,
+    "coding": false,
+    "inputs": [
+      "Brief, angka sumber dan satu keputusan atau pertanyaan kelas"
+    ],
+    "outputs": [
+      "HTML",
+      "PDF",
+      "JSON",
+      "CSV"
+    ],
+    "status": "Partially tested",
+    "lastVerified": "2026-12-31",
+    "video": false,
+    "demo": true,
+    "dir": "content/indonesia/studio/61"
+  }
+]

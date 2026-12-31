@@ -1,0 +1,154 @@
+{
+  "id": 54,
+  "slug": "kursus-interaktif-sendiri",
+  "title": "Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP",
+  "description": "Mulai dari satu soal fotografi produk. Siswa memilih tindakan untuk mengurangi silau pada label botol, lalu membuktikannya dengan foto kedua.",
+  "minutes": 60,
+  "category": "business",
+  "related": [
+    33,
+    49,
+    61
+  ],
+  "tags": [
+    "kelas foto produk pakai HP",
+    "pelajaran singkat dengan tiga keadaan dan umpan balik berbeda",
+    "kursus",
+    "online course"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Satu keterampilan, pilihan tindakan, soal, alasan dan tugas praktik"
+  ],
+  "outputs": [
+    "HTML",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Kelas hasil ekspor dibuka ulang di Chrome. Jawaban salah menahan tugas dan tiga jawaban benar membukanya.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Satu keterampilan, pilihan tindakan, soal, alasan dan tugas praktik."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "kelas foto produk pakai HP",
+    "TARGET": "pelajaran singkat dengan tiga keadaan dan umpan balik berbeda"
+  },
+  "steps": [
+    {
+      "title": "Tentukan bukti kelulusan",
+      "purpose": "Siswa perlu menunjukkan perubahan yang terlihat.",
+      "tool": "Browser dan editor teks",
+      "input": "Satu keterampilan, pilihan tindakan, soal, alasan dan tugas praktik",
+      "actions": [
+        "Tulis judul dan satu keterampilan terukur. Contoh tugasnya membaca label botol setelah menggeser lampu tanpa menggeser kamera.",
+        "Masukkan tugas akhir berupa dua foto dari posisi kamera yang sama dan satu kalimat penjelas. Tulis bagaimana siswa menyerahkan bukti ke pengajar."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat tujuan tunggal yang dapat diperiksa dari dua foto. Tulis rubrik tiga butir tentang keterbacaan, posisi kamera dan penjelasan keputusan.",
+      "output": "Kriteria tugas praktik",
+      "check": "Pengajar bisa menilai hasil hanya dengan membandingkan dua foto dan alasan perubahan.",
+      "fix": "Batasi tugas ke satu sumber cahaya supaya perubahan bisa dijelaskan."
+    },
+    {
+      "title": "Hubungkan kondisi dengan tindakan",
+      "purpose": "Pilihan salah bisa mengajarkan alasan teknis.",
+      "tool": "Browser dan editor teks",
+      "input": "Kriteria tugas praktik",
+      "actions": [
+        "Tulis pilihan tindakan satu per baris. Nomori dari 1 sesuai urutan. Di bagian soal tulis kondisi | nomor jawaban | alasan per baris.",
+        "Gunakan kondisi silau untuk geser lampu, produk gelap untuk reflektor dan label terbaca untuk ekspor. Coba nomor 4 saat hanya ada tiga pilihan."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Susun tiga skenario dan tiga tindakan untuk setiap skenario. Tulis alasan ringkas bagi pilihan yang kurang tepat tanpa langsung memberi jawaban akhir.",
+      "output": "Tiga soal dengan kunci dan alasan",
+      "check": "Nomor di luar daftar menutup unduhan sampai diperbaiki.",
+      "fix": "Setelah mengubah urutan opsi, sesuaikan angka di semua soal."
+    },
+    {
+      "title": "Jelaskan cara mengambil keputusan",
+      "purpose": "Penjelasan pendek cukup jika siswa segera mencoba.",
+      "tool": "Browser dan editor teks",
+      "input": "Tiga soal dengan kunci dan alasan",
+      "actions": [
+        "Isi penjelasan dengan aturan arah pantulan dan cara menilai label. Jangan mencantumkan urutan jawaban. Unduh kelas.html dan kunci.txt.",
+        "Buka kelas hasil unduhan tanpa editor. Sengaja pilih Tambah reflektor saat label silau, lalu perbaiki jawabannya."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis narasi demonstrasi, tindakan pengajar dan instruksi siswa. Gunakan foto asli dan sebut keterbatasan kondisi cahaya ruangan.",
+      "output": "Kelas mandiri dan kunci pengajar",
+      "check": "Jawaban pertama mengajak mencoba lagi. Jawaban tepat membuka alasannya.",
+      "fix": "Jika dua opsi sama masuk akal, tambahkan kondisi yang membedakan di kalimat soal."
+    },
+    {
+      "title": "Uji di telepon",
+      "purpose": "Petunjuk perlu bekerja di layar sempit.",
+      "tool": "Browser dan editor teks",
+      "input": "Kelas mandiri dan kunci pengajar",
+      "actions": [
+        "Kirim salinan kelas.html ke HP sendiri. Unduh dan buka di browser yang menjalankan JavaScript. Jawab semua soal sampai tugas akhir muncul.",
+        "Ubah satu jawaban menjadi salah. Pastikan tugas kembali tersembunyi. Pulihkan jawaban lalu lakukan praktik dua foto."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Baca catatan observasi dan usulkan revisi pada titik berhenti pertama. Pisahkan penilaian klik dari penilaian kualitas foto. Jangan menebak hasil yang belum tersedia.",
+      "output": "kelas.html yang bisa dipakai ulang tanpa editor",
+      "check": "Materi, tombol, umpan balik dan tugas akhir bisa digunakan pada layar kecil.",
+      "fix": "Jika penampil lampiran tidak menjalankan tombol, pilih Buka dengan browser atau gunakan laptop."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua jawaban terasa benar",
+      "cause": "Kondisi fotonya rancu",
+      "fix": "Fokuskan satu masalah per contoh.",
+      "fallback": "Gunakan gambar dengan satu kesalahan jelas."
+    },
+    {
+      "symptom": "Kuis dapat dijawab dari urutan",
+      "cause": "Opsi benar selalu pertama",
+      "fix": "Variasikan letak opsi.",
+      "fallback": "Minta alasan tertulis."
+    },
+    {
+      "symptom": "Siswa menekan ekspor terlalu dini",
+      "cause": "Tugas akhir tersembunyi",
+      "fix": "Tampilkan instruksi foto kedua setelah jawaban.",
+      "fallback": "Bagikan lembar kerja terpisah."
+    }
+  ],
+  "delivery": [
+    "kelas.html dapat dibuka sendiri di HP. Tugas akhir baru muncul setelah seluruh soal benar. kunci.txt disimpan pengajar.",
+    "Materi, tombol, umpan balik dan tugas akhir bisa digunakan pada layar kecil.",
+    "Kuis lokal untuk latihan mandiri. Jawaban ada di dalam HTML dan nilai siswa tidak dikirim ke pengajar.",
+    "Arsipkan isian-54.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Tambahkan kasus yang punya dua solusi masuk akal. Minta siswa menjelaskan pilihannya berdasarkan posisi cahaya."
+  ],
+  "sources": [
+    {
+      "title": "Formulir yang bisa diakses",
+      "url": "https://www.w3.org/WAI/tutorials/forms/"
+    },
+    {
+      "title": "Uji kegunaan dengan calon pengguna",
+      "url": "https://www.nngroup.com/articles/usability-testing-101/"
+    }
+  ]
+}

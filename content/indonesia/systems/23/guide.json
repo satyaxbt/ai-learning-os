@@ -1,0 +1,162 @@
+{
+  "id": 23,
+  "slug": "skill-poster-kedai",
+  "title": "Ubah pekerjaan berulang jadi skill AI sendiri",
+  "description": "Ambil aturan poster kedai yang sering lo ketik ulang. Simpan sebagai skill dan tes apakah agen berhenti saat harga belum ada.",
+  "category": "automation",
+  "minutes": 25,
+  "related": [
+    33,
+    22,
+    49
+  ],
+  "tags": [
+    "Agent Skills",
+    "poster",
+    "SKILL.md",
+    "otomasi"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 5,
+  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": false,
+  "inputs": [
+    "Catatan menu, harga dan waktu promo"
+  ],
+  "outputs": [
+    "MD",
+    "PNG"
+  ],
+  "preview": "Poster Kopi gula aren dari kanvas lokal dengan pemeriksaan lebar teks.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan. Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief.",
+  "prerequisites": [
+    "Gunakan brief dan nama kedai yang boleh lo olah. Buka poster-kopi/contoh.txt dan siapkan editor teks UTF-8. SKILL.md di folder poster-kopi adalah contoh skill desain. SKILL.md di akar paket berisi instruksi menjalankan seluruh tutorial.",
+    "Ekstrak ZIP dan buka index.html. Biarkan folder poster-kopi berada di sebelahnya. Jika menguji jalur Codex, gunakan subfolder proyek baru.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Tanpa agen, uji keluaran tiga baris di index.html dan unduh PNG.",
+    "Untuk Codex, salin skill ke .agents/skills dalam proyek latihan kosong. Perintah tahap 2 ditujukan untuk PowerShell."
+  ],
+  "variables": {
+    "MENU": "Teh melati",
+    "HARGA": "Rp12.500",
+    "JADWAL": "Minggu pukul 09.30"
+  },
+  "steps": [
+    {
+      "title": "Rekam satu pekerjaan",
+      "purpose": "Pisahkan angka yang berubah dari aturan desain.",
+      "tool": "Browser",
+      "input": "Catatan menu, harga dan waktu promo",
+      "actions": [
+        "Buka index.html. Ubah nama, harga dan catatan satu per satu. Perhatikan letak cangkir, garis teks dan ruang tepi.",
+        "Catat bagian yang wajib sama setiap kali menu diganti. Setiap angka berasal dari brief."
+      ],
+      "prompt": "Dari poster dan catatan {{MENU}}, bedakan aturan tetap dan tiga nilai yang berubah. Tulis daftar cek harga, jadwal dan keterbacaan tanpa menambah diskon.",
+      "output": "Daftar aturan",
+      "check": "Ada tiga masukan wajib dan satu syarat berhenti.",
+      "fix": "Kalau deskripsi warna mendominasi, pindahkan warna ke templat visual."
+    },
+    {
+      "title": "Tulis aturan skill",
+      "purpose": "Agen perlu tahu kapan harus menolak brief.",
+      "tool": "Editor teks",
+      "input": "Daftar aturan",
+      "actions": [
+        "Buka poster-kopi/SKILL.md. Pertahankan name dan description di antara dua pembatas tiga tanda hubung. Baca kondisi untuk tiga masukan dan larangan menebak harga.",
+        "Opsional di PowerShell, dari hasil ekstraksi jalankan perintah berikut hanya bila folder proyek belum ada. Buka folder proyek di Codex, mulai sesi baru dan pilih $poster-kopi."
+      ],
+      "prompt": "Periksa skill ini untuk menu {{MENU}}. Pertahankan nama folder dan deskripsi yang spesifik. Kembalikan revisi Markdown dengan urutan kerja, contoh benar dan kondisi berhenti bila harga belum ada.",
+      "output": "Skill poster-kopi",
+      "check": "Ada name, description dan instruksi setelah pembatas kedua.",
+      "fix": "Jika nama berisi spasi, ganti dengan huruf kecil dan tanda hubung.",
+      "command": "New-Item -ItemType Directory -Path proyek/.agents/skills\nCopy-Item -Recurse -LiteralPath poster-kopi -Destination proyek/.agents/skills/"
+    },
+    {
+      "title": "Tes brief kedua",
+      "purpose": "Aturan yang berguna harus tetap jalan pada data baru.",
+      "tool": "Browser atau Codex",
+      "input": "Skill poster-kopi",
+      "actions": [
+        "Buka poster-kopi/uji.txt. Kirim satu brief B ke skill. Bila tanpa agen, gunakan nilai B yang sudah tersedia di kolom tiga baris.",
+        "Tempel keluaran ke kolom Tempel tiga baris dari skill. Klik Pakai brief. Cek Teh melati, Rp12.500 dan Minggu pukul 09.30. Klik Simpan poster."
+      ],
+      "prompt": "Jalankan skill untuk {{MENU}}, {{HARGA}}, {{JADWAL}}. Berikan tiga baris tanpa label jika semua informasi tersedia. Bila ada yang hilang, kembalikan satu pertanyaan saja.",
+      "output": "Poster kedua",
+      "check": "Harga Rp12.500 dan waktu 09.30 masih utuh.",
+      "fix": "Kalau teks melewati batas, singkat nama atas persetujuan pemilik. Jangan kurangi digit harga."
+    },
+    {
+      "title": "Coba brief bolong",
+      "purpose": "Uji negatif mencegah agen menebak informasi dagang.",
+      "tool": "Browser atau Codex",
+      "input": "Poster kedua",
+      "actions": [
+        "Ganti isi menjadi Susu kurma pada baris pertama, baris kosong untuk harga, lalu Senin sore pada baris ketiga. Klik Pakai brief. Pastikan tombol simpan mati.",
+        "Jika memakai agen, kirim uji C pada sesi baru dan pastikan hanya ada pertanyaan tentang harga. Buka poster.png dari uji B dan periksa angka sekali lagi."
+      ],
+      "prompt": "Uji aturan poster {{MENU}} pada pesanan baru “Susu kurma, Senin sore”. Abaikan harga pesanan lama. Sebutkan satu informasi yang wajib dikonfirmasi sebelum mencetak.",
+      "output": "PNG dan log uji",
+      "check": "Hanya pesanan lengkap yang punya poster jadi.",
+      "fix": "Jika agen meminjam harga lama, pindahkan contoh ke berkas terpisah dan ulangi tanpa riwayat chat."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Harga contoh terbawa",
+      "cause": "Contoh dianggap bawaan",
+      "fix": "Tegaskan bahwa harga selalu dari brief aktif.",
+      "fallback": "Pisahkan sesi per menu."
+    },
+    {
+      "symptom": "Tombol mati",
+      "cause": "Kolom kosong atau lebar teks melebihi 946 piksel",
+      "fix": "Lengkapi isian atau singkat nama.",
+      "fallback": "Gunakan nama dua kata."
+    },
+    {
+      "symptom": "Skill tidak muncul",
+      "cause": "Nama folder berbeda",
+      "fix": "Samakan nama dan cek pembatas metadata.",
+      "fallback": "Tempel aturan sebagai teks biasa."
+    }
+  ],
+  "delivery": [
+    "Simpan folder poster-kopi beserta index.html di induknya. Sertakan poster.png 1080 × 1350 dan catatan tiga uji. Hindari memasukkan data pelanggan."
+  ],
+  "advanced": [
+    "Buat uji tambahan untuk harga bertitik dan dua jadwal berbeda. Tolak perubahan jika agen menukar hari promo."
+  ],
+  "sources": [
+    {
+      "title": "Spesifikasi Agent Skills",
+      "url": "https://agentskills.io/specification"
+    },
+    {
+      "title": "Mengukur lebar teks di Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText"
+    },
+    {
+      "title": "Ekspor gambar dari Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+    },
+    {
+      "title": "Memasang skill proyek di Codex",
+      "url": "https://developers.openai.com/codex/skills/"
+    }
+  ]
+}

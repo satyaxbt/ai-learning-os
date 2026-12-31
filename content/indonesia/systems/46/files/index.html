@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalibrasi avatar</title><style>
+:root{--bg:#efe6ff;--ink:#352560;--accent:#ea5572;--paper:#fff9f2}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+.grid{align-items:center}svg{width:100%}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 46</b><span>Robot 2D / kontrol manual atau webcam</span></header>
+<div class="grid"><svg viewBox="0 0 520 530" role="img" aria-label="Maskot robot 2D"><circle cx="260" cy="260" r="255" fill="#bea6ff"/><path fill="#6f57ab" stroke="#38255a" stroke-width="9" d="M96 502Q120 360 260 360T424 502Z"/><g id="kepala" stroke="#38255a" stroke-width="9"><path d="M260 144V70"/><circle cx="260" cy="63" r="24" fill="#f697ab"/><rect x="67" y="208" width="390" height="122" rx="40" fill="#ee6988"/><rect x="97" y="107" width="328" height="284" rx="112" fill="#fff8f3"/><rect x="129" y="162" width="262" height="183" rx="71" fill="#332d53"/><g stroke="none" fill="#affbe8"><ellipse class="mata" cx="200" cy="239" rx="17" ry="34"/><ellipse class="mata" cx="320" cy="239" rx="17" ry="34"/><ellipse id="mulut" cx="260" cy="298" rx="24" ry="10" fill="#fa91ab"/><circle cx="156" cy="276" r="10" fill="#ff6077"/><circle cx="363" cy="276" r="10" fill="#ff6077"/></g></g></svg><section><h1>Cek ekspresi</h1><label>Kepala<input type="range" min="-30" max="30" value="12" id="kepalaX"></label><label>Kedip<input type="range" min="0" max="100" value="15" id="kedip"></label><label>Mulut<input type="range" min="0" max="100" value="58" id="buka"></label><button id="reset">Posisi netral</button><p id="baca"></p><button id="catat">Simpan target</button><hr><p>Pelacak memuat MediaPipe dari jsDelivr dan model dari Google. Izinkan kamera hanya saat siap. Tidak ada rekaman wajah atau audio.</p><div class="row"><button id="muat">Muat pelacak</button><button id="mulai" disabled>Aktifkan kamera</button><button id="henti" disabled>Hentikan</button></div><p role="status" id="pesan">Jalankan node kamera.mjs untuk mode webcam.</p><video hidden muted playsinline></video><button id="pose">Unduh pose SVG</button></section></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+function render(){
+ const [x,k,b]=[...document.querySelectorAll('input')].map(t=>+t.value);
+ $('#kepala').setAttribute('transform','rotate('+x+' 260 280)');
+ document.querySelectorAll('.mata').forEach(m=>m.setAttribute('ry',32-k*.30));
+ $('#mulut').setAttribute('ry',2+b*.18);
+ $('#baca').textContent='Miring '+x+'° · Kedip '+k+'% · Mulut '+b+'%'}
+document.oninput=render;render();
+$('#reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=0);render()};
+$('#catat').onclick=()=>simpan('target.txt','Pose robot 2D\n'+$('#baca').textContent);
+const video=$('video'),pesan=$('#pesan');
+let tracker,stream,raf,last=-1;
+$('#muat').onclick=async()=>{
+ const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304';
+ $('#muat').disabled=true;
+ pesan.textContent='Mengunduh kode dan model. Kamera masih mati.';
+ try{
+ const {FaceLandmarker,FilesetResolver}=await import(base+'/vision_bundle.mjs');
+ tracker=await FaceLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(base+'/wasm'),{
+ baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},
+ runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});
+ $('#mulai').disabled=false;pesan.textContent='Pelacak siap. Kamera masih mati.';
+ }catch(e){pesan.textContent='Unduhan gagal. Periksa internet dan dukungan WebAssembly. '+e.message;$('#muat').disabled=false}
+};
+function terapkan(result){
+ const v=result.faceLandmarks?.[0],cat=result.faceBlendshapes?.[0]?.categories;
+ if(!v||!cat){$('#reset').click();pesan.textContent='Wajah di luar bingkai.';return}
+ const nilai=n=>cat.find(c=>c.categoryName===n)?.score||0;
+ const l=v[33],r=v[263];
+ $('#kepalaX').value=-Math.atan2(r.y-l.y,r.x-l.x)*180/Math.PI;
+ $('#kedip').value=(nilai('eyeBlinkLeft')+nilai('eyeBlinkRight'))*50;
+ $('#buka').value=nilai('jawOpen')*160;
+ render();pesan.textContent='Wajah terdeteksi. Ikuti gerakan robot.';
+}
+function stop(){
+ cancelAnimationFrame(raf);
+ stream?.getTracks().forEach(t=>t.stop());stream=null;
+ video.srcObject=null;last=-1;$('#mulai').disabled=!tracker;$('#henti').disabled=true;
+ pesan.textContent='Kamera mati. Pose terakhir bisa disimpan.';
+}
+function baca(now){
+ if(!stream)return;
+ try{if(video.readyState>=2&&video.currentTime!==last){last=video.currentTime;terapkan(tracker.detectForVideo(video,now))}
+ raf=requestAnimationFrame(baca)}
+ catch(e){stop();pesan.textContent='Pelacakan terhenti. '+e.message}
+}
+$('#mulai').onclick=async()=>{
+ $('#mulai').disabled=true;
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:false});
+ video.srcObject=stream;await video.play();$('#henti').disabled=false;
+ raf=requestAnimationFrame(baca)}
+ catch{stop();pesan.textContent='Periksa izin kamera di alamat lokal dan tutup aplikasi kamera lain.'}
+};
+$('#henti').onclick=stop;addEventListener('pagehide',stop);
+$('#pose').onclick=()=>simpan('robot.svg',new XMLSerializer().serializeToString($('svg')),'image/svg+xml');
+</script></body></html>

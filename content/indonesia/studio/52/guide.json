@@ -1,0 +1,154 @@
+{
+  "id": 52,
+  "slug": "media-ai-mandiri",
+  "title": "Jalankan media teknologi sendiri dengan bantuan AI",
+  "description": "Ubah satu pengumuman produk jadi berita pendek yang bisa dipertanggungjawabkan. Tunjukkan apa yang lo coba sendiri dan apa yang masih sebatas klaim pembuatnya.",
+  "minutes": 45,
+  "category": "business",
+  "related": [
+    24,
+    43,
+    55
+  ],
+  "tags": [
+    "buletin Alat Jumat",
+    "satu edisi dengan bukti dan catatan koreksi",
+    "media company",
+    "newsletter"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Sumber bertanggal, metode uji, dua waktu ekspor jika tersedia dan riwayat koreksi"
+  ],
+  "outputs": [
+    "HTML",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Waktu 60 ke 48 detik menghasilkan penurunan durasi 20%. Status Belum dibaca menonaktifkan ekspor.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Sumber bertanggal, metode uji, dua waktu ekspor jika tersedia dan riwayat koreksi."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "buletin Alat Jumat",
+    "TARGET": "satu edisi dengan bukti dan catatan koreksi"
+  },
+  "steps": [
+    {
+      "title": "Pilih klaim terukur",
+      "purpose": "Pembaca perlu tahu apa yang berubah.",
+      "tool": "Browser dan editor teks",
+      "input": "Sumber bertanggal, metode uji, dua waktu ekspor jika tersedia dan riwayat koreksi",
+      "actions": [
+        "Baca satu pengumuman produk. Salin URL dan tanggal ke Sumber dan tanggal, parafrasekan janji utama di Klaim penerbit. Tulis judul berbentuk pertanyaan.",
+        "Pilih Belum dibaca saat sumber masih perlu diperiksa dan lihat tombol unduh menghilang."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat daftar klaim yang bisa diuji pembaca rumahan. Pilih satu dengan bahan tersedia, sertakan apa yang akan membantah klaim itu.",
+      "output": "Kartu sumber dan pertanyaan uji",
+      "check": "Pembaca bisa menemukan siapa yang membuat klaim.",
+      "fix": "Jika hanya menemukan kutipan sekunder, cari pengumuman asli atau tahan tulisan."
+    },
+    {
+      "title": "Lakukan perbandingan setara",
+      "purpose": "Waktu tunggal belum menunjukkan perubahan.",
+      "tool": "Browser dan editor teks",
+      "input": "Kartu sumber dan pertanyaan uji",
+      "actions": [
+        "Gunakan video, perangkat, ukuran ekspor dan kondisi daya yang sama. Mulai pengukur waktu saat ekspor dimulai dan hentikan ketika hasil bisa dibuka. Catat versi serta pengulangan.",
+        "Masukkan detik sekarang. Gunakan tanda - jika belum punya versi pembanding setara. Pilih Diperiksa setelah membaca sumber dan log."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Pisahkan catatan milik penerbit dan catatan penguji. Cegah pernyataan lebih cepat bila versi lama, format, durasi atau perangkat tidak cocok.",
+      "output": "Catatan uji beserta batasnya",
+      "check": "Tanpa waktu lama, edisi menyatakan pembanding belum tersedia.",
+      "fix": "Jika konfigurasi berubah, ulangi dengan perangkat yang sama atau hilangkan perbandingan."
+    },
+    {
+      "title": "Tulis edisi dengan satu temuan",
+      "purpose": "Satu contoh nyata membantu pembaca mengulang tes.",
+      "tool": "Browser dan editor teks",
+      "input": "Catatan uji beserta batasnya",
+      "actions": [
+        "Coba 60 detik lama dan 48 sekarang. Hitung selisih 12 dibagi 60. Tulis apa yang diuji dan apa yang masih belum diketahui di Cara uji.",
+        "Unduh edisi.html. Baca sebagai pembaca baru dan telusuri setiap angka ke catatan mentah."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis buletin singkat berbahasa Indonesia. Atribusikan klaim pemasaran dan pisahkan hasil observasi. Cantumkan versi serta pengaturan jika tersedia.",
+      "output": "Edisi HTML dengan sumber",
+      "check": "Penurunan 20% mengacu pada durasi pengujian, tanpa janji hasil untuk semua perangkat.",
+      "fix": "Perbaiki judul jika melebih-lebihkan lingkup tes."
+    },
+    {
+      "title": "Catat koreksi terbuka",
+      "purpose": "Catatan uji bisa berubah.",
+      "tool": "Browser dan editor teks",
+      "input": "Edisi HTML dengan sumber",
+      "actions": [
+        "Arsipkan edisi pertama. Ubah hasil 48 ke 54 detik untuk latihan koreksi. Isi kolom Koreksi dengan tanggal, nilai lama, nilai baru dan alasan.",
+        "Unduh edisi.html dan log-koreksi.txt ke folder versi baru. Pastikan perubahan muncul pada artikel dan log."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Periksa pernyataan satu per satu dengan tabel bukti. Buat koreksi singkat dengan tanggal dan kalimat yang diperbaiki. Jangan terbitkan otomatis.",
+      "output": "Dua versi edisi dan catatan koreksi",
+      "check": "Edisi terbaru menunjukkan penurunan 10% dan menjelaskan apa yang diganti.",
+      "fix": "Jika judul masih memuat 20%, sesuaikan manual sebelum membagikan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Artikel memberi angka penghematan palsu",
+      "cause": "Tidak ada durasi pembanding",
+      "fix": "Laporkan hanya waktu yang benar-benar terukur.",
+      "fallback": "Hilangkan bagian perbandingan."
+    },
+    {
+      "symptom": "Pembuka terlalu bombastis",
+      "cause": "Klaim menjadi suara penulis",
+      "fix": "Sebut pihak yang mengatakannya di kalimat pertama.",
+      "fallback": "Pakai judul pertanyaan."
+    },
+    {
+      "symptom": "Judul masih memakai nilai lama",
+      "cause": "Hanya paragraf utama yang dicek",
+      "fix": "Cari angka lama di judul dan keterangan gambar.",
+      "fallback": "Tahan semua turunan artikel."
+    }
+  ],
+  "delivery": [
+    "edisi.html membedakan klaim penerbit dari hasil uji. log-koreksi.txt menyimpan revisi untuk arsip.",
+    "Edisi terbaru menunjukkan penurunan 10% dan menjelaskan apa yang diganti.",
+    "Status bukti diisi penulis. Alat tidak memverifikasi situs sumber atau mengirim buletin.",
+    "Arsipkan isian-52.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Rancang uji dua versi pada perangkat sama dengan video identik. Laporkan variasi waktu dan kondisi uji."
+  ],
+  "sources": [
+    {
+      "title": "Struktur halaman yang bisa dinavigasi",
+      "url": "https://www.w3.org/WAI/tutorials/page-structure/"
+    },
+    {
+      "title": "Struktur tabel",
+      "url": "https://www.w3.org/WAI/tutorials/tables/"
+    }
+  ]
+}

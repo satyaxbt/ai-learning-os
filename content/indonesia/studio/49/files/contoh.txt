@@ -1,0 +1,13 @@
+Buka index.html, ganti Nama merek, pilih warna dan tulis tujuh baris judul | isi. Cek tombol angka satu sampai tujuh.
+
+carousel.json yang bisa diubah lagi — Setiap tombol menampilkan judul berbeda dan indikator siap ekspor.
+
+Tujuh gambar siap ditinjau — Semua gambar 1080 × 1350 piksel dan nomor urutnya sama seperti di editor.
+
+Editor mandiri dengan dua contoh dan panduan — Contoh A mengembalikan merek sendiri. Contoh B memberi materi berbeda.
+
+paket-carousel.zip dan deskripsi produk — Penguji bisa mengganti nama dan menghasilkan tujuh PNG dengan bahan di dalam ZIP.
+
+tujuh-slide.zip berisi tujuh PNG 1080 × 1350. paket-carousel.zip berisi editor yang bisa dipakai pembeli beserta dua contoh JSON dan panduan.
+
+Distribusi, harga jual dan uji oleh pembeli sungguhan belum dilakukan.

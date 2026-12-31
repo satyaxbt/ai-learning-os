@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,600
+KERETA TERAKHIR
+
+2
+00:00:04,000 --> 00:00:07,000
+Lara   •   Itu kereta terakhir kita!
+
+3
+00:00:08,000 --> 00:00:12,000
+Bima   •   Tunggu. Kartu gue mana?
+
+4
+00:00:13,400 --> 00:00:16,800
+Lara   •   Coba cek kantong depan.
+
+5
+00:00:18,000 --> 00:00:21,300
+Bima   •   Cuma ada karcis bioskop.
+
+6
+00:00:21,600 --> 00:00:24,800
+Lara   •   Balik karcisnya, Bim.
+
+7
+00:00:25,400 --> 00:00:29,400
+Bima   •   Pantesan. Kartunya nyelip!
+
+8
+00:00:31,000 --> 00:00:35,500
+Lara   •   Lain kali kita jalan kaki, ya?
+
+9
+00:00:37,000 --> 00:00:44,800
+Kereta terakhir. Untung masih berdua.

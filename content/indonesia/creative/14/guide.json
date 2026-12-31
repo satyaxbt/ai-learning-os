@@ -1,0 +1,191 @@
+{
+  "id": 14,
+  "slug": "poster-jadi-jadwal-festival",
+  "title": "Ubah desain statis jadi pengalaman interaktif",
+  "description": "Ubah jadwal festival satu hari menjadi poster interaktif. Pengunjung memilih rute bebas bentrok dan membawa berkas jadwal sendiri.",
+  "category": "web",
+  "tags": [
+    "festival",
+    "poster",
+    "jadwal",
+    "interaksi"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "poster.svg dan jadwal.csv",
+    "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi."
+  ],
+  "outputs": [
+    "HTML",
+    "TXT"
+  ],
+  "preview": "Gelombang adalah festival rekaan dengan empat sesi dan dua panggung. Jadwal pilihan bisa disimpan sebagai TXT.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, jam terbalik ditolak. Dua sesi buatan yang bertumpang tindih mengunci tombol simpan. Setelah salah satunya dilepas, rute TXT berhasil diunduh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |. Pilih Lihat hasil lalu Unduh hasil. Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
+    "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket."
+  ],
+  "variables": {
+    "FESTIVAL": "Gelombang",
+    "PANGGUNG": "Laut"
+  },
+  "steps": [
+    {
+      "title": "Ubah materi publikasi jadi data",
+      "purpose": "Poster membawa identitas sedangkan jadwal harus bisa dihitung.",
+      "tool": "Browser",
+      "input": "poster.svg dan jadwal.csv",
+      "actions": [
+        "Buka poster.svg dan jadwal.csv. Cocokkan nama festival, tanggal dan empat sesi. Lihat kolom di jadwal.csv. Urutannya nama, panggung, mulai, selesai.",
+        "Untuk edisi sendiri masukkan jam 24 jam memakai titik, misalnya 15.45. Urutkan dari jam mulai paling awal. Catat zona waktu di halaman."
+      ],
+      "prompt": "Bandingkan poster {{FESTIVAL}} dan tabel sesi. Kelompokkan nama, panggung, waktu mulai dan akhir. Tandai selisih atau informasi hilang tanpa mengarang jam.",
+      "output": "Daftar sesi satu hari",
+      "check": "Keempat baris memiliki jam akhir setelah jam mulai.",
+      "fix": "Tandai sesi tanpa waktu dan keluarkan dulu dari daftar yang bisa dipilih."
+    },
+    {
+      "title": "Tentukan arti bentrok",
+      "purpose": "Dua pertunjukan bisa bersinggungan tanpa saling memakan waktu.",
+      "tool": "Browser",
+      "input": "Daftar sesi satu hari",
+      "actions": [
+        "Ubah 15.45 menjadi 15 × 60 + 45 atau 945 menit. Fungsi menit melakukan ini untuk semua jam. Dua sesi bentrok bila awal masing-masing lebih kecil dari akhir sesi lainnya.",
+        "Pilih Pijar dan Rimbun. Pertunjukan bersamaan selama 15 menit meski panggung berbeda."
+      ],
+      "prompt": "Hitung irisan setiap pasangan sesi {{FESTIVAL}} dalam menit. Tampilkan pasangan bentrok dan sesi yang bersambung tepat. Jangan membatasi penilaian ke panggung {{PANGGUNG}}.",
+      "output": "Aturan interval",
+      "check": "Kedua baris menampilkan Bentrok dan Simpan jadwal tidak bisa ditekan.",
+      "fix": "Periksa operator lebih kecil. Jangan memakai lebih kecil atau sama dengan untuk batas akhir."
+    },
+    {
+      "title": "Beri jalan keluar",
+      "purpose": "Pengguna harus bisa memperbaiki pilihan sendiri.",
+      "tool": "Browser",
+      "input": "Aturan interval",
+      "actions": [
+        "Tekan Batal di Rimbun dan pilih Nada. Pijar berakhir 15.45 tepat saat Nada dimulai. Tambahkan Alun untuk mencoba batas 16.30.",
+        "Ulangi dengan keyboard. Perhatikan perubahan teks dan kondisi tombol walaupun warna tidak terlihat."
+      ],
+      "prompt": "Tuliskan urutan tindakan untuk melepaskan satu konflik di {{FESTIVAL}}. Sebutkan teks status sebelum dan sesudah, termasuk kondisi tanpa pilihan.",
+      "output": "Rute yang tidak bentrok",
+      "check": "Tiga sesi terpilih dan tombol simpan aktif.",
+      "fix": "Jika status belum berubah, periksa pemanggilan cek setelah anggota Set ditambah atau dilepas."
+    },
+    {
+      "title": "Periksa file pengunjung",
+      "purpose": "Daftar tersimpan perlu sama dengan tampilan akhir.",
+      "tool": "Browser",
+      "input": "Rute yang tidak bentrok",
+      "actions": [
+        "Tekan Simpan jadwal, buka rute.txt dan cocokkan nama serta jam per baris. Pijar, Nada dan Alun harus muncul, sedangkan Rimbun tidak.",
+        "Di lebar 360 piksel, periksa apakah jadwal tetap terbaca di bawah poster. Pilihan baru tidak bertahan setelah halaman dimuat ulang."
+      ],
+      "prompt": "Audit file {{FESTIVAL}} terhadap pilihan aktif. Tandai sesi terlewat, jam yang berubah dan konflik yang belum selesai sebelum file dibagikan.",
+      "output": "Jadwal pribadi TXT",
+      "check": "Baris mengikuti urutan jadwal dan hanya memuat pilihan valid.",
+      "fix": "Periksa ekspor dari sesi yang difilter dengan dipilih. Jangan membaca teks seluruh layar."
+    },
+    {
+      "title": "Pindahkan acara lo ke poster",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Gunakan jam 24 jam dengan titik. Satu baris untuk tiap sesi, semuanya di tanggal dan zona waktu yang sama. Batas sesi yang saling menyentuh diperbolehkan.",
+      "tool": "Browser",
+      "input": "Jadwal pribadi TXT",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.",
+        "Isi nama acara maksimal 16 karakter dan bagian tanggal serta lokasi maksimal 36 karakter. Tentukan warna latar dan pola yang kontras.",
+        "Hapus data latihan dan masukkan satu sesi per baris. Contoh Panggung Pagi | Taman | 09.00 | 10.15. Pakai dua digit pada jam dan menit. Jika menyalin CSV, buang baris judul dan ganti pemisah koma dengan |.",
+        "Tambahkan sesi lain yang memotong 15 menit terakhir sesi pertama. Uji apakah kedua pilihan menampilkan Bentrok. Hapus sesi tes setelah selesai.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Ubah jadwal {{FESTIVAL}} ke format Nama | Panggung | HH.MM | HH.MM, satu sesi per baris. Periksa semua sesi {{PANGGUNG}}. Jangan isi jam hilang dengan perkiraan.",
+      "output": "Pratinjau jadwal-acara.html",
+      "check": "Sesi otomatis berurutan berdasarkan jam mulai. Jam akhir harus lebih besar dari jam mulai dan konflik memblokir penyimpanan.",
+      "fix": "Cek nomor baris pada peringatan. Gunakan 09.00, bukan 9, dan hapus baris kosong di tengah daftar."
+    },
+    {
+      "title": "Ekspor dan buka jadwal-acara.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau jadwal-acara.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk jadwal-acara-proyek.html. Tekan Unduh hasil untuk jadwal-acara.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin jadwal-acara.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk jadwal-acara.html milik {{FESTIVAL}}. Fokus pada {{PANGGUNG}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Sesi otomatis berurutan berdasarkan jam mulai. Jam akhir harus lebih besar dari jam mulai dan konflik memblokir penyimpanan.",
+      "output": "jadwal-acara.html dan rute.txt",
+      "check": "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
+      "fix": "Buka jadwal-acara-proyek.html lalu klik Buat versi lo. Cek nomor baris pada peringatan. Gunakan 09.00, bukan 9, dan hapus baris kosong di tengah daftar. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua pilihan bentrok",
+      "cause": "Jam dianggap bilangan desimal",
+      "fix": "Konversi dengan fungsi menit",
+      "fallback": "Hitung ulang pasangan pertama manual"
+    },
+    {
+      "symptom": "TXT tidak muncul",
+      "cause": "Masih ada konflik atau pilihan kosong",
+      "fix": "Pilih satu sesi valid",
+      "fallback": "Salin jam yang sudah diperiksa"
+    },
+    {
+      "symptom": "Sesi lintas malam keliru",
+      "cause": "Model hanya mendukung satu hari",
+      "fix": "Pisahkan jadwal per tanggal",
+      "fallback": "Tambahkan tanggal penuh sebelum menangani sesi lintas hari"
+    }
+  ],
+  "delivery": [
+    "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
+    "Simpan jadwal-acara-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket."
+  ],
+  "advanced": [
+    "Tambahkan jeda jalan kaki untuk dua panggung berbeda. Jelaskan kalau sesi bersambung aman secara jam tetapi sulit dijangkau secara fisik."
+  ],
+  "sources": [
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "URL sementara untuk berkas lokal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+    },
+    {
+      "title": "Validasi isian",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+    }
+  ],
+  "related": [
+    10,
+    13,
+    21
+  ]
+}

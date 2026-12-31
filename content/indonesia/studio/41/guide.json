@@ -1,0 +1,160 @@
+{
+  "id": 41,
+  "slug": "bisnis-satu-orang",
+  "title": "Bangun bisnis satu orang dengan AI sampai siap terima order",
+  "description": "Jual satu paket video demo aplikasi. Hitung berapa pesanan yang muat minggu ini, buat halaman jasa dan tangani brief pertama dari sisi pelanggan dan pemilik.",
+  "minutes": 75,
+  "category": "business",
+  "related": [
+    36,
+    42,
+    44,
+    61
+  ],
+  "tags": [
+    "Studio Sela, studio video satu orang",
+    "demo fitur 15 detik untuk founder aplikasi lokal",
+    "founder",
+    "one person company",
+    "bisnis sendiri"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Nama studio, paket jasa, jam bersih, tarif, kontak dan contoh karya"
+  ],
+  "outputs": [
+    "HTML",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tiga slot tersedia untuk empat pesanan. Formulir hasil ekspor dibuka ulang, tujuh kolom diisi dan isi brief diperiksa.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Nama studio, paket jasa, jam bersih, tarif, kontak dan contoh karya."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "Studio Sela, studio video satu orang",
+    "TARGET": "demo fitur 15 detik untuk founder aplikasi lokal"
+  },
+  "steps": [
+    {
+      "title": "Batasi paket pertama",
+      "purpose": "Pemilik aplikasi perlu melihat cara pengguna menyelesaikan tugas.",
+      "tool": "Browser dan editor teks",
+      "input": "Nama studio, paket jasa, jam bersih, tarif, kontak dan contoh karya",
+      "actions": [
+        "Tulis satu jenis pelanggan dan satu masalah, misalnya founder aplikasi yang kesulitan menunjukkan filter penjualan. Ganti nama dan jasa di formulir.",
+        "Isi satu ukuran video, jumlah revisi, batas perubahan, dan kapan masa pengerjaan dimulai. Pakai kontak yang boleh tampil di halaman publik."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis penawaran 60 kata untuk founder yang mau mengenalkan satu fitur. Sertakan video vertikal 15 detik, satu revisi teks dan syarat akun demo. Pisahkan pengisi suara serta rasio tambahan sebagai opsi.",
+      "output": "Spesifikasi jasa dan kontak",
+      "check": "Calon klien tahu bentuk file dan revisi yang termasuk.",
+      "fix": "Pindahkan versi bahasa dan ukuran kedua ke opsi terpisah."
+    },
+    {
+      "title": "Ukur jumlah order yang muat",
+      "purpose": "Kalau semua jam dijual, revisi bisa memakan jadwal besok.",
+      "tool": "Browser dan editor teks",
+      "input": "Spesifikasi jasa dan kontak",
+      "actions": [
+        "Kurangi rapat dan administrasi dari waktu mingguan dulu. Gunakan angka bulat tanpa titik untuk rupiah. Masukkan 24, 8, 1200000 dan 4 sesuai urutan isian.",
+        "Unduh kapasitas.txt. Ubah jam per order menjadi 10, lalu bandingkan lagi sebelum menyetujui jadwal."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat jadwal dari Senin sampai Jumat. Tunjukkan pembagian delapan jam tiap video, keputusan atas pesanan keempat dan nilai pekerjaan yang masuk minggu ini. Jangan hitung nilai order sebagai laba.",
+      "output": "Keputusan jumlah pesanan",
+      "check": "Delapan jam memberi tiga slot dan nilai kotor Rp3.600.000. Sepuluh jam hanya muat dua order.",
+      "fix": "Bulatkan kapasitas ke bawah dan tawarkan tanggal lain untuk sisanya."
+    },
+    {
+      "title": "Terbitkan salinan untuk calon pembeli",
+      "purpose": "Formulir pendek mengurangi tanya jawab sebelum mulai.",
+      "tool": "Browser dan editor teks",
+      "input": "Keputusan jumlah pesanan",
+      "actions": [
+        "Isi URL HTTPS portofolio sendiri atau biarkan tanda -. Klik Unduh penawaran.html dan buka hasilnya di tab baru.",
+        "Periksa judul, harga dan jalur kontak. Lihat di layar sempit. Simpan halaman ini terpisah dari data order."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis halaman jasa satu layar. Setelah harga, buat formulir lima kolom dengan contoh jawaban. Jika klien memasukkan tiga format atau revisi bebas, arahkan ke pembahasan lingkup khusus. Jangan minta kata sandi.",
+      "output": "penawaran.html",
+      "check": "Formulir Pesan proyek muncul tanpa angka total omzet.",
+      "fix": "Jika penerima memblokir lampiran HTML, buka sendiri dan salin bagian penawaran serta tujuh pertanyaan ke pesan."
+    },
+    {
+      "title": "Proses satu permintaan",
+      "purpose": "Mencoba halaman dari sisi pelanggan memperlihatkan pertanyaan yang masih terlewat.",
+      "tool": "Browser dan editor teks",
+      "input": "penawaran.html",
+      "actions": [
+        "Isi formulir sebagai pelanggan. Masukkan kebutuhan, target, izin bahan, jumlah file, tenggat WIB dan pemberi persetujuan. Unduh brief.",
+        "Baca brief.txt sebagai pemilik. Cocokkan kebutuhan dengan sisa slot, lalu tulis balasan yang menyebut tanggal, biaya dan pekerjaan tambahan yang perlu disetujui."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Mainkan peran klien yang meminta satu koreksi teks lalu mengganti seluruh adegan penutup. Tulis respons berbeda untuk kedua permintaan dan susun bukti yang perlu disimpan sebelum menutup order.",
+      "output": "brief.txt dan keputusan menerima atau menunda",
+      "check": "Setiap janji bisa ditelusuri ke satu isian dan slot yang masih ada.",
+      "fix": "Kalau ada kolom yang belum pasti, tandai untuk ditanyakan sebelum mengunci tanggal."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Jadwal terlampau padat",
+      "cause": "Rapat ikut dihitung sebagai jam produksi",
+      "fix": "Kurangi jam tersedia dengan rapat dan administrasi.",
+      "fallback": "Jual satu slot percobaan dahulu."
+    },
+    {
+      "symptom": "Klien mengira semua ukuran termasuk",
+      "cause": "Harga ditulis tanpa satuan",
+      "fix": "Tempel jumlah format dan jatah revisi tepat di samping harga.",
+      "fallback": "Konfirmasi ulang lewat pesan sebelum menjadwalkan."
+    },
+    {
+      "symptom": "Revisi tak kunjung selesai",
+      "cause": "Batas perubahan belum disepakati",
+      "fix": "Bedakan salah ketik dari penambahan adegan dan minta persetujuan biaya tambahan dulu.",
+      "fallback": "Tahan ekspor versi berikutnya."
+    }
+  ],
+  "delivery": [
+    "Pelanggan dapat mengisi penawaran.html dan mengunduh brief.txt. Kapasitas internal tetap di kapasitas.txt.",
+    "Setiap janji bisa ditelusuri ke satu isian dan slot yang masih ada.",
+    "Klien perlu mengirim brief sendiri. Halaman tidak mengunci jadwal, memproses pembayaran atau mendirikan badan usaha.",
+    "Arsipkan isian-41.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Catat waktu dua pekerjaan berikutnya. Jika revisi rata-rata dua jam lebih lama, perbarui durasi per order dan ulangi simulasi."
+  ],
+  "sources": [
+    {
+      "title": "Rangkuman rencana bisnis satu halaman",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"
+    },
+    {
+      "title": "Memetakan biaya awal",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+    },
+    {
+      "title": "Formulir yang bisa diakses",
+      "url": "https://www.w3.org/WAI/tutorials/forms/"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Filter Sabtu menampilkan dua kelas. Cetak daun hanya tersedia pada Minggu. Mengganti filter membatalkan pilihan. Tekan Unduh pilihan TXT untuk menyimpan permintaan di perangkat. Sampaikan TXT sendiri ke penyelenggara untuk konfirmasi.

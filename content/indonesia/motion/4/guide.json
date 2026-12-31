@@ -1,0 +1,213 @@
+{
+  "id": 4,
+  "slug": "tambal-dua-detik-video",
+  "title": "Perbaiki satu adegan AI yang rusak tanpa mengulang seluruh video",
+  "description": "Tandai dua detik bermasalah di tengah klip delapan detik. Ganti interval itu dan bandingkan kedua sambungan tanpa membuat ulang adegan yang sudah benar.",
+  "category": "video",
+  "tags": [
+    "Koreksi video",
+    "FFmpeg",
+    "Inpainting"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 50,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "MP4 sumber dengan fps tetap",
+    "Take pengganti berdimensi sama",
+    "Indeks masuk dan keluar"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Simulasi distorsi yang disengaja. Cuplikan berpindah dari Rusak ke Tambalan dan Tumpuk. Ini demonstrasi teknis.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak. Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan.",
+  "prerequisites": [
+    "Untuk latihan pakai simulasi gelas. Untuk footage sendiri siapkan dua file 1280 × 720 pada 24 fps. asal.mp4 harus delapan detik. isi.mp4 harus tepat dua detik, tanpa suara, dengan framing sama.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Latih penentuan batas memakai animasi lokal. Versi Tambalan mempertahankan jalur gerak yang sama.",
+    "Untuk video asli gunakan potongan alternatif yang diizinkan. ChatGPT bisa mengulas dua frame tepi. Hasil adegan pengganti dari model video belum diuji."
+  ],
+  "variables": {
+    "PROYEK": "Gelas tetap bulat",
+    "DETAIL": "bibir gelas, huruf S, gagang kanan"
+  },
+  "steps": [
+    {
+      "title": "Cari dua tepi yang aman",
+      "purpose": "Mengetahui awal dan akhir kerusakan lebih penting daripada memilih efek.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Klip dan cuplikan pengganti",
+      "actions": [
+        "Untuk hasil cepat, pakai contoh/versi-0.mp4 sebagai asal dan contoh/isi.mp4 sebagai pengganti. Langsung jalankan perintah tahap lima dengan dua nama itu sebagai argumen pertama dan kedua. Jalur ini cukup dengan Node.js, FFmpeg dan ffprobe. Gunakan pemasangan Playwright untuk membuat ulang kedua sumber dari gambar.",
+        "Klik Rusak. Geser dari frame 70 ke 74 lalu 118 ke 121. Catat interval penggantian 72 sampai 119. Frame 120 sudah berada di luar interval. Simpan dua tepi sebelum mengubah apa pun."
+      ],
+      "prompt": "Dari frame {{PROYEK}} yang disertakan, catat bentuk {{DETAIL}}. Beri rentang bagian rusak dengan frame akhir eksklusif dan alasan memilih dua titik sambung.",
+      "output": "Dua batas potong",
+      "check": "Terdapat tepat 48 frame di tengah.",
+      "fix": "Kalikan detik dengan 24 dan jangan menghitung frame 120 dua kali.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Cocokkan gambar pengganti",
+      "purpose": "Tambalan yang tepat pun terlihat palsu kalau sudut meja berubah.",
+      "tool": "Browser",
+      "input": "Dua batas potong",
+      "actions": [
+        "Klik Tambalan di frame 98. Cek posisi gagang dan bayangan terhadap meja. Untuk bahan nyata, pilih pengambilan kedua yang mempertahankan latar. Potong bagian yang menghubungkan posisi awal dan akhir.",
+        "Kalau memakai gambar acuan AI, kirim kedua tepi dan minta deskripsi pengganti. Pakai hanya take yang sudah diperiksa.",
+        "Untuk footage sendiri, pilih klip berfps tetap yang menyisakan sekurangnya satu frame di masing-masing sisi. Periksa kedua file dengan ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,sample_aspect_ratio asal.mp4 dan ulangi untuk take kedua. Samakan ukuran, rasio piksel dan fps sebelum memotong."
+      ],
+      "prompt": "Rancang shot pengganti dua detik {{PROYEK}}. Kunci {{DETAIL}}, sudut meja dan bayangan. Geser objek sedikit ke kanan sesuai dua frame tepi. Jangan mengganti warna atau menambah pantulan.",
+      "output": "Potongan 48 frame",
+      "check": "Objek tidak meloncat ketika dilihat bergantian.",
+      "fix": "Coba take dengan gerak lebih lambat dan sesuaikan titik masuknya."
+    },
+    {
+      "title": "Cari perbedaan yang menyebar",
+      "purpose": "Perubahan di luar objek bisa membocorkan sambungan.",
+      "tool": "Browser",
+      "input": "Potongan 48 frame",
+      "actions": [
+        "Klik Tumpuk pada frame 98. Warna ungu memperlihatkan gambar kedua. Tepi yang menjauh di tengah menandai distorsi. Cek lagi 71 dan 120. Kedua kontur harus kembali berimpit."
+      ],
+      "prompt": "Bandingkan batas {{PROYEK}} untuk {{DETAIL}}. Catat tepi ganda pada awal dan akhir. Pisahkan pergeseran kamera dari perubahan benda.",
+      "output": "Hasil inspeksi tepi",
+      "check": "Pada kedua batas tidak ada loncatan posisi.",
+      "fix": "Jika latar bergeser, cari titik masuk baru sebelum membuat transisi."
+    },
+    {
+      "title": "Siapkan sambungan di footage sendiri",
+      "purpose": "FFmpeg dapat menyusun tiga potongan tanpa memanggil model lagi.",
+      "tool": "Browser",
+      "input": "Hasil inspeksi tepi",
+      "actions": [
+        "Untuk mencoba langkah ini dengan contoh lokal, buat asal.mp4 memakai node render.mjs 0 asal.mp4 dan buat bersih.mp4 memakai node render.mjs 1 bersih.mp4. Jalankan perintah berikut untuk menyiapkan isi.mp4.",
+        "Contoh dimulai pada detik 3 dan membutuhkan 120 − 72 = 48 frame. Untuk bahan sendiri ganti nilai -ss dengan waktu awal yang pas di take bersih dan -frames:v dengan jumlah frame pengganti. Pastikan isi.mp4 tidak mengandung bagian di luar rentang."
+      ],
+      "prompt": "Buat daftar urutan untuk {{PROYEK}}. Gunakan frame asal 0–71, pengganti 0–47 dan asal 120–191. Verifikasi total 192 frame dan suara tetap dari sumber.",
+      "output": "asal.mp4 dan isi.mp4",
+      "check": "isi.mp4 berdurasi dua detik.",
+      "fix": "Hentikan jika resolusi atau laju frame tak cocok.",
+      "command": "ffmpeg -n -ss 3 -i bersih.mp4 -frames:v 48 -an -c:v libx264 -pix_fmt yuv420p isi.mp4"
+    },
+    {
+      "title": "Sambungkan dua video tanpa mengubah durasi",
+      "purpose": "Pasang pengganti hanya di interval rusak sambil menjaga waktu suara asli.",
+      "input": "asal.mp4 dan isi.mp4",
+      "tool": "Node.js, FFmpeg dan ffprobe",
+      "actions": [
+        "Pakai nama file yang dibuat tahap empat. Angka 72 termasuk penggantian, angka 120 menjadi frame pertama dari klip lama yang dipakai lagi. Skrip menolak hitungan yang salah. Jalur audio pertama dari video asal dipakai jika tersedia.",
+        "Buka sambungan.mp4. Periksa frame 71, 72, 119 dan 120. Bandingkan bibir gelas, gagang dan pantulan di setiap batas. Cek dengan ffprobe -v error -select_streams v:0 -show_entries stream=duration,nb_frames sambungan.mp4."
+      ],
+      "command": "node tambal.mjs asal.mp4 isi.mp4 72 120 sambungan.mp4",
+      "prompt": "Tinjau dua pasangan PNG {{PROYEK}}. Untuk frame 71 dan 72, lalu 119 dan 120, jelaskan apakah gerak {{DETAIL}} berlanjut ke arah yang sama. Laporkan bagian yang melompat dan apakah satu frame lebih awal pada take pengganti layak diuji.",
+      "output": "sambungan.mp4",
+      "check": "Contoh tetap 8 detik dan 192 frame. Label mode hanya muncul di halaman latihan.",
+      "fix": "Jika jumlah frame tidak pas, potong ulang isi.mp4. Jika warna meloncat, samakan cahaya dan keseimbangan putih kedua take."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–3 dtk",
+      "visual": "Gelas masuk",
+      "camera": "Kamera diam",
+      "motion": "Geser pelan",
+      "audio": "Audio asal",
+      "prompt": "Buka {{PROYEK}} dengan meja dan arah cahaya tetap."
+    },
+    {
+      "time": "3–5 dtk",
+      "visual": "Bagian pengganti",
+      "camera": "Sumbu tetap",
+      "motion": "Lanjutkan lintasan",
+      "audio": "Audio asal",
+      "prompt": "Pertahankan {{DETAIL}} selama dua detik pengganti."
+    },
+    {
+      "time": "5–8 dtk",
+      "visual": "Gelas berhenti",
+      "camera": "Lebar semula",
+      "motion": "Perlambat gerak",
+      "audio": "Audio asal",
+      "prompt": "Tutup {{PROYEK}} dengan posisi akhir yang cocok."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Gelas mendadak lebar",
+      "cause": "Skala pengganti berubah",
+      "fix": "Samakan lebar bibir pada frame 72.",
+      "fallback": "Gunakan pengambilan kedua."
+    },
+    {
+      "symptom": "Suara ikut terputus",
+      "cause": "Audio ikut dipotong",
+      "fix": "Ambil audio sumber secara terpisah.",
+      "fallback": "Ekspor gambar bisu dan pasang kembali rekaman asli."
+    },
+    {
+      "symptom": "Frame akhir tersentak",
+      "cause": "Titik keluar dipakai dua kali",
+      "fix": "Mulai bagian terakhir di frame 120.",
+      "fallback": "Periksa tiap frame dengan panah."
+    }
+  ],
+  "delivery": [
+    "Kirim sambungan.mp4 dan catatan rentang. Bandingkan dengan contoh/sambungan.mp4. Skrip mengodekan ulang video H.264 dan mempertahankan jalur suara pertama sebagai AAC bila tersedia.",
+    "Kalau batas berkedip, cek kembali arah gerak gagang sebelum mengubah panjang tambalan. Jangan mengganti suara asli dengan suara take pengganti."
+  ],
+  "advanced": [
+    "Buat lembar periksa dari empat frame di kedua sisi sambungan dan catat perubahan paparan sebelum menyetujui revisi."
+  ],
+  "sources": [
+    {
+      "title": "FFmpeg · Potong dan gabungkan",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    5,
+    7
+  ]
+}

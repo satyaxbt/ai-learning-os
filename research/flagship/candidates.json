@@ -1,0 +1,248 @@
+[
+  {
+    "id": 1,
+    "title": "Turn one product photo into a 15-second commercial",
+    "category": "video",
+    "problem": "Packaging drifts between generated shots.",
+    "output": "A four-shot, label-safe MP4",
+    "audience": "Small commerce studios",
+    "evidence": "A seller re-filmed mugs to protect their shape. A production brief explicitly asks for exact packaging. Indonesian tutorials also address detail drift.",
+    "urls": [
+      "https://www.reddit.com/r/growmybusiness/comments/1yeaacu/tried_making_our_own_product_videos_with_ai/",
+      "https://www.upwork.com/freelance-jobs/apply/Commercial-Video-Producer-for-Realistic-Ecommerce-Product-Ads_~022125501931515597566/",
+      "https://syahran.com/id/blog/video-dari-foto-dengan-ai",
+      "https://ruangvisual.com/artikel/video-iklan-ai"
+    ],
+    "dates": [
+      "13d ago (relative)",
+      null,
+      "2026-12-07",
+      "2026-10-12"
+    ],
+    "solution": "Reference-guided image to video",
+    "weakness": "Generative camera orbit invents unseen surfaces.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Client-ready cut from one approved still with no paid rerolls.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Use an art-directed camera and light pass while preserving one cutout."
+  },
+  {
+    "id": 51,
+    "title": "Create a split-test reel with six opening headlines",
+    "category": "video",
+    "problem": "Teams repeatedly recut hooks without tracking which changed.",
+    "output": "Six matched MP4 openings and test log",
+    "audience": "Paid social teams",
+    "evidence": "A merchant describes manual ad testing across multiple products. The number of hooks is an editorial choice.",
+    "urls": [
+      "https://www.reddit.com/r/ecommerce/comments/1x1jy8r/best_tool_for_making_ad_creative_variants_with_ai/"
+    ],
+    "dates": [
+      "3mo ago (relative)"
+    ],
+    "solution": "Manually duplicate a template",
+    "weakness": "No constraint on variables or claims.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Fast creative testing but distribution needs a separate budget.",
+    "scores": [
+      3,
+      4,
+      5,
+      4,
+      5,
+      4,
+      2
+    ],
+    "selected": false,
+    "rationale": "Limited evidence for this specific output. Fold version control into the product spot."
+  },
+  {
+    "id": 3,
+    "title": "Turn a technical article into an animated explainer",
+    "category": "video",
+    "problem": "Narrated diagrams drift out of sync or overstate the source.",
+    "output": "A captioned frame-accurate 18-second animated diagram",
+    "audience": "Technical educators",
+    "evidence": "An instructor asks for diagrams with narration. A public video skill demonstrates turning documentation into timed visuals. A creator tutorial shows interest in animated boards.",
+    "urls": [
+      "https://www.reddit.com/r/generativeAI/comments/1yf7lle/best_engine_for_short_educational_color_videos/",
+      "https://github.com/petergyang/video-explainer",
+      "https://www.youtube.com/watch?v=mV74tDW0mc0"
+    ],
+    "dates": [
+      "11d ago (relative)",
+      null,
+      "2mo ago (relative)"
+    ],
+    "solution": "Prompt-driven full scene generation",
+    "weakness": "Hard to inspect causality or exact word timing.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Reusable developer education and onboarding films.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Connect each line of copy to a measurable state change with a reproducible cue sheet."
+  },
+  {
+    "id": 53,
+    "title": "Animate a whiteboard sketch from an icon dictionary",
+    "category": "video",
+    "problem": "Instructors repeat drawing the same diagrams.",
+    "output": "Reusable progressive SVG strokes and icon sheet",
+    "audience": "Workshop hosts",
+    "evidence": "A public pipeline reveals demand for staged drawing. Evidence for a standalone icon dictionary is indirect.",
+    "urls": [
+      "https://github.com/nfdeak/Whiteboard-Explainer-Video-Generator",
+      "https://github.com/asadani/explainer-video-skill/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Text to whiteboard animation generators",
+    "weakness": "Similar strokes can imply false causal order.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Small reusable pack for course authors.",
+    "scores": [
+      2,
+      3,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Technique overlaps the article explainer without its evidence checks."
+  },
+  {
+    "id": 13,
+    "title": "Turn a desktop screenshot into a responsive interactive site",
+    "category": "web",
+    "problem": "Phone layout hides controls the original capture cannot specify.",
+    "output": "Working event selector plus desktop and mobile acceptance tests",
+    "audience": "Designers handing off a single desktop comp",
+    "evidence": "A workshop organizer reports clipped photos and buried booking controls. HN flags poor mobile code display and skill authors specify screenshot review. A public Space demonstrates reconstruction.",
+    "urls": [
+      "https://www.reddit.com/r/web_design/comments/1y9zn2w/can_i_create_a_responsive_website_with_no_design/",
+      "https://news.ycombinator.com/item?id=40544375",
+      "https://github.com/OneWave-AI/claude-skills/blob/main/screenshot-to-code/SKILL.md",
+      "https://huggingface.co/spaces/HuggingFaceM4/screenshot2html/blob/main/README.md"
+    ],
+    "dates": [
+      "1mo ago (relative)",
+      "2024-06-01",
+      null,
+      null
+    ],
+    "solution": "Screenshot to markup tools",
+    "weakness": "A single bitmap omits keyboard states and narrow behavior.",
+    "tools": [
+      "Browser",
+      "Playwright",
+      "Node.js",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Lower rework on client handoff through portable regression tests.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      3
+    ],
+    "selected": true,
+    "rationale": "Pair a real interface with explicit decisions at sizes absent from the source."
+  },
+  {
+    "id": 63,
+    "title": "Generate a contact sheet of overflowing elements",
+    "category": "web",
+    "problem": "Horizontal clipping often escapes manual desktop review.",
+    "output": "Diagnostic gallery at six widths",
+    "audience": "Frontend QA",
+    "evidence": "An overflow test project automates detection. A workshop layout shows the broader symptom.",
+    "urls": [
+      "https://github.com/CyberPunkCodes/responsive-overflow-tests",
+      "https://www.reddit.com/r/web_design/comments/1y9zn2w/can_i_create_a_responsive_website_with_no_design/"
+    ],
+    "dates": [
+      null,
+      "1mo ago (relative)"
+    ],
+    "solution": "Visual diff screenshot grids",
+    "weakness": "Text wrapping creates false positives.",
+    "tools": [
+      "Browser",
+      "Playwright",
+      "Node.js",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Useful regression report within a redesign sprint.",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Adopt the check inside the responsive build and keep the slot for a whole project."
+  }
+]

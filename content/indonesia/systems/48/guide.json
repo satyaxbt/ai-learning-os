@@ -1,0 +1,152 @@
+{
+  "id": 48,
+  "slug": "tur-warkop-3d",
+  "title": "Ubah warkop asli jadi tur 3D di browser",
+  "description": "Buka mesh OBJ dari lokasi berizin, atur tiga sudut lewat penggeser lalu kirim satu tur HTML yang sudah memuat modelnya.",
+  "category": "creative",
+  "minutes": 75,
+  "related": [
+    11,
+    16,
+    32
+  ],
+  "tags": [
+    "Scaniverse",
+    "OBJ",
+    "warkop",
+    "pemindaian 3D"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "Scaniverse Classic",
+    "Codex"
+  ],
+  "setup": 5,
+  "processing": "Pemrosesan pemindaian bergantung perangkat dan luas area.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "HP kompatibel dengan ruang untuk scan dan komputer dengan browser modern. Penampil membatasi OBJ hingga 6 MB, 50.000 titik dan 20.000 bidang.",
+  "coding": false,
+  "inputs": [
+    "warkop.obj untuk latihan atau mesh pemindaian berizin"
+  ],
+  "outputs": [
+    "OBJ",
+    "HTML"
+  ],
+  "preview": "Diorama 3D orisinal dari bidang sederhana. Ini bukan pemindaian lokasi nyata. Penampil latihan tidak membaca tekstur.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan. Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang.",
+  "prerequisites": [
+    "Minta izin pemilik. Pilih waktu tanpa pengunjung dan singkirkan dokumen, layar, wajah serta nomor kendaraan. Untuk jalur lapangan gunakan ponsel yang mendukung Scaniverse Classic.",
+    "Ekstrak ZIP dan buka index.html. Pilih objek sederhana lebih dulu. Browser membaca model di memori, lalu tombol Simpan tur HTML membuat berkas dengan geometri yang tertanam.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Tanpa ponsel, pakai warkop.obj dan jalankan langkah 1, 3 dan 4.",
+    "Untuk ruangan asli, gunakan mode Mesh di ponsel yang mendukungnya. Simpan model lokal dan periksa izin berbagi sebelum mengekspor tur."
+  ],
+  "variables": {
+    "LOKASI": "warkop ujung gang",
+    "TITIK": "Pintu, Kasir dan Meja"
+  },
+  "steps": [
+    {
+      "title": "Rancang tiga pandangan",
+      "purpose": "Tiap sudut perlu punya penanda yang jelas.",
+      "tool": "Browser",
+      "input": "warkop.obj untuk latihan atau mesh pemindaian berizin",
+      "actions": [
+        "Di index.html klik Pintu, Kasir dan Meja. Kembali ke Pintu. Pilih warkop.obj lewat Coba model lain dan pastikan jumlah bidang muncul.",
+        "Tentukan satu objek acuan per sudut. Jika menggunakan ruang contoh, lewati langkah pemindaian dan lanjutkan ke uji OBJ."
+      ],
+      "prompt": "Buat daftar pengambilan bentuk {{LOKASI}} untuk {{TITIK}}. Tandai bagian yang harus disamarkan dan satu objek acuan ukuran.",
+      "output": "Rencana pengambilan",
+      "check": "Tiga titik punya objek acuan.",
+      "fix": "Tukar posisi bila dua titik terlihat sama."
+    },
+    {
+      "title": "Pindai ruangan",
+      "purpose": "Mesh menjaga hubungan lantai dan benda.",
+      "tool": "Scaniverse Classic",
+      "input": "Rencana pengambilan",
+      "actions": [
+        "Di mode Classic pilih tambah pemindaian, Mesh dan rentang Large Object atau Area. Bergerak perlahan dengan pandangan saling bertumpuk. Hindari pantulan kaca.",
+        "Pilih pemrosesan Area. Gunakan Crop untuk memotong luar ruangan. Bandingkan ukuran satu meja lewat Measure."
+      ],
+      "prompt": "Audit daftar area {{LOKASI}}. Catat bagian tertutup, permukaan reflektif dan risiko identitas. Jangan menyimpulkan ukuran tanpa pengukuran.",
+      "output": "Mesh hasil pemindaian",
+      "check": "Lantai tersambung dan kaki meja menyentuh lantai.",
+      "fix": "Ulangi bagian berlubang dari arah lain."
+    },
+    {
+      "title": "Uji OBJ ringan",
+      "purpose": "Model ponsel bisa terlalu berat untuk perender latihan.",
+      "tool": "Browser",
+      "input": "Mesh hasil pemindaian",
+      "actions": [
+        "Untuk hasil pindai, buka Share, Export Model dan OBJ. Simpan berkas lokal, ekstrak bila perlu. Di index.html pilih berkas OBJ saja. Untuk latihan pakai warkop.obj.",
+        "Pastikan indeks bidang positif dengan titik v dan bidang f. Jika melebihi 6 MB, 50.000 titik atau 20.000 bidang, pangkas area dari aplikasi pemindai. MTL dan tekstur tidak dibaca."
+      ],
+      "prompt": "Periksa berkas {{LOKASI}} untuk batas jumlah titik, bidang dan ukuran. Jangan menimpa sumber. Laporkan bagian yang tidak terbaca.",
+      "output": "Model terbuka",
+      "check": "Jumlah bidang muncul tanpa pesan gagal.",
+      "fix": "Coba OBJ bawaan untuk membedakan masalah file dan browser."
+    },
+    {
+      "title": "Sesuaikan kamera",
+      "purpose": "Tiap model punya orientasi berbeda.",
+      "tool": "Codex atau editor",
+      "input": "Model terbuka",
+      "actions": [
+        "Pilih Meja lalu geser Putar ke 97 atau posisi yang jelas. Ubah Tinggi pandang dan Perbesar. Pindah ke Pintu dan Kasir, atur masing-masing. Kembali ke Meja untuk memastikan sudut bertahan.",
+        "Klik Simpan tur HTML. Pindahkan tur.html ke folder baru, buka tanpa OBJ dan uji tiga tombol di HP. Bilah pada penampil adalah sudut proyeksi, bukan posisi berjalan."
+      ],
+      "prompt": "Tinjau tiga tangkapan layar {{TITIK}} untuk {{LOKASI}}. Usulkan perubahan Putar, Tinggi pandang atau Perbesar per sudut bila bagian penting tertutup. Jangan menyimpulkan kondisi lokasi di luar geometri yang terlihat.",
+      "output": "tur.html dengan geometri dan tiga sudut",
+      "check": "Saat dibuka ulang, status model tertanam terlihat dan sudut Meja tetap tersimpan.",
+      "fix": "Jika bidang saling menutup, gunakan model lebih sederhana."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Salah format",
+      "cause": "Memilih Splat",
+      "fix": "Ekspor ulang sebagai Mesh OBJ.",
+      "fallback": "Mulai dengan diorama."
+    },
+    {
+      "symptom": "Warna hilang",
+      "cause": "MTL diabaikan",
+      "fix": "Uji bentuk dahulu.",
+      "fallback": "Buat versi bertekstur terpisah."
+    },
+    {
+      "symptom": "Tampilan miring",
+      "cause": "Sumbu model berbeda",
+      "fix": "Sesuaikan orientasi salinan.",
+      "fallback": "Gunakan preset latihan."
+    }
+  ],
+  "delivery": [
+    "Kirim hanya tur.html setelah memeriksa izin. Salin ke folder terpisah dan buka ulang tanpa berkas OBJ. Geometri disertakan langsung di HTML. Penerima bisa menyalinnya, jadi simpan versi lokasi sensitif tetap privat."
+  ],
+  "advanced": [
+    "Untuk tur tekstur, bangun versi GLB terpisah dengan depth buffer dan kontrol sentuh. Periksa kembali izin sebelum berbagi."
+  ],
+  "sources": [
+    {
+      "title": "Panduan Scaniverse Classic",
+      "url": "https://support.nianticspatial.com/hc/en-us/articles/59149506486683-Scaniverse-Classic-Guide-FAQ-Processing-Modes-Editing-Sharing-Exports"
+    },
+    {
+      "title": "Memilih berkas lokal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications"
+    }
+  ]
+}

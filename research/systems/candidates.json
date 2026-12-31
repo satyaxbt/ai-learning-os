@@ -1,0 +1,941 @@
+[
+  {
+    "id": 27,
+    "title": "Build a source-linked reading brief from overlapping feeds",
+    "category": "automation",
+    "problem": "Tracking parameters hide repeat stories and model failures stall delivery.",
+    "output": "Deduplicated digest with reading order, source links and a run ledger",
+    "audience": "Independent analysts",
+    "evidence": "An n8n forum question and a separate workflow report describe duplicate summaries and unreliable model calls. A reader maker describes a backlog.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1ybg938/daily_rss_brief_that_still_sends_when_the_model/",
+      "https://community.n8n.io/t/deduplicating-rss-and-reddit-items-across-scheduled-runs-before-llm-summarization/320858?tl=en0",
+      "https://news.ycombinator.com/item?id=46033915"
+    ],
+    "dates": [
+      "4 weeks ago",
+      "2026-10-12",
+      "2025-11-24"
+    ],
+    "solution": "Digest generators",
+    "weakness": "Repeated inference wastes a run on identical material.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Editorial research desks can reuse the daily shortlist.",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "A replay test can prove whether yesterday’s link returns."
+  },
+  {
+    "id": 28,
+    "title": "Catch file conflicts before two coding agents start",
+    "category": "automation",
+    "problem": "Parallel sessions touch the same path or produce incompatible migrations.",
+    "output": "Ownership map and blocking handoff checklist",
+    "audience": "Small engineering teams",
+    "evidence": "Developers report shared working tree conflicts and migration collisions. An open-source protocol defines path ownership.",
+    "urls": [
+      "https://www.reddit.com/r/ClaudeAI/comments/1xcvu46/how_do_you_keep_parallel_claude_code_sessions/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yvekje/what_broke_when_i_ran_three_claude_code_agents_in/",
+      "https://github.com/danieltty/agent-boundary-protocol"
+    ],
+    "dates": [
+      "2 months ago",
+      "2 days ago",
+      null
+    ],
+    "solution": "Separate branches",
+    "weakness": "Different files can still claim the same migration slot.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Engineering leads can spot cross-team work before review.",
+    "scores": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A deliberately colliding fixture demonstrates what isolation misses."
+  },
+  {
+    "id": 29,
+    "title": "Turn an inbox export into a reviewable task queue",
+    "category": "automation",
+    "problem": "A missed request costs a follow-up, but automated sending can create unintended commitments.",
+    "output": "Deduplicated action cards with draft replies and approval status",
+    "audience": "Studio coordinators",
+    "evidence": "Separate discussions ask about converting mail to tasks, catching unanswered threads and retaining human approval.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1yl26r6/are_you_letting_your_n8n_ai_agents_send_emails/",
+      "https://www.reddit.com/r/Notion/comments/1u148ax/anyone_else_manually_turning_emails_into_notion/",
+      "https://www.reddit.com/r/n8n/comments/1x7i4pa/best_workflows_agent_to_not_let_any_email_slip/"
+    ],
+    "dates": [
+      "2 weeks ago",
+      "6 months ago",
+      "2 months ago"
+    ],
+    "solution": "Forward mail to a task app",
+    "weakness": "A whole thread pasted into a card loses the current ask.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Service teams can hand off a queue without granting mail access.",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "The export boundary makes a useful rehearsal possible on fictional mail."
+  },
+  {
+    "id": 30,
+    "title": "Answer handbook questions with versioned citations",
+    "category": "automation",
+    "problem": "An assistant can cite a real policy that has expired.",
+    "output": "Searchable evidence reader with current-only extracts and a test set",
+    "audience": "Support teams",
+    "evidence": "A policy question highlights stale answers. Open WebUI users reported misattribution and an OpenRAG issue requests claim-level citations.",
+    "urls": [
+      "https://www.reddit.com/r/Rag/comments/1x148hm/how_can_an_association_ai_assistant_cite_sources/",
+      "https://github.com/open-webui/open-webui/issues/12655",
+      "https://github.com/linagora/openrag/issues/837"
+    ],
+    "dates": [
+      "2 months ago",
+      "2025-04-09",
+      "2026-07-30"
+    ],
+    "solution": "Whole-folder chat",
+    "weakness": "Source lists do not tie specific words to effective dates.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for editorial QA of internal answers.",
+    "scores": [
+      5,
+      5,
+      4,
+      5,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A deliberate old edition tests correctness beyond retrieval."
+  },
+  {
+    "id": 31,
+    "title": "Suppress false alerts in a release monitor",
+    "category": "automation",
+    "problem": "Every changing timestamp can trigger a fresh alert.",
+    "output": "Release comparison with a review queue and repeat suppression",
+    "audience": "Release managers",
+    "evidence": "Limited evidence. A maintainer discussion asks to ignore relative time while preserving an event date. A separate issue reports dropped notifications. Older evidence for change monitors, indirect for release notes.",
+    "urls": [
+      "https://github.com/dgtlmoon/changedetection.io/discussions/2712",
+      "https://github.com/dgtlmoon/changedetection.io/issues/4063"
+    ],
+    "dates": [
+      "2024-10-15",
+      "2026-04-17"
+    ],
+    "solution": "Whole-page diffs",
+    "weakness": "Removing a line can also mask a real change.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Teams can triage updates before notifying customers.",
+    "scores": [
+      3,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A release scenario supports positive and negative replay tests without polling websites."
+  },
+  {
+    "id": 41,
+    "title": "Map the citations behind a disputed claim",
+    "category": "research",
+    "problem": "Readers can confuse a citing paper with supporting evidence.",
+    "output": "Clickable study map with edge evidence and disagreements",
+    "audience": "Graduate readers",
+    "evidence": "A literature tool author describes difficulty finding connections. Another reader asks for a free citation-map alternative. The dispute layer is an editorial addition.",
+    "urls": [
+      "https://www.reddit.com/r/tumunich/comments/1y09acg/i_built_a_free_website_that_shows_literature_on_a/",
+      "https://www.reddit.com/r/opensource/comments/wmsx8y/freeopensource_alternatives_to_connected_papers/"
+    ],
+    "dates": [
+      "last month",
+      "4.4 years ago"
+    ],
+    "solution": "Discovery graphs",
+    "weakness": "Citation proximity alone says little about agreement.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Research editors can attach an inspectable supplement.",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "An explicit quote per edge challenges unsupported claims."
+  },
+  {
+    "id": 42,
+    "title": "Reconcile a messy orders CSV in an interactive dashboard",
+    "category": "research",
+    "problem": "Duplicate orders and missing values distort totals.",
+    "output": "Filterable sales view with rejects and a row reconciliation",
+    "audience": "Small shop analysts",
+    "evidence": "Analysts discuss repeat cleaning and charting. An Indonesian tutorial illustrates missing prices in sales records.",
+    "urls": [
+      "https://www.reddit.com/r/dataanalysis/comments/1xe0x7e/tired_of_messy_dates_and_missing_values_here_is/",
+      "https://www.reddit.com/r/dataanalysis/comments/1vwaq7n/what_tools_do_you_actually_use_between_raw_data/",
+      "https://dqlab.id/tutorial-simple-excel-untuk-data-cleansing-cocok-bagi-pemula"
+    ],
+    "dates": [
+      "2 months ago",
+      "4 months ago",
+      "2026-11-20"
+    ],
+    "solution": "Spreadsheet cleanup",
+    "weakness": "Deleting duplicates can hide conflicting values.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Reusable monthly reconciliation for merchants.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      3
+    ],
+    "selected": true,
+    "rationale": "The sample total can be recalculated by hand."
+  },
+  {
+    "id": 43,
+    "title": "Compare dated pricing snapshots without mixing billing terms",
+    "category": "research",
+    "problem": "A monthly equivalent can look cheaper than a rolling plan.",
+    "output": "Dated plan comparison with incomparable rows flagged",
+    "audience": "Product marketers",
+    "evidence": "SaaS founders describe price changes hidden by visual noise. A marketer describes repetitive checks for competitor updates.",
+    "urls": [
+      "https://www.reddit.com/r/SaaS/comments/1xa65io/how_are_you_all_tracking_when_competitors_change/",
+      "https://www.reddit.com/r/SaaSMarketing/comments/1u9pww3/looking_for_tools_for_competitor_analysis_that/"
+    ],
+    "dates": [
+      "2 months ago",
+      "6 months ago"
+    ],
+    "solution": "Website change alerts",
+    "weakness": "A notification lacks unit and billing context.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Sales teams can maintain internal comparisons.",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A structured price audit is distinct from alert routing."
+  },
+  {
+    "id": 44,
+    "title": "Turn PDF excerpts into a self-checking study deck",
+    "category": "research",
+    "problem": "Hand-copying highlights takes time and invented answer keys undermine study.",
+    "output": "Offline quiz with page-specific evidence and corrections",
+    "audience": "Students and trainers",
+    "evidence": "Students ask about turning PDF highlights into cards and generating questions for exams.",
+    "urls": [
+      "https://www.reddit.com/r/Students/comments/1yshcc5/is_it_bad_idea_to_ditch_the_standard_flashcard/",
+      "https://www.reddit.com/r/studytips/comments/1yensmh/question_about_using_ai_to_generate_questions_for/"
+    ],
+    "dates": [
+      "6 days ago",
+      "3 weeks ago"
+    ],
+    "solution": "Generated question banks",
+    "weakness": "An answer can sound plausible but omit the source page.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Trainers can package private practice materials.",
+    "scores": [
+      5,
+      4,
+      5,
+      4,
+      4,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "A short source excerpt can be checked verbatim."
+  },
+  {
+    "id": 45,
+    "title": "Test a booking prototype with a measurable commitment",
+    "category": "business",
+    "problem": "Positive interviews do not show whether someone will take a next step.",
+    "output": "Clickable scheduling prototype and decision sheet",
+    "audience": "Early founders",
+    "evidence": "Business owners ask how to test quickly and founders question the time and value of interviews. Booking is a worked example.",
+    "urls": [
+      "https://www.reddit.com/r/smallbusinessuk/comments/1ywoa0w/how_do_you_guys_validate_your_business_ideas/",
+      "https://www.reddit.com/r/founder/comments/1x9opni/is_user_interviews_really_a_good_method_of/"
+    ],
+    "dates": [
+      "yesterday",
+      "2 months ago"
+    ],
+    "solution": "Interview summaries",
+    "weakness": "Informal praise lacks a comparable decision rule.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Studios can rehearse and scope a client pilot.",
+    "scores": [
+      4,
+      5,
+      4,
+      4,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Collect consented observations without promising product validation."
+  },
+  {
+    "id": 46,
+    "title": "Build a monthly client report that blocks incomplete data",
+    "category": "business",
+    "problem": "A silent missing channel can masquerade as a decline.",
+    "output": "Print-ready monthly report with a completeness gate",
+    "audience": "Agency analysts",
+    "evidence": "A public hiring brief requests monthly reconciliation and missing-data checks. Agency discussions ask how to automate checks and production.",
+    "urls": [
+      "https://www.reddit.com/r/marketingagency/comments/1ydc3e1/client_reporting_is_automated_but_the_checking/",
+      "https://www.upwork.com/freelance-jobs/apply/Social-Media-Reporting-Coordinator_~022127427870592528976/",
+      "https://www.reddit.com/r/adops/comments/1wvfdwe/reporting_for_clients/"
+    ],
+    "dates": [
+      "3 weeks ago",
+      null,
+      "3 months ago"
+    ],
+    "solution": "Scheduled dashboards",
+    "weakness": "A polished chart can hide absent source exports.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Direct fit for recurring agency work.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A missing-channel drill offers a concrete sign-off criterion."
+  },
+  {
+    "id": 47,
+    "title": "Find saved screenshots by the words inside them",
+    "category": "business",
+    "problem": "Default image names hide useful details months later.",
+    "output": "Searchable private contact sheet with corrected transcripts and tags",
+    "audience": "Designers and knowledge workers",
+    "evidence": "A user wants screenshot text and categories. A file-search maker describes searching by visible words rather than dates.",
+    "urls": [
+      "https://www.reddit.com/r/PKMS/comments/1s51ibj/best_appsystem_for_organizing_screenshots_of/",
+      "https://www.reddit.com/r/software/comments/1xzgv9a/i_built_a_free_windows_app_that_finds_any_file_by/"
+    ],
+    "dates": [
+      "9 months ago",
+      "last month"
+    ],
+    "solution": "OCR photo search",
+    "weakness": "A transcription error makes a small identifier hard to retrieve.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Research teams can recover references for a brief.",
+    "scores": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A small offline index favors corrected captions over indexing a whole disk."
+  },
+  {
+    "id": 50,
+    "title": "Simulate a packing line before adding another station",
+    "category": "experimental",
+    "problem": "Throughput can stall even after a second machine is added.",
+    "output": "Interactive event simulation with a timeline and counterfactual runs",
+    "audience": "Operations educators",
+    "evidence": "Limited evidence. A manufacturing simulation author describes custom queue-model work. Two independent projects simulate assembly lines and bottlenecks. Mostly implementation signals.",
+    "urls": [
+      "https://www.reddit.com/r/OperationsResearch/comments/1yxmwvd/simdesjl_v040_opensource_discreteevent_simulation/",
+      "https://www.reddit.com/r/industrialengineering/comments/1kl2fui",
+      "https://github.com/volokin0/factory-sim-bottleneck"
+    ],
+    "dates": [
+      "today",
+      "1.6 years ago",
+      null
+    ],
+    "solution": "Static capacity estimates",
+    "weakness": "Averages hide queues and finite shift boundaries.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful in training and process workshops.",
+    "scores": [
+      3,
+      4,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "The queue can be traced job by job without a factory connection."
+  },
+  {
+    "id": 77,
+    "title": "Route time-sensitive deals to subscribers",
+    "category": "automation",
+    "problem": "Different audiences need different alert timing.",
+    "output": "Per-topic delivery plan",
+    "audience": "Deal curators",
+    "evidence": "Limited evidence. A self-hosting question describes splitting instant alerts from delayed feed items.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1yt9u6o/structuring_a_selfhosted_n8n_telegram_bot_with/"
+    ],
+    "dates": [
+      "5 days ago"
+    ],
+    "solution": "One notification channel",
+    "weakness": "Subscriber isolation requires persistent identities.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Routing prototype $0 locally. Delivery excluded.",
+    "commercial": "Niche publisher use.",
+    "scores": [
+      3,
+      4,
+      2,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Collection should avoid live subscriber delivery."
+  },
+  {
+    "id": 78,
+    "title": "Resume an interrupted pair-programming session",
+    "category": "automation",
+    "problem": "The next model cannot see another session’s decisions.",
+    "output": "Checkpoint transcript with an explicit turn owner",
+    "audience": "Independent coders",
+    "evidence": "Limited evidence. A handoff repository describes alternating coding tools.",
+    "urls": [
+      "https://github.com/odafeng/dual-agent-handoff"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "Copying chat history",
+    "weakness": "Context grows and can expose unrelated material.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Occasional internal handover.",
+    "scores": [
+      2,
+      4,
+      4,
+      3,
+      3,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "A narrower variation of agent coordination."
+  },
+  {
+    "id": 79,
+    "title": "Separate invoice attachments from ordinary mail",
+    "category": "automation",
+    "problem": "Approval requires finding and logging a document.",
+    "output": "Attachment manifest with exception reasons",
+    "audience": "Office managers",
+    "evidence": "Limited evidence. An n8n author shares an invoice workflow with approval logging.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1y5b9xq/i_built_an_n8n_workflow_that_takes_invoices_from/"
+    ],
+    "dates": [
+      "last month"
+    ],
+    "solution": "Inbox filters",
+    "weakness": "Filters can miss malformed attachments.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Possible back-office savings.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Authentic test coverage would require wider file variety."
+  },
+  {
+    "id": 80,
+    "title": "Extract exceptions from one specified manual",
+    "category": "automation",
+    "problem": "Multi-file searches can blend exclusions from different files.",
+    "output": "Single-document exception register",
+    "audience": "Technical editors",
+    "evidence": "Limited evidence. An Open WebUI issue describes an unwanted second source.",
+    "urls": [
+      "https://github.com/open-webui/open-webui/issues/27073"
+    ],
+    "dates": [
+      "2026-07-14"
+    ],
+    "solution": "Large collection search",
+    "weakness": "Prompting may not isolate one document.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for document reviews.",
+    "scores": [
+      3,
+      4,
+      4,
+      3,
+      3,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Similar to the handbook project and visually narrower."
+  },
+  {
+    "id": 81,
+    "title": "Group repeat service alerts into incidents",
+    "category": "automation",
+    "problem": "Overlapping polling windows create duplicate tickets.",
+    "output": "Incident timeline with recovery markers",
+    "audience": "Support operations",
+    "evidence": "Limited evidence. An n8n payment-alert discussion describes double counting and destination state.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1x7phs0/n8n_payment_system_alerting/"
+    ],
+    "dates": [
+      "2 months ago"
+    ],
+    "solution": "Threshold rules",
+    "weakness": "Retries may create duplicate incidents.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Potential value to platform teams.",
+    "scores": [
+      3,
+      4,
+      2,
+      3,
+      4,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Requires more production-specific monitoring data."
+  },
+  {
+    "id": 91,
+    "title": "Rebuild missing bibliography records from identifiers",
+    "category": "research",
+    "problem": "Scattered identifiers make reference formatting slow.",
+    "output": "A bibliography file and unresolved list",
+    "audience": "Research assistants",
+    "evidence": "Limited evidence. A maintainer uses an identifier-to-BibTeX utility in their own workflow.",
+    "urls": [
+      "https://github.com/mseri/doi2bib"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "DOI conversion scripts",
+    "weakness": "Offline inputs may miss metadata.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Saves occasional citation work.",
+    "scores": [
+      2,
+      4,
+      3,
+      3,
+      4,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Existing utilities cover this well."
+  },
+  {
+    "id": 92,
+    "title": "Match variant names across two rosters",
+    "category": "research",
+    "problem": "Spacing and name variations break lookups.",
+    "output": "Review list of possible matches",
+    "audience": "Administrators",
+    "evidence": "Limited evidence. A spreadsheet user asks how to compare staff names from two sources.",
+    "urls": [
+      "https://www.reddit.com/r/excel/comments/11f2mx5"
+    ],
+    "dates": [
+      "3.8 years ago"
+    ],
+    "solution": "Approximate matching",
+    "weakness": "Similar spellings do not prove identity.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Can speed up manual checks.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "False matches require source context."
+  },
+  {
+    "id": 93,
+    "title": "Archive a competitor’s headline revisions",
+    "category": "research",
+    "problem": "Positioning changes disappear between reviews.",
+    "output": "Chronological copy archive",
+    "audience": "Brand strategists",
+    "evidence": "Limited evidence. A maker lists monitoring headlines and design changes on Product Hunt.",
+    "urls": [
+      "https://www.producthunt.com/p/scrapx"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "Page snapshots",
+    "weakness": "Images are hard to query historically.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Possible agency research add-on.",
+    "scores": [
+      2,
+      4,
+      4,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Sparse evidence and overlap with pricing history."
+  },
+  {
+    "id": 94,
+    "title": "Convert existing card sheets to deck imports",
+    "category": "research",
+    "problem": "Cards already exist but the app cannot import the PDF.",
+    "output": "TSV deck file and image references",
+    "audience": "Course authors",
+    "evidence": "Limited evidence. A learner asks about PDF card conversion.",
+    "urls": [
+      "https://www.reddit.com/r/Anki/comments/1l32m6r"
+    ],
+    "dates": [
+      "1.6 years ago"
+    ],
+    "solution": "PDF text extraction",
+    "weakness": "Card boundaries break on scans.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Course migration use.",
+    "scores": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Focus on generating and verifying new questions instead."
+  },
+  {
+    "id": 95,
+    "title": "Estimate how much of a waitlist is noise",
+    "category": "business",
+    "problem": "Duplicate signups can distort apparent interest.",
+    "output": "Review queue of duplicate registration patterns",
+    "audience": "Founders",
+    "evidence": "Limited evidence. One founder reports an influx of fake waitlist signups.",
+    "urls": [
+      "https://www.reddit.com/r/SideProject/comments/1n9e346"
+    ],
+    "dates": [
+      "1.3 years ago"
+    ],
+    "solution": "Email verification",
+    "weakness": "Unusual addresses can belong to real users.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for prelaunch analytics.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "No defensible authenticity labels without additional data."
+  },
+  {
+    "id": 96,
+    "title": "Split paid and organic social reach into separate tables",
+    "category": "business",
+    "problem": "Aggregated channel figures can conceal overlap.",
+    "output": "Channel reconciliation worksheet",
+    "audience": "Media coordinators",
+    "evidence": "Limited evidence. An agency listing requests separate reconciliation of social performance.",
+    "urls": [
+      "https://www.upwork.com/freelance-jobs/apply/Social-Media-Reporting-Coordinator_~022127427870592528976/"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "Manual report templates",
+    "weakness": "Platform definitions and exports differ.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "A recurring agency service.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "An input-specific subset of client reporting."
+  },
+  {
+    "id": 97,
+    "title": "Build a read-only manifest of folder differences",
+    "category": "business",
+    "problem": "Automatic sync may conceal differences between archives.",
+    "output": "List of unique paths on each disk",
+    "audience": "Media archivists",
+    "evidence": "Limited evidence. A user wants the difference between two folders without syncing them.",
+    "urls": [
+      "https://www.reddit.com/r/DataHoarder/comments/zwv87h"
+    ],
+    "dates": [
+      "4.0 years ago"
+    ],
+    "solution": "Directory comparison",
+    "weakness": "Same filenames do not ensure same contents.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Occasional archive migrations.",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Narrower AI contribution and visual result."
+  },
+  {
+    "id": 100,
+    "title": "Explore longer delivery times in a stock model",
+    "category": "experimental",
+    "problem": "Extra stock and a shift in lead time are easy to confuse.",
+    "output": "Inventory scenario chart",
+    "audience": "Supply chain trainees",
+    "evidence": "Limited evidence. One planner describes predictable longer lead time and asks how to model coverage.",
+    "urls": [
+      "https://www.reddit.com/r/supplychain/comments/1wo1xo7/company_using_safety_stock_to_cover_predictable/"
+    ],
+    "dates": [
+      "3 months ago"
+    ],
+    "solution": "Spreadsheet scenarios",
+    "weakness": "Demand assumptions dominate the result.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for operations training.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Requires data assumptions beyond a classroom queue trace."
+  }
+]

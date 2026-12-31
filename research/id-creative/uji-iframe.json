@@ -1,0 +1,21 @@
+{
+  "konteks": "Chrome 350px, sandbox allow-scripts allow-downloads, CSP dari reader.tsx",
+  "uji": "Isi judul, pratinjau, ekspor tanpa editor. Uji formulir 10 dan 29.",
+  "lulus": [
+    11,
+    10,
+    29,
+    8,
+    9,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ]
+}

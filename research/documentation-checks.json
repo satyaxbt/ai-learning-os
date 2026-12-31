@@ -1,0 +1,751 @@
+{
+  "checked": "2026-12-31",
+  "scope": "Second pass over reader-facing citations and tool URLs using public web access. The two inconclusive community sources remain in the research notes only. Retrieval does not establish continued availability or compatibility.",
+  "results": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event",
+      "check": "Retrieved",
+      "title": "Document: scroll event - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect",
+      "check": "Retrieved",
+      "title": "Element: getBoundingClientRect() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "check": "Retrieved",
+      "title": "Canvas API - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "check": "Retrieved",
+      "title": "prefers-reduced-motion CSS media feature - CSS | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Transformations",
+      "check": "Retrieved",
+      "title": "Transformations - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties",
+      "check": "Retrieved",
+      "title": "Using CSS custom properties (variables) - CSS | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "check": "Retrieved",
+      "title": "Client-side form validation - Learn web development | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch",
+      "check": "Retrieved",
+      "title": "Introducing SVG from scratch - SVG | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static",
+      "check": "Retrieved",
+      "title": "URL: createObjectURL() static method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+      "check": "Retrieved",
+      "title": "Node: textContent property - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob/text",
+      "check": "Retrieved",
+      "title": "Blob: text() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world",
+      "check": "Retrieved",
+      "title": "Hello World extension  |  Get started  |  Chrome for Developers"
+    },
+    {
+      "url": "https://developer.chrome.com/docs/extensions/reference/api/storage",
+      "check": "Retrieved",
+      "title": "browser.storage  |  API  |  Chrome for Developers"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/URL",
+      "check": "Retrieved",
+      "title": "URL: URL() constructor - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox",
+      "check": "Retrieved",
+      "title": "viewBox - SVG | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/XMLSerializer/serializeToString",
+      "check": "Retrieved",
+      "title": "XMLSerializer: serializeToString() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "check": "Retrieved",
+      "title": "HTMLCanvasElement: toBlob() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL",
+      "check": "Retrieved",
+      "title": "FileReader: readAsDataURL() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
+      "check": "Retrieved",
+      "title": "CanvasRenderingContext2D: drawImage() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
+      "check": "Retrieved",
+      "title": "<input type=\"range\"> HTML attribute value - HTML | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key",
+      "check": "Retrieved",
+      "title": "KeyboardEvent: key property - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sqrt",
+      "check": "Retrieved",
+      "title": "Math.sqrt() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "check": "Retrieved",
+      "title": "Window: requestAnimationFrame() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL",
+      "check": "Retrieved",
+      "title": "HTMLCanvasElement: toDataURL() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://playwright.dev/docs/browsers",
+      "check": "Retrieved",
+      "title": "Browsers | Playwright"
+    },
+    {
+      "url": "https://ffmpeg.org/ffmpeg.html",
+      "check": "Retrieved",
+      "title": "ffmpeg Documentation"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
+      "check": "Retrieved",
+      "title": "Using media queries - CSS | MDN"
+    },
+    {
+      "url": "https://playwright.dev/docs/test-snapshots",
+      "check": "Retrieved",
+      "title": "Visual comparisons | Playwright"
+    },
+    {
+      "url": "https://xlinux.nist.gov/dads/HTML/firstinfrstt.html",
+      "check": "Retrieved",
+      "title": "first-in, first-out"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations",
+      "check": "Retrieved",
+      "title": "Basic animations - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/transform",
+      "check": "Retrieved",
+      "title": "CanvasRenderingContext2D: transform() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://playwright.dev/docs/api/class-page",
+      "check": "Retrieved",
+      "title": "Page | Playwright"
+    },
+    {
+      "url": "https://nodejs.org/en/download",
+      "check": "Retrieved",
+      "title": "Node.js — Download Node.js®"
+    },
+    {
+      "url": "https://ffmpeg.org/download.html",
+      "check": "Retrieved",
+      "title": "Download FFmpeg"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sin",
+      "check": "Retrieved",
+      "title": "Math.sin() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText",
+      "check": "Retrieved",
+      "title": "CanvasRenderingContext2D: measureText() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clip",
+      "check": "Retrieved",
+      "title": "CanvasRenderingContext2D: clip() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://ffmpeg.org/ffmpeg-filters.html",
+      "check": "Retrieved",
+      "title": "FFmpeg Filters Documentation"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match",
+      "check": "Retrieved",
+      "title": "String.prototype.match() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash",
+      "check": "Retrieved",
+      "title": "CanvasRenderingContext2D: setLineDash() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://www.jsonfeed.org/version/1.1/",
+      "check": "Retrieved",
+      "title": "JSON Feed - JSON Feed Version 1.1"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/delete",
+      "check": "Retrieved",
+      "title": "URLSearchParams: delete() method - Web APIs | MDN"
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/fs.html",
+      "check": "Retrieved",
+      "title": "File system | Node.js v24.24.0 Documentation"
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/process.html",
+      "check": "Retrieved",
+      "title": "Process | Node.js v24.24.0 Documentation"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc5322",
+      "check": "Retrieved",
+      "title": "RFC 5322: Internet Message Format | RFC Editor"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3339",
+      "check": "Retrieved",
+      "title": "RFC 3339: Date and Time on the Internet: Timestamps | RFC Editor"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/files",
+      "check": "Retrieved",
+      "title": "HTMLInputElement: files property - Web APIs | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "check": "Retrieved",
+      "title": "Array.prototype.filter() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+      "check": "Retrieved",
+      "title": "<details> HTML details disclosure element - HTML | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "check": "Retrieved",
+      "title": "JSON.parse() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/line",
+      "check": "Retrieved",
+      "title": "<line> - SVG | MDN"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc4180",
+      "check": "Retrieved",
+      "title": "RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files | RFC Editor"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat",
+      "check": "Retrieved",
+      "title": "Intl.NumberFormat - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing",
+      "check": "Retrieved",
+      "title": "Printing - CSS | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize",
+      "check": "Retrieved",
+      "title": "String.prototype.normalize() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "check": "Retrieved",
+      "title": "Array.prototype.sort() - JavaScript | MDN"
+    },
+    {
+      "url": "https://developer.chrome.com/docs/web-platform/chrome-release-channels",
+      "check": "Retrieved",
+      "title": "What are Chrome release channels?  |  Web Platform  |  Chrome for Developers"
+    },
+    {
+      "url": "https://nodejs.org/api/",
+      "check": "Retrieved",
+      "title": "Index | Node.js v26.15.1 Documentation"
+    },
+    {
+      "url": "https://nodejs.org/en/about/previous-releases",
+      "check": "Retrieved",
+      "title": "Node.js — Node.js Releases"
+    },
+    {
+      "url": "https://playwright.dev/docs/intro",
+      "check": "Retrieved",
+      "title": "Installation | Playwright"
+    },
+    {
+      "url": "https://playwright.dev/docs/screenshots",
+      "check": "Retrieved",
+      "title": "Screenshots | Playwright"
+    },
+    {
+      "url": "https://playwright.dev/docs/library",
+      "check": "Retrieved",
+      "title": "Library | Playwright"
+    },
+    {
+      "url": "https://ffmpeg.org/legal.html",
+      "check": "Retrieved",
+      "title": "FFmpeg License and Legal Considerations"
+    },
+    {
+      "url": "https://developer.chrome.com/docs/extensions/reference/api/action",
+      "check": "Retrieved",
+      "title": "browser.action  |  API  |  Chrome for Developers"
+    },
+    {
+      "url": "https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions",
+      "check": "Retrieved",
+      "title": "Declare permissions  |  Chrome Extensions  |  Chrome for Developers"
+    },
+    {
+      "url": "https://www.reddit.com/r/growmybusiness/comments/1yeaacu/tried_making_our_own_product_videos_with_ai/",
+      "check": "Retrieved",
+      "title": "Tried making our own product videos with AI instead of hiring a videographer. Mixed results. Is it worth it for a small product brand? : r/growmybusiness"
+    },
+    {
+      "url": "https://syahran.com/id/blog/video-dari-foto-dengan-ai",
+      "check": "Retrieved",
+      "title": "Cara Membuat Video Promosi dengan AI: 7 Langkah dari Foto HP"
+    },
+    {
+      "url": "https://www.google.com/chrome/",
+      "check": "Retrieved",
+      "title": "Google Chrome - The Fast & Secure Web Browser Built to be Yours"
+    },
+    {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1qsdwml",
+      "check": "Retrieved",
+      "title": "Excel Spreadsheet for Lower Thirds : r/AfterEffects"
+    },
+    {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/11rsinw",
+      "check": "Inconclusive",
+      "title": "Internal Error ()"
+    },
+    {
+      "url": "https://www.reddit.com/r/generativeAI/comments/1yf7lle/best_engine_for_short_educational_color_videos/",
+      "check": "Retrieved",
+      "title": "Best engine for short educational color videos? : r/generativeAI"
+    },
+    {
+      "url": "https://github.com/petergyang/video-explainer",
+      "check": "Retrieved",
+      "title": "GitHub - petergyang/video-explainer: Turn any topic, doc, codebase, or URL into a crisp 1-minute explainer video in Motion, Illustrated, or 3D style · GitHub"
+    },
+    {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1ysxhae/what_i_learned_about_keeping_ai_characters/",
+      "check": "Retrieved",
+      "title": "What I learned about keeping AI characters consistent across shots, from talking to a bunch of ai filmmakers : r/aifilmmaking"
+    },
+    {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1w484j8/what_i_learned_about_character_consistency_while/",
+      "check": "Retrieved",
+      "title": "What I learned about character consistency while making a 12-Minute AI short film : r/aifilmmaking"
+    },
+    {
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yvtexj/how_are_you_creating_visually_impressive_product/",
+      "check": "Retrieved",
+      "title": "How are you creating visually impressive product videos with Claude Code? : r/ClaudeCode"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=48119092",
+      "check": "Retrieved",
+      "title": "Show HN: I made a screen recording app to make demos like an Apple commercial | Hacker News"
+    },
+    {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Exploded-View-Animation-Hardwood-Sports-Floor-System-from-Revit-BIM_~022132550360508145067/",
+      "check": "Retrieved",
+      "title": "3D Exploded-View Animation of a Hardwood Sports Floor System (from Revit/BIM) - Freelance Job in Video & Animation - Less than 30 hrs/week - Less than 1 month - Upwork"
+    },
+    {
+      "url": "https://www.reddit.com/r/blender/comments/10rlrxx",
+      "check": "Retrieved",
+      "title": "Drone assembly animation : r/blender"
+    },
+    {
+      "url": "https://www.reddit.com/r/instructionaldesign/comments/1rq88sp/screen_recording_workflow_for_software_training/",
+      "check": "Retrieved",
+      "title": "Screen recording workflow for software training - how do you handle zoom-ins and annotations without spending hours in post? : r/instructionaldesign"
+    },
+    {
+      "url": "https://www.reddit.com/r/macapps/comments/1wxe619/os_openscreen_20_a_screen_studio_alternative/",
+      "check": "Retrieved",
+      "title": "[OS] OpenScreen 2.0: a Screen Studio alternative, polished on the first take, with transcript editing - Free : r/macapps"
+    },
+    {
+      "url": "https://www.reddit.com/r/YouTubeCreators/comments/1yr8fkk/how_can_i_make_highquality_map_animation_videos/",
+      "check": "Retrieved",
+      "title": "How can I make high-quality map animation videos with AI for YouTube? (Free or best tools) : r/YouTubeCreators"
+    },
+    {
+      "url": "https://www.reddit.com/r/davinciresolve/comments/1yiqxl9/best_map_animating_app/",
+      "check": "Retrieved",
+      "title": "Best map animating app : r/davinciresolve"
+    },
+    {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1wwggo7/am_i_dumb_i_dont_understand_text_animation/",
+      "check": "Retrieved",
+      "title": "Am I dumb? I don't understand text animation. : r/AfterEffects"
+    },
+    {
+      "url": "https://www.reddit.com/r/premiere/comments/1yceo07/how_is_this_text_effect_done_efficiently/",
+      "check": "Retrieved",
+      "title": "how is this text effect done (efficiently)? : r/premiere"
+    },
+    {
+      "url": "https://www.reddit.com/r/VideoEditors/comments/1xz7aup/need_help/",
+      "check": "Retrieved",
+      "title": "Need help : r/VideoEditors"
+    },
+    {
+      "url": "https://www.reddit.com/r/VideoEditors/comments/1sh5b8w/how_can_i_recreate_this_match_cut_effect_so/",
+      "check": "Retrieved",
+      "title": "How can i recreate this match cut effect so perfectly? : r/VideoEditors"
+    },
+    {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1htcku8",
+      "check": "Inconclusive",
+      "title": "Internal Error ()"
+    },
+    {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/199yvlw",
+      "check": "Retrieved",
+      "title": "Seamless loop? : r/AfterEffects"
+    },
+    {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1yqx017/how_do_you_make_an_al_video_from_a_script/",
+      "check": "Retrieved",
+      "title": "How do you make an Al video from a script? : r/aifilmmaking"
+    },
+    {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1yknj1q/do_you_storyboard_with_still_images_first_or_go/",
+      "check": "Retrieved",
+      "title": "Do you storyboard with still images first, or go straight to video? : r/aifilmmaking"
+    },
+    {
+      "url": "https://www.reddit.com/r/web_design/comments/1y9zn2w/can_i_create_a_responsive_website_with_no_design/",
+      "check": "Retrieved",
+      "title": "can i create a responsive website with no design experience??? mine looks fine on my pc but terrible on mobiles : r/web_design"
+    },
+    {
+      "url": "https://discourse.threejs.org/t/orbit-controls-scroll-on-mobile-is-not-working/40658",
+      "check": "Retrieved",
+      "title": "Orbit Controls scroll on mobile is not working - Questions - three.js forum"
+    },
+    {
+      "url": "https://forum.figma.com/share-your-feedback-26/why-does-reading-a-figma-file-still-feel-like-archaeology-in-2026-52613",
+      "check": "Retrieved",
+      "title": "Why does reading a Figma file still feel like archaeology in 2026?! | Figma Forum"
+    },
+    {
+      "url": "https://www.reddit.com/r/lowcode/comments/1ysdecp/whats_the_best_way_to_build_a_custom_client/",
+      "check": "Retrieved",
+      "title": "What's the best way to build a custom client portal for reviewing and approving creative work? : r/lowcode"
+    },
+    {
+      "url": "https://www.reddit.com/r/WebApps/comments/1yegpv7/i_got_tired_of_seeing_businesses_struggle_with/",
+      "check": "Retrieved",
+      "title": "I got tired of seeing businesses struggle with spreadsheets, so I built a tool that turns Excel files into web apps : r/WebApps"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=34006202",
+      "check": "Retrieved",
+      "title": "Show HN: Readwise Reader, an all-in-one reading app | Hacker News"
+    },
+    {
+      "url": "https://github.com/iris-stories/codes2026-scrolly--hd-client-team",
+      "check": "Retrieved",
+      "title": "GitHub - iris-stories/codes2026-scrolly--hd-client-team: Scrolly Story for CODES 2026 students, Project: Hoyleton-Puentes Client Team · GitHub"
+    },
+    {
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yeiesb/has_anyone_experienced_claude_completely/",
+      "check": "Retrieved",
+      "title": "Has anyone experienced Claude completely destroying a previously working project in the name of \"improving\" it? : r/Anthropic"
+    },
+    {
+      "url": "https://www.reddit.com/r/Design/comments/1y5yctm/should_my_brand_guide_show_logo_misuse_instead_of/",
+      "check": "Retrieved",
+      "title": "Should my brand guide show logo misuse instead of a list of don'ts? : r/Design"
+    },
+    {
+      "url": "https://www.reddit.com/r/ecommerce/comments/1yslk1x/best_ai_tool_for_marketing_product_photos_that/",
+      "check": "Retrieved",
+      "title": "Best ai tool for marketing product photos that don't change the product itself? : r/ecommerce"
+    },
+    {
+      "url": "https://www.reddit.com/r/logodesign/comments/1ue8s5a",
+      "check": "Retrieved",
+      "title": "A tiny, stupid logo test because some logos are basically posters : r/logodesign"
+    },
+    {
+      "url": "https://www.itsnicethat.com/articles/mark-bohle-raffael-kormann-tonight-at-merlin-graphic-design-220121",
+      "check": "Retrieved",
+      "title": "Mark Bohle and Raffael Kormann designed 80 posters over a year for Kulturzentrum Merlin"
+    },
+    {
+      "url": "https://baymard.com/research-articles/dimensions-measurements-product-size-image",
+      "check": "Retrieved",
+      "title": "Furniture UX: Always Provide a “Dimensions” Image – Baymard"
+    },
+    {
+      "url": "https://www.itsnicethat.com/features/igor-bastidas-illustration-spotlight-070926",
+      "check": "Retrieved",
+      "title": "Igor Bastidas on the curious process of illustrating other people’s arguments"
+    },
+    {
+      "url": "https://community.n8n.io/t/deduplicating-rss-and-reddit-items-across-scheduled-runs-before-llm-summarization/320858?tl=en0",
+      "check": "Retrieved",
+      "title": "Deduplicating RSS and Reddit items across scheduled runs before LLM summarization - Questions - n8n Community"
+    },
+    {
+      "url": "https://github.com/danieltty/agent-boundary-protocol",
+      "check": "Retrieved",
+      "title": "GitHub - danieltty/agent-boundary-protocol: A lightweight ownership protocol for coordinating Codex, Claude Code, and other coding agents without file-scope conflicts. · GitHub"
+    },
+    {
+      "url": "https://www.reddit.com/r/n8n/comments/1yl26r6/are_you_letting_your_n8n_ai_agents_send_emails/",
+      "check": "Retrieved",
+      "title": "Are you letting your n8n AI agents send emails automatically? : r/n8n"
+    },
+    {
+      "url": "https://www.reddit.com/r/Rag/comments/1x148hm/how_can_an_association_ai_assistant_cite_sources/",
+      "check": "Retrieved",
+      "title": "How can an association AI assistant cite sources without confidently quoting outdated policies? : r/Rag"
+    },
+    {
+      "url": "https://github.com/dgtlmoon/changedetection.io/discussions/2712",
+      "check": "Retrieved",
+      "title": "I can't get \"ignore text\" to work properly... even if it shows in grey, it's considering it a change · dgtlmoon changedetection.io · Discussion #2712 · GitHub"
+    },
+    {
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yspi6z/i_gave_claude_code_a_single_floor_plan_jpg_to/",
+      "check": "Retrieved",
+      "title": "I gave Claude Code a single floor plan JPG to plan my renovation. 18 hours later it built a 3,202-object Blender house I can walk through in the browser. : r/ClaudeCode"
+    },
+    {
+      "url": "https://discourse.threejs.org/t/where-worlds-take-shape-a-playable-webgl-portfolio-built-with-three-js/92294",
+      "check": "Retrieved",
+      "title": "Where Worlds Take Shape — A Playable WebGL Portfolio built with Three.js - Showcase - three.js forum"
+    },
+    {
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+      "check": "Retrieved",
+      "title": "15.4 Pendulums - University Physics Volume 1 | OpenStax"
+    },
+    {
+      "url": "https://github.com/himalipatil26/Physics-Projects/blob/main/Simple%20Pendulum%20Simulation/simple_pendulum.py",
+      "check": "Retrieved",
+      "title": "Physics-Projects/Simple Pendulum Simulation/simple_pendulum.py at main · himalipatil26/Physics-Projects · GitHub"
+    },
+    {
+      "url": "https://loc.gov/preservation/digital/formats/fdd/fdd000507.shtml",
+      "check": "Retrieved",
+      "title": "Wavefront OBJ File Format"
+    },
+    {
+      "url": "https://www.reddit.com/r/blender/comments/1ybug5u/how_do_i_extrude_this_png_image/",
+      "check": "Retrieved",
+      "title": "How do I extrude this png image? : r/blender"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+      "check": "Retrieved",
+      "title": "Pointer events - Web APIs | MDN"
+    },
+    {
+      "url": "https://openprocessing.org/%40theRussetPotato/803505",
+      "check": "Retrieved",
+      "title": "Noise flow field painter (Deconstructed) - OpenProcessing"
+    },
+    {
+      "url": "https://www.reddit.com/r/podcasting/comments/1ylgfho/how_do_you_get_6_good_clips_out_of_a_2hour/",
+      "check": "Retrieved",
+      "title": "How do you get 6 good clips out of a 2-hour podcast without losing your Sunday? : r/podcasting"
+    },
+    {
+      "url": "https://www.reddit.com/r/podcasting/comments/1yb8zh6/how_do_you_make_engaging_shortform_clips_from/",
+      "check": "Retrieved",
+      "title": "How do you make engaging short-form clips from remote podcast interviews? : r/podcasting"
+    },
+    {
+      "url": "https://www.reddit.com/r/content_marketing/comments/1wscdze/how_long_does_copywriting_for_linkedin_take_you/",
+      "check": "Retrieved",
+      "title": "How long does copywriting for LinkedIn take you? : r/content_marketing"
+    },
+    {
+      "url": "https://www.reddit.com/r/learndesign/comments/1yqplhi/any_tips_on_how_to_make_an_infographic_for_a/",
+      "check": "Retrieved",
+      "title": "Any tips on how to make an infographic for a LinkedIn post or newsletter without it looking cramped? : r/learndesign"
+    },
+    {
+      "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1xho4y3/how_to_get_cgpt_to_write_in_my_voicestyle_using/",
+      "check": "Retrieved",
+      "title": "How to get CGPT to write in my voice/style using old documents as examples? : r/ChatGPTPromptGenius"
+    },
+    {
+      "url": "https://www.reddit.com/r/VoiceAutomationAI/comments/1x0p6a0/how_do_you_get_ai_to_write_in_your_own_voice/",
+      "check": "Retrieved",
+      "title": "How do you get AI to write in your own voice? : r/VoiceAutomationAI"
+    },
+    {
+      "url": "https://www.reddit.com/r/FacelessVideos/comments/1u1zx8m/not_sure_how_to_make_faceless_educational_videos/",
+      "check": "Retrieved",
+      "title": "not sure how to make faceless educational videos (for seo/tech topics) : r/FacelessVideos"
+    },
+    {
+      "url": "https://www.reddit.com/r/FacelessVideos/comments/1ymg81l/one_thing_i_wish_i_understood_earlier_about/",
+      "check": "Retrieved",
+      "title": "One thing I wish I understood earlier about creating AI storytelling videos : r/FacelessVideos"
+    },
+    {
+      "url": "https://www.reddit.com/r/opensource/comments/wmsx8y/freeopensource_alternatives_to_connected_papers/",
+      "check": "Retrieved",
+      "title": "Free/open-source alternatives to Connected Papers...? : r/opensource"
+    },
+    {
+      "url": "https://dqlab.id/tutorial-simple-excel-untuk-data-cleansing-cocok-bagi-pemula",
+      "check": "Retrieved",
+      "title": "Tutorial Simple Excel untuk Data Cleansing, Cocok bagi"
+    },
+    {
+      "url": "https://www.reddit.com/r/SaaS/comments/1xa65io/how_are_you_all_tracking_when_competitors_change/",
+      "check": "Retrieved",
+      "title": "How are you all tracking when competitors change their pricing page? : r/SaaS"
+    },
+    {
+      "url": "https://www.reddit.com/r/Students/comments/1yshcc5/is_it_bad_idea_to_ditch_the_standard_flashcard/",
+      "check": "Retrieved",
+      "title": "Is it bad idea to ditch the standard flashcard for one that pulls straight from my pdf notes? : r/Students"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/task-scenarios-usability-testing/",
+      "check": "Retrieved",
+      "title": "Task Scenarios for Usability Testing - NN/G"
+    },
+    {
+      "url": "https://www.reddit.com/r/founder/comments/1x9opni/is_user_interviews_really_a_good_method_of/",
+      "check": "Retrieved",
+      "title": "Is user interviews really a good method of validating ideas? : r/founder"
+    },
+    {
+      "url": "https://www.reddit.com/r/marketingagency/comments/1ydc3e1/client_reporting_is_automated_but_the_checking/",
+      "check": "Retrieved",
+      "title": "client reporting is automated, but the checking isn't: what do you still do by hand every week? : r/marketingagency"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq",
+      "check": "Retrieved",
+      "title": "ChatGPT Image Inputs FAQ | OpenAI Help Center"
+    },
+    {
+      "url": "https://www.reddit.com/r/PKMS/comments/1s51ibj/best_appsystem_for_organizing_screenshots_of/",
+      "check": "Retrieved",
+      "title": "Best app/system for organizing screenshots of useful tips so I actually use them? : r/PKMS"
+    },
+    {
+      "url": "https://www.reddit.com/r/animation/comments/1nzhkmh",
+      "check": "Retrieved",
+      "title": "need help making a motion comic panel : r/animation"
+    },
+    {
+      "url": "https://www.reddit.com/r/MotionDesign/comments/1y16002/my_first_experiment_with_a_panelbypanel_motion/",
+      "check": "Retrieved",
+      "title": "My first experiment with a panel-by-panel motion comic made from game footage : r/MotionDesign"
+    },
+    {
+      "url": "https://www.reddit.com/r/vce/comments/1mc8d5e/good_websites_for_making_a_virtual_exhibition/",
+      "check": "Retrieved",
+      "title": "good websites for making a virtual exhibition : r/vce"
+    },
+    {
+      "url": "https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html",
+      "check": "Retrieved",
+      "title": "Time and Scheduling — SimPy 4.1.2.dev16+gf43816490 documentation"
+    },
+    {
+      "url": "https://www.reddit.com/r/industrialengineering/comments/1kl2fui",
+      "check": "Retrieved",
+      "title": "Python Simulation of an Assembly Plant Using Discrete-Event Simulation with Simpy : r/industrialengineering"
+    },
+    {
+      "url": "https://www.chromium.org/Home/",
+      "check": "Retrieved",
+      "title": "Chromium"
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/main/LICENSE",
+      "check": "Retrieved",
+      "title": "LICENSE - chromium/src - Git at Google"
+    },
+    {
+      "url": "https://github.com/nodejs/node/blob/main/LICENSE",
+      "check": "Retrieved",
+      "title": "node/LICENSE at main · nodejs/node · GitHub"
+    },
+    {
+      "url": "https://github.com/microsoft/playwright/releases",
+      "check": "Retrieved",
+      "title": "Releases · microsoft/playwright · GitHub"
+    },
+    {
+      "url": "https://github.com/microsoft/playwright",
+      "check": "Retrieved",
+      "title": "GitHub - microsoft/playwright: Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. · GitHub"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+      "check": "Retrieved",
+      "title": "ChatGPT Free Tier FAQ | OpenAI Help Center"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/7947663-chatgpt-supported-countries",
+      "check": "Retrieved",
+      "title": "ChatGPT and OpenAI API supported countries and territories | OpenAI Help Center"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+      "check": "Retrieved",
+      "title": "Managing billing for ChatGPT and the API platform | OpenAI Help Center"
+    },
+    {
+      "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "check": "Retrieved",
+      "title": "API credits benefit for eligible ChatGPT subscriptions | OpenAI Help Center"
+    },
+    {
+      "url": "https://openai.com/policies/terms-of-use/",
+      "check": "Retrieved",
+      "title": "Terms of Use | OpenAI"
+    }
+  ]
+}

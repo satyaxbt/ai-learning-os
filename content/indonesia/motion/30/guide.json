@@ -1,0 +1,172 @@
+{
+  "id": 30,
+  "slug": "uji-klon-suara-sendiri",
+  "title": "Bikin klon suara sendiri dengan ElevenLabs",
+  "description": "Buat klon suara lo sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
+  "category": "content",
+  "tags": [
+    "ElevenLabs",
+    "Suara sendiri",
+    "Narasi"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "ElevenLabs"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Node.js",
+    "FFmpeg"
+  ],
+  "setup": 5,
+  "minutes": 40,
+  "processing": "Waktu pemrosesan dan antrean layanan bervariasi. Tidak diukur.",
+  "cost": "Klon memerlukan paket dengan akses IVC. Tarif reguler Starter yang terlihat US$6 per bulan. Pemakaian kredit per hasil bervariasi.",
+  "paid": true,
+  "subscriptions": "ElevenLabs Starter atau paket lain dengan Instant Voice Cloning. Tidak perlu API untuk panduan ini.",
+  "hardware": "Mikrofon, headphone, koneksi internet, browser dan sekitar 100 MB ruang kosong.",
+  "coding": false,
+  "inputs": [
+    "Rekaman suara sendiri",
+    "Kalimat uji",
+    "Akses Instant Voice Cloning"
+  ],
+  "outputs": [
+    "MP3",
+    "TXT",
+    "HTML"
+  ],
+  "preview": "Alat pembanding lokal. Kedua pemutar sengaja kosong. Tidak ada rekaman suara manusia atau klon di paket.",
+  "status": "Requires external access",
+  "lastVerified": "2026-12-31",
+  "tested": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal. Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon.",
+  "prerequisites": [
+    "Sediakan mikrofon, tempat tenang, browser dan akun ElevenLabs dengan Instant Voice Cloning. Ekstrak ZIP dan baca skrip.txt. Buka index.html untuk perbandingan. Tidak ada kebutuhan API. Jangan unggah suara orang lain atau percakapan privat.",
+    "Kalau perlu memotong rekaman lokal, pasang Node.js 24 serta FFmpeg dan ffprobe di PATH. Pastikan ffmpeg -encoders memuat libmp3lame. Perintah pada tahap pertama bersifat opsional bila sampel sudah siap."
+  ],
+  "paths": [
+    "Tanpa akun lo bisa melatih pengucapan, memeriksa naskah dan membandingkan dua rekaman asli di browser. Ini tidak menghasilkan klon.",
+    "Untuk klon, gunakan paket berbayar yang mendukung Instant Voice Cloning. Periksa biaya, hak penggunaan serta pengaturan data sebelum mengunggah file."
+  ],
+  "variables": {
+    "PROYEK": "Narasi perjalanan",
+    "DETAIL": "Yogyakarta, KRL dan 07.15"
+  },
+  "steps": [
+    {
+      "title": "Sisihkan kalimat uji",
+      "purpose": "Kalimat yang belum pernah masuk ke sampel lebih berguna untuk mengecek pelafalan baru.",
+      "tool": "Perekam suara, Node.js dan FFmpeg opsional",
+      "input": "Rekaman suara sendiri",
+      "actions": [
+        "Buka skrip.txt. Baca paragraf awal dengan nada sehari-hari. Gunakan perekam di HP atau komputer, pilih tempat tenang, matikan efek suara dan dengarkan uji 10 detik dengan headphone. Rekam satu suara tanpa musik dan gema. Tambah deskripsi sampai total sekitar 90 detik.",
+        "Rekam kalimat uji dari bagian akhir sebagai asli.mp3 terpisah. Jangan sertakan file ini saat membuat klon. Hindari nomor identitas, kata sandi atau kalimat otorisasi.",
+        "Simpan rekaman di samping siapkan.mjs sebagai rekaman.wav. Jika perekam menyimpan M4A, ganti rekaman.wav di perintah dengan nama aslinya. Perintah mengambil 75 detik sejak detik nol dan menulis sampel.mp3 mono 44,1 kHz. Untuk membuang lima detik awal dari rekaman 90 detik, ubah 0 menjadi 5. Cek ulang seluruh sampel."
+      ],
+      "prompt": "Baca teks {{PROYEK}} saja. Tandai pengucapan {{DETAIL}} yang bisa ambigu. Buat versi ejaan lengkap sambil menjaga arti. Jangan minta suara, data pribadi atau akses akun.",
+      "output": "Sampel bersih dan audio pembanding",
+      "check": "Sampel hanya berisi suara lo dan tidak mengandung kalimat uji.",
+      "fix": "Rekam ulang di ruang lebih tenang. Kalau termasuk suara pihak lain, jangan lanjutkan unggahan.",
+      "command": "node siapkan.mjs rekaman.wav 0 75"
+    },
+    {
+      "title": "Buat klon privat",
+      "purpose": "Pastikan pemilik suara memegang kendali atas unggahan dan biaya.",
+      "tool": "ElevenLabs",
+      "input": "Sampel bersih dan audio pembanding",
+      "actions": [
+        "Di dasbor ElevenLabs buka Voices, tekan ikon tambah, pilih Instant Voice Clone. Kalau pilihan tidak tersedia, hentikan langkah ini dan cek paket. Jangan membeli otomatis.",
+        "Unggah hanya sampel milik lo yang sudah diperiksa. Beri nama internal, baca pernyataan hak dan persetujuan. Jika lo berhak serta setuju, konfirmasi sendiri lalu pilih Save voice. Jangan bagikan suara ke katalog publik.",
+        "Jika sampel gagal dikenali atau hasil terdengar bergema, hentikan percobaan. Ulangi rekaman di ruangan lebih tenang. Jangan menggunakan rekaman orang lain untuk mengisi waktu."
+      ],
+      "prompt": "Buat daftar pemeriksaan sebelum unggah untuk {{PROYEK}}. Pastikan satu pembicara adalah pemilik akun, izin pribadi, batas biaya dan akses privat. Hentikan di tahap keputusan manusia. Jangan unggah atau menyetujui apa pun.",
+      "output": "Suara pribadi di My Voices",
+      "check": "Nama internal terlihat dan pemilik suara menyetujui penggunaan layanan.",
+      "fix": "Bila ada keraguan soal kendali data, gunakan rekaman asli saja."
+    },
+    {
+      "title": "Coba satu kalimat dulu",
+      "purpose": "Perubahan ejaan lebih mudah dinilai kalau pengaturan lain tetap sama.",
+      "tool": "ElevenLabs",
+      "input": "Suara pribadi di My Voices",
+      "actions": [
+        "Di Voices buka My Voices lalu Use voice. Di Text to Speech pilih klon sendiri dan model yang mendukung bahasa Indonesia, misalnya Eleven Multilingual v2 bila tersedia. Tempel hanya kalimat uji awal dari skrip.txt.",
+        "Catat model dan sisa kredit. Kalau lo menyetujui biaya yang ditampilkan, tekan Generate. Unduh sebagai klon-a.mp3 lewat kontrol unduh hasil bila tersedia. Dengar dulu, baru pertimbangkan satu versi ejaan kedua dengan pengaturan sama."
+      ],
+      "prompt": "Ubah {{DETAIL}} dalam kalimat uji {{PROYEK}} menjadi ejaan yang mudah dibaca. Hasilkan satu versi dengan angka dan satu versi dengan kata. Hindari menambahkan klaim jadwal aktual.",
+      "output": "Berkas hasil pertama",
+      "check": "Nama kota, huruf dan jam terdengar lengkap dan sesuai makna.",
+      "fix": "Jika hasil salah, ganti hanya satu ejaan. Cek kredit lagi sebelum mencoba."
+    },
+    {
+      "title": "Bandingkan tanpa mengunggah ulang",
+      "purpose": "Pilih pelafalan yang bisa dimengerti dan jujur soal asal suaranya.",
+      "tool": "Browser",
+      "input": "Berkas hasil pertama",
+      "actions": [
+        "Di index.html pilih asli.mp3 pada A dan klon-a.mp3 pada B. Putar satu per satu dengan volume wajar. Ketik apa yang benar-benar terdengar. Cek Yogyakarta, ka er el dan tujuh lewat lima belas menit.",
+        "Tekan Simpan perbandingan. Periksa catatan-ucapan.txt. Jika ada kesalahan makna, pilih rekaman manusia. Jangan gunakan klon untuk verifikasi identitas atau memberi kesan orang lain bicara.",
+        "Tulis tiga penilaian di tiap kotak. Contohnya Yogyakarta benar, KRL salah, jam benar. Catat versi dan tanggal di akhir. Simpan catatan sebelum menutup tab, lalu simpan audio pribadi secara terpisah. Kalau tidak lanjut memakai suara digital, periksa dan hapus suara melalui pengaturan akun sesuai kebutuhan."
+      ],
+      "prompt": "Bandingkan dua transkrip anonim {{PROYEK}}. Cari kesalahan bunyi yang mengubah {{DETAIL}}. Jangan menilai identitas dari suara. Keluarkan keputusan per kata dan tandai bagian yang perlu didengar manusia.",
+      "output": "Catatan hasil dengar",
+      "check": "Tidak ada angka berubah. Setiap selisih tercatat bersama keputusan pemilik suara.",
+      "fix": "Jika suara B belum ada, tulis belum diuji dan jangan menandai klon sebagai berhasil."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Tombol klon tidak muncul",
+      "cause": "Paket atau akses akun berbeda",
+      "fix": "Cek daftar harga dan dasbor resmi.",
+      "fallback": "Selesaikan uji lokal dengan rekaman asli tanpa membuat klon."
+    },
+    {
+      "symptom": "Singkatan dibaca seperti satu kata",
+      "cause": "Teks kurang jelas",
+      "fix": "Ubah KRL menjadi ka er el.",
+      "fallback": "Pakai pengucapan asli untuk potongan itu."
+    },
+    {
+      "symptom": "Suara terdengar seperti di lorong",
+      "cause": "Sampel mengandung gema",
+      "fix": "Ambil sampel ulang lebih dekat ke mikrofon.",
+      "fallback": "Tetap gunakan rekaman asli jika kondisinya belum baik."
+    }
+  ],
+  "delivery": [
+    "Simpan audio asli dan hasil klon di lokasi privat terpisah. Tulis label Narasi sintetis dari suara pembuat sendiri bila hasil dipakai. Jangan sertakan sampel mentah atau akses akun dalam paket publik.",
+    "Harga reguler Starter yang terlihat saat pemeriksaan US$6 per bulan dengan 30 ribu kredit. Harga akun, promo dan pajak bisa berbeda. Biaya tiap hasil bergantung pada model, teks dan pengulangan. Konfirmasi di akun sebelum memakai kredit."
+  ],
+  "advanced": [
+    "Susun daftar ejaan yang lolos untuk proyek berikutnya. Simpan model dan tanggal di tiap pengujian. Jangan gunakan rekaman proyek lain tanpa mengecek izin lagi."
+  ],
+  "sources": [
+    {
+      "title": "ElevenLabs · Instant Voice Cloning",
+      "url": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning"
+    },
+    {
+      "title": "ElevenLabs · Text to Speech",
+      "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech"
+    },
+    {
+      "title": "ElevenLabs · Bahasa dan model",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/voices"
+    },
+    {
+      "title": "ElevenLabs · Harga",
+      "url": "https://elevenlabs.io/pricing"
+    },
+    {
+      "title": "FFmpeg · Pemotongan dan ekspor audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    39,
+    40,
+    27
+  ]
+}

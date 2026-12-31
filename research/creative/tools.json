@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Chrome Extensions",
+    "url": "https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world",
+    "version": "Manifest V3. Target desktop Chrome 148+ for the browser namespace. Local browser installation is Chrome 159.",
+    "capabilities": "An action opens a packaged popup. The storage permission allows persistent extension-local records without a host grant.",
+    "pricing": "$0 to load an unpacked folder locally on an existing installation. Store publication is outside this path.",
+    "api": "Local extension API. No server, API key, subscription or metered calls.",
+    "export": "The example exports its own plain text file. No watermark. Removing the extension can clear stored data.",
+    "commercial": "Use cleared excerpts. The demonstration grants no rights to copied sources. Distribution requires a separate policy review.",
+    "regions": "Requires a desktop installation where Developer mode and extension loading are allowed. Managed devices may block installation.",
+    "hardware": "Desktop Chrome on a supported desktop OS with a local directory. The example needs under 5 MB for its project.",
+    "sources": [
+      "https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world",
+      "https://developer.chrome.com/docs/extensions/reference/api/action",
+      "https://developer.chrome.com/docs/extensions/reference/api/storage",
+      "https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions"
+    ],
+    "checked": "2026-12-31"
+  }
+]

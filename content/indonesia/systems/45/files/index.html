@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gang selepas hujan</title><style>
+:root{--bg:#14243d;--ink:#fce7bd;--accent:#fc9a58;--paper:#243551}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+.grid{grid-template-columns:1.5fr 1fr;align-items:center}h1{font-family:Georgia;font-weight:400}figure svg{width:100%;border-radius:16px}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 45</b><span>Studi perspektif / ilustrasi vektor manual</span></header>
+<div class="grid"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650"><defs><linearGradient id="langit" x2="0" y2="1"><stop stop-color="#43476c"/><stop offset="1" stop-color="#f7bb8a"/></linearGradient><radialGradient id="cahaya"><stop stop-color="#ffdf82" stop-opacity=".85"/><stop offset="1" stop-color="#fab761" stop-opacity="0"/></radialGradient></defs><rect width="760" height="650" fill="url(#langit)"/><path d="M0 355H760V650H0Z" fill="#555578"/><circle cx="421" cy="280" r="46" fill="#ffe0ae"/><g id="rumah"></g><path d="M0 14Q360 340 760 42 M0 19Q390 300 760 35 M36 7Q388 450 770 30" fill="none" stroke="#101c37" stroke-width="4"/><g id="pantul"></g><ellipse id="sorot" cy="369" cx="258" rx="155" ry="220" fill="url(#cahaya)"/><g id="gerobak"><g fill="#19233d" stroke="#10172b" stroke-width="5"><rect x="-80" y="53" width="160" height="61" fill="#c94827"/><rect x="-77" y="-28" width="154" height="80" fill="#ffc568"/><path d="M-99 -27H99L72 -56H-74Z" fill="#f16b3e"/><path d="M-24 -28V52 M26 -28V52 M-80 80H80" fill="none"/><circle cx="-61" cy="122" r="19"/><circle cx="58" cy="122" r="19"/></g><path d="M-13 37H19L15 19H-9Z" fill="#642e36"/></g><g id="hujan"></g><g id="gores"></g></svg></figure><section><h1>Gang selepas hujan</h1><label>Posisi gerobak<input type="range" min="220" max="545" value="290" id="x"></label><label>Arah cahaya<input type="range" min="100" max="665" value="265" id="lampu"></label><label><input type="checkbox" id="sketsa"> Garis perspektif</label><button>Simpan SVG</button><button id="png">Simpan PNG</button><p>Gambar di atas gang untuk menambah garis atau lampu. Klik dua kali untuk dua titik terpisah atau tarik untuk membuat garis.</p><label>Kuas<select id="kuas"><option value="#ffe2a0">Cahaya</option><option value="#182947">Bayangan</option><option value="#ef6743">Aksen merah</option></select></label><button id="undo">Batalkan goresan</button></section></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+function scene(){
+let bangun='',pantul='',air='';
+for(const s of [-1,1]){
+ for(let i=0;i<7;i++){
+ const z=i/6,x=380+s*(33+z*z*350),y=355+z*z*168,w=s*(36+z*140),h=55+z*500;
+ bangun+='<path d="M'+x+' '+y+' l'+w+' '+(34*z)+' v-'+h+' l'+(-w)+' '+(80*z)+'Z" fill="'+['#273753','#2f446a','#19243d','#38516a'][i%4]+'" stroke="#141d32" stroke-width="3"/>';
+ for(let j=0;j<3;j++)bangun+='<rect x="'+(x+s*10-Math.max(0,-s)*26*z)+'" y="'+(y-h*.4-j*h*.14)+'" width="'+(26*z)+'" height="'+(38*z)+'" fill="'+((i+j)%3?'#fdac57':'#171e32')+'"/>';
+ }}
+for(let i=0;i<85;i++)pantul+='<rect x="'+(50+(i*79)%650)+'" y="'+(361+i*3.5)+'" width="'+(8+i*.86)+'" height="3" fill="'+(i%3?'#a79caf':'#eda459')+'" opacity=".63"/>';
+for(let i=0;i<110;i++)air+='<path d="M'+(i*87%760)+' '+(i*113%650)+' l-5 15" stroke="#e4e2ed" opacity=".31"/>';
+$('#rumah').innerHTML=bangun;$('#pantul').innerHTML=pantul;$('#hujan').innerHTML=air}
+scene();function update(){
+$('#gerobak').setAttribute('transform','translate('+$('#x').value+' 395)');
+$('#sorot').setAttribute('cx',$('#lampu').value);
+$('#guides')?.remove();
+if($('#sketsa').checked)$('svg').insertAdjacentHTML('beforeend','<path id="guides" d="M0 45L380 355L760 45 M0 634L380 355L760 634 M0 355H760" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 6"/>')}
+document.oninput=update;update();$('button').onclick=()=>simpan('gang.svg',new XMLSerializer().serializeToString($('svg')),'image/svg+xml');
+const svg=$('svg');svg.style.touchAction='none';svg.style.cursor='crosshair';
+function titik(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ return Math.round(p.x)+' '+Math.round(p.y);
+}
+let garis=null;
+svg.onpointerdown=e=>{
+ svg.setPointerCapture(e.pointerId);garis=document.createElementNS(svg.namespaceURI,'path');
+ garis.setAttribute('stroke',$('#kuas').value);garis.setAttribute('stroke-width','6');garis.setAttribute('stroke-linecap','round');garis.setAttribute('stroke-linejoin','round');garis.setAttribute('fill','none');
+ garis.setAttribute('d','M'+titik(e)+'l.01 0');$('#gores').append(garis);
+};
+svg.onpointermove=e=>{if(garis&&svg.hasPointerCapture(e.pointerId))garis.setAttribute('d',garis.getAttribute('d')+'L'+titik(e))};
+svg.onlostpointercapture=()=>garis=null;
+$('#undo').onclick=()=>$('#gores').lastElementChild?.remove();
+$('#png').onclick=()=>{
+ const copy=svg.cloneNode(true);copy.setAttribute('width','1520');copy.setAttribute('height','1300');
+ const img=new Image();
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));
+ img.onload=()=>{const c=document.createElement('canvas');c.width=1520;c.height=1300;c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);c.toBlob(blob=>simpan('gang.png',blob))};img.src=url;
+};
+</script></body></html>

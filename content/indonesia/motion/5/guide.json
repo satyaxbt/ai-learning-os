@@ -1,0 +1,221 @@
+{
+  "id": 5,
+  "slug": "bedah-ritme-video",
+  "title": "Bedah video referensi jadi rencana syuting",
+  "description": "Baca potongan, skala dan arah putar dalam referensi 15 detik. Pindahkan ritmenya ke konsep jam meja dengan daftar syuting sendiri.",
+  "category": "video",
+  "tags": [
+    "Shot list",
+    "Storyboard",
+    "Penyutradaraan"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 45,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Video 15 detik yang boleh dianalisis",
+    "Ide benda baru"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG",
+    "CSV"
+  ],
+  "preview": "Kincir latihan. Pilih Konsep baru di pemutar untuk melihat ritme yang sama diterapkan ke jam.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV. Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting.",
+  "prerequisites": [
+    "Pakai latihan kincir dan jam orisinal dalam paket. Untuk referensi lain, pastikan lo punya hak melihat dan memproses klip. Jangan menyalin adegan, karakter atau desain khas.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Pakai tombol dua konsep dan format CSV untuk mencatat potongan manual.",
+    "Pakai ChatGPT untuk merapikan catatan dengan nomor frame dan memeriksa durasi. Ukur ulang potongan yang meragukan."
+  ],
+  "variables": {
+    "PROYEK": "Dari kincir ke jam",
+    "DETAIL": "empat shot, pusat rotasi, jeda akhir"
+  },
+  "steps": [
+    {
+      "title": "Hitung dulu tanpa suara",
+      "purpose": "Perubahan komposisi lebih mudah diukur saat perhatian tidak terpecah.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Video 15 detik yang boleh dianalisis",
+      "actions": [
+        "Mulai dari contoh/versi-0.mp4 berisi kincir. Untuk klip lain gunakan MP4 berfps tetap yang lo boleh proses. Catat potongan di kolom masuk dan keluar_eksklusif. Mulai dari 0. Akhir shot sebelumnya sama dengan awal shot berikutnya. Kolom subjek dan kamera dipakai untuk rencana syuting baru.",
+        "Pilih Referensi latihan. Mulai dari Ulang. Perhatikan angka shot di pojok. Catat frame pertama tiap shot di shot.csv. Hitung selisih indeks dibagi 24.",
+        "Untuk klip sendiri jangan anggap semua gerakan cepat sebagai potongan. Periksa perubahan latar dan jarak kamera pada dua frame berurutan."
+      ],
+      "prompt": "Susun daftar potong {{PROYEK}} dari indeks 0, 72, 192, 288 dan batas 360 di 24 fps. Beri durasi tiap shot dan total. Pisahkan fakta tampak dari perkiraan lensa.",
+      "output": "Empat rentang waktu",
+      "check": "Total 3 + 5 + 4 + 3 tepat 15 detik.",
+      "fix": "Gunakan batas keluar eksklusif agar tidak ada frame ganda.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Cari unsur yang mengikat",
+      "purpose": "Penonton butuh patokan saat ukuran benda melompat.",
+      "tool": "Node.js, ffprobe dan FFmpeg",
+      "input": "Empat rentang waktu",
+      "actions": [
+        "Jeda di frame 71, 72, 191 dan 192. Tandai pusat kincir. Catat ukuran relatif dan arah putar. Lihat bagaimana detail baling-baling menggantikan latar di shot ketiga.",
+        "Jalankan perintah di bawah. bedah/durasi.csv dihitung dari fps file asli. Bandingkan 1-akhir-f71.png dengan 2-awal-f72.png. Cek enam PNG lainnya untuk menguji batas berikutnya. Kalau mengulang, pilih folder keluaran baru."
+      ],
+      "prompt": "Bedah {{DETAIL}} dari empat frame {{PROYEK}}. Beri posisi pusat dalam piksel dan satu tindakan kamera per shot. Jangan menebak panjang fokus fisik dari gambar datar.",
+      "output": "Catatan kamera",
+      "check": "Semua shot punya alasan masuk dan keluar.",
+      "fix": "Kalau arah meragukan, lacak satu ujung baling-baling selama enam frame.",
+      "command": "node bedah.mjs contoh/versi-0.mp4 shot.csv bedah"
+    },
+    {
+      "title": "Ganti seluruh subjek",
+      "purpose": "Pertahankan hubungan antarshot lewat fungsi geraknya.",
+      "tool": "Browser",
+      "input": "Catatan kamera",
+      "actions": [
+        "Klik Konsep baru. Kincir berganti jam dan bilah menjadi jarum. Ganti deskripsi lokasi dengan meja hangat. Simpan PNG di tengah setiap rentang.",
+        "Tambahkan sketsa posisi tripod, arah sumber cahaya dan jarak perpindahan jarum pada tiap baris daftar syuting."
+      ],
+      "prompt": "Buat empat sketsa teks {{PROYEK}} memakai jam meja orisinal. Pertahankan {{DETAIL}}. Tempatkan jam pada meja kayu dengan cahaya jendela hangat tanpa mengulang latar referensi.",
+      "output": "Empat sketsa baru",
+      "check": "Konsep bisa dikenali meski judul disembunyikan.",
+      "fix": "Perbesar petunjuk khas jam seperti angka atau jarum."
+    },
+    {
+      "title": "Siapkan urutan pengambilan",
+      "purpose": "Urutan syuting boleh berbeda dari urutan tayang.",
+      "tool": "Browser",
+      "input": "Empat sketsa baru",
+      "actions": [
+        "Rekam posisi lebar dan penutup dalam setelan yang sama. Setelah itu dekati jam untuk dua insert. Sisakan satu detik sebelum dan sesudah tiap gerak sebagai bahan potong.",
+        "Urutkan kembali hasil dengan shot.csv. Periksa arah jarum sebelum mengganti ukuran.",
+        "Jika batas lo berubah, ganti empat rentang pada DATA.batas di index.html. Untuk contoh jam 15 detik gunakan [0,3,8,12,15]. Cocokkan titik dorong kamera pada E(t,3,8) dan ubah DATA.detik jika durasinya berbeda. Contoh gambar mengasumsikan empat shot."
+      ],
+      "prompt": "Urutkan kebutuhan produksi {{PROYEK}} menurut posisi kamera. Beri nomor tayang, properti, patokan gerak dan durasi rekam termasuk satu detik cadangan per sisi.",
+      "output": "Daftar syuting final",
+      "check": "Nomor shot bisa ditelusuri ke tiap PNG.",
+      "fix": "Tambah kolom nama file jika kru sulit mencari potongan."
+    },
+    {
+      "title": "Render 15 detik dan cek hasilnya",
+      "purpose": "Cek jam tampil di empat potongan.",
+      "input": "Daftar syuting final",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Render indeks 1 agar hasil menampilkan jam. Bila lo ingin membuat ulang referensi kincir, gunakan node render.mjs 0 kincir.mp4 pada folder yang sama.",
+        "Putar MP4 dan bandingkan frame 128 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+      ],
+      "command": "node render.mjs 1 hasil.mp4",
+      "prompt": "Periksa shot.csv dan empat gambar konsep {{PROYEK}}. Uji {{DETAIL}}. Susun urutan syuting yang mengurangi perpindahan tripod. Sebutkan shot mana yang bisa direkam berurutan di setelan kamera sama dan bedakan dari urutan tayang.",
+      "output": "hasil.mp4",
+      "check": "Video berdurasi 15 detik. Cek jam tampil di empat potongan.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–3 dtk",
+      "visual": "Jam di meja",
+      "camera": "Lebar frontal",
+      "motion": "Tahan",
+      "audio": "Suasana ruang",
+      "prompt": "Buka {{PROYEK}} dengan seluruh kaki jam terlihat."
+    },
+    {
+      "time": "3–8 dtk",
+      "visual": "Muka jam",
+      "camera": "Dorong lambat",
+      "motion": "Jarum berputar",
+      "audio": "Detik opsional",
+      "prompt": "Dekati pusat putaran {{PROYEK}} tanpa mengganti sisi terang."
+    },
+    {
+      "time": "8–12 dtk",
+      "visual": "Detail jarum",
+      "camera": "Potongan dekat",
+      "motion": "Lanjutkan rotasi",
+      "audio": "Hening",
+      "prompt": "Pertahankan arah jarum {{PROYEK}} pada potongan terdekat."
+    },
+    {
+      "time": "12–15 dtk",
+      "visual": "Bentuk utuh",
+      "camera": "Lebar",
+      "motion": "Tahan skala",
+      "audio": "Ruang",
+      "prompt": "Selesaikan {{PROYEK}} dengan jeda baca tiga detik."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Durasi meleset",
+      "cause": "Frame batas dihitung dua kali",
+      "fix": "Kurangi indeks akhir dengan awal.",
+      "fallback": "Hitung total 360 sebelum ekspor."
+    },
+    {
+      "symptom": "Rotasi membalik",
+      "cause": "Satu gambar dicerminkan",
+      "fix": "Kunci arah kamera.",
+      "fallback": "Gambar ulang insert."
+    },
+    {
+      "symptom": "Jam kepotong di penutup",
+      "cause": "Skala insert terbawa",
+      "fix": "Kembalikan faktor terakhir ke 0,8.",
+      "fallback": "Lebarkan framing akhir."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Kirim shot.csv, empat sketsa PNG dan hasil.mp4 sebagai rancangan. Pisahkan hasil syuting nyata dari animatik.",
+    "Hasil bawaan lengkap ada di contoh/bedah dan contoh/versi-1.mp4. Bila hanya perlu bedah klip, tahap dua cukup dengan Node.js dan FFmpeg beserta ffprobe."
+  ],
+  "advanced": [
+    "Buat dua versi dengan pembuka yang berbeda. Bandingkan seberapa cepat orang mengenali objeknya."
+  ],
+  "sources": [
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    4,
+    7,
+    36
+  ]
+}

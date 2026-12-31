@@ -1,0 +1,163 @@
+{
+  "id": 46,
+  "slug": "avatar-vtuber-webcam",
+  "title": "Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam",
+  "description": "Hubungkan webcam ke robot 2D lewat MediaPipe di browser. Uji kemiringan kepala, mata dan mulut, lalu simpan pose sebagai SVG tanpa video wajah.",
+  "category": "experimental",
+  "minutes": 55,
+  "related": [
+    17,
+    31,
+    32
+  ],
+  "tags": [
+    "VRM",
+    "webcam",
+    "avatar",
+    "ekspresi"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "Browser VTuber",
+    "ChatGPT"
+  ],
+  "setup": 25,
+  "processing": "Pelacak membutuhkan unduhan saat pertama kali dimuat. Laju respons tergantung kamera, CPU dan browser.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan WebGL, webcam dan internet untuk pengunduhan model pelacak pertama.",
+  "coding": false,
+  "inputs": [
+    "index.html, kamera.mjs, tes-kamera.csv dan webcam pribadi untuk mode langsung"
+  ],
+  "outputs": [
+    "SVG",
+    "CSV",
+    "TXT"
+  ],
+  "preview": "Robot 2D dengan tiga kontrol manual dan tombol untuk memuat pelacak ekspresi. Kamera tetap mati sampai pengguna menyalakannya.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil. Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio.",
+  "prerequisites": [
+    "Pasang Node.js 24 dan gunakan Chrome dengan WebGL serta WebAssembly. Ekstrak ZIP ke folder baru. Siapkan webcam pribadi hanya untuk pelacakan langsung.",
+    "Muat pelacak mengunduh pustaka MediaPipe dari jsDelivr dan model Face Landmarker dari Google. Tinjau alamat di index.html sebelum melanjutkan. Gunakan perangkat dan jaringan yang tepercaya.",
+    "Tidak perlu akun, avatar VRM, izin mikrofon atau rekaman wajah. Arahkan webcam hanya pada diri sendiri dan tutup aplikasi kamera lain."
+  ],
+  "paths": [
+    "Gunakan node kamera.mjs untuk mencoba webcam pada robot 2D yang disertakan.",
+    "Tanpa kamera, buka index.html dan gerakkan slider untuk menyiapkan pose SVG manual. Browser VTuber pada sumber adalah opsi terpisah untuk pemilik avatar VRM."
+  ],
+  "variables": {
+    "AVATAR": "robot panggung",
+    "TES": "dua kedipan, menoleh dan mengucap A"
+  },
+  "steps": [
+    {
+      "title": "Tetapkan pose acuan",
+      "purpose": "Pisahkan masalah model dari pembacaan wajah.",
+      "tool": "Browser",
+      "input": "index.html dan tes-kamera.csv",
+      "actions": [
+        "Buka index.html dan klik Posisi netral. Geser Kepala, Kedip dan Mulut bergantian. Klik Simpan target dan periksa angka di target.txt.",
+        "Klik Unduh pose SVG. Pastikan robot.svg bisa dibuka tanpa pelacak. Tutup tab ini sebelum menjalankan jalur kamera."
+      ],
+      "prompt": "Susun lembar uji {{AVATAR}} untuk {{TES}}. Pisahkan pose netral, gerak dan kondisi gagal. Jangan meminta rekaman wajah.",
+      "output": "Target pose manual",
+      "check": "Tiga nilai kembali nol saat reset.",
+      "fix": "Coba satu slider saja jika dua gerak bercampur."
+    },
+    {
+      "title": "Buka proyek lokal",
+      "purpose": "Alamat lokal memisahkan izin kamera dari halaman internet lain.",
+      "tool": "Node.js",
+      "input": "Target pose manual",
+      "actions": [
+        "Buka terminal di folder kamera.mjs dan jalankan perintah di bawah. Buka http://127.0.0.1:4176/ yang tercetak. Server hanya menyajikan halaman robot.",
+        "Klik Muat pelacak. Tunggu pesan Pelacak siap. Kamera masih mati. Jangan aktifkan kamera jika ada pesan unduhan gagal."
+      ],
+      "prompt": "Periksa daftar dependensi dan alamat model {{AVATAR}}. Jelaskan apa yang diunduh dan izin yang diminta. Jangan mengirim data atau mengaktifkan layanan berbayar.",
+      "output": "Aplikasi lokal",
+      "check": "Tombol Aktifkan kamera siap diklik. Belum ada izin kamera yang diminta.",
+      "fix": "Jika port dipakai, tutup sesi kamera.mjs milik lo yang sebelumnya. Periksa koneksi ke jsDelivr dan Google bila model gagal dimuat.",
+      "command": "node kamera.mjs"
+    },
+    {
+      "title": "Uji ekspresi",
+      "purpose": "Wajah netral perlu stabil sebelum membandingkan gerak.",
+      "tool": "Browser",
+      "input": "Aplikasi lokal",
+      "actions": [
+        "Klik Aktifkan kamera dan izinkan hanya di 127.0.0.1:4176. Diam tiga detik, miringkan kepala, kedip dua kali lalu buka mulut seperti mengucap A. Mikrofon tidak dibutuhkan.",
+        "Isi bagian diamati di tes-kamera.csv. Jika kedipan sulit terbaca, ubah cahaya dari depan dan ulangi dengan jarak sama."
+      ],
+      "prompt": "Baca catatan {{TES}} untuk {{AVATAR}}. Kelompokkan gejala menurut cahaya, orientasi dan pemetaan ekspresi. Sarankan satu perubahan per uji.",
+      "output": "Hasil empat pose",
+      "check": "Mata dan mulut kembali netral.",
+      "fix": "Geser lampu sebelum mengubah pengaturan avatar."
+    },
+    {
+      "title": "Uji kehilangan wajah",
+      "purpose": "Avatar harus bisa pulih setelah lo bergerak.",
+      "tool": "Browser",
+      "input": "Hasil empat pose",
+      "actions": [
+        "Keluar dari bingkai dua detik. Robot seharusnya kembali netral. Masuk lagi, pilih ekspresi, lalu klik Hentikan agar pose terakhir bertahan.",
+        "Klik Unduh pose SVG dan Simpan target. Cocokkan pose dengan angka di target.txt. Tutup tab dan tekan Ctrl+C di terminal."
+      ],
+      "prompt": "Ringkas temuan {{AVATAR}} dari tabel. Tandai baris yang belum diuji dan kebutuhan tes ulang. Jangan menyatakan siap siaran tanpa bukti.",
+      "output": "robot.svg, target.txt dan catatan kamera",
+      "check": "Setelah Hentikan, indikator kamera padam dan SVG tetap bisa dibuka.",
+      "fix": "Ulangi dengan jarak tetap jika hasil berubah."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Kamera ditolak",
+      "cause": "Izin situs mati",
+      "fix": "Cek izin alamat lokal.",
+      "fallback": "Lanjutkan simulator."
+    },
+    {
+      "symptom": "Mata diam",
+      "cause": "Kelopak mata tidak terbaca atau pelacak belum aktif",
+      "fix": "Periksa pesan Wajah terdeteksi, arahkan cahaya dari depan dan ulangi kedipan perlahan.",
+      "fallback": "Klik Hentikan lalu gunakan penggeser Kedip untuk menguji gerak avatar."
+    },
+    {
+      "symptom": "Kepala bergetar",
+      "cause": "Cahaya berubah",
+      "fix": "Pakailah cahaya stabil.",
+      "fallback": "Kurangi gerak dan ulangi."
+    }
+  ],
+  "delivery": [
+    "Simpan robot.svg, target.txt dan tes-kamera.csv. Pastikan indikator kamera mati dan server sudah dihentikan. SVG menyimpan gambar robot pada satu pose."
+  ],
+  "advanced": [
+    "Uji dua jarak webcam dengan cahaya sama. Bandingkan kegagalan kedip dan waktu pemulihan."
+  ],
+  "sources": [
+    {
+      "title": "Browser VTuber",
+      "url": "https://github.com/Galantryas/browser-vtuber"
+    },
+    {
+      "title": "Petunjuk Browser VTuber",
+      "url": "https://github.com/Galantryas/browser-vtuber/blob/main/README.md"
+    },
+    {
+      "title": "Izin kamera browser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia"
+    },
+    {
+      "title": "Face Landmarker untuk browser",
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js"
+    }
+  ]
+}

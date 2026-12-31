@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suara tulisan lo</title><style>
+:root{--bg:#f1e8e1;--ink:#3e2032;--accent:#972b50;--paper:#fff9f2}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+h1,article p,textarea{font-family:Georgia}article p,textarea{font-size:clamp(20px,2.1vw,27px);line-height:1.38;min-height:195px;margin:14px 0}textarea{padding:0;border:0;background:transparent}strong{font-size:46px;color:#972b50}article{border-top:6px solid #972b50}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 25</b><span>Catatan penulis / latihan fiktif</span></header>
+<h1>Masih kedengeran kayak lo?</h1><div class="grid"><article><small>01 / Tulisan pembanding</small><textarea id="lama" rows="5">Satu garis di poster ini bikin mata gue berhenti. Pas garisnya dihapus, judulnya malah kebaca duluan. Lo lihat bedanya?</textarea><div id="a"></div></article><article><small>02 / Draf baru</small><textarea id="baru" rows="5">Ada dua angka di halaman ini. Yang paling gede ternyata jumlah klik, padahal yang dicari pesanan. Lo bakal pilih angka yang mana?</textarea><div id="b"></div></article></div><p>Angka ini petunjuk buat menyunting. Baca kedua teks dengan suara keras sebelum memutuskan.</p><button>Unduh perbandingan</button><h2>Racik pedoman dari arsip A–C</h2><label>Tiga tulisan sendiri, satu per baris<textarea rows="6" id="arsip">Satu judul doang gue ubah. Di HP, satu kata pindah baris dan harga nggak kelihatan. Lo biasanya cek di layar mana?
+Tiga ikon ini sama gede. Tapi ikon tengah kelihatan berat sebelah. Coba tutup satu mata, masih kerasa?
+Kertasnya cuma dua warna. Dari jauh siluetnya justru lebih gampang dibaca. Lo nemu objeknya dulu atau hurufnya?</textarea></label><label>Fakta topik baru<textarea id="fakta" rows="2">Kartu klik lebih besar daripada kartu pesanan. Pembaca mencari jumlah pesanan.</textarea></label><p id="profil"></p><button id="skill">Unduh pedoman</button> <button id="final">Unduh draf</button>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+function nilai(s){
+const kata=s.trim().split(/\s+/).filter(Boolean).length,kalimat=s.split(/[.!?]+/).filter(x=>x.trim()).length;
+return '<strong>'+kata+'</strong> kata · '+kalimat+' kalimat · '+(s.match(/\?/g)||[]).length+' pertanyaan'}
+function update(){$('#a').innerHTML=nilai($('#lama').value);$('#b').innerHTML=nilai($('#baru').value)}
+function analisis(){
+ update();
+ const a=$('#arsip').value.trim().split(/\r?\n/).map(s=>s.trim());
+ const valid=a.length===3&&a.every(Boolean)&&$('#fakta').value.trim();
+ $('#skill').disabled=!valid;$('#final').disabled=!$('#baru').value.trim();$('button').disabled=$('#final').disabled||!$('#lama').value.trim();
+ if(!valid){$('#profil').textContent='Isi tiga tulisan dan fakta baru.';return}
+ const n=a.map(s=>s.split(/\s+/).length),tanya=a.filter(s=>s.endsWith('?')).length;
+ const frasa=['gue','lo','aku','kamu','saya','Anda'].map(k=>[k,a.filter(s=>s.toLowerCase().split(/[^a-z]+/).includes(k.toLowerCase())).length]).filter(([,n])=>n>=2);
+ const hasil='Panjang '+Math.min(...n)+'–'+Math.max(...n)+' kata. '+tanya+' dari 3 ditutup dengan pertanyaan. Sapaan atau kata ganti di minimal dua tulisan — '+(frasa.map(([k])=>k).join(', ')||'tidak ada')+'.';
+ $('#profil').textContent=hasil;
+ return ['Tulis dua versi unggahan pendek dalam bahasa Indonesia.','Acuan dari tiga tulisan penulis',hasil,'Buka versi pertama dengan detail yang kelihatan, versi kedua dengan pertanyaan. Utamakan ketepatan fakta jika batas kata terlalu sempit. Hindari menambah pengalaman, angka, atau kesimpulan sebab akibat.','Bahan fakta saja', $('#fakta').value.trim()].join('\n');
+}
+document.oninput=analisis;analisis();
+$('#skill').onclick=()=>simpan('pedoman.txt',analisis());
+$('#final').onclick=()=>simpan('draf.txt',$('#baru').value.trim());
+$('button').onclick=()=>simpan('banding.txt',[$('#lama').value,$('#a').innerText,$('#baru').value,$('#b').innerText].join('\n\n'));
+</script></body></html>

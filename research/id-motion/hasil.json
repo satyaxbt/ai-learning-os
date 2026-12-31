@@ -1,0 +1,404 @@
+[
+  {
+    "id": 1,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "45.000000",
+        "nb_frames": "1080"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "file": "contoh/isi.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "2.000000",
+        "nb_frames": "48"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "file": "contoh/sambungan.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_frames": "192"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_frames": "192"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "file": "contoh/versi-1.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "8.000000",
+        "nb_frames": "192"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "15.000000",
+        "nb_frames": "360"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "file": "contoh/versi-1.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "15.000000",
+        "nb_frames": "360"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "5.000000",
+        "nb_frames": "120"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "file": "contoh/versi-1.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "file": "contoh/versi-2.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "file": "contoh/latar-final.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "20.000000",
+        "nb_frames": "480"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "file": "contoh/latar.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 360,
+        "height": 640,
+        "r_frame_rate": "24/1",
+        "duration": "4.000000",
+        "nb_frames": "96"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "20.000000",
+        "nb_frames": "480"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "60.000000",
+        "nb_frames": "1440"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "18.000000",
+        "nb_frames": "432"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "15.000000",
+        "nb_frames": "360"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "file": "contoh/versi-1.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "15.000000",
+        "nb_frames": "360"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "12.000000",
+        "nb_frames": "288"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "file": "contoh/versi-1.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "12.000000",
+        "nb_frames": "288"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "file": "contoh/versi-2.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "duration": "12.000000",
+        "nb_frames": "288"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "file": "contoh/jeda.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "20.000000",
+        "nb_frames": "480"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0",
+        "duration": "20.000000",
+        "nb_frames": "939"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "file": "contoh/jeda.wav",
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0",
+        "duration": "20.000000"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "file": "contoh/utuh.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "20.000000",
+        "nb_frames": "480"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0",
+        "duration": "20.000000",
+        "nb_frames": "939"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "file": "contoh/utuh.wav",
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "48000",
+        "r_frame_rate": "0/0",
+        "duration": "20.000000"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "20.000000",
+        "nb_frames": "480"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "file": "contoh/versi-0.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "15.000000",
+        "nb_frames": "360"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "file": "contoh/versi-1.mp4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "15.000000",
+        "nb_frames": "360"
+      }
+    ]
+  }
+]

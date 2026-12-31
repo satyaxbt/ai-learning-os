@@ -1,0 +1,13 @@
+{
+  "kecepatan": 230,
+  "gravitasi": 1180,
+  "lompatan": 562,
+  "kerucut": [
+    385,
+    745,
+    1075,
+    1450,
+    1820
+  ],
+  "target": 5
+}

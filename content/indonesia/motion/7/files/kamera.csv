@@ -1,0 +1,4 @@
+versi,gerak,detik_1,detik_3,detik_5,keputusan
+0,Mendekat,cek papan,cek tepi,cek roda,isi hasil
+1,Mengorbit,cek lampion,cek tumpang tindih,cek papan,isi hasil
+2,Mengikuti,cek roda,cek papan,cek kios,isi hasil

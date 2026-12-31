@@ -1,0 +1,194 @@
+{
+  "id": 12,
+  "slug": "desktop-warnet-retro",
+  "title": "Bikin sistem operasi retro di dalam browser",
+  "description": "Buat desktop retro dengan catatan yang bisa diunduh dan rekaman sendiri yang ikut terbawa dalam satu HTML.",
+  "category": "web",
+  "tags": [
+    "retro",
+    "desktop",
+    "audio",
+    "localStorage"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "latihan.txt dan audio milik sendiri",
+    "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman."
+  ],
+  "outputs": [
+    "HTML",
+    "TXT"
+  ],
+  "preview": "Desktop warnet dengan dua jendela aktif. Kaset adalah gambar. Pilih audio dari perangkat lo untuk memutar rekaman.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, catatan awal diubah dan WAV uji tanpa suara berdurasi satu detik terbaca di HTML baru. Simpan lokal, muat ulang dan unduhan TXT diuji terpisah. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Siapkan catatan dan rekaman MP3, WAV atau OGG maksimal 10 MB. Pakai latihan.txt untuk mencoba tanpa rekaman.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh. Pilih Lihat hasil lalu Unduh hasil. Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
+    "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser."
+  ],
+  "variables": {
+    "DESKTOP": "Warnet 1999",
+    "CATATAN": "Cek warnet 01"
+  },
+  "steps": [
+    {
+      "title": "Kenali lapisan desktop",
+      "purpose": "Dua jendela perlu bisa dipilih tanpa saling mengunci.",
+      "tool": "Browser",
+      "input": "latihan.txt dan audio milik sendiri",
+      "actions": [
+        "Buka halaman lalu tekan Catatan dan Pemutar bergantian. Pegang bilah judul biru untuk menggeser jendela.",
+        "Tumpuk keduanya di tengah. Tombol Rapikan mengembalikan posisi bawaan. Periksa panel bawah di lebar 360 piksel."
+      ],
+      "prompt": "Petakan interaksi {{DESKTOP}} dari dua jendela dan panel bawah. Tulis aturan fokus, pemindahan dan cara kembali dari posisi yang menutupi kontrol.",
+      "output": "Desktop dua jendela",
+      "check": "Jendela terakhir yang dipilih ada di depan.",
+      "fix": "Tekan Rapikan dan gunakan tombol bawah bila bilah judul tertutup."
+    },
+    {
+      "title": "Periksa isi catatan",
+      "purpose": "Catatan yang terlihat belum tentu tersimpan.",
+      "tool": "Browser",
+      "input": "Desktop dua jendela",
+      "actions": [
+        "Klik Catatan dan ketik Cek warnet 01. Jika browser mengizinkan penyimpanan lokal, isian disimpan berdasarkan judul dan catatan awal.",
+        "Tekan Unduh TXT dan buka catatan.txt lewat editor teks. Periksa baris kosong dan perubahan terakhir sebelum memuat ulang."
+      ],
+      "prompt": "Audit jalur simpan untuk teks {{CATATAN}}. Bedakan isi textarea, localStorage dan unduhan. Jelaskan pesan yang dibutuhkan ketika penyimpanan ditolak.",
+      "output": "Salinan catatan lokal",
+      "check": "File memuat catatan lengkap termasuk baris kosong.",
+      "fix": "Jika penyimpanan diblokir, gunakan salinan TXT dan jangan mengandalkan refresh."
+    },
+    {
+      "title": "Coba rekaman sendiri",
+      "purpose": "Berkas audio tidak perlu keluar dari perangkat.",
+      "tool": "Browser",
+      "input": "Salinan catatan lokal",
+      "actions": [
+        "Pilih Pemutar. Klik pemilih file, pilih rekaman pendek buatan sendiri dan tekan putar pada kontrol audio. Jeda di tengah dan buka Catatan.",
+        "Pilih rekaman kedua. Versi sebelumnya melepaskan URL sementara sebelum memuat file berikutnya. Nama rekaman tidak disimpan setelah refresh."
+      ],
+      "prompt": "Buat uji pemutar audio {{DESKTOP}} meliputi pemilihan file, jeda, pergantian rekaman dan URL sementara. Jangan minta unggahan audio.",
+      "output": "Pemutar audio lokal",
+      "check": "Rekaman baru dapat diputar dan tab tidak membuka tujuan luar.",
+      "fix": "Coba rekaman lain yang didukung browser. Jangan menambahkan pemutaran otomatis."
+    },
+    {
+      "title": "Uji sesi kedua",
+      "purpose": "Data lokal hanya berguna kalau batasnya dipahami.",
+      "tool": "Browser",
+      "input": "Pemutar audio lokal",
+      "actions": [
+        "Muat ulang di browser dan alamat yang sama. Pilih Catatan dan bandingkan dengan salinan TXT. Pindah ke mode privat untuk memeriksa bahwa data tidak dijanjikan lintas sesi.",
+        "Uji Tab sampai kontrol audio dan Unduh TXT. Periksa hasil setelah jendela digeser keluar dari posisi awal."
+      ],
+      "prompt": "Susun petunjuk pemakaian {{DESKTOP}} yang menjelaskan kapan {{CATATAN}} bertahan dan kapan pengguna harus memakai berkas cadangan. Jangan menjanjikan sinkronisasi.",
+      "output": "Paket warnet portabel",
+      "check": "Di profil yang mendukung penyimpanan, teks kembali. Audio yang dipilih langsung di Pemutar perlu dipilih lagi.",
+      "fix": "Pakai file TXT hasil unduhan sebagai cadangan utama bila perilaku file lokal berubah."
+    },
+    {
+      "title": "Rakit desktop untuk penerima",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Isi catatan awal. Untuk menyertakan audio di hasil unduhan, pilih file di editor ini. Pemutar di desktop hanya mengganti audio untuk sesi itu. Unduh TXT setelah mengetik.",
+      "tool": "Browser",
+      "input": "Paket warnet portabel",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.",
+        "Ganti judul dan isi Catatan awal. Gunakan beberapa baris pendek agar mudah dibaca di jendela sempit.",
+        "Pilih rekaman di bidang Audio buatan lo. Tunggu pesan berkas dibaca, kemudian buka pratinjau. Tekan Pemutar dan putar audionya. Rekaman tidak diputar otomatis.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Tulis petunjuk pendek untuk penerima {{DESKTOP}}. Jelaskan cara membuka rekaman bawaan dan menyimpan {{CATATAN}} sambil menjaga privasi di komputer umum.",
+      "output": "Pratinjau warnet.html",
+      "check": "Teks awal dan rekaman ada saat HTML dibuka tanpa memilih ulang file. Data catatan terbaru bisa diunduh terpisah.",
+      "fix": "Pastikan rekaman dipasang lewat editor. Jika isi lama menimpa catatan awal, simpan TXT lalu gunakan judul baru."
+    },
+    {
+      "title": "Ekspor dan buka warnet.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau warnet.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk warnet-proyek.html. Tekan Unduh hasil untuk warnet.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin warnet.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk warnet.html milik {{DESKTOP}}. Fokus pada {{CATATAN}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Teks awal dan rekaman ada saat HTML dibuka tanpa memilih ulang file. Data catatan terbaru bisa diunduh terpisah.",
+      "output": "warnet.html dan catatan.txt",
+      "check": "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
+      "fix": "Buka warnet-proyek.html lalu klik Buat versi lo. Pastikan rekaman dipasang lewat editor. Jika isi lama menimpa catatan awal, simpan TXT lalu gunakan judul baru. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Teks hilang",
+      "cause": "Origin berubah atau penyimpanan tidak diizinkan",
+      "fix": "Gunakan alamat dan profil yang sama",
+      "fallback": "Tempel ulang dari TXT"
+    },
+    {
+      "symptom": "Jendela tertinggal di tepi",
+      "cause": "Ukuran layar berubah",
+      "fix": "Tekan Rapikan",
+      "fallback": "Muat ulang setelah menyimpan catatan"
+    },
+    {
+      "symptom": "Pemutar abu-abu",
+      "cause": "Belum ada file",
+      "fix": "Pilih rekaman lokal",
+      "fallback": "Uji format yang didukung di tab browser terpisah"
+    }
+  ],
+  "delivery": [
+    "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
+    "Simpan warnet-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser."
+  ],
+  "advanced": [
+    "Tambahkan tombol impor TXT dengan konfirmasi sebelum mengganti isi. Simpan posisi jendela hanya setelah gerakan selesai agar tidak menulis ke penyimpanan setiap frame."
+  ],
+  "sources": [
+    {
+      "title": "Penyimpanan lokal browser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+    },
+    {
+      "title": "Pemutar audio di browser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+    },
+    {
+      "title": "URL sementara untuk berkas lokal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+    },
+    {
+      "title": "Input mouse, pena, dan sentuhan",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events"
+    }
+  ],
+  "related": [
+    8,
+    13,
+    15
+  ]
+}

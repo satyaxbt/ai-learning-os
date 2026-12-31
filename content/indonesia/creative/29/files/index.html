@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patungan sore</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 Arial,
+          sans-serif;
+        color: var(--ink, #151922);
+        background: var(--paper, #f5f5ef);
+      }
+      button,
+      textarea,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+      }
+      button,
+      a,
+      input[type="range"],
+      select,
+      summary {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        border: 1px solid currentColor;
+        padding: 10px 17px;
+        border-radius: 32px;
+        background: transparent;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      button:hover {
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      input,
+      textarea,
+      select {
+        border: 1px solid currentColor;
+        padding: 10px 12px;
+        border-radius: 0.55rem;
+        background: transparent;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #2298ff;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        letter-spacing: -0.05em;
+        line-height: 1;
+      }
+      small,
+      .mono {
+        font:
+          600 12px/1.4 "Courier New",
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      svg,
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      output {
+        display: block;
+      }
+      button.primary {
+        color: var(--paper, #fff);
+        background: var(--ink, #151922);
+        border-color: transparent;
+      }
+      main {
+        width: min(1130px, 92%);
+        margin: auto;
+        padding: 4vh 0;
+      }
+      h1 {
+        font-size: clamp(40px, 5.7vw, 90px);
+        letter-spacing: -0.075em;
+      }
+      header {
+        margin-bottom: 3vh;
+      }
+      button[aria-pressed="true"] {
+        color: var(--paper);
+        background: var(--ink);
+      }
+      button:disabled {
+        cursor: not-allowed;
+      }
+      p {
+        font-size: clamp(16px, 1.5vw, 23px);
+      }
+      @media (max-width: 670px) {
+        .row {
+          gap: 10px;
+        }
+        button {
+          font-size: 14px;
+          padding: 10px 13px;
+        }
+      }
+      :root {
+        --ink: #302956;
+        --paper: #f1ede7;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5vw;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        height: 225px;
+        background: white;
+        font-size: 14px;
+        font-family: monospace;
+      }
+      article {
+        padding: 30px;
+        border-radius: 20px;
+        background: #3f3287;
+        color: #f5f3ff;
+      }
+      li {
+        list-style: none;
+        padding: 13px 0;
+        border-bottom: 1px solid #9386cc;
+        font-size: 21px;
+      }
+      ul {
+        padding: 0;
+      }
+      output {
+        font-size: 24px;
+        font-weight: bold;
+        color: #edff86;
+      }
+      a {
+        display: block;
+      }
+      input {
+        width: 100%;
+      }
+      label {
+        display: block;
+        margin: 8px 0;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        max-height: 320px;
+      }
+      img:not([src]) {
+        display: none;
+      }
+      details {
+        padding: 14px 0;
+      }
+      @media (max-width: 720px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 18px;
+        }
+      }
+      section > div {
+        min-width: 0;
+      }
+      summary {
+        font-weight: bold;
+      }
+      button {
+        margin: 4px 5px 4px 0;
+      }
+      #menu {
+        height: 140px;
+      }
+      #galat {
+        color: #ad2705;
+      }
+      #manual {
+        padding: 15px;
+        border-radius: 14px;
+        background: #e0d6ff;
+      }
+      h1,
+      h2,
+      output,
+      p,
+      button,
+      small,
+      .row > *,
+      strong {
+        overflow-wrap: anywhere;
+      }
+      main > * {
+        min-width: 0;
+      }
+    </style>
+    <script type="application/json" id="konfigurasi">
+      {
+        "judul": "Patungan sore",
+        "a": "Ayu",
+        "b": "Bima",
+        "c": "Cici",
+        "d": "Danu"
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="row">
+        <h1>Patungan sore</h1>
+        <small>0 Ayu · 1 Bima · 2 Cici · 3 Danu</small>
+      </header>
+      <section>
+        <div>
+          <label
+            >Foto struk · cocokkan manual, tanpa OCR<input
+              type="file"
+              accept="image/jpeg,image/png" /></label
+          ><img alt="Pratinjau struk pilihan" />
+          <details id="manual">
+            <summary>Masukkan menu tanpa JSON</summary>
+            <form>
+              <label
+                >Menu | rupiah | nomor pemesan<textarea
+                  id="menu"
+                  placeholder="Soto | 18000 | 0,1"
+                ></textarea></label
+              ><label
+                >Pajak<input
+                  id="pajak"
+                  inputmode="numeric"
+                  value="0"
+                  required /></label
+              ><label
+                >Layanan<input
+                  id="layanan"
+                  inputmode="numeric"
+                  value="0"
+                  required /></label
+              ><label
+                >Total struk<input
+                  id="total"
+                  inputmode="numeric"
+                  required /></label
+              ><button>Gunakan dan hitung</button>
+              <p id="galat" role="alert"></p>
+            </form>
+          </details>
+          <label
+            >Data struk · JSON<textarea
+              id="raw"
+              spellcheck="false"
+            ></textarea></label
+          ><button class="primary">Cek dan hitung</button>
+        </div>
+        <article>
+          <small>Bagian masing-masing</small>
+          <ul></ul>
+          <output role="status"></output>
+          <details>
+            <summary>Cara bagi</summary>
+            Porsi tiap menu dibagi rata antar pemesan. Pajak dan layanan
+            mengikuti subtotal makanan. Sisa rupiah jatuh ke pecahan terbesar,
+            lalu nomor terkecil.
+          </details>
+          <button id="save">Unduh rincian JSON</button
+          ><button id="txt">Unduh tagihan TXT</button>
+        </article>
+      </section>
+    </main>
+    <script id="perakit">
+      function aturStudio(awal) {
+        const fields = [
+          ["judul", "Nama acara", "text", "", null],
+          ["a", "Teman 0", "text", "", 24],
+          ["b", "Teman 1", "text", "", 24],
+          ["c", "Teman 2", "text", "", 24],
+          ["d", "Teman 3", "text", "", 24],
+        ];
+        const namaBerkas = "patungan";
+        const sumber = document.documentElement.cloneNode(true);
+        sumber
+          .querySelectorAll("meta[http-equiv],script:not([id])")
+          .forEach((n) => n.remove());
+        const kepala = document.createElement("div");
+        kepala.id = "studio-lo";
+        document.body.prepend(kepala);
+        const akar = kepala.attachShadow({ mode: "open" });
+        akar.innerHTML =
+          '<style> *{box-sizing:border-box} :host{display:block;position:relative;z-index:100000;font:15px/1.4 Arial,sans-serif;color:#102656;text-align:left;letter-spacing:0} .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;background:#102656;padding:7px min(3vw,30px);flex-wrap:wrap} button,textarea,input{font:inherit;max-width:100%;color:inherit}button{cursor:pointer;border:1px solid #b8c6e0;background:white;border-radius:9px;padding:9px 14px;min-height:42px;font-weight:600}button:disabled{opacity:.6}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f18030}#mulai{background:#c5edff;color:#102656}button.utama{background:#123db1;color:white;border-color:#123db1}dialog{background:#f5f8ff;color:#102656;border:0;padding:0;width:min(980px,96vw);max-width:none;border-radius:18px;max-height:96svh;overflow:auto}dialog::backdrop{background:#0b163eae}h2{margin:0;font-size:21px}header,footer{display:flex;align-items:center;flex-wrap:wrap;padding:12px 19px;gap:9px;background:white;position:sticky;z-index:2}header{top:0;justify-content:space-between;border-bottom:1px solid #dbe6f7}footer{bottom:0;border-top:1px solid #dbe6f7} .isi{padding:14px 19px}p{margin:0 0 12px;max-width:75ch}label{display:block;font-weight:bold;margin:0;padding:9px 0}input,textarea{width:100%;background:white;border:1px solid #9aaccb;border-radius:8px;padding:10px;display:block;margin-top:6px;font-weight:normal;font-size:16px}input[type=color]{height:50px;padding:5px} textarea{resize:vertical;min-height:75px}small{display:block;font-size:13px;font-weight:normal;margin:4px 0}iframe{width:100%;height:60svh;border:none;background:white}#pesan{font-weight:bold;color:#99270f;width:100%;overflow-wrap:anywhere}#pesan:empty{display:none}#hasil[hidden],#isian[hidden]{display:none}#isian{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.lebar{grid-column:1/-1}.lampiran{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lampiran img{max-height:72px;max-width:110px}.lampiran button{min-height:34px;padding:4px 12px}.lampiran:empty{display:none}@media(max-width:640px){#isian{display:block}button{padding:7px 10px;font-size:14px}header,footer,.isi{padding:10px}footer{gap:6px}.bar{font-size:13px}h2{font-size:17px}}</style><div class="bar"><b>Proyek lokal · NuraiLabs</b><button id="mulai">Buat versi lo</button></div><dialog><header><h2></h2><button id="tutup">Tutup</button></header><div class="isi"><p></p><form id="isian"></form><div id="hasil" hidden></div></div><footer><div id="pesan" role="status"></div><button id="lihat">Lihat hasil</button><button id="simpan">Simpan proyek</button><button id="unduh" class="utama">Unduh hasil</button><small>Proyek menyimpan editor. Hasil hanya berisi karya siap buka. File tidak diunggah. Simpan dulu sebelum memuat ulang.</small></footer></dialog>';
+        const elem = (q) => akar.querySelector(q),
+          dialog = elem("dialog"),
+          form = elem("form"),
+          msg = elem("#pesan");
+        let lampiran = {};
+        let sibuk = 0;
+        elem("h2").textContent = "Siapkan kelompok untuk patungan";
+        elem("p").textContent =
+          "Isi empat nama panggilan. Setelah mengunduh aplikasi, buka patungan.html, pilih foto lokal dan ketik nominalnya di bagian manual. Foto dan transaksi dari sesi ini tidak ikut disimpan ke aplikasi.";
+        const ubahRaw = () => {
+          elem("#hasil").replaceChildren();
+          elem("#hasil").hidden = true;
+          form.hidden = false;
+          elem("#lihat").textContent = "Lihat hasil";
+        };
+        elem("#mulai").onclick = () => {
+          ubahRaw();
+          msg.textContent = "";
+          dialog.showModal();
+          dialog.scrollTop = 0;
+        };
+        elem("#tutup").onclick = () => dialog.close();
+        dialog.onclose = ubahRaw;
+        form.onsubmit = (e) => e.preventDefault();
+        for (const [key, label, type, info, params] of fields) {
+          const box = document.createElement("div"),
+            w = document.createElement("label"),
+            el = document.createElement(type === "area" ? "textarea" : "input");
+          if (
+            type === "area" ||
+            type === "path" ||
+            type === "file" ||
+            type === "video" ||
+            type === "audio"
+          )
+            box.className = "lebar";
+          w.textContent = label;
+          el.id = key;
+          el.name = key;
+          if (type === "area") {
+            el.rows = Math.min(11, Math.max(3, awal[key].split("\n").length));
+            el.maxLength = 8000;
+          } else if (type === "number") {
+            el.type = "number";
+            el.min = params[0];
+            el.max = params[1];
+            el.step = params[2] || 1;
+          } else if (type === "color") el.type = "color";
+          else if (["file", "video", "audio", "ref"].includes(type)) {
+            el.type = "file";
+            el.accept =
+              type === "video"
+                ? "video/mp4,video/webm"
+                : type === "audio"
+                  ? "audio/mpeg,audio/wav,audio/ogg"
+                  : "image/jpeg,image/png,image/webp";
+            lampiran[key] = awal[key] || "";
+            const zona = document.createElement("div");
+            zona.className = "lampiran";
+            function tayang() {
+              zona.replaceChildren();
+              if (!lampiran[key]) return;
+              if (type === "file" || type === "ref") {
+                const img = document.createElement("img");
+                img.src = lampiran[key];
+                img.alt = label;
+                zona.append(img);
+              }
+              const hapus = document.createElement("button");
+              hapus.type = "button";
+              hapus.textContent = "Lepas berkas";
+              hapus.onclick = () => {
+                lampiran[key] = "";
+                el.value = "";
+                tayang();
+              };
+              zona.append(hapus);
+            }
+            el.onchange = async () => {
+              const f = el.files[0];
+              if (!f) return;
+              const max = type === "file" || type === "ref" ? 4 : 10;
+              msg.textContent = "";
+              if (
+                !el.accept.split(",").includes(f.type) ||
+                f.size > max * 1000000
+              ) {
+                el.value = "";
+                msg.textContent =
+                  "Gunakan " + el.accept + " maksimal " + max + " MB.";
+                return;
+              }
+              sibuk++;
+              try {
+                const data = await new Promise((res, rej) => {
+                  const reader = new FileReader();
+                  reader.onload = () => res(reader.result);
+                  reader.onerror = rej;
+                  reader.readAsDataURL(f);
+                });
+                if (type === "file" || type === "ref") {
+                  const probe = new Image();
+                  probe.src = data;
+                  await probe.decode();
+                }
+                lampiran[key] = data;
+                tayang();
+                msg.textContent = "Berkas dibaca di perangkat ini.";
+              } catch {
+                msg.textContent =
+                  "Berkas gagal dibaca. Periksa format dan coba lagi.";
+                el.value = "";
+              } finally {
+                sibuk--;
+              }
+            };
+            box.append(w, zona);
+            tayang();
+          } else {
+            el.type = "text";
+            el.maxLength = params || 128;
+          }
+          if (el.type !== "file") {
+            el.value = awal[key];
+            el.required = true;
+          }
+          w.append(el);
+          if (info) {
+            const hint = document.createElement("small");
+            hint.textContent = info;
+            w.append(hint);
+          }
+          if (!box.contains(w)) box.append(w);
+          form.append(box);
+        }
+        function baca() {
+          if (sibuk) throw Error("Tunggu sampai berkas selesai dibaca.");
+          if (!form.checkValidity()) {
+            ubahRaw();
+            form.reportValidity();
+            throw Error(
+              "Lengkapi semua isian sesuai rentang yang ditunjukkan.",
+            );
+          }
+          const cfg = {};
+          for (const [k, l, t] of fields) {
+            const v = form.elements.namedItem(k);
+            cfg[k] =
+              t === "number"
+                ? Number(v.value)
+                : v.type === "file"
+                  ? t === "ref"
+                    ? ""
+                    : lampiran[k]
+                  : v.value.trim();
+            if (
+              t === "path" &&
+              !/^M[\s.,\d+\-MmLlHhVvCcSsQqTtAaZzEe]+$/.test(cfg[k])
+            )
+              throw Error(
+                l + " harus berupa nilai d, dimulai dengan M, tanpa tag.",
+              );
+            if (v.type !== "file" && cfg[k] === "")
+              throw Error("Isi " + l + " lebih dulu.");
+          }
+          if (
+            new Set([cfg.a, cfg.b, cfg.c, cfg.d].map((n) => n.toLowerCase()))
+              .size !== 4
+          )
+            throw Error("Gunakan empat nama yang berbeda.");
+          return cfg;
+        }
+        function rakit(edit) {
+          const cfg = baca(),
+            html = sumber.cloneNode(true);
+          html.querySelector("#konfigurasi").textContent = JSON.stringify(
+            cfg,
+          ).replaceAll("<", "\\u003c");
+          if (!edit) html.querySelector("#perakit").remove();
+          html.querySelector("title").textContent = cfg.judul;
+          return "<!doctype html>\n" + html.outerHTML;
+        }
+        function tangkap(aksi) {
+          msg.textContent = "";
+          try {
+            aksi();
+          } catch (e) {
+            msg.textContent = e.message;
+          }
+        }
+        elem("#lihat").onclick = () =>
+          tangkap(() => {
+            if (form.hidden) {
+              ubahRaw();
+              dialog.scrollTop = 0;
+              return;
+            }
+            const f = document.createElement("iframe");
+            f.title = "Pratinjau hasil";
+            f.setAttribute("sandbox", "allow-scripts allow-downloads");
+            f.srcdoc = rakit(false);
+            elem("#hasil").replaceChildren(f);
+            elem("#hasil").hidden = false;
+            form.hidden = true;
+            elem("#lihat").textContent = "Ubah lagi";
+            dialog.scrollTop = 0;
+          });
+        const ekspor = (edit) =>
+          tangkap(() => {
+            const file = new Blob([rakit(edit)], {
+                type: "text/html;charset=utf-8",
+              }),
+              a = document.createElement("a");
+            a.download = namaBerkas + (edit ? "-proyek" : "") + ".html";
+            a.href = URL.createObjectURL(file);
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+            msg.textContent = "Cek folder unduhan untuk " + a.download + ".";
+          });
+        elem("#simpan").onclick = () => ekspor(true);
+        elem("#unduh").onclick = () => ekspor(false);
+      }
+    </script>
+    <script id="aplikasi">
+      const $ = (selector) => document.querySelector(selector);
+      const NP = JSON.parse($("#konfigurasi").textContent);
+      window.aturStudio?.(NP);
+      document.querySelector("h1").textContent = NP.judul;
+      function save(filename, content, type = "text/plain;charset=utf-8") {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          content instanceof Blob ? content : new Blob([content], { type }),
+        );
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+      }
+      const nama = [NP.a, NP.b, NP.c, NP.d];
+      $("header small").textContent = nama
+        .map((n, i) => i + " " + n)
+        .join(" · ");
+      const contoh = {
+        menu: [
+          ["Nasi", 23000, [0]],
+          ["Soto", 21500, [1]],
+          ["Mie", 18000, [2]],
+          ["Bakso", 24000, [3]],
+          ["Tahu", 15001, [0, 1, 2, 3]],
+        ],
+        pajak: 10150,
+        layanan: 5075,
+        total: 116726,
+      };
+      $("#raw").value = JSON.stringify(contoh, null, 0).replaceAll(
+        '],["',
+        '],\n["',
+      );
+      const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
+      const valid = (n) => Number.isSafeInteger(n) && n >= 0 && n <= 10000000;
+      const jumlah = (arr) => arr.reduce((a, b) => a + b, 0);
+      function bagi(uang, bobot) {
+        const total = jumlah(bobot);
+        if (!total) throw Error("Belum ada subtotal.");
+        const hasil = bobot.map((n) => Math.floor((uang * n) / total));
+        const jumlahAwal = jumlah(hasil);
+        const urut = bobot
+          .map((n, i) => ({ i, sisa: (uang * n) % total }))
+          .sort((a, b) => b.sisa - a.sisa || a.i - b.i);
+        for (let j = 0; j < uang - jumlahAwal; j++) hasil[urut[j].i]++;
+        return hasil;
+      }
+      let laporan;
+      function bersih() {
+        $("ul").replaceChildren();
+        $("#txt").disabled = $("#save").disabled = true;
+        $("output").value = "Periksa data lalu hitung kembali.";
+      }
+      function hitung() {
+        bersih();
+        try {
+          const { menu, pajak, layanan, total } = JSON.parse($("#raw").value);
+          if (
+            ![pajak, layanan, total].every(valid) ||
+            !Array.isArray(menu) ||
+            !menu.length ||
+            menu.length > 60
+          )
+            throw Error("Gunakan angka rupiah bulat dan 1–60 baris.");
+          const sub = [0, 0, 0, 0];
+          for (const [item, harga, orang] of menu) {
+            if (
+              !item ||
+              !valid(harga) ||
+              !Array.isArray(orang) ||
+              !orang.length ||
+              new Set(orang).size !== orang.length ||
+              !orang.every((i) => Number.isInteger(i) && i >= 0 && i <= 3)
+            )
+              throw Error("Cek nama, harga dan ID unik 0 sampai 3.");
+            bagi(
+              harga,
+              nama.map((_, i) => (orang.includes(i) ? 1 : 0)),
+            ).forEach((n, i) => (sub[i] += n));
+          }
+          if (jumlah(sub) + pajak + layanan !== total)
+            throw Error(
+              "Selisih " +
+                rupiah(jumlah(sub) + pajak + layanan - total) +
+                ". Cocokkan foto lagi.",
+            );
+          const tax = bagi(pajak, sub),
+            fee = bagi(layanan, sub),
+            bagian = sub.map((n, i) => n + tax[i] + fee[i]);
+          if (jumlah(bagian) !== total) throw Error("Pembulatan perlu dicek.");
+          laporan = nama.map((nama, i) => ({
+            nama,
+            makan: sub[i],
+            pajak: tax[i],
+            layanan: fee[i],
+            bayar: bagian[i],
+          }));
+          for (const r of laporan) {
+            let li = document.createElement("li");
+            li.className = "row";
+            li.innerHTML = "<strong></strong><span></span>";
+            li.firstChild.textContent = r.nama;
+            li.lastChild.textContent = rupiah(r.bayar);
+            $("ul").append(li);
+          }
+          $("output").value = "Cocok · " + rupiah(total);
+          $("#txt").disabled = $("#save").disabled = false;
+        } catch (e) {
+          $("output").value =
+            e instanceof SyntaxError
+              ? "JSON belum valid. Cek petik dan koma."
+              : e.message;
+        }
+      }
+      $("#raw").oninput = bersih;
+      $(".primary").onclick = hitung;
+      let url;
+      $("input").onchange = (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(f);
+        $("img").src = url;
+        $("#raw").value = "";
+        $("#menu").value = $("#total").value = "";
+        $("#pajak").value = $("#layanan").value = "0";
+        $("#manual").open = true;
+        bersih();
+      };
+      $("#save").onclick = () =>
+        save(
+          "patungan.json",
+          JSON.stringify(laporan, null, 2),
+          "application/json",
+        );
+      hitung();
+      $("#menu").value = contoh.menu
+        .map(([n, h, orang]) => [n, h, orang.join(",")].join(" | "))
+        .join("\n");
+      for (const k of ["pajak", "layanan", "total"])
+        $("#" + k).value = contoh[k];
+      $("form").oninput = () => {
+        bersih();
+        $("#raw").value = "";
+        $("#galat").textContent = "";
+      };
+      $("form button").type = "button";
+      $("form").onsubmit = (e) => e.preventDefault();
+      $("form").onkeydown = (e) => {
+        if (e.key === "Enter" && e.target.tagName === "INPUT") {
+          e.preventDefault();
+          $("form button").click();
+        }
+      };
+      $("form button").onclick = (e) => {
+        if (!$("form").reportValidity()) return;
+        e.preventDefault();
+        bersih();
+        try {
+          const angka = (s) => {
+            if (!/^\d+$/.test(s.trim()))
+              throw Error("Tulis angka bulat tanpa tanda baca.");
+            return Number(s);
+          };
+          const menu = $("#menu")
+            .value.trim()
+            .split("\n")
+            .map((s, i) => {
+              const t = s.split("|").map((x) => x.trim());
+              if (t.length !== 3 || !t[0] || !t[1] || !t[2])
+                throw Error(
+                  "Periksa baris " + (i + 1) + ". Contoh: Tahu | 6000 | 0,1",
+                );
+              return [t[0], angka(t[1]), t[2].split(",").map(angka)];
+            });
+          const [pajak, layanan, total] = ["pajak", "layanan", "total"].map(
+            (k) => angka($("#" + k).value),
+          );
+          $("#raw").value = JSON.stringify({ menu, pajak, layanan, total });
+          hitung();
+          $("#galat").textContent = $("#txt").disabled ? $("output").value : "";
+          if (!$("#txt").disabled)
+            $("article").scrollIntoView({ block: "center" });
+        } catch (err) {
+          $("#galat").textContent = err.message;
+        }
+      };
+      $("#txt").onclick = () =>
+        save(
+          "tagihan.txt",
+          [
+            NP.judul,
+            ...laporan.map(
+              (r) =>
+                r.nama +
+                " · makan " +
+                rupiah(r.makan) +
+                " + pajak " +
+                rupiah(r.pajak) +
+                " + layanan " +
+                rupiah(r.layanan) +
+                " = " +
+                rupiah(r.bayar),
+            ),
+            $("output").value,
+          ].join("\n"),
+        );
+    </script>
+  </body>
+</html>

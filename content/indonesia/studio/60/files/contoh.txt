@@ -1,0 +1,13 @@
+Buka index.html untuk mencoba konversi satu berkas. Jalankan node layanan.mjs --test di folder yang sama untuk memeriksa layanan dua tim.
+
+Catatan asal dan izin komponen — Setiap dependensi yang ingin didistribusikan punya rujukan sumber.
+
+Konversi acuan dan satu fitur yang akan diuji — Tas memiliki jumlah berupa teks 17. Baris dengan terlalu banyak kolom memblokir unduhan.
+
+Dua sesi dengan daftar pekerjaan terpisah — Tim 1 bisa membuka JSON, sementara daftar Tim 2 kosong.
+
+Layanan uji lokal dengan laporan kelayakan — Habisnya kuota satu tim tidak menghalangi tim lain. Kunci dan daftar lama berakhir saat server dimatikan.
+
+Dua kunci sesi membuka daftar hasil berbeda di http://127.0.0.1:4179. Setiap tim bisa mengunduh hingga tiga hasil konversi per sesi.
+
+Prototipe internal menyimpan data di memori. Belum ada transaksi, akun permanen, sertifikasi lisensi atau layanan publik.

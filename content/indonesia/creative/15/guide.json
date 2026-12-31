@@ -1,0 +1,189 @@
+{
+  "id": 15,
+  "slug": "game-kurir-satu-tombol",
+  "title": "Bikin game browser sampai bisa dimainkan bareng teman bergantian",
+  "description": "Buat gim kurir dua pemain dengan nama, warna dan tempo pilihan. Main bergantian lewat tombol, sentuhan atau spasi.",
+  "category": "creative",
+  "tags": [
+    "game",
+    "arcade",
+    "dua pemain",
+    "Canvas"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 25,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "level.json dan aturan giliran",
+    "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut."
+  ],
+  "outputs": [
+    "HTML"
+  ],
+  "preview": "Kurir Kilat adalah game orisinal satu layar. Dua pemain bergantian memakai perangkat yang sama.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Di Chrome, nama pemain baru muncul di HTML mandiri. Lima lompatan dengan tombol layar menghasilkan status Terkirim. Tabrakan, pergantian giliran dan spasi juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan. Pilih Lihat hasil lalu Unduh hasil. Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
+    "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
+  ],
+  "variables": {
+    "GAME": "Kurir Kilat",
+    "TARGET": "5 kerucut"
+  },
+  "steps": [
+    {
+      "title": "Pahami satu putaran",
+      "purpose": "Aturan pendek perlu langsung bisa dibuktikan pemain baru.",
+      "tool": "Browser",
+      "input": "level.json dan aturan giliran",
+      "actions": [
+        "Tekan Mulai tanpa melompat. Saat kurir menyentuh kerucut, lihat status Tabrakan dan tombol Giliran B. Tekan tombol untuk memulai putaran berikutnya.",
+        "Buka level.json. Cocokkan posisi kerucut pertama di 385 dengan array rintangan di skrip. Kurir berada di kiri dan jalan bergerak ke kiri."
+      ],
+      "prompt": "Tuliskan instruksi {{GAME}} dalam dua kalimat untuk dua orang yang memakai satu keyboard. Sebutkan tujuan {{TARGET}}, cara lompat dan kapan giliran berpindah.",
+      "output": "Aturan dua pemain",
+      "check": "Sesudah tabrakan, skor pemain lama tetap terlihat sampai pemain baru mulai.",
+      "fix": "Kalau pemain langsung berganti dua kali, periksa hanya satu pemanggilan selesai per putaran."
+    },
+    {
+      "title": "Kalibrasi lompatan",
+      "purpose": "Lompatan perlu cukup tinggi dan cukup lama untuk melampaui satu kerucut.",
+      "tool": "Browser",
+      "input": "Aturan dua pemain",
+      "actions": [
+        "Di aksi, kecepatan vertikal awal 562 piksel per detik. Fungsi langkah menguranginya sebesar 1180 kali selang waktu. Puncak teoritis sekitar 134 piksel setelah 0,48 detik.",
+        "Tekan lompat saat tepi kerucut mendekati x = 270 pada kanvas asli. Gunakan spasi, tombol atau ketuk gambar. Tekanan di udara diabaikan."
+      ],
+      "prompt": "Periksa waktu puncak dan durasi satu lompatan {{GAME}} dari parameter level. Berikan kisaran jarak aman untuk mulai melompat pada laju 230 piksel per detik. Tandai hasil sebagai perkiraan.",
+      "output": "Lompatan tunggal",
+      "check": "Roda melewati kerucut dan kurir mendarat sebelum kerucut berikutnya.",
+      "fix": "Jika lompat terlalu awal, tunggu sampai kerucut lebih dekat. Jangan menambah tenaga lompat sebelum memeriksa waktu."
+    },
+    {
+      "title": "Uji benturan dan skor",
+      "purpose": "Pemain dapat poin hanya jika benar-benar lewat.",
+      "tool": "Browser",
+      "input": "Lompatan tunggal",
+      "actions": [
+        "Benturan diperiksa pada rentang badan x 120 sampai 199 ketika tinggi kurang dari 48. Skor bertambah setelah sisi belakang rintangan melewati 120.",
+        "Lompat satu kali, lalu biarkan kerucut kedua mengenai kurir. Giliran baru harus kembali ke nol dan menyimpan rekor pemain sebelumnya."
+      ],
+      "prompt": "Susun kasus uji {{GAME}} untuk tabrakan, lompat ganda, skor tepat setelah roda lewat, dan target {{TARGET}}. Beri hasil yang diharapkan pada kedua rekor.",
+      "output": "Skor tiap pemain",
+      "check": "Satu rintangan yang dilewati menyumbang satu poin. Rekor A tidak menimpa B.",
+      "fix": "Hitung jumlah rintangan di belakang kurir setiap frame, jangan menambah skor terus selama rintangan berada di kiri."
+    },
+    {
+      "title": "Periksa setiap jalur mulai ulang",
+      "purpose": "Permainan bergantian perlu aman ketika tab ditinggal.",
+      "tool": "Browser",
+      "input": "Skor tiap pemain",
+      "actions": [
+        "Minta teman memakai tombol layar saat lo selesai. Uji putaran menang dengan lima lompatan terpisah. Setelah Terkirim, pemain berikutnya mulai lewat tombol yang sama.",
+        "Pindah tab saat permainan aktif. Versi contoh membatalkan putaran dan menawarkan Ulang giliran tanpa memindahkan pemain. Muat ulang menghapus kedua rekor."
+      ],
+      "prompt": "Audit alur mulai, gagal, menang dan ulang giliran di {{GAME}}. Tulis urutan tombol untuk menguji tiap jalur di HP dan desktop.",
+      "output": "Game dua pemain lokal",
+      "check": "Tidak ada dua putaran berjalan bersamaan dan satu tombol cukup untuk bermain.",
+      "fix": "Periksa pembatalan requestAnimationFrame saat tab disembunyikan dan reset jarak saat mulai."
+    },
+    {
+      "title": "Buat pertandingan dua pemain",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Isi nama panggilan dan warna helm untuk membedakan pemain saat bergantian di satu perangkat. Rentang 190–285 piksel per detik menjaga jarak antarhalangan tetap masuk akal.",
+      "tool": "Browser",
+      "input": "Game dua pemain lokal",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.",
+        "Isi nama pendek yang berbeda. Tetapkan dua warna helm yang mudah dibedakan dari langit. Pilih 190 untuk belajar atau 230 untuk kecepatan contoh.",
+        "Di pratinjau, tekan Mulai lalu tunggu tabrakan. Klik Giliran diikuti nama pemain berikutnya. Saat kerucut mendekat, tekan Lompat.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Tulis dua versi aturan {{GAME}} untuk tempo 190 dan 230 piksel per detik. Beri satu petunjuk visual untuk melewati {{TARGET}} dan satu cara memastikan giliran pemain berganti.",
+      "output": "Pratinjau kurir.html",
+      "check": "Nama di layar berganti ketika putaran berikutnya dimulai. Skor aktif kembali nol, rekor pemain pertama tetap terlihat.",
+      "fix": "Jika kerucut terasa datang terlalu cepat, turunkan kecepatan satu langkah dan tes lagi dari awal."
+    },
+    {
+      "title": "Ekspor dan buka kurir.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau kurir.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk kurir-proyek.html. Tekan Unduh hasil untuk kurir.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin kurir.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk kurir.html milik {{GAME}}. Fokus pada {{TARGET}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Nama di layar berganti ketika putaran berikutnya dimulai. Skor aktif kembali nol, rekor pemain pertama tetap terlihat.",
+      "output": "kurir.html",
+      "check": "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
+      "fix": "Buka kurir-proyek.html lalu klik Buat versi lo. Jika kerucut terasa datang terlalu cepat, turunkan kecepatan satu langkah dan tes lagi dari awal. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Kurir melompat berkali-kali",
+      "cause": "Tombol ditahan",
+      "fix": "Abaikan event repeat dan cek posisi tanah",
+      "fallback": "Gunakan klik layar"
+    },
+    {
+      "symptom": "Skor lompat dua angka",
+      "cause": "Poin ditambah setiap frame",
+      "fix": "Hitung ulang rintangan yang sudah lewat",
+      "fallback": "Coba satu kerucut dulu"
+    },
+    {
+      "symptom": "Putaran tersendat",
+      "cause": "Waktu frame panjang",
+      "fix": "Pertahankan batas langkah 0,04 detik",
+      "fallback": "Kurangi detail gedung di latar"
+    }
+  ],
+  "delivery": [
+    "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
+    "Simpan kurir-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
+  ],
+  "advanced": [
+    "Ubah hanya satu jarak antar kerucut per iterasi. Catat titik gagal dua pemain. Pertahankan jeda lebih panjang dari jarak yang ditempuh selama satu lompatan penuh."
+  ],
+  "sources": [
+    {
+      "title": "Kanvas dan gambar di browser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+    },
+    {
+      "title": "Mengatur waktu animasi",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+    },
+    {
+      "title": "Nama tombol keyboard",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key"
+    }
+  ],
+  "related": [
+    16,
+    17,
+    18
+  ]
+}

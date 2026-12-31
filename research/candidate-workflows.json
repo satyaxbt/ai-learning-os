@@ -1,0 +1,5067 @@
+[
+  {
+    "id": 1,
+    "title": "Turn one product photo into a 15-second commercial",
+    "category": "video",
+    "problem": "Packaging drifts between generated shots.",
+    "output": "A four-shot, label-safe MP4",
+    "audience": "Small commerce studios",
+    "evidence": "A seller re-filmed mugs to protect their shape. A production brief explicitly asks for exact packaging. Indonesian tutorials also address detail drift.",
+    "urls": [
+      "https://www.reddit.com/r/growmybusiness/comments/1yeaacu/tried_making_our_own_product_videos_with_ai/",
+      "https://www.upwork.com/freelance-jobs/apply/Commercial-Video-Producer-for-Realistic-Ecommerce-Product-Ads_~022125501931515597566/",
+      "https://syahran.com/id/blog/video-dari-foto-dengan-ai",
+      "https://ruangvisual.com/artikel/video-iklan-ai"
+    ],
+    "dates": [
+      "13d ago (relative)",
+      null,
+      "2026-12-07",
+      "2026-10-12"
+    ],
+    "solution": "Reference-guided image to video",
+    "weakness": "Generative camera orbit invents unseen surfaces.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Client-ready cut from one approved still with no paid rerolls.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Use an art-directed camera and light pass while preserving one cutout.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 97,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 2,
+    "title": "Animate a conference opener and reusable speaker titles",
+    "category": "video",
+    "problem": "Dozens of speakers need titles with different line lengths and the same cadence.",
+    "output": "Opener and replaceable speaker lower third",
+    "audience": "Event editors",
+    "evidence": "Editors ask about mass-producing names and fitting two lines. Coding assistants often produce stiff reveals.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1qsdwml",
+      "https://www.reddit.com/r/AfterEffects/comments/11rsinw",
+      "https://www.reddit.com/r/claudeskills/comments/1yqmajb/how_are_people_making_smooth_motion_graphics/"
+    ],
+    "dates": [
+      "11 months ago (relative)",
+      "3.8 years ago (relative)",
+      "last week (relative)"
+    ],
+    "solution": "Duplicating motion comps",
+    "weakness": "Late name corrections break geometry.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Data fitting and deterministic timing transfer to any event.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 94,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 3,
+    "title": "Turn a technical article into an animated explainer",
+    "category": "video",
+    "problem": "Narrated diagrams drift out of sync or overstate the source.",
+    "output": "A captioned frame-accurate 18-second animated diagram",
+    "audience": "Technical educators",
+    "evidence": "An instructor asks for diagrams with narration. A public video skill demonstrates turning documentation into timed visuals. A creator tutorial shows interest in animated boards.",
+    "urls": [
+      "https://www.reddit.com/r/generativeAI/comments/1yf7lle/best_engine_for_short_educational_color_videos/",
+      "https://github.com/petergyang/video-explainer",
+      "https://www.youtube.com/watch?v=mV74tDW0mc0"
+    ],
+    "dates": [
+      "11d ago (relative)",
+      null,
+      "2mo ago (relative)"
+    ],
+    "solution": "Prompt-driven full scene generation",
+    "weakness": "Hard to inspect causality or exact word timing.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Reusable developer education and onboarding films.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Connect each line of copy to a measurable state change with a reproducible cue sheet.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 97,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 4,
+    "title": "Keep one character consistent through three camera cuts",
+    "category": "video",
+    "problem": "The costume and face change between takes.",
+    "output": "Three-cut character sequence",
+    "audience": "Independent animators",
+    "evidence": "Directors report face and wardrobe drift. A comics tool user requests the same identity across panels.",
+    "urls": [
+      "https://www.reddit.com/r/aifilmmaking/comments/1ysxhae/what_i_learned_about_keeping_ai_characters/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1w484j8/what_i_learned_about_character_consistency_while/",
+      "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory/discussions/161"
+    ],
+    "dates": [
+      "6 days ago (relative)",
+      "4 months ago (relative)",
+      "2023-09-15"
+    ],
+    "solution": "Reference-only generation",
+    "weakness": "Even a good still cannot lock later frames.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A single articulated drawing gives checkable landmarks.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 94,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 5,
+    "title": "Cut a launch trailer from one working interface",
+    "category": "video",
+    "problem": "Screen tours meander through loading states before showing the outcome.",
+    "output": "Product demo MP4",
+    "audience": "Indie founders",
+    "evidence": "A developer seeks more deliberate launches. HN and an open tool document friction with recording and editing.",
+    "urls": [
+      "https://www.reddit.com/r/ClaudeCode/comments/1yvtexj/how_are_you_creating_visually_impressive_product/",
+      "https://news.ycombinator.com/item?id=48119092",
+      "https://github.com/siddharthvaddem/openscreen"
+    ],
+    "dates": [
+      "2 days ago (relative)",
+      null,
+      null
+    ],
+    "solution": "One continuous screen capture",
+    "weakness": "No visual hierarchy or early payoff.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Real interface states and edit points make the cut auditable.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 99,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 6,
+    "title": "Animate an exploded view of a three-part lens",
+    "category": "video",
+    "problem": "Moving pieces obscure the assembly order and hide small details.",
+    "output": "Annotated assembly shot",
+    "audience": "Product artists",
+    "evidence": "A client asks for labeled layer separation. A Blender artist shares an exploded assembly study.",
+    "urls": [
+      "https://www.upwork.com/freelance-jobs/apply/Exploded-View-Animation-Hardwood-Sports-Floor-System-from-Revit-BIM_~022132550360508145067/",
+      "https://www.reddit.com/r/blender/comments/10rlrxx",
+      "https://www.reddit.com/r/blender/comments/s9hwde"
+    ],
+    "dates": [
+      null,
+      "3.9 years ago (relative)",
+      "4.9 years ago (relative)"
+    ],
+    "solution": "Manually keyframing each part",
+    "weakness": "Individual objects drift off axis and collide.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      4,
+      4,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "An axial rig is visually clear enough to grade without CAD.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 86,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 7,
+    "title": "Cut a screen recording into a zoomed software tutorial",
+    "category": "video",
+    "problem": "Small click targets disappear in raw screen recordings.",
+    "output": "Annotated walkthrough",
+    "audience": "Trainers",
+    "evidence": "Training authors ask for zooms and annotations. Several open tools target explicit zoom control.",
+    "urls": [
+      "https://www.reddit.com/r/instructionaldesign/comments/1rq88sp/screen_recording_workflow_for_software_training/",
+      "https://www.reddit.com/r/macapps/comments/1wxe619/os_openscreen_20_a_screen_studio_alternative/",
+      "https://news.ycombinator.com/item?id=51117169"
+    ],
+    "dates": [
+      "9 months ago (relative)",
+      "2 months ago (relative)",
+      "yesterday (relative)"
+    ],
+    "solution": "Manual scale keyframes",
+    "weakness": "Retiming an edit breaks the callouts.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Using source times and destination times separately keeps corrections local.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 99,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 8,
+    "title": "Draw a documentary route across a dated map",
+    "category": "video",
+    "problem": "People want moving routes without paying for a specialist plug-in.",
+    "output": "Annotated route clip",
+    "audience": "Documentary editors",
+    "evidence": "Creators ask how to make travel and history routes. A browser tool demonstrates this approach.",
+    "urls": [
+      "https://www.reddit.com/r/YouTubeCreators/comments/1yr8fkk/how_can_i_make_highquality_map_animation_videos/",
+      "https://www.reddit.com/r/davinciresolve/comments/1yiqxl9/best_map_animating_app/",
+      "https://www.reddit.com/r/TravelTubers/comments/1v3nqot/how_do_you_create_maps_and_route_graphics_for/",
+      "https://github.com/rampeled1/map-animator"
+    ],
+    "dates": [
+      "last week (relative)",
+      "2 weeks ago (relative)",
+      "5 months ago (relative)",
+      null
+    ],
+    "solution": "Animated screenshots",
+    "weakness": "Unclear attribution and arbitrary timing can mislead.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "A schematic with a source key makes approximation explicit.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 95,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 9,
+    "title": "Time kinetic type to a spoken line",
+    "category": "video",
+    "problem": "Words land late and animated captions reflow between beats.",
+    "output": "Word-timed type animation",
+    "audience": "Social editors",
+    "evidence": "Editors struggle with word entrances and efficient caption production. A GitHub issue asks about preserving word times.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1wwggo7/am_i_dumb_i_dont_understand_text_animation/",
+      "https://www.reddit.com/r/premiere/comments/1yceo07/how_is_this_text_effect_done_efficiently/",
+      "https://github.com/SubtitleEdit/subtitleedit/issues/8908"
+    ],
+    "dates": [
+      "2 months ago (relative)",
+      "3 weeks ago (relative)",
+      "2024-10-14"
+    ],
+    "solution": "A separate layer for each word",
+    "weakness": "Edits displace later cues.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A cue sheet keeps layout and timing independently reviewable.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 99,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 10,
+    "title": "Measure a reference transition and build an original match cut",
+    "category": "video",
+    "problem": "A cut feels wrong even with two similarly shaped props.",
+    "output": "Matched original transition",
+    "audience": "Assistant editors",
+    "evidence": "Two editors ask for frame-matched transitions and receive framing advice.",
+    "urls": [
+      "https://www.reddit.com/r/VideoEditors/comments/1xz7aup/need_help/",
+      "https://www.reddit.com/r/VideoEditors/comments/1sh5b8w/how_can_i_recreate_this_match_cut_effect_so/"
+    ],
+    "dates": [
+      "last month (relative)",
+      "8 months ago (relative)"
+    ],
+    "solution": "Generic transition presets",
+    "weakness": "Alignment still has to happen in the source shots.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Measuring screen coordinates teaches a transferable craft with original artwork.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 11,
+    "title": "Make a four-second brand loop with an invisible seam",
+    "category": "video",
+    "problem": "Looping footage catches at the restart.",
+    "output": "Four-second brand ident",
+    "audience": "Identity designers",
+    "evidence": "Editors describe resets and endpoint ambiguity. A recent design critique includes a looping shape.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1htcku8",
+      "https://www.reddit.com/r/AfterEffects/comments/199yvlw",
+      "https://www.reddit.com/r/AfterEffects/comments/1yvjust/test_task_for_a_motion_design_job_got_not_quite/"
+    ],
+    "dates": [
+      "2.0 years ago (relative)",
+      "3.0 years ago (relative)",
+      "2 days ago (relative)"
+    ],
+    "solution": "Repeating the initial keyframe",
+    "weakness": "Double exposure of the endpoint introduces a pause.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "An exact periodic sample solves a visible error.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 92,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 12,
+    "title": "Turn a microfiction into a 24-second silent film",
+    "category": "video",
+    "problem": "A written story has no immediate translation into producible shots.",
+    "output": "Narrative short",
+    "audience": "First-time filmmakers",
+    "evidence": "Filmmakers ask how to build shots from scripts and whether to approve stills before animation.",
+    "urls": [
+      "https://www.reddit.com/r/aifilmmaking/comments/1yqx017/how_do_you_make_an_al_video_from_a_script/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1yknj1q/do_you_storyboard_with_still_images_first_or_go/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1ydanqa/what_type_of_storyboarding_do_you_do_if_at_all/"
+    ],
+    "dates": [
+      "last week (relative)",
+      "2 weeks ago (relative)",
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Rendering each paragraph as a scene",
+    "weakness": "Textual backstory does not translate into visible action.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "An original silent short forces a visible cause and consequence.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 13,
+    "title": "Turn a desktop screenshot into a responsive interactive site",
+    "category": "web",
+    "problem": "Phone layout hides controls the original capture cannot specify.",
+    "output": "Working event selector plus desktop and mobile acceptance tests",
+    "audience": "Designers handing off a single desktop comp",
+    "evidence": "A workshop organizer reports clipped photos and buried booking controls. HN flags poor mobile code display and skill authors specify screenshot review. A public Space demonstrates reconstruction.",
+    "urls": [
+      "https://www.reddit.com/r/web_design/comments/1y9zn2w/can_i_create_a_responsive_website_with_no_design/",
+      "https://news.ycombinator.com/item?id=40544375",
+      "https://github.com/OneWave-AI/claude-skills/blob/main/screenshot-to-code/SKILL.md",
+      "https://huggingface.co/spaces/HuggingFaceM4/screenshot2html/blob/main/README.md"
+    ],
+    "dates": [
+      "1mo ago (relative)",
+      "2024-06-01",
+      null,
+      null
+    ],
+    "solution": "Screenshot to markup tools",
+    "weakness": "A single bitmap omits keyboard states and narrow behavior.",
+    "tools": [
+      "Browser",
+      "Playwright",
+      "Node.js",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Lower rework on client handoff through portable regression tests.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      3
+    ],
+    "selected": true,
+    "rationale": "Pair a real interface with explicit decisions at sizes absent from the source.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 98,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 14,
+    "title": "Scroll through a 3D product reveal",
+    "category": "web",
+    "problem": "Mobile swipes fight orbit controls",
+    "output": "Scrubbable product exploded view",
+    "audience": "Portfolio developers",
+    "evidence": "Two forum questions cover touch conflicts and synchronized cameras.",
+    "urls": [
+      "https://discourse.threejs.org/t/orbit-controls-scroll-on-mobile-is-not-working/40658",
+      "https://discourse.threejs.org/t/smooth-camera-movement-like-on-soot-website-how-to-achieve-it/83239"
+    ],
+    "dates": [
+      "2022-07-23",
+      "2025-05-28"
+    ],
+    "solution": "Drag orbit widget",
+    "weakness": "Intercepts touch scroll",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Product microsites",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Independent poses are easy to verify on phones.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 92,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 15,
+    "title": "Turn a design handoff into a themeable ticket selector",
+    "category": "web",
+    "problem": "Handoff loses the meaning of component variants",
+    "output": "Token map and working tickets UI",
+    "audience": "Design engineers",
+    "evidence": "Developers ask how to interpret variants and report generated CSS errors.",
+    "urls": [
+      "https://forum.figma.com/share-your-feedback-26/why-does-reading-a-figma-file-still-feel-like-archaeology-in-2026-52613",
+      "https://forum.figma.com/ask-the-community-7/how-to-see-the-difference-between-variants-29955",
+      "https://forum.figma.com/report-a-problem-6/make-kit-creating-css-library-with-syntax-errors-from-figma-variables-54653"
+    ],
+    "dates": [
+      "2026-04-03",
+      "2024-07-01",
+      "2026-06-23"
+    ],
+    "solution": "Copy each frame as CSS",
+    "weakness": "Raw values drift when the theme changes",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Ticket sales prototypes",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Exposes semantic state mapping in a working control.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 95,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 16,
+    "title": "Prototype a client proofing desk with revision history",
+    "category": "web",
+    "problem": "Conflicting reviewers approve different versions",
+    "output": "Local review log with version guards",
+    "audience": "Freelance studios",
+    "evidence": "Agency teams describe lost decisions and conflicting responses.",
+    "urls": [
+      "https://www.reddit.com/r/lowcode/comments/1ysdecp/whats_the_best_way_to_build_a_custom_client/",
+      "https://www.reddit.com/r/agency/comments/1k9iiz9/how_are_you_all_managing_client_approvals/"
+    ],
+    "dates": [
+      "2026-12-24",
+      "2025-04-28"
+    ],
+    "solution": "Email threads",
+    "weakness": "No reliable current-version check",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Studio proofing prototype",
+    "scores": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A local rehearsal isolates the decision logic and avoids storing real client data.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 4,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 17,
+    "title": "Turn a stock sheet into an editable restock app",
+    "category": "web",
+    "problem": "Stock edits overwrite source rows",
+    "output": "Validated stock editor and replenishment file",
+    "audience": "Retail operators",
+    "evidence": "An app creator describes spreadsheet friction and HN discusses searchable CSV tables. Inventory is an editorial example.",
+    "urls": [
+      "https://www.reddit.com/r/WebApps/comments/1yegpv7/i_got_tired_of_seeing_businesses_struggle_with/",
+      "https://news.ycombinator.com/item?id=44057612"
+    ],
+    "dates": [
+      "2026-12-06",
+      "2025-05-22"
+    ],
+    "solution": "Shared spreadsheet",
+    "weakness": "Inconsistent stock units and unrestricted edits",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Small-shop inventory",
+    "scores": [
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "Offers a controlled import and export round trip.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 88,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 18,
+    "title": "Build a local browser clipper for sourced quotes",
+    "category": "web",
+    "problem": "Saving a quote loses its attribution",
+    "output": "Browser popup with source and local records",
+    "audience": "Researchers",
+    "evidence": "HN discussions pair extension permissions with highlight capture and archival.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=34006202",
+      "https://news.ycombinator.com/item?id=43856801"
+    ],
+    "dates": [
+      "2022-12-15",
+      "2025-05-01"
+    ],
+    "solution": "Hosted clipping services",
+    "weakness": "Often more access than a manual quote needs",
+    "tools": [
+      "Chrome Extensions"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Editorial research",
+    "scores": [
+      4,
+      5,
+      4,
+      4,
+      4,
+      3,
+      4
+    ],
+    "selected": true,
+    "rationale": "Explicit paste and local storage keep permissions inspectable.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 82,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 19,
+    "title": "Turn survey counts into a scrolling data story",
+    "category": "web",
+    "problem": "Chart and narrative get out of sync",
+    "output": "Keyboard-accessible chart chapters",
+    "audience": "Newsroom teams",
+    "evidence": "Limited evidence from a client story project and public skills covering scene design and CSV stories.",
+    "urls": [
+      "https://github.com/iris-stories/codes2026-scrolly--hd-client-team",
+      "https://github.com/openai/plugins/blob/main/plugins/build-web-data-visualization/skills/scrollytelling-and-parallax-data-visualization/references/story-patterns-and-scene-contracts.md",
+      "https://github.com/anriueno/scrollytelling-kit/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null,
+      null
+    ],
+    "solution": "Slides with static charts",
+    "weakness": "Scroll state and backtracking absent",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Data journalism",
+    "scores": [
+      3,
+      4,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Concrete source counts support a testable narrative.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 83,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 20,
+    "title": "Redesign a booking form without losing selections",
+    "category": "web",
+    "problem": "AI restyling breaks working flows",
+    "output": "Switchable themes and behavior checks",
+    "audience": "Product teams",
+    "evidence": "One user reports destructive refactoring and another needs module-by-module consistency. Booking is the sample flow.",
+    "urls": [
+      "https://www.reddit.com/r/Anthropic/comments/1yeiesb/has_anyone_experienced_claude_completely/",
+      "https://www.reddit.com/r/Frontend/comments/1sg14qt/ai_framework_for_aligning_updated_web_application/"
+    ],
+    "dates": [
+      "3 weeks ago",
+      "8 months ago"
+    ],
+    "solution": "Regenerate whole page",
+    "weakness": "Loses field contracts",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Checkout redesigns",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "Make behavior independently testable before changing style.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 93,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 21,
+    "title": "Turn a pencil mark into a compact brand manual",
+    "category": "design",
+    "problem": "Client receives a logo without usage rules",
+    "output": "Reusable mark and concise usage guide",
+    "audience": "Freelance designers",
+    "evidence": "Designers ask how to show misuse and what to include at handoff.",
+    "urls": [
+      "https://www.reddit.com/r/Design/comments/1y5yctm/should_my_brand_guide_show_logo_misuse_instead_of/",
+      "https://www.reddit.com/r/branding/comments/1yegkqs/brand_designers_what_have_you_changed_about_your/"
+    ],
+    "dates": [
+      "last month",
+      "3 weeks ago"
+    ],
+    "solution": "Logo folder",
+    "weakness": "No clear-space or misuse examples",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Brand starter kits",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      3
+    ],
+    "selected": true,
+    "rationale": "Couples editable geometry to rules a client can apply.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 91,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 22,
+    "title": "Stage one product cutout in three studio sets",
+    "category": "design",
+    "problem": "Generated shots change labels and proportions",
+    "output": "Aligned product composites",
+    "audience": "Store owners",
+    "evidence": "Two shop owners explicitly ask how to preserve a real item in campaign visuals.",
+    "urls": [
+      "https://www.reddit.com/r/ecommerce/comments/1yslk1x/best_ai_tool_for_marketing_product_photos_that/",
+      "https://www.reddit.com/r/smallbusinessowner/comments/1yilu27/what_is_the_best_ai_product_photography_app_for/"
+    ],
+    "dates": [
+      "6 days ago",
+      "2 weeks ago"
+    ],
+    "solution": "Regenerate entire shot",
+    "weakness": "Label drift",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Catalog shoots",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A locked source layer allows direct comparison.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 99,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 23,
+    "title": "Build a responsive logo family down to 16 pixels",
+    "category": "design",
+    "problem": "Detailed marks disappear at small sizes",
+    "output": "Three optical sizes and favicon assets",
+    "audience": "Brand leads",
+    "evidence": "Logo designers discuss legibility testing at tiny display sizes.",
+    "urls": [
+      "https://www.reddit.com/r/logodesign/comments/1ue8s5a",
+      "https://www.reddit.com/r/logodesign/comments/1rushl7"
+    ],
+    "dates": [
+      "2026-06-24",
+      "2026-03-15"
+    ],
+    "solution": "Scale full wordmark",
+    "weakness": "Thin counters close",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "App launch kits",
+    "scores": [
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A practical proof at native pixel density complements guide creation.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 24,
+    "title": "Art-direct a coordinated series of gig posters",
+    "category": "design",
+    "problem": "New event briefs scatter visual direction",
+    "output": "Three related poster editions",
+    "audience": "Venue teams",
+    "evidence": "Two design interviews document ongoing venue commissions and a community experiment explores style continuity.",
+    "urls": [
+      "https://www.itsnicethat.com/articles/mark-bohle-raffael-kormann-tonight-at-merlin-graphic-design-220121",
+      "https://www.itsnicethat.com/articles/carilla-karahan-twentynine-palms-graphic-design-project-260923",
+      "https://www.reddit.com/r/ChatGPTPro/comments/1liqjg2"
+    ],
+    "dates": [
+      "5.9 years ago",
+      "3.3 years ago",
+      "2025-06-23"
+    ],
+    "solution": "Copy last poster",
+    "weakness": "Either repetitive or hard to keep consistent",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Event campaigns",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Reusable visual constraints can survive changes in event details.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 94,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 25,
+    "title": "Build a dimension plate for a product listing",
+    "category": "design",
+    "problem": "Shoppers cannot tell whether furniture fits",
+    "output": "Measured annotated product plate",
+    "audience": "Online sellers",
+    "evidence": "Baymard observed missing measurement problems and a need for explanatory graphics in related usability studies. Single publisher.",
+    "urls": [
+      "https://baymard.com/research-articles/dimensions-measurements-product-size-image",
+      "https://baymard.com/research-articles/product-images-descriptive-text"
+    ],
+    "dates": [
+      "2.2 years ago",
+      "2018-11-28"
+    ],
+    "solution": "Specifications below the fold",
+    "weakness": "Measurements detached from the relevant edge",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Product pages",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Each dimension is testable against a source value.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 92,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 26,
+    "title": "Explain an article with linked editorial illustrations",
+    "category": "design",
+    "problem": "An abstract argument has no clear image",
+    "output": "Three related spot illustrations",
+    "audience": "Editors",
+    "evidence": "Editorial artists discuss translating arguments and internal states into visuals. Community experiments document consistency issues.",
+    "urls": [
+      "https://www.itsnicethat.com/features/igor-bastidas-illustration-spotlight-070926",
+      "https://www.itsnicethat.com/articles/hanneke-rozemuller-illustration-discover-230725",
+      "https://www.reddit.com/r/ChatGPTPro/comments/1liqjg2"
+    ],
+    "dates": [
+      "4 months ago",
+      "2025-07-23",
+      "2025-06-23"
+    ],
+    "solution": "One literal header illustration",
+    "weakness": "Cannot develop a visual argument",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Magazine commissions",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Ties a recurring metaphor to separate textual claims.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 27,
+    "title": "Build a source-linked reading brief from overlapping feeds",
+    "category": "automation",
+    "problem": "Tracking parameters hide repeat stories and model failures stall delivery.",
+    "output": "Deduplicated digest with reading order, source links and a run ledger",
+    "audience": "Independent analysts",
+    "evidence": "An n8n forum question and a separate workflow report describe duplicate summaries and unreliable model calls. A reader maker describes a backlog.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1ybg938/daily_rss_brief_that_still_sends_when_the_model/",
+      "https://community.n8n.io/t/deduplicating-rss-and-reddit-items-across-scheduled-runs-before-llm-summarization/320858?tl=en0",
+      "https://news.ycombinator.com/item?id=46033915"
+    ],
+    "dates": [
+      "4 weeks ago",
+      "2026-10-12",
+      "2025-11-24"
+    ],
+    "solution": "Digest generators",
+    "weakness": "Repeated inference wastes a run on identical material.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Editorial research desks can reuse the daily shortlist.",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "A replay test can prove whether yesterday’s link returns.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 93,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 28,
+    "title": "Catch file conflicts before two coding agents start",
+    "category": "automation",
+    "problem": "Parallel sessions touch the same path or produce incompatible migrations.",
+    "output": "Ownership map and blocking handoff checklist",
+    "audience": "Small engineering teams",
+    "evidence": "Developers report shared working tree conflicts and migration collisions. An open-source protocol defines path ownership.",
+    "urls": [
+      "https://www.reddit.com/r/ClaudeAI/comments/1xcvu46/how_do_you_keep_parallel_claude_code_sessions/",
+      "https://www.reddit.com/r/ClaudeAI/comments/1yvekje/what_broke_when_i_ran_three_claude_code_agents_in/",
+      "https://github.com/danieltty/agent-boundary-protocol"
+    ],
+    "dates": [
+      "2 months ago",
+      "2 days ago",
+      null
+    ],
+    "solution": "Separate branches",
+    "weakness": "Different files can still claim the same migration slot.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Engineering leads can spot cross-team work before review.",
+    "scores": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A deliberately colliding fixture demonstrates what isolation misses.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 4,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 29,
+    "title": "Turn an inbox export into a reviewable task queue",
+    "category": "automation",
+    "problem": "A missed request costs a follow-up, but automated sending can create unintended commitments.",
+    "output": "Deduplicated action cards with draft replies and approval status",
+    "audience": "Studio coordinators",
+    "evidence": "Separate discussions ask about converting mail to tasks, catching unanswered threads and retaining human approval.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1yl26r6/are_you_letting_your_n8n_ai_agents_send_emails/",
+      "https://www.reddit.com/r/Notion/comments/1u148ax/anyone_else_manually_turning_emails_into_notion/",
+      "https://www.reddit.com/r/n8n/comments/1x7i4pa/best_workflows_agent_to_not_let_any_email_slip/"
+    ],
+    "dates": [
+      "2 weeks ago",
+      "6 months ago",
+      "2 months ago"
+    ],
+    "solution": "Forward mail to a task app",
+    "weakness": "A whole thread pasted into a card loses the current ask.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Service teams can hand off a queue without granting mail access.",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "The export boundary makes a useful rehearsal possible on fictional mail.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 93,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 30,
+    "title": "Answer handbook questions with versioned citations",
+    "category": "automation",
+    "problem": "An assistant can cite a real policy that has expired.",
+    "output": "Searchable evidence reader with current-only extracts and a test set",
+    "audience": "Support teams",
+    "evidence": "A policy question highlights stale answers. Open WebUI users reported misattribution and an OpenRAG issue requests claim-level citations.",
+    "urls": [
+      "https://www.reddit.com/r/Rag/comments/1x148hm/how_can_an_association_ai_assistant_cite_sources/",
+      "https://github.com/open-webui/open-webui/issues/12655",
+      "https://github.com/linagora/openrag/issues/837"
+    ],
+    "dates": [
+      "2 months ago",
+      "2025-04-09",
+      "2026-07-30"
+    ],
+    "solution": "Whole-folder chat",
+    "weakness": "Source lists do not tie specific words to effective dates.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for editorial QA of internal answers.",
+    "scores": [
+      5,
+      5,
+      4,
+      5,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A deliberate old edition tests correctness beyond retrieval.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 92,
+    "reproducibility": 4,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 31,
+    "title": "Suppress false alerts in a release monitor",
+    "category": "automation",
+    "problem": "Every changing timestamp can trigger a fresh alert.",
+    "output": "Release comparison with a review queue and repeat suppression",
+    "audience": "Release managers",
+    "evidence": "Limited evidence. A maintainer discussion asks to ignore relative time while preserving an event date. A separate issue reports dropped notifications. Older evidence for change monitors, indirect for release notes.",
+    "urls": [
+      "https://github.com/dgtlmoon/changedetection.io/discussions/2712",
+      "https://github.com/dgtlmoon/changedetection.io/issues/4063"
+    ],
+    "dates": [
+      "2024-10-15",
+      "2026-04-17"
+    ],
+    "solution": "Whole-page diffs",
+    "weakness": "Removing a line can also mask a real change.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Teams can triage updates before notifying customers.",
+    "scores": [
+      3,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A release scenario supports positive and negative replay tests without polling websites.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 78,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 32,
+    "title": "Build a 3D room planner from a measured floor plan",
+    "category": "creative",
+    "problem": "A flat plan hides furniture conflicts",
+    "output": "Rotatable room with clearance checks",
+    "audience": "Interior designers",
+    "evidence": "A beginner requests walkthrough help. Two builders demonstrate AI-assisted and mobile plan conversion.",
+    "urls": [
+      "https://www.reddit.com/r/ClaudeCode/comments/1yspi6z/i_gave_claude_code_a_single_floor_plan_jpg_to/",
+      "https://discourse.threejs.org/t/walkable-apartment-tour-from-a-floor-plan-blender-bake-three-js-runs-on-mid-range-phones/99298",
+      "https://www.reddit.com/r/archviz/comments/1lz0ahs/best_way_to_turn_2d_floor_plans_into_a_3d/"
+    ],
+    "dates": [
+      "2026-12-24",
+      "2026-12-17",
+      "1.5 years ago"
+    ],
+    "solution": "Single AI room render",
+    "weakness": "No trustworthy scale or clearance",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Space planning demos",
+    "scores": [
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Measured boxes can be checked without guessing dimensions from a photo.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 94,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 33,
+    "title": "Build a playable island portfolio",
+    "category": "creative",
+    "problem": "Projects are scattered across sites",
+    "output": "Walkable map with work samples",
+    "audience": "Creative developers",
+    "evidence": "Several makers use navigable scenes for portfolio discovery.",
+    "urls": [
+      "https://discourse.threejs.org/t/where-worlds-take-shape-a-playable-webgl-portfolio-built-with-three-js/92294",
+      "https://www.reddit.com/r/SideProject/comments/1wf9xbf/i_tried_to_make_a_portfolio_and_accidentally_made/",
+      "https://www.reddit.com/r/portfoliocritique/comments/1x6q26p/i_built_an_interactive_3d_portfolio_website_and/"
+    ],
+    "dates": [
+      "2026-06-18",
+      "2026-09-13",
+      "2026-10-15"
+    ],
+    "solution": "Project grid",
+    "weakness": "No spatial narrative",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Personal portfolio",
+    "scores": [
+      4,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Access by list keeps a playful interaction optional.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 84,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 34,
+    "title": "Compare two pendulums in an interactive physics lab",
+    "category": "creative",
+    "problem": "Students struggle to relate length and period",
+    "output": "Two linked experiments with numeric check",
+    "audience": "Teachers",
+    "evidence": "Limited evidence from student and educational simulation repositories. No user-count inference.",
+    "urls": [
+      "https://github.com/himalipatil26/Physics-Projects/blob/main/Simple%20Pendulum%20Simulation/simple_pendulum.py",
+      "https://github.com/nitya-d/shm-pendulum-simulation/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Static equation",
+    "weakness": "Does not show phase divergence",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Lesson materials",
+    "scores": [
+      3,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "The prediction can be checked with a stopwatch.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 78,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 35,
+    "title": "Extrude a flat mark into a spinning 3D emblem",
+    "category": "creative",
+    "problem": "Flat logos lack depth and visible side faces",
+    "output": "Rotating custom mesh and export",
+    "audience": "Motion designers",
+    "evidence": "Two artists ask for extrusion or animation help.",
+    "urls": [
+      "https://www.reddit.com/r/blender/comments/1ybug5u/how_do_i_extrude_this_png_image/",
+      "https://www.reddit.com/r/blenderhelp/comments/1xeucej/how_to_edit_a_3d_logo/"
+    ],
+    "dates": [
+      "2026-12-03",
+      "2026-10-25"
+    ],
+    "solution": "Scale a flat plane",
+    "weakness": "Disappears edge-on",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Identity animation",
+    "scores": [
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Side walls and rotations are directly inspectable.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 89,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 36,
+    "title": "Draw a generative print with a pointer",
+    "category": "creative",
+    "problem": "A static particle demo lacks direct art control",
+    "output": "Gesture-directed image export",
+    "audience": "Creative coders",
+    "evidence": "A painter tutorial, an artist account and a Processing thread explore particle direction and field control.",
+    "urls": [
+      "https://openprocessing.org/%40theRussetPotato/803505",
+      "https://www.reddit.com/r/vibecoding/comments/1ygkyyr/i_vibecoded_a_230kparticle_art_film_from_my_old/",
+      "https://discourse.processing.org/t/rasterize-image-flowfield-with-noise-values-from-image/38176"
+    ],
+    "dates": [
+      "7.1 years ago",
+      "2026-12-09",
+      "2022-08-05"
+    ],
+    "solution": "Random trails",
+    "weakness": "Hard to replay an accepted composition",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Editioned artwork",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "A path and seed can reproduce the same stroke geometry.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 87,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 37,
+    "title": "Cut two complete vertical clips from one interview",
+    "category": "content",
+    "problem": "Automated highlights omit the question or remove qualifying context.",
+    "output": "Two portrait shorts",
+    "audience": "Podcast editors",
+    "evidence": "Podcasters struggle to select coherent clips efficiently and repurpose remote interviews.",
+    "urls": [
+      "https://www.reddit.com/r/podcasting/comments/1ylgfho/how_do_you_get_6_good_clips_out_of_a_2hour/",
+      "https://www.reddit.com/r/podcasting/comments/1yb8zh6/how_do_you_make_engaging_shortform_clips_from/",
+      "https://www.reddit.com/r/podcasting/comments/1xib1df/shortform_clips_creation/"
+    ],
+    "dates": [
+      "2 weeks ago (relative)",
+      "4 weeks ago (relative)",
+      "2 months ago (relative)"
+    ],
+    "solution": "Automated highlight rankings",
+    "weakness": "A catchy fragment can reverse the speaker’s meaning.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "An edit-decision list makes both selection and framing reviewable.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 96,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 38,
+    "title": "Turn a research note into a five-slide data carousel",
+    "category": "content",
+    "problem": "Chart labels and denominators get lost between slides.",
+    "output": "Five linked PNG panels",
+    "audience": "Research communicators",
+    "evidence": "Creators flag time-consuming research, visual clutter and inconsistent slide templates. Products offer automated alternatives.",
+    "urls": [
+      "https://www.reddit.com/r/content_marketing/comments/1wscdze/how_long_does_copywriting_for_linkedin_take_you/",
+      "https://www.reddit.com/r/learndesign/comments/1yqplhi/any_tips_on_how_to_make_an_infographic_for_a/",
+      "https://www.reddit.com/r/AgenticEntrepreneur/comments/1y83co2/carousels_from_slide_templates_that_the_agent/",
+      "https://www.producthunt.com/products/carousels-generator?launch=carousels-generator"
+    ],
+    "dates": [
+      "3 months ago (relative)",
+      "last week (relative)",
+      "last month (relative)",
+      "8 months ago (relative)"
+    ],
+    "solution": "Independent image generations",
+    "weakness": "Fonts and numerical labels drift.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A shared scale and cited source values make the chart checkable.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 99,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 39,
+    "title": "Build a writing style guide and test it on held-out work",
+    "category": "content",
+    "problem": "Drafts resemble the author for a paragraph then revert to stock phrases.",
+    "output": "Style card and comparison sheet",
+    "audience": "Writers and editors",
+    "evidence": "Authors ask how to use their own sample documents and prevent style drift in longer drafts.",
+    "urls": [
+      "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1xho4y3/how_to_get_cgpt_to_write_in_my_voicestyle_using/",
+      "https://www.reddit.com/r/VoiceAutomationAI/comments/1x0p6a0/how_do_you_get_ai_to_write_in_your_own_voice/",
+      "https://www.reddit.com/r/WritingWithAI/comments/1ydpl1g/how_to_get_ai_agent_to_work/"
+    ],
+    "dates": [
+      "2 months ago (relative)",
+      "2 months ago (relative)",
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Pasting all previous writing into one chat",
+    "weakness": "No independent sample remains for evaluation.",
+    "tools": [
+      "Browser",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      2,
+      5
+    ],
+    "selected": true,
+    "rationale": "A held-out passage and observable features constrain subjective judgment.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 91,
+    "reproducibility": 5,
+    "visualAppeal": 2,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 40,
+    "title": "Produce a reusable visual lesson without a presenter",
+    "category": "content",
+    "problem": "The explanation mentions things that are absent from the screen.",
+    "output": "Narration-ready animated lesson",
+    "audience": "Educators",
+    "evidence": "Teachers seek a faceless format. Editors describe visuals diverging from speech. An open guide structures a narration-first workflow.",
+    "urls": [
+      "https://www.reddit.com/r/FacelessVideos/comments/1u1zx8m/not_sure_how_to_make_faceless_educational_videos/",
+      "https://www.reddit.com/r/FacelessVideos/comments/1ymg81l/one_thing_i_wish_i_understood_earlier_about/",
+      "https://github.com/vargHQ/awesome-ai-video-agents/blob/main/how-to/make-a-faceless-youtube-video.md"
+    ],
+    "dates": [
+      "6 months ago (relative)",
+      "2 weeks ago (relative)",
+      null
+    ],
+    "solution": "Stock B-roll over an essay",
+    "weakness": "Viewers cannot compare related concepts in a single frame.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      5,
+      5,
+      4,
+      5,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "A prediction pause and controlled reveal distinguish teaching from illustration.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 92,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 41,
+    "title": "Map the citations behind a disputed claim",
+    "category": "research",
+    "problem": "Readers can confuse a citing paper with supporting evidence.",
+    "output": "Clickable study map with edge evidence and disagreements",
+    "audience": "Graduate readers",
+    "evidence": "A literature tool author describes difficulty finding connections. Another reader asks for a free citation-map alternative. The dispute layer is an editorial addition.",
+    "urls": [
+      "https://www.reddit.com/r/tumunich/comments/1y09acg/i_built_a_free_website_that_shows_literature_on_a/",
+      "https://www.reddit.com/r/opensource/comments/wmsx8y/freeopensource_alternatives_to_connected_papers/"
+    ],
+    "dates": [
+      "last month",
+      "4.4 years ago"
+    ],
+    "solution": "Discovery graphs",
+    "weakness": "Citation proximity alone says little about agreement.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Research editors can attach an inspectable supplement.",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "An explicit quote per edge challenges unsupported claims.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 88,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 42,
+    "title": "Reconcile a messy orders CSV in an interactive dashboard",
+    "category": "research",
+    "problem": "Duplicate orders and missing values distort totals.",
+    "output": "Filterable sales view with rejects and a row reconciliation",
+    "audience": "Small shop analysts",
+    "evidence": "Analysts discuss repeat cleaning and charting. An Indonesian tutorial illustrates missing prices in sales records.",
+    "urls": [
+      "https://www.reddit.com/r/dataanalysis/comments/1xe0x7e/tired_of_messy_dates_and_missing_values_here_is/",
+      "https://www.reddit.com/r/dataanalysis/comments/1vwaq7n/what_tools_do_you_actually_use_between_raw_data/",
+      "https://dqlab.id/tutorial-simple-excel-untuk-data-cleansing-cocok-bagi-pemula"
+    ],
+    "dates": [
+      "2 months ago",
+      "4 months ago",
+      "2026-11-20"
+    ],
+    "solution": "Spreadsheet cleanup",
+    "weakness": "Deleting duplicates can hide conflicting values.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Reusable monthly reconciliation for merchants.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      3
+    ],
+    "selected": true,
+    "rationale": "The sample total can be recalculated by hand.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 98,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 43,
+    "title": "Compare dated pricing snapshots without mixing billing terms",
+    "category": "research",
+    "problem": "A monthly equivalent can look cheaper than a rolling plan.",
+    "output": "Dated plan comparison with incomparable rows flagged",
+    "audience": "Product marketers",
+    "evidence": "SaaS founders describe price changes hidden by visual noise. A marketer describes repetitive checks for competitor updates.",
+    "urls": [
+      "https://www.reddit.com/r/SaaS/comments/1xa65io/how_are_you_all_tracking_when_competitors_change/",
+      "https://www.reddit.com/r/SaaSMarketing/comments/1u9pww3/looking_for_tools_for_competitor_analysis_that/"
+    ],
+    "dates": [
+      "2 months ago",
+      "6 months ago"
+    ],
+    "solution": "Website change alerts",
+    "weakness": "A notification lacks unit and billing context.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Sales teams can maintain internal comparisons.",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A structured price audit is distinct from alert routing.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 92,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 44,
+    "title": "Turn PDF excerpts into a self-checking study deck",
+    "category": "research",
+    "problem": "Hand-copying highlights takes time and invented answer keys undermine study.",
+    "output": "Offline quiz with page-specific evidence and corrections",
+    "audience": "Students and trainers",
+    "evidence": "Students ask about turning PDF highlights into cards and generating questions for exams.",
+    "urls": [
+      "https://www.reddit.com/r/Students/comments/1yshcc5/is_it_bad_idea_to_ditch_the_standard_flashcard/",
+      "https://www.reddit.com/r/studytips/comments/1yensmh/question_about_using_ai_to_generate_questions_for/"
+    ],
+    "dates": [
+      "6 days ago",
+      "3 weeks ago"
+    ],
+    "solution": "Generated question banks",
+    "weakness": "An answer can sound plausible but omit the source page.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Trainers can package private practice materials.",
+    "scores": [
+      5,
+      4,
+      5,
+      4,
+      4,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "A short source excerpt can be checked verbatim.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 87,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 45,
+    "title": "Test a booking prototype with a measurable commitment",
+    "category": "business",
+    "problem": "Positive interviews do not show whether someone will take a next step.",
+    "output": "Clickable scheduling prototype and decision sheet",
+    "audience": "Early founders",
+    "evidence": "Business owners ask how to test quickly and founders question the time and value of interviews. Booking is a worked example.",
+    "urls": [
+      "https://www.reddit.com/r/smallbusinessuk/comments/1ywoa0w/how_do_you_guys_validate_your_business_ideas/",
+      "https://www.reddit.com/r/founder/comments/1x9opni/is_user_interviews_really_a_good_method_of/"
+    ],
+    "dates": [
+      "yesterday",
+      "2 months ago"
+    ],
+    "solution": "Interview summaries",
+    "weakness": "Informal praise lacks a comparable decision rule.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Studios can rehearse and scope a client pilot.",
+    "scores": [
+      4,
+      5,
+      4,
+      4,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Collect consented observations without promising product validation.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 86,
+    "reproducibility": 4,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 46,
+    "title": "Build a monthly client report that blocks incomplete data",
+    "category": "business",
+    "problem": "A silent missing channel can masquerade as a decline.",
+    "output": "Print-ready monthly report with a completeness gate",
+    "audience": "Agency analysts",
+    "evidence": "A public hiring brief requests monthly reconciliation and missing-data checks. Agency discussions ask how to automate checks and production.",
+    "urls": [
+      "https://www.reddit.com/r/marketingagency/comments/1ydc3e1/client_reporting_is_automated_but_the_checking/",
+      "https://www.upwork.com/freelance-jobs/apply/Social-Media-Reporting-Coordinator_~022127427870592528976/",
+      "https://www.reddit.com/r/adops/comments/1wvfdwe/reporting_for_clients/"
+    ],
+    "dates": [
+      "3 weeks ago",
+      null,
+      "3 months ago"
+    ],
+    "solution": "Scheduled dashboards",
+    "weakness": "A polished chart can hide absent source exports.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Direct fit for recurring agency work.",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A missing-channel drill offers a concrete sign-off criterion.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 97,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 47,
+    "title": "Find saved screenshots by the words inside them",
+    "category": "business",
+    "problem": "Default image names hide useful details months later.",
+    "output": "Searchable private contact sheet with corrected transcripts and tags",
+    "audience": "Designers and knowledge workers",
+    "evidence": "A user wants screenshot text and categories. A file-search maker describes searching by visible words rather than dates.",
+    "urls": [
+      "https://www.reddit.com/r/PKMS/comments/1s51ibj/best_appsystem_for_organizing_screenshots_of/",
+      "https://www.reddit.com/r/software/comments/1xzgv9a/i_built_a_free_windows_app_that_finds_any_file_by/"
+    ],
+    "dates": [
+      "9 months ago",
+      "last month"
+    ],
+    "solution": "OCR photo search",
+    "weakness": "A transcription error makes a small identifier hard to retrieve.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Research teams can recover references for a brief.",
+    "scores": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A small offline index favors corrected captions over indexing a whole disk.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 82,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 48,
+    "title": "Turn an original three-panel comic into a motion sequence",
+    "category": "experimental",
+    "problem": "Moving every panel simultaneously disrupts reading order.",
+    "output": "Motion comic MP4",
+    "audience": "Comic artists",
+    "evidence": "Artists request panel animation methods. A designer demonstrates sequential holds. A tutorial describes a multi-app workflow.",
+    "urls": [
+      "https://www.reddit.com/r/animation/comments/1nzhkmh",
+      "https://www.reddit.com/r/MotionDesign/comments/1y16002/my_first_experiment_with_a_panelbypanel_motion/",
+      "https://www.youtube.com/watch?v=TokO-g6Gd_Q"
+    ],
+    "dates": [
+      "1.2 years ago (relative)",
+      "last month (relative)",
+      "1.4 years ago (relative)"
+    ],
+    "solution": "Flattened page pans",
+    "weakness": "Readers see the punch line too early.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Layered ink, timed dialogue and panel reveals adapt print without regenerating it.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 84,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 49,
+    "title": "Curate a searchable digital exhibition",
+    "category": "experimental",
+    "problem": "Small archives need object context and flexible grouping",
+    "output": "Browsable collection with attribution",
+    "audience": "Teachers and curators",
+    "evidence": "Students request virtual exhibition tools. Archive volunteers discuss groupings and exhibit software.",
+    "urls": [
+      "https://www.reddit.com/r/vce/comments/1mc8d5e/good_websites_for_making_a_virtual_exhibition/",
+      "https://forum.omeka.org/t/exhibit-builder/7457",
+      "https://forum.omeka.org/t/whats-the-best-way-to-group-photos/21711"
+    ],
+    "dates": [
+      "2025-07-29",
+      "8.2 years ago",
+      "2024-03-05"
+    ],
+    "solution": "Single linear gallery",
+    "weakness": "No thematic links",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Educational collections",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Record-level credit and interpretive routes work locally.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 93,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 50,
+    "title": "Simulate a packing line before adding another station",
+    "category": "experimental",
+    "problem": "Throughput can stall even after a second machine is added.",
+    "output": "Interactive event simulation with a timeline and counterfactual runs",
+    "audience": "Operations educators",
+    "evidence": "Limited evidence. A manufacturing simulation author describes custom queue-model work. Two independent projects simulate assembly lines and bottlenecks. Mostly implementation signals.",
+    "urls": [
+      "https://www.reddit.com/r/OperationsResearch/comments/1yxmwvd/simdesjl_v040_opensource_discreteevent_simulation/",
+      "https://www.reddit.com/r/industrialengineering/comments/1kl2fui",
+      "https://github.com/volokin0/factory-sim-bottleneck"
+    ],
+    "dates": [
+      "today",
+      "1.6 years ago",
+      null
+    ],
+    "solution": "Static capacity estimates",
+    "weakness": "Averages hide queues and finite shift boundaries.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful in training and process workshops.",
+    "scores": [
+      3,
+      4,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "The queue can be traced job by job without a factory connection.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 84,
+    "reproducibility": 5,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 51,
+    "title": "Create a split-test reel with six opening headlines",
+    "category": "video",
+    "problem": "Teams repeatedly recut hooks without tracking which changed.",
+    "output": "Six matched MP4 openings and test log",
+    "audience": "Paid social teams",
+    "evidence": "A merchant describes manual ad testing across multiple products. The number of hooks is an editorial choice.",
+    "urls": [
+      "https://www.reddit.com/r/ecommerce/comments/1x1jy8r/best_tool_for_making_ad_creative_variants_with_ai/"
+    ],
+    "dates": [
+      "3mo ago (relative)"
+    ],
+    "solution": "Manually duplicate a template",
+    "weakness": "No constraint on variables or claims.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Fast creative testing but distribution needs a separate budget.",
+    "scores": [
+      3,
+      4,
+      5,
+      4,
+      5,
+      4,
+      2
+    ],
+    "selected": false,
+    "rationale": "Limited evidence for this specific output. Fold version control into the product spot.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 78,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 52,
+    "title": "Animate a batch of CSV line graphs",
+    "category": "video",
+    "problem": "Hand-keyed chart points disagree with source data.",
+    "output": "Metric reveal MP4",
+    "audience": "Finance editors",
+    "evidence": "Motion artists discuss import and template reuse for changing figures.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/194ubgz",
+      "https://www.reddit.com/r/AfterEffects/comments/rs38jk"
+    ],
+    "dates": [
+      "3.0 years ago (relative)",
+      "5.0 years ago (relative)"
+    ],
+    "solution": "Manual chart masks",
+    "weakness": "Easy to reveal data out of order.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "A static data carousel provides more time to inspect values.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 74,
+    "reproducibility": 4,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 53,
+    "title": "Animate a whiteboard sketch from an icon dictionary",
+    "category": "video",
+    "problem": "Instructors repeat drawing the same diagrams.",
+    "output": "Reusable progressive SVG strokes and icon sheet",
+    "audience": "Workshop hosts",
+    "evidence": "A public pipeline reveals demand for staged drawing. Evidence for a standalone icon dictionary is indirect.",
+    "urls": [
+      "https://github.com/nfdeak/Whiteboard-Explainer-Video-Generator",
+      "https://github.com/asadani/explainer-video-skill/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Text to whiteboard animation generators",
+    "weakness": "Similar strokes can imply false causal order.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "FFmpeg",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Small reusable pack for course authors.",
+    "scores": [
+      2,
+      3,
+      4,
+      4,
+      3,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Technique overlaps the article explainer without its evidence checks.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 63,
+    "reproducibility": 4,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 54,
+    "title": "Record a continuity ledger for character dialogue",
+    "category": "video",
+    "problem": "Spoken performances change between shots.",
+    "output": "Voice continuity sheet",
+    "audience": "Directors",
+    "evidence": "Limited evidence from one multilingual production.",
+    "urls": [
+      "https://www.reddit.com/r/comfyui/comments/1ycbbwd/creating_an_aiassisted_action_thriller_series/"
+    ],
+    "dates": [
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Voice reference per shot",
+    "weakness": "Casting and consent are external dependencies.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      2,
+      4,
+      4,
+      3,
+      2,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Requires access to approved actors.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 61,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 55,
+    "title": "Build a storyboard of annotated support screenshots",
+    "category": "video",
+    "problem": "Recording an entire demo for a small support issue takes too long.",
+    "output": "Numbered screenshot guide",
+    "audience": "Support teams",
+    "evidence": "Two tools expose annotation and capture needs. Demand is inferred.",
+    "urls": [
+      "https://github.com/Side-Products/tutorials-kit",
+      "https://news.ycombinator.com/item?id=48119092"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Capturing the full screen",
+    "weakness": "Redacting private fields remains manual.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "The tutorial covers the more difficult moving case.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 72,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 56,
+    "title": "Show an assembly path as a controllable browser scrub",
+    "category": "video",
+    "problem": "Assembly video moves too fast to inspect each layer.",
+    "output": "Interactive parts scrubber",
+    "audience": "Technical sales teams",
+    "evidence": "A client wants to explain layers and a seller offers interactive assembly. Scrubbing demand is indirect.",
+    "urls": [
+      "https://www.upwork.com/freelance-jobs/apply/Exploded-View-Animation-Hardwood-Sports-Floor-System-from-Revit-BIM_~022132550360508145067/",
+      "https://www.upwork.com/services/product/development-it-an-interactive-3d-exploded-view-of-your-product-built-with-three-js-2118928861989036463"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Embedded video player",
+    "weakness": "Small components disappear on phones.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      4
+    ],
+    "selected": false,
+    "rationale": "Overlaps the lens cutaway and scroll experience.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 73,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 57,
+    "title": "Generate a paper training guide from recorded actions",
+    "category": "video",
+    "problem": "Teams need both stills and a training handout.",
+    "output": "Printable annotated PDF",
+    "audience": "Instructional designers",
+    "evidence": "The training discussion highlights annotation overhead and a public repo generates guides.",
+    "urls": [
+      "https://github.com/Side-Products/tutorials-kit",
+      "https://www.reddit.com/r/instructionaldesign/comments/1rq88sp/screen_recording_workflow_for_software_training/"
+    ],
+    "dates": [
+      null,
+      "9 months ago (relative)"
+    ],
+    "solution": "Frame grabs pasted into a document",
+    "weakness": "No link to later content updates.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Document reflow needs separate print QA.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 73,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 58,
+    "title": "Turn a GPS track into an elevation flyover",
+    "category": "video",
+    "problem": "Flat route lines omit elevation changes.",
+    "output": "Virtual terrain flyover",
+    "audience": "Travel filmmakers",
+    "evidence": "Limited evidence from route tools with track import and flyovers.",
+    "urls": [
+      "https://github.com/luke-mapbox/flyover_routes",
+      "https://github.com/rgiq2024/Map-Animator"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Online terrain tile renderer",
+    "weakness": "Usage and geometry access vary.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Terrain provider fees vary by project",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      2,
+      3,
+      3,
+      3,
+      2,
+      5,
+      4
+    ],
+    "selected": false,
+    "rationale": "Terrain licensing and subscriptions weaken reproducibility.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 58,
+    "reproducibility": 3,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 59,
+    "title": "Repair drift in imported subtitle files",
+    "category": "video",
+    "problem": "Transcription timestamps slip only partway through a recording.",
+    "output": "Corrected SRT and drift log",
+    "audience": "Caption editors",
+    "evidence": "A support discussion traces local drift and an issue requests word-based alignment.",
+    "urls": [
+      "https://github.com/SubtitleEdit/subtitleedit/discussions/13801",
+      "https://github.com/SubtitleEdit/subtitleedit/issues/8908"
+    ],
+    "dates": [
+      "2026-08-17",
+      "2024-10-14"
+    ],
+    "solution": "Shifting every cue equally",
+    "weakness": "Nonlinear errors survive.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      4,
+      5,
+      3,
+      5,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Useful, but the kinetic project also covers cue testing.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 77,
+    "reproducibility": 5,
+    "visualAppeal": 2,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 60,
+    "title": "Create a typeface morph transition",
+    "category": "video",
+    "problem": "Digit transformations produce folds at unmatched vertices.",
+    "output": "Path morph interstitial",
+    "audience": "Motion designers",
+    "evidence": "Editors ask why outlines deform unexpectedly during interpolation.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/1y51ibp/how_can_i_recreate_this_text_morph_animation/",
+      "https://www.reddit.com/r/AfterEffects/comments/1xhmzmo/please_help_the_shape_doesnt_morph_right/"
+    ],
+    "dates": [
+      "last month (relative)",
+      "2 months ago (relative)"
+    ],
+    "solution": "Automatic path tween",
+    "weakness": "Topology and point order change between glyphs.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      5,
+      3
+    ],
+    "selected": false,
+    "rationale": "Font dependencies make this fragile.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 69,
+    "reproducibility": 3,
+    "visualAppeal": 5,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 61,
+    "title": "Export a loading spinner as vector curves",
+    "category": "video",
+    "problem": "A spinner loops poorly in a product interface.",
+    "output": "Inline animated SVG",
+    "audience": "Interface designers",
+    "evidence": "A designer requests a reusable spinner. Loop boundary issues recur elsewhere.",
+    "urls": [
+      "https://www.reddit.com/r/AfterEffects/comments/dsio7r",
+      "https://www.reddit.com/r/AfterEffects/comments/1htcku8"
+    ],
+    "dates": [
+      "7.2 years ago (relative)",
+      "2.0 years ago (relative)"
+    ],
+    "solution": "Rendered spinner GIF",
+    "weakness": "Poor scaling and large files.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Narrower than the brand loop.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 71,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 62,
+    "title": "Lay out a film blocking map",
+    "category": "video",
+    "problem": "Shot instructions leave eyelines inconsistent.",
+    "output": "Printable overhead floor plan",
+    "audience": "Assistant directors",
+    "evidence": "A continuity discussion recommends spatial plans. Filmmakers report wrong facing between cuts.",
+    "urls": [
+      "https://www.reddit.com/r/aifilmmaking/comments/1ysxhae/what_i_learned_about_keeping_ai_characters/",
+      "https://www.reddit.com/r/aifilmmaking/comments/1yknj1q/do_you_storyboard_with_still_images_first_or_go/"
+    ],
+    "dates": [
+      "6 days ago (relative)",
+      "2 weeks ago (relative)"
+    ],
+    "solution": "Rereading scene descriptions",
+    "weakness": "Descriptions fail to preserve coordinates.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Camera-side planning fits inside the character guide.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 73,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 63,
+    "title": "Generate a contact sheet of overflowing elements",
+    "category": "web",
+    "problem": "Horizontal clipping often escapes manual desktop review.",
+    "output": "Diagnostic gallery at six widths",
+    "audience": "Frontend QA",
+    "evidence": "An overflow test project automates detection. A workshop layout shows the broader symptom.",
+    "urls": [
+      "https://github.com/CyberPunkCodes/responsive-overflow-tests",
+      "https://www.reddit.com/r/web_design/comments/1y9zn2w/can_i_create_a_responsive_website_with_no_design/"
+    ],
+    "dates": [
+      null,
+      "1mo ago (relative)"
+    ],
+    "solution": "Visual diff screenshot grids",
+    "weakness": "Text wrapping creates false positives.",
+    "tools": [
+      "Browser",
+      "Playwright",
+      "Node.js",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 marginal software cost using the local example, existing hardware and owned inputs. Optional chat limits apply.",
+    "commercial": "Useful regression report within a redesign sprint.",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Adopt the check inside the responsive build and keep the slot for a whole project.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 72,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 64,
+    "title": "Loop a pointer-driven hero badge",
+    "category": "web",
+    "problem": "Portfolio header feels inert",
+    "output": "Spring-loaded badge",
+    "audience": "Students",
+    "evidence": "Limited evidence from an Indonesian student asking how to animate a hero.",
+    "urls": [
+      "https://www.reddit.com/r/indotech/comments/1ycm4u1/pertanyaan_terkait_web_design/"
+    ],
+    "dates": [
+      "3 weeks ago"
+    ],
+    "solution": "Animated GIF",
+    "weakness": "Cannot follow input",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Profile customization",
+    "scores": [
+      3,
+      2,
+      5,
+      3,
+      2,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "A less substantial interaction than the chapter reveal.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 57,
+    "reproducibility": 5,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 65,
+    "title": "Create a design token migration report",
+    "category": "web",
+    "problem": "CSS export contains unusable names",
+    "output": "Token lint report",
+    "audience": "Design system maintainers",
+    "evidence": "Limited evidence from one report of generated style errors.",
+    "urls": [
+      "https://forum.figma.com/report-a-problem-6/make-kit-creating-css-library-with-syntax-errors-from-figma-variables-54653"
+    ],
+    "dates": [
+      "2026-06-23"
+    ],
+    "solution": "Manual token search",
+    "weakness": "Misses aliases",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "System migrations",
+    "scores": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Needs a representative production system to assess coverage.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 70,
+    "reproducibility": 4,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 66,
+    "title": "Build a client intake portal",
+    "category": "web",
+    "problem": "Approvals arrive without complete briefs",
+    "output": "Hosted request forms",
+    "audience": "Digital agencies",
+    "evidence": "Limited evidence from one discussion of portal functions.",
+    "urls": [
+      "https://www.reddit.com/r/marketingagency/comments/1v7yh5p/client_portals/"
+    ],
+    "dates": [
+      "2026-07-27"
+    ],
+    "solution": "Shared inbox",
+    "weakness": "Intake needs repeated clarification",
+    "tools": [
+      "Browser",
+      "Hosted backend"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Agency onboarding",
+    "scores": [
+      4,
+      3,
+      2,
+      4,
+      3,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Requires hosted identity and client administration.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 2,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 67,
+    "title": "Publish a read-only CSV directory",
+    "category": "web",
+    "problem": "Search across an exported table is awkward",
+    "output": "Filterable contact directory",
+    "audience": "Event organizers",
+    "evidence": "Limited evidence from a community discussion of a searchable table.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=44057612"
+    ],
+    "dates": [
+      "2025-05-22"
+    ],
+    "solution": "Spreadsheet link",
+    "weakness": "Public view may expose extra fields",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Conference directories",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "The selected app covers discovery and validated editing.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 71,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 68,
+    "title": "Design a reading backlog sorter",
+    "category": "web",
+    "problem": "Too many links are never revisited",
+    "output": "Review queue",
+    "audience": "Readers",
+    "evidence": "Limited evidence from an Ask HN thread on bookmark services.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=31848210"
+    ],
+    "dates": [
+      "2022-06-23"
+    ],
+    "solution": "Browser favorites",
+    "weakness": "Folders provide no review schedule",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Study organization",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Selection prioritizes attribution over triage.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 70,
+    "reproducibility": 5,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 69,
+    "title": "Create a mobile parallax chapter template",
+    "category": "web",
+    "problem": "Story layouts collide on phones",
+    "output": "Decorative parallax sections",
+    "audience": "Personal publishers",
+    "evidence": "Limited evidence from templates detailing mobile constraints.",
+    "urls": [
+      "https://github.com/doodledood/claude-code-plugins/blob/main/claude-plugins/frontend-design/skills/scrollytelling/SKILL.md",
+      "https://github.com/iris-stories/codes2026-scrolly--hd-client-team"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Desktop parallax",
+    "weakness": "Content clips in small windows",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Long-form microsites",
+    "scores": [
+      3,
+      3,
+      4,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Lower utility than a chart with equivalent text.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 70,
+    "title": "Match an old interface after a framework port",
+    "category": "web",
+    "problem": "Legacy styles diverge across frameworks",
+    "output": "Side-by-side style diff",
+    "audience": "Migration teams",
+    "evidence": "Limited evidence from a Frontend migration question.",
+    "urls": [
+      "https://www.reddit.com/r/Frontend/comments/1sg14qt/ai_framework_for_aligning_updated_web_application/"
+    ],
+    "dates": [
+      "8 months ago"
+    ],
+    "solution": "Prompt with screenshots",
+    "weakness": "Cannot preserve application state",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Enterprise migration",
+    "scores": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Requires licensed legacy components.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 67,
+    "reproducibility": 3,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 71,
+    "title": "Organize a print vendor logo handoff",
+    "category": "design",
+    "problem": "Partners request conflicting formats",
+    "output": "Vendor folder manifest",
+    "audience": "Print studios",
+    "evidence": "Limited evidence from a logo handoff question.",
+    "urls": [
+      "https://www.reddit.com/r/logodesign/comments/1y5971f/what_goes_in_your_logo_handoff_when_the_client/"
+    ],
+    "dates": [
+      "last month"
+    ],
+    "solution": "Mixed archive",
+    "weakness": "Version confusion",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Print fulfillment",
+    "scores": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Vendor-specific color proofing limits repeatability.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 3,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 72,
+    "title": "Audit generated packshot drift",
+    "category": "design",
+    "problem": "Sellers miss distorted labels",
+    "output": "Before-and-after proof grid",
+    "audience": "Retouchers",
+    "evidence": "Sellers and tool builders discuss label changes.",
+    "urls": [
+      "https://www.reddit.com/r/ecommerce/comments/1yslk1x/best_ai_tool_for_marketing_product_photos_that/",
+      "https://www.reddit.com/r/productphotography/comments/1xlh8mm/ai_megathread_for_all_airelated_discussion/"
+    ],
+    "dates": [
+      "6 days ago",
+      "last month"
+    ],
+    "solution": "Spot inspection",
+    "weakness": "Inconsistent at scale",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Image quality review",
+    "scores": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Important as a checkpoint in the chosen workflow.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 74,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 73,
+    "title": "Repair a blurry navigation logotype",
+    "category": "design",
+    "problem": "Raster type breaks on zoom",
+    "output": "Sharper header asset",
+    "audience": "Web designers",
+    "evidence": "Designers report blur and mobile header sizing problems.",
+    "urls": [
+      "https://www.reddit.com/r/graphic_design/comments/gzjwjo",
+      "https://www.reddit.com/r/web_design/comments/1920htj"
+    ],
+    "dates": [
+      "2020-06-09",
+      "2024-01-09"
+    ],
+    "solution": "Upscale raster",
+    "weakness": "Cannot recover edges",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Website maintenance",
+    "scores": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Narrower than a responsive mark family.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 73,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 74,
+    "title": "Analyze prompts for visual consistency",
+    "category": "design",
+    "problem": "Style shifts over repeated prompts",
+    "output": "Visual scoring matrix",
+    "audience": "Illustrators",
+    "evidence": "Limited evidence from a multi-style experiment.",
+    "urls": [
+      "https://www.reddit.com/r/ChatGPTPro/comments/1liqjg2"
+    ],
+    "dates": [
+      "2025-06-23"
+    ],
+    "solution": "Single visual prompt",
+    "weakness": "No documented decision rule",
+    "tools": [
+      "Browser",
+      "Image generator"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Creative direction reviews",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Dependent on external image generation.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 66,
+    "reproducibility": 3,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 75,
+    "title": "Build a contextual scale gallery",
+    "category": "design",
+    "problem": "Shoppers struggle to imagine size",
+    "output": "In-room product view",
+    "audience": "Furniture retailers",
+    "evidence": "Single publisher usability studies identify size ambiguity.",
+    "urls": [
+      "https://baymard.com/research-articles/in-scale-product-images",
+      "https://baymard.com/research-articles/dimensions-measurements-product-size-image"
+    ],
+    "dates": [
+      "2017-05-30",
+      "2.2 years ago"
+    ],
+    "solution": "Styled scenes",
+    "weakness": "Can mislead when scale is inferred",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Merchandising",
+    "scores": [
+      4,
+      5,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Additional physical references needed.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 78,
+    "reproducibility": 3,
+    "visualAppeal": 4,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 76,
+    "title": "Create an interactive concept diagram",
+    "category": "design",
+    "problem": "A complex article loses readers",
+    "output": "SVG drill-down",
+    "audience": "Technical writers",
+    "evidence": "HN examples and discussion of AI diagrams raise structural correctness concerns.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=43398434",
+      "https://news.ycombinator.com/item?id=47517683"
+    ],
+    "dates": [
+      "1.8 years ago",
+      null
+    ],
+    "solution": "Automatic diagram generation",
+    "weakness": "Relationships need manual review",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Technical explainers",
+    "scores": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Overlaps with the flagship explainer and evidence maps.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 72,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 77,
+    "title": "Route time-sensitive deals to subscribers",
+    "category": "automation",
+    "problem": "Different audiences need different alert timing.",
+    "output": "Per-topic delivery plan",
+    "audience": "Deal curators",
+    "evidence": "Limited evidence. A self-hosting question describes splitting instant alerts from delayed feed items.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1yt9u6o/structuring_a_selfhosted_n8n_telegram_bot_with/"
+    ],
+    "dates": [
+      "5 days ago"
+    ],
+    "solution": "One notification channel",
+    "weakness": "Subscriber isolation requires persistent identities.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Routing prototype $0 locally. Delivery excluded.",
+    "commercial": "Niche publisher use.",
+    "scores": [
+      3,
+      4,
+      2,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Collection should avoid live subscriber delivery.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 63,
+    "reproducibility": 2,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 78,
+    "title": "Resume an interrupted pair-programming session",
+    "category": "automation",
+    "problem": "The next model cannot see another session’s decisions.",
+    "output": "Checkpoint transcript with an explicit turn owner",
+    "audience": "Independent coders",
+    "evidence": "Limited evidence. A handoff repository describes alternating coding tools.",
+    "urls": [
+      "https://github.com/odafeng/dual-agent-handoff"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "Copying chat history",
+    "weakness": "Context grows and can expose unrelated material.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Occasional internal handover.",
+    "scores": [
+      2,
+      4,
+      4,
+      3,
+      3,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "A narrower variation of agent coordination.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 60,
+    "reproducibility": 4,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 79,
+    "title": "Separate invoice attachments from ordinary mail",
+    "category": "automation",
+    "problem": "Approval requires finding and logging a document.",
+    "output": "Attachment manifest with exception reasons",
+    "audience": "Office managers",
+    "evidence": "Limited evidence. An n8n author shares an invoice workflow with approval logging.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1y5b9xq/i_built_an_n8n_workflow_that_takes_invoices_from/"
+    ],
+    "dates": [
+      "last month"
+    ],
+    "solution": "Inbox filters",
+    "weakness": "Filters can miss malformed attachments.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Possible back-office savings.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Authentic test coverage would require wider file variety.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 3,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 80,
+    "title": "Extract exceptions from one specified manual",
+    "category": "automation",
+    "problem": "Multi-file searches can blend exclusions from different files.",
+    "output": "Single-document exception register",
+    "audience": "Technical editors",
+    "evidence": "Limited evidence. An Open WebUI issue describes an unwanted second source.",
+    "urls": [
+      "https://github.com/open-webui/open-webui/issues/27073"
+    ],
+    "dates": [
+      "2026-07-14"
+    ],
+    "solution": "Large collection search",
+    "weakness": "Prompting may not isolate one document.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for document reviews.",
+    "scores": [
+      3,
+      4,
+      4,
+      3,
+      3,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Similar to the handbook project and visually narrower.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 65,
+    "reproducibility": 4,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 81,
+    "title": "Group repeat service alerts into incidents",
+    "category": "automation",
+    "problem": "Overlapping polling windows create duplicate tickets.",
+    "output": "Incident timeline with recovery markers",
+    "audience": "Support operations",
+    "evidence": "Limited evidence. An n8n payment-alert discussion describes double counting and destination state.",
+    "urls": [
+      "https://www.reddit.com/r/n8n/comments/1x7phs0/n8n_payment_system_alerting/"
+    ],
+    "dates": [
+      "2 months ago"
+    ],
+    "solution": "Threshold rules",
+    "weakness": "Retries may create duplicate incidents.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Potential value to platform teams.",
+    "scores": [
+      3,
+      4,
+      2,
+      3,
+      4,
+      3,
+      4
+    ],
+    "selected": false,
+    "rationale": "Requires more production-specific monitoring data.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 2,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 82,
+    "title": "Make a photoreal apartment walkthrough",
+    "category": "creative",
+    "problem": "Buyers need a convincing preview",
+    "output": "Baked real-time apartment",
+    "audience": "Property teams",
+    "evidence": "Limited evidence from a commercial walkthrough showcase.",
+    "urls": [
+      "https://discourse.threejs.org/t/walkable-apartment-tour-from-a-floor-plan-blender-bake-three-js-runs-on-mid-range-phones/99298"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "solution": "Offline renders",
+    "weakness": "No independent movement",
+    "tools": [
+      "Blender",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Sales presentation",
+    "scores": [
+      4,
+      3,
+      2,
+      5,
+      3,
+      5,
+      3
+    ],
+    "selected": false,
+    "rationale": "Long production and asset licensing tail.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 72,
+    "reproducibility": 2,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 83,
+    "title": "Prototype a procedural sailing game",
+    "category": "creative",
+    "problem": "Large worlds need assets",
+    "output": "Island generator",
+    "audience": "Game makers",
+    "evidence": "Limited evidence from one procedural browser showcase.",
+    "urls": [
+      "https://discourse.threejs.org/t/tides-of-fortune-an-open-world-pirate-game-in-three-js-with-zero-asset-files/96867"
+    ],
+    "dates": [
+      "2026-11-08"
+    ],
+    "solution": "Imported asset packs",
+    "weakness": "Large download",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Game prototypes",
+    "scores": [
+      3,
+      2,
+      3,
+      4,
+      2,
+      5,
+      5
+    ],
+    "selected": false,
+    "rationale": "More moving parts than visitors need.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 63,
+    "reproducibility": 3,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 84,
+    "title": "Visualize a chaotic double pendulum",
+    "category": "creative",
+    "problem": "Chaotic behavior is difficult to illustrate",
+    "output": "Trajectory tracer",
+    "audience": "Physics clubs",
+    "evidence": "Limited evidence from two browser implementations.",
+    "urls": [
+      "https://github.com/re0i/double-pendulum",
+      "https://github.com/NTDGit/double-pendulum/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Recorded simulation",
+    "weakness": "Initial conditions fixed",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Science exhibits",
+    "scores": [
+      3,
+      3,
+      3,
+      4,
+      2,
+      5,
+      4
+    ],
+    "selected": false,
+    "rationale": "Difficult to validate integration drift for a first lab.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 66,
+    "reproducibility": 3,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 85,
+    "title": "Turn a vector mark into a printable key ring",
+    "category": "creative",
+    "problem": "An SVG will not print as a solid",
+    "output": "Manifold print model",
+    "audience": "Makers",
+    "evidence": "Limited evidence from one beginner printing problem.",
+    "urls": [
+      "https://www.reddit.com/r/3Dprinting/comments/1wzkkqq/beginner_having_trouble_turning_an_svg_logo_to_3d/"
+    ],
+    "dates": [
+      "2026-10-07"
+    ],
+    "solution": "Online converters",
+    "weakness": "Holes and scale require inspection",
+    "tools": [
+      "3D printer",
+      "Mesh editor"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Merchandising",
+    "scores": [
+      3,
+      3,
+      2,
+      4,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Physical validation requires printing.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 60,
+    "reproducibility": 2,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 86,
+    "title": "Make particles follow an image mask",
+    "category": "creative",
+    "problem": "A generic flow field obscures the subject",
+    "output": "Portrait flow renderer",
+    "audience": "Exhibition artists",
+    "evidence": "Limited evidence from one rasterization discussion.",
+    "urls": [
+      "https://discourse.processing.org/t/rasterize-image-flowfield-with-noise-values-from-image/38176"
+    ],
+    "dates": [
+      "2022-08-05"
+    ],
+    "solution": "Uniform field",
+    "weakness": "Poor contour fidelity",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Installations",
+    "scores": [
+      3,
+      3,
+      4,
+      4,
+      3,
+      5,
+      3
+    ],
+    "selected": false,
+    "rationale": "Pixel sampling requires additional input preparation.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 70,
+    "reproducibility": 4,
+    "visualAppeal": 5,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 87,
+    "title": "Mark removable pauses in an interview",
+    "category": "content",
+    "problem": "Deleting every pause makes speakers sound unnatural.",
+    "output": "Audition list of candidate cuts",
+    "audience": "Podcast producers",
+    "evidence": "Podcasters discuss filler removal and reviewing automated deletions.",
+    "urls": [
+      "https://www.reddit.com/r/podcasting/comments/1pu3uv3/do_you_edit_out_all_the_uhms/",
+      "https://www.reddit.com/r/podcasting/comments/1vxjbrs/new_podcast_need_help_with_audio_editing/"
+    ],
+    "dates": [
+      "last year (relative)",
+      "4 months ago (relative)"
+    ],
+    "solution": "Automatic filler removal",
+    "weakness": "Room tone and breaths disappear.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "The editorial decision requires the original performance.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 72,
+    "reproducibility": 4,
+    "visualAppeal": 2,
+    "confidence": "Multiple signals (independence varies)"
+  },
+  {
+    "id": 88,
+    "title": "Distill newsletter findings into one tall infographic",
+    "category": "content",
+    "problem": "A long post looks cluttered when squeezed into a single image.",
+    "output": "Editorial infographic",
+    "audience": "Newsletter editors",
+    "evidence": "Limited evidence from one layout discussion.",
+    "urls": [
+      "https://www.reddit.com/r/learndesign/comments/1yqplhi/any_tips_on_how_to_make_an_infographic_for_a/"
+    ],
+    "dates": [
+      "last week (relative)"
+    ],
+    "solution": "Template infographic",
+    "weakness": "Long labels quickly collide.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      2,
+      4,
+      5,
+      3,
+      4,
+      4,
+      2
+    ],
+    "selected": false,
+    "rationale": "Multiple pages offer clearer separation.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 68,
+    "reproducibility": 5,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 89,
+    "title": "Create a reusable social caption phrase bank",
+    "category": "content",
+    "problem": "Repeated writing assignments encourage stock phrasing.",
+    "output": "Approved phrase examples",
+    "audience": "Brand writers",
+    "evidence": "Questions cover author voice, while demand for a phrase bank is indirect.",
+    "urls": [
+      "https://www.reddit.com/r/VoiceAutomationAI/comments/1x0p6a0/how_do_you_get_ai_to_write_in_your_own_voice/",
+      "https://www.reddit.com/r/WritingWithAI/comments/1ydpl1g/how_to_get_ai_agent_to_work/"
+    ],
+    "dates": [
+      "2 months ago (relative)",
+      "3 weeks ago (relative)"
+    ],
+    "solution": "Keeping a prompt full of examples",
+    "weakness": "Phrases get repeated verbatim.",
+    "tools": [
+      "Browser",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Strong fit for repeat client work",
+    "scores": [
+      2,
+      3,
+      5,
+      3,
+      3,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "The holdout test is more defensible.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 58,
+    "reproducibility": 5,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 90,
+    "title": "Convert lesson text to a visual coverage checklist",
+    "category": "content",
+    "problem": "Script revisions leave explanatory visuals missing.",
+    "output": "Timing and coverage spreadsheet",
+    "audience": "Course editors",
+    "evidence": "Creators report mismatches and a public guide supports scripting first.",
+    "urls": [
+      "https://www.reddit.com/r/FacelessVideos/comments/1ymg81l/one_thing_i_wish_i_understood_earlier_about/",
+      "https://github.com/vargHQ/awesome-ai-video-agents/blob/main/how-to/make-a-faceless-youtube-video.md"
+    ],
+    "dates": [
+      "2 weeks ago (relative)",
+      null
+    ],
+    "solution": "Stock scene search",
+    "weakness": "Abstract phrases yield unrelated footage.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Useful as a step in the lesson.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 70,
+    "reproducibility": 5,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 91,
+    "title": "Rebuild missing bibliography records from identifiers",
+    "category": "research",
+    "problem": "Scattered identifiers make reference formatting slow.",
+    "output": "A bibliography file and unresolved list",
+    "audience": "Research assistants",
+    "evidence": "Limited evidence. A maintainer uses an identifier-to-BibTeX utility in their own workflow.",
+    "urls": [
+      "https://github.com/mseri/doi2bib"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "DOI conversion scripts",
+    "weakness": "Offline inputs may miss metadata.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Saves occasional citation work.",
+    "scores": [
+      2,
+      4,
+      3,
+      3,
+      4,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Existing utilities cover this well.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 58,
+    "reproducibility": 3,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 92,
+    "title": "Match variant names across two rosters",
+    "category": "research",
+    "problem": "Spacing and name variations break lookups.",
+    "output": "Review list of possible matches",
+    "audience": "Administrators",
+    "evidence": "Limited evidence. A spreadsheet user asks how to compare staff names from two sources.",
+    "urls": [
+      "https://www.reddit.com/r/excel/comments/11f2mx5"
+    ],
+    "dates": [
+      "3.8 years ago"
+    ],
+    "solution": "Approximate matching",
+    "weakness": "Similar spellings do not prove identity.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Can speed up manual checks.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "False matches require source context.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 66,
+    "reproducibility": 3,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 93,
+    "title": "Archive a competitor’s headline revisions",
+    "category": "research",
+    "problem": "Positioning changes disappear between reviews.",
+    "output": "Chronological copy archive",
+    "audience": "Brand strategists",
+    "evidence": "Limited evidence. A maker lists monitoring headlines and design changes on Product Hunt.",
+    "urls": [
+      "https://www.producthunt.com/p/scrapx"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "Page snapshots",
+    "weakness": "Images are hard to query historically.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Possible agency research add-on.",
+    "scores": [
+      2,
+      4,
+      4,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Sparse evidence and overlap with pricing history.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 4,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 94,
+    "title": "Convert existing card sheets to deck imports",
+    "category": "research",
+    "problem": "Cards already exist but the app cannot import the PDF.",
+    "output": "TSV deck file and image references",
+    "audience": "Course authors",
+    "evidence": "Limited evidence. A learner asks about PDF card conversion.",
+    "urls": [
+      "https://www.reddit.com/r/Anki/comments/1l32m6r"
+    ],
+    "dates": [
+      "1.6 years ago"
+    ],
+    "solution": "PDF text extraction",
+    "weakness": "Card boundaries break on scans.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Course migration use.",
+    "scores": [
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Focus on generating and verifying new questions instead.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 59,
+    "reproducibility": 3,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 95,
+    "title": "Estimate how much of a waitlist is noise",
+    "category": "business",
+    "problem": "Duplicate signups can distort apparent interest.",
+    "output": "Review queue of duplicate registration patterns",
+    "audience": "Founders",
+    "evidence": "Limited evidence. One founder reports an influx of fake waitlist signups.",
+    "urls": [
+      "https://www.reddit.com/r/SideProject/comments/1n9e346"
+    ],
+    "dates": [
+      "1.3 years ago"
+    ],
+    "solution": "Email verification",
+    "weakness": "Unusual addresses can belong to real users.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for prelaunch analytics.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "No defensible authenticity labels without additional data.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 62,
+    "reproducibility": 3,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 96,
+    "title": "Split paid and organic social reach into separate tables",
+    "category": "business",
+    "problem": "Aggregated channel figures can conceal overlap.",
+    "output": "Channel reconciliation worksheet",
+    "audience": "Media coordinators",
+    "evidence": "Limited evidence. An agency listing requests separate reconciliation of social performance.",
+    "urls": [
+      "https://www.upwork.com/freelance-jobs/apply/Social-Media-Reporting-Coordinator_~022127427870592528976/"
+    ],
+    "dates": [
+      null
+    ],
+    "solution": "Manual report templates",
+    "weakness": "Platform definitions and exports differ.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "A recurring agency service.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "An input-specific subset of client reporting.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 65,
+    "reproducibility": 3,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 97,
+    "title": "Build a read-only manifest of folder differences",
+    "category": "business",
+    "problem": "Automatic sync may conceal differences between archives.",
+    "output": "List of unique paths on each disk",
+    "audience": "Media archivists",
+    "evidence": "Limited evidence. A user wants the difference between two folders without syncing them.",
+    "urls": [
+      "https://www.reddit.com/r/DataHoarder/comments/zwv87h"
+    ],
+    "dates": [
+      "4.0 years ago"
+    ],
+    "solution": "Directory comparison",
+    "weakness": "Same filenames do not ensure same contents.",
+    "tools": [
+      "Node.js",
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Occasional archive migrations.",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Narrower AI contribution and visual result.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 69,
+    "reproducibility": 5,
+    "visualAppeal": 2,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 98,
+    "title": "Freeze live gameplay into illustrated recap panels",
+    "category": "experimental",
+    "problem": "Recorded footage lacks a readable summary.",
+    "output": "Comic recap page",
+    "audience": "Indie studios",
+    "evidence": "Limited evidence from one artist's experiment with an original game.",
+    "urls": [
+      "https://www.reddit.com/r/MotionDesign/comments/1y16002/my_first_experiment_with_a_panelbypanel_motion/"
+    ],
+    "dates": [
+      "last month (relative)"
+    ],
+    "solution": "Screenshots per level",
+    "weakness": "Inconsistent visual scale and unreadable UI.",
+    "tools": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg",
+      "ChatGPT"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 with existing hardware and original inputs",
+    "commercial": "Useful in a specialized editorial portfolio",
+    "scores": [
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "selected": false,
+    "rationale": "Requires original gameplay rights and assets.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 60,
+    "reproducibility": 3,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 99,
+    "title": "Repair an archive thumbnail index",
+    "category": "experimental",
+    "problem": "Multi-file exhibits show wrong thumbnails",
+    "output": "Media manifest checker",
+    "audience": "Archivists",
+    "evidence": "Limited evidence from an Omeka support case.",
+    "urls": [
+      "https://forum.omeka.org/t/exhibit-builder-unexpected-display-from-multi-file-items/29055"
+    ],
+    "dates": [
+      "2026-03-17"
+    ],
+    "solution": "Manual thumbnail correction",
+    "weakness": "Does not catch repeated imports",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Digital preservation",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Tied to a specific publishing system.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 64,
+    "reproducibility": 3,
+    "visualAppeal": 3,
+    "confidence": "Limited evidence"
+  },
+  {
+    "id": 100,
+    "title": "Explore longer delivery times in a stock model",
+    "category": "experimental",
+    "problem": "Extra stock and a shift in lead time are easy to confuse.",
+    "output": "Inventory scenario chart",
+    "audience": "Supply chain trainees",
+    "evidence": "Limited evidence. One planner describes predictable longer lead time and asks how to model coverage.",
+    "urls": [
+      "https://www.reddit.com/r/supplychain/comments/1wo1xo7/company_using_safety_stock_to_cover_predictable/"
+    ],
+    "dates": [
+      "3 months ago"
+    ],
+    "solution": "Spreadsheet scenarios",
+    "weakness": "Demand assumptions dominate the result.",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local example with existing hardware",
+    "commercial": "Useful for operations training.",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      4,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Requires data assumptions beyond a classroom queue trace.",
+    "weightOrder": [
+      "demand",
+      "usefulness",
+      "reproducibility",
+      "quality",
+      "savings",
+      "visual",
+      "originality"
+    ],
+    "score": 68,
+    "reproducibility": 3,
+    "visualAppeal": 4,
+    "confidence": "Limited evidence"
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "id": 6,
+  "slug": "logo-simpul-tanpa-distorsi",
+  "title": "Animasikan logo tanpa merusak bentuk aslinya",
+  "description": "Buka logo lewat tujuh potongan cahaya. Bandingkan siluet terakhir dengan jalur SVG asli sebelum menyetujui ekspor.",
+  "category": "video",
+  "tags": [
+    "SVG",
+    "Animasi logo",
+    "Masking"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 40,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Logo SVG satu jalur",
+    "Warna merek"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Logo Simpul sesudah sorotan melintas. Tersedia mode Acuan dan Uji selisih di dalam demo.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame. Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML.",
+  "prerequisites": [
+    "Pakai simpul.svg buatan sendiri dalam paket. Kalau ganti logo, siapkan satu path berisi bentuk tertutup, tanpa gambar eksternal atau kode aktif.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Pakai Path2D dan masker bawaan agar kontur tidak bergeser.",
+    "Minta agen atau ChatGPT mengatur waktu bukaan saja. Kunci data jalur dan periksa perubahan teks sebelum disimpan."
+  ],
+  "variables": {
+    "PROYEK": "Simpul",
+    "DETAIL": "dua lubang dan sambungan tipis di tengah"
+  },
+  "steps": [
+    {
+      "title": "Salin jalur yang disetujui",
+      "purpose": "Satu sumber geometri mencegah logo berubah antarframe.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Logo SVG satu jalur",
+      "actions": [
+        "Buka simpul.svg sebagai teks. Bandingkan atribut d dengan DATA.jalur. Titik tengah di 0,0 dan batas gambar berada dalam 440 × 240 unit.",
+        "Untuk logo lain pusatkan jalur lebih dulu dan samakan ruang gambar. Pertahankan salinan asli untuk pemeriksaan luar.",
+        "Format yang didukung adalah satu path langsung di bawah svg dengan fill-rule=\"evenodd\" dan viewBox=\"-220 -120 440 240\". Sisakan jarak setidaknya sepuluh unit dari tepi. Gabungkan bagian yang berlubang ke satu path. Jangan gunakan transform, stroke, filter atau huruf aktif.",
+        "Ganti simpul.svg dengan file lo. Di index.html pilih Muat simpul.svg sampai muncul Data siap. Nama tetap dari DATA.nama. Untuk mengubah warna, cari #ffe659 dan ganti kedua kemunculannya pada fungsi paint. Pertahankan putih di mode selisih."
+      ],
+      "prompt": "Audit jalur SVG {{PROYEK}}. Tandai {{DETAIL}} dan aturan isi evenodd. Jangan ubah koordinat atau menambahkan titik baru.",
+      "output": "Jalur acuan",
+      "check": "Tampilan Acuan punya dua lubang.",
+      "fix": "Kembalikan aturan isi evenodd untuk ruang negatif.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Buka tujuh bidang",
+      "purpose": "Gerak berada pada masker sehingga siluet utuh sejak awal.",
+      "tool": "Browser",
+      "input": "Jalur acuan",
+      "actions": [
+        "Pilih Animasi dan Ulang. Lihat fungsi paint. Tujuh bidang naik dengan selang 0,08 detik. Durasi tiap bidang 1,32 detik. Kurva smoothstep menahan laju saat masuk dan berhenti.",
+        "Jeda di detik 1 dan 1,9. Cek sambungan antarbidang pada ukuran besar."
+      ],
+      "prompt": "Susun timeline tujuh masker {{PROYEK}}. Gunakan jeda 0,08 detik, lama 1,32 detik dan bentuk tetap. Beri waktu selesai untuk setiap bidang.",
+      "output": "Bukaan tujuh bidang",
+      "check": "Pada 1,9 detik semua bagian logo terisi.",
+      "fix": "Lebarkan batas masker satu unit jika ada celah tipis."
+    },
+    {
+      "title": "Lewatkan satu cahaya",
+      "purpose": "Kilau cukup menandai arah baca tanpa menggeser huruf.",
+      "tool": "Browser",
+      "input": "Bukaan tujuh bidang",
+      "actions": [
+        "Sorotan miring bergerak dari kiri pada detik 1,2 sampai 3,2. Pastikan perintah clip membungkus cahaya. Kata di bawah terbaca penuh sesudah 2,1 detik.",
+        "Simpan PNG saat sorotan di tengah dan ketika sudah lewat."
+      ],
+      "prompt": "Bandingkan dua frame {{PROYEK}}. Cek apakah kilau keluar dari {{DETAIL}} dan apakah tulisan tetap diam. Usulkan satu perubahan cahaya tanpa mengubah path.",
+      "output": "Dua bukti cahaya",
+      "check": "Tidak ada warna sorotan di luar kontur.",
+      "fix": "Pindahkan perintah gambar cahaya sebelum c.restore."
+    },
+    {
+      "title": "Ukur selisih bentuk",
+      "purpose": "Pemeriksaan akhir perlu mengabaikan teks dan warna.",
+      "tool": "Browser",
+      "input": "Dua bukti cahaya",
+      "actions": [
+        "Pilih Uji selisih di frame 119. Mode ini membandingkan isi masker dan jalur putih pada posisi sama. Bagian dalam seharusnya hitam. Tepi tipis bisa muncul karena penghalusan piksel.",
+        "Tes juga frame 12 sebagai kontrol. Area yang belum terbuka harus tampak putih. Cocokkan jalur terhadap SVG terpisah karena kedua mode membaca DATA yang sama."
+      ],
+      "prompt": "Baca perbandingan {{PROYEK}} pada frame 12 dan 119. Tandai bagian putih lebar yang masih tersisa di akhir. Pisahkan tepi satu piksel dan kesalahan {{DETAIL}}.",
+      "output": "Bukti siluet",
+      "check": "Tidak ada bidang putih lebar pada frame terakhir.",
+      "fix": "Periksa posisi dan jangkauan ketujuh masker."
+    },
+    {
+      "title": "Render 5 detik dan cek hasilnya",
+      "purpose": "Pastikan logo utuh di frame 119.",
+      "input": "Bukti siluet",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Simpan file SVG dengan nama simpul.svg tepat di samping render.mjs. Skrip otomatis memakai file itu, jadi lihat baris Memakai simpul.svg di terminal. Ubah DATA.nama di index.html agar teks di bawah simbol benar.",
+        "Putar MP4 dan bandingkan frame 89 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file.",
+        "Simpan satu gambar Acuan dari file yang sama. Buka hasil.mp4 di akhir dan bandingkan dengan PNG ini. Bila siluet asli sulit dibaca, periksa apakah ruang kosong di kanan dan kiri path seimbang."
+      ],
+      "command": "node render.mjs 0 hasil.mp4",
+      "prompt": "Bandingkan hasil akhir {{PROYEK}} pada frame 119 dengan PNG Acuan dan SVG. Cek {{DETAIL}}. Jelaskan apakah cacat yang terlihat berasal dari posisi jalur, masker atau perbedaan satu piksel di tepi. Jangan menyebut bentuk identik jika SVG tidak bisa dibaca.",
+      "output": "hasil.mp4",
+      "check": "Video berdurasi 5 detik. Pastikan logo utuh di frame 119.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–1,8 dtk",
+      "visual": "Simbol muncul",
+      "camera": "Frontal tetap",
+      "motion": "Masker naik berselang",
+      "audio": "Bisu",
+      "prompt": "Buka {{PROYEK}} dengan tujuh bidang vertikal di dalam siluet asli."
+    },
+    {
+      "time": "1,8–3,2 dtk",
+      "visual": "Kilau dan nama",
+      "camera": "Tanpa zoom",
+      "motion": "Sorot ke kanan",
+      "audio": "Bisu",
+      "prompt": "Lewatkan satu garis cahaya di {{PROYEK}} tanpa mengisi dua lubang."
+    },
+    {
+      "time": "3,2–5 dtk",
+      "visual": "Logo bersih",
+      "camera": "Tetap",
+      "motion": "Tahan",
+      "audio": "Bisu",
+      "prompt": "Pertahankan {{DETAIL}} hingga frame terakhir."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Lubang hilang",
+      "cause": "Aturan isi salah",
+      "fix": "Pakai evenodd di clip dan fill.",
+      "fallback": "Kembalikan jalur contoh."
+    },
+    {
+      "symptom": "Garis putih lebar tertinggal",
+      "cause": "Masker terlalu pendek",
+      "fix": "Sesuaikan tinggi dengan viewBox.",
+      "fallback": "Periksa satu masker penuh dulu."
+    },
+    {
+      "symptom": "Kilau menimpa nama",
+      "cause": "Clip ditutup terlalu cepat",
+      "fix": "Letakkan teks setelah restore.",
+      "fallback": "Matikan cahaya untuk isolasi."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Lampirkan simpul.svg atau logo asli yang disetujui dan PNG mode Acuan. MP4 ini berlatar ungu, tanpa transparansi."
+  ],
+  "advanced": [
+    "Ekspor masker hitam putih terpisah bila editor memerlukan lapisan transparan. Samakan durasi dan ukuran dengan klip warna."
+  ],
+  "sources": [
+    {
+      "title": "MDN · Path2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Path2D"
+    },
+    {
+      "title": "MDN · Clipping",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clip"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    20,
+    35
+  ]
+}

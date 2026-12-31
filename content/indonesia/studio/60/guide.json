@@ -1,0 +1,164 @@
+{
+  "id": 60,
+  "slug": "repositori-menjadi-saas",
+  "title": "Uji ide layanan berbayar dari proyek open source dengan dua akun lokal",
+  "description": "Coba konversi CSV untuk dua tim yang punya daftar hasil dan kuota masing-masing. Gunakan temuan uji untuk menilai apakah fitur tim layak ditawarkan.",
+  "minutes": 100,
+  "category": "business",
+  "related": [
+    50,
+    53,
+    56
+  ],
+  "tags": [
+    "layanan konversi berkas tim",
+    "prototipe layanan dengan batas penggunaan dan catatan asal kode",
+    "open source",
+    "SaaS"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 20,
+  "processing": "Skrip lokal berjalan dalam hitungan detik pada contoh kecil. Waktu menunggu layanan, model atau jadwal terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Belum termasuk layanan hosting atau penyedia pembayaran.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan. Pasang Node.js 24 untuk skrip lokal.",
+  "coding": false,
+  "inputs": [
+    "CSV sederhana, identitas proyek dasar, catatan izin dan kebutuhan tim"
+  ],
+  "outputs": [
+    "JSON",
+    "Markdown"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Sembilan pemeriksaan HTTP lulus, termasuk kunci salah, data rusak, akses antar-tim dan batas tiga pekerjaan.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. CSV sederhana, identitas proyek dasar, catatan izin dan kebutuhan tim.",
+    "Pasang Node.js 24 dari nodejs.org. Buka folder hasil ekstraksi di File Explorer, klik kanan area kosong, pilih Buka di Terminal dan ketik node --version. Periksa bahwa hasil dimulai dengan v24. Baca skrip sebelum menjalankannya."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan Codex, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "layanan konversi berkas tim",
+    "TARGET": "prototipe layanan dengan batas penggunaan dan catatan asal kode"
+  },
+  "steps": [
+    {
+      "title": "Inventarisasi kode dasar",
+      "purpose": "Keterbukaan repositori saja tidak menjawab kondisi distribusi.",
+      "tool": "Browser dan editor teks",
+      "input": "CSV sederhana, identitas proyek dasar, catatan izin dan kebutuhan tim",
+      "actions": [
+        "Mulai dari konverter bawaan. Untuk proyek sendiri, catat repositori, versi, berkas lisensi, dependensi dan bagian yang diubah. Isi kolom asal kode dan catatan izin di index.html.",
+        "Biarkan status Uji internal selama ada kewajiban yang belum dipahami. Unduh tinjauan-rilis.md sebagai daftar pekerjaan."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Petakan komponen proyek ke asal, versi dan teks izin yang tersedia. Tandai kewajiban distribusi yang perlu ditinjau pemilik sebelum membuka akses. Jangan menyimpulkan izin jika berkasnya tidak tersedia.",
+      "output": "Catatan asal dan izin komponen",
+      "check": "Setiap dependensi yang ingin didistribusikan punya rujukan sumber.",
+      "fix": "Jika izin belum jelas, sisihkan komponen dan lanjutkan hanya dengan contoh lokal."
+    },
+    {
+      "title": "Bandingkan utilitas dan layanan tim",
+      "purpose": "Orang perlu tahu bantuan apa yang mereka dapat.",
+      "tool": "Node.js dan terminal",
+      "input": "Catatan asal dan izin komponen",
+      "actions": [
+        "Buat barang.csv di editor teks. Ketik barang,jumlah di baris pertama, Tas,17 di baris kedua dan Pensil,4 di baris ketiga. Simpan UTF-8 dan muat di halaman.",
+        "Unduh hasil.json, cek dua objek. Catat nilai tambahan yang mau diuji, yaitu mengirim beberapa berkas dan mengambil hasil tiap tim secara terpisah."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Bandingkan konversi satu file dengan kebutuhan tim. Tulis tiga pertanyaan wawancara yang menguji nilai daftar hasil dan kuota, tanpa menyodorkan harga.",
+      "output": "Konversi acuan dan satu fitur yang akan diuji",
+      "check": "Tas memiliki jumlah berupa teks 17. Baris dengan terlalu banyak kolom memblokir unduhan.",
+      "fix": "CSV latihan tidak menerima kutip atau koma di dalam nilai. Pakai input sederhana atau parser khusus untuk data kompleks."
+    },
+    {
+      "title": "Jalankan layanan dua akun",
+      "purpose": "Tugas klien berbeda perlu ruang terpisah.",
+      "tool": "Node.js dan terminal",
+      "input": "Konversi acuan dan satu fitur yang akan diuji",
+      "actions": [
+        "Di terminal jalankan pengujian lokal. Jika sembilan pemeriksaan lulus, jalankan layanan. Biarkan terminal terbuka, salin kunci Tim 1 ke halaman di alamat yang dicetak.",
+        "Pilih barang.csv lalu Konversi dan unduh tautan JSON. Di tab lain masukkan kunci Tim 2. Klik Lihat hasil saya sebelum mengunggah apa pun."
+      ],
+      "command": "node layanan.mjs --test\nnode layanan.mjs",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Baca pengujian layanan.mjs --test. Buat tabel masukan dan status HTTP yang diharapkan untuk dua tim dan dokumen salah format. Gunakan server loopback pada port sementara.",
+      "output": "Dua sesi dengan daftar pekerjaan terpisah",
+      "check": "Tim 1 bisa membuka JSON, sementara daftar Tim 2 kosong.",
+      "fix": "Jika port 4179 dipakai, tutup salinan layanan sendiri yang lama. Gunakan kunci dari proses saat ini."
+    },
+    {
+      "title": "Uji batas sebelum menawarkan paket",
+      "purpose": "Kuota baru bisa dinilai setelah perilaku dua tim dan kondisi saat sesi berakhir dipahami.",
+      "tool": "Node.js dan terminal",
+      "input": "Dua sesi dengan daftar pekerjaan terpisah",
+      "actions": [
+        "Konversi berkas yang sama sampai Tim 1 punya tiga hasil. Percobaan keempat harus ditolak. Coba sekali pada Tim 2. Catat batas ukuran 512 KiB dan kuota per sesi di tinjauan-rilis.md.",
+        "Unduh semua hasil sebelum Ctrl+C. Lengkapi rencana penyimpanan, pemulihan, persetujuan harga, pembayaran uji dan pembatalan sebelum membuka pesanan."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Susun laporan uji penerimaan dari hasil yang saya berikan. Tandai data yang hilang saat restart dan pekerjaan sebelum menawarkan pembayaran, termasuk pemulihan dan pembatalan.",
+      "output": "Layanan uji lokal dengan laporan kelayakan",
+      "check": "Habisnya kuota satu tim tidak menghalangi tim lain. Kunci dan daftar lama berakhir saat server dimatikan.",
+      "fix": "Jika uji pemisahan gagal, hentikan server dan gunakan data fiktif sampai semua pengujian kembali lulus."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Fitur tambahan tidak jelas",
+      "cause": "Penawaran mengulang README",
+      "fix": "Tulis langkah yang dihemat pengguna saat memproses banyak file.",
+      "fallback": "Uji layanan manual dahulu."
+    },
+    {
+      "symptom": "Daftar tercampur",
+      "cause": "Filter ada di tampilan saja",
+      "fix": "Gunakan identitas sesi di setiap baca dan unduh.",
+      "fallback": "Matikan akses bersama dan uji satu akun dahulu."
+    },
+    {
+      "symptom": "Kuota berkurang dua kali",
+      "cause": "Percobaan ulang dianggap tugas baru",
+      "fix": "Catat penggunaan per ID pekerjaan unik.",
+      "fallback": "Batasi penambahan tugas sampai log cocok."
+    }
+  ],
+  "delivery": [
+    "Dua kunci sesi membuka daftar hasil berbeda di http://127.0.0.1:4179. Setiap tim bisa mengunduh hingga tiga hasil konversi per sesi.",
+    "Habisnya kuota satu tim tidak menghalangi tim lain. Kunci dan daftar lama berakhir saat server dimatikan.",
+    "Prototipe internal menyimpan data di memori. Belum ada transaksi, akun permanen, sertifikasi lisensi atau layanan publik.",
+    "Arsipkan isian-60.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Hitung biaya penyimpanan dan dukungan dari penggunaan simulasi. Bedakan harga perangkat lunak dari biaya layanan yang lo sediakan."
+  ],
+  "sources": [
+    {
+      "title": "Definisi sumber terbuka",
+      "url": "https://opensource.org/osd"
+    },
+    {
+      "title": "Bagaimana jika lisensi tidak tertera?",
+      "url": "https://choosealicense.com/no-permission/"
+    },
+    {
+      "title": "Pembayaran dalam mode pengujian",
+      "url": "https://docs.stripe.com/testing"
+    },
+    {
+      "title": "Peladen HTTP Node.js",
+      "url": "https://nodejs.org/api/http.html"
+    }
+  ]
+}

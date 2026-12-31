@@ -1,0 +1,80 @@
+[
+  [
+    "Studio Sela",
+    "Video demo fitur dalam 15 detik",
+    "Penawaran untuk tim produk Kasir Rintik",
+    "Jelaskan bahwa Rintik adalah aplikasi rekaan. Tanyakan fitur yang paling sering perlu dijelaskan ulang."
+  ],
+  [
+    "Satu pertanyaan dari pemilik toko",
+    "Berapa gelas kopi susu yang terjual hari ini?",
+    "Tampilkan satu jalur dari daftar transaksi ke jumlah gelas. Lewati tur semua menu.",
+    "Tanyakan apakah pemilik biasanya mencari jumlah gelas atau omzet. Kalau yang dicari omzet, ganti contoh dan angka di seluruh adegan."
+  ],
+  [
+    "Alur video mengikuti transaksi",
+    "15 detik",
+    "Pada adegan terakhir, tahan angka 24 gelas agar penonton sempat membacanya.",
+    "Catatan waktu memakai interval berurutan. Pastikan 24 adalah jumlah gelas pada data demo yang telah disaring, bukan jumlah transaksi.",
+    [
+      [
+        "0–3 detik",
+        "Pemilik menanyakan penjualan hari ini."
+      ],
+      [
+        "3–9 detik",
+        "Kasir memilih Kopi Susu dan filter Hari ini."
+      ],
+      [
+        "9–15 detik",
+        "Laporan menunjukkan 24 gelas."
+      ]
+    ]
+  ],
+  [
+    "Harga produksi untuk satu video",
+    "Rp1.200.000",
+    "Paket mencakup satu video vertikal dan satu kali revisi teks. Versi bahasa lain perlu penawaran terpisah.",
+    "Biaya simulasi untuk latihan. Cocokkan dengan tarif dan jam kerja studio sebelum memakai contoh ini.",
+    [
+      [
+        "Penulisan naskah",
+        "Rp200.000"
+      ],
+      [
+        "Rekaman dan animasi",
+        "Rp800.000"
+      ],
+      [
+        "Revisi dan ekspor",
+        "Rp200.000"
+      ]
+    ]
+  ],
+  [
+    "Jadwal setelah bahan lengkap",
+    "3 hari kerja",
+    "Hari pertama dimulai setelah tim produk menyediakan akses demo dan menyetujui naskah.",
+    "Tunjuk satu pengambil keputusan. Bila akses belum tersedia, jangan mulai menghitung tiga hari.",
+    [
+      [
+        "Hari 1",
+        "Rekam alur dengan data simulasi."
+      ],
+      [
+        "Hari 2",
+        "Kirim potongan pertama untuk ditinjau."
+      ],
+      [
+        "Hari 3",
+        "Perbaiki teks dan serahkan MP4."
+      ]
+    ]
+  ],
+  [
+    "Keputusan untuk pekan ini",
+    "Setujui satu video uji",
+    "Pilih fitur laporan penjualan, tunjuk satu peninjau dan tentukan kapan akses demo siap.",
+    "Minta konfirmasi tertulis untuk satu video, anggaran dan tanggal mulai. Jangan menjanjikan kenaikan penjualan."
+  ]
+]

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tujuh slide</title><style>
+:root{--bg:#f6f2e8;--ink:#17274d;--accent:#2e50de;--paper:#fffefa}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.sheet canvas{width:100%;border-radius:8px}input{display:block} @media(max-width:600px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 33</b><span>Editor carousel / 1080 × 1350</span></header>
+<h1>Tujuh slide, satu naskah.</h1><div class="sheet"></div><label>Judul seri<input value="Catatan studio" id="seri"></label><label>Tujuh kalimat, satu per baris<textarea rows="5" id="isi"></textarea></label><p id="cek"></p><label>Nomor slide<select></select></label><div class="row"><button>Unduh PNG</button><button id="zip">Unduh 7 PNG + naskah</button></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+$('#isi').value='Kenapa teks di HP kepotong?\nMulai dari layar paling sempit.\nPasang judul terpanjang.\nHitung jumlah barisnya.\nCek sisa ruang di bawah.\nPendekkan satu frasa dulu.\nTes lagi sebelum kirim.';
+for(let i=1;i<=7;i++)$('select').add(new Option('Slide '+i,i));
+function draw(){
+const teks=$('#isi').value.split('\n'),judul=$('#seri').value.trim(),warna=['#173cca','#ff9e74','#fff6d5','#438b67','#5439b5','#ffe267','#14344b'];
+const gagal=[];
+$('.sheet').replaceChildren();
+for(let i=0;i<7;i++){
+const c=document.createElement('canvas'),g=c.getContext('2d');c.width=1080;c.height=1350;$('.sheet').append(c);
+g.fillStyle=warna[i];g.fillRect(0,0,1080,1350);
+g.fillStyle=[1,2,5].includes(i)?'#132854':'#fffdf3';
+g.font='bold 44px Arial';g.fillText(judul,80,124);let ok=judul&&g.measureText(judul).width<=920;
+g.font='bold 106px Arial';let line='',y=372;
+for(const w of (teks[i]||'').trim().split(/\s+/)){
+ if(g.measureText(w).width>920)ok=false;
+ if(g.measureText(line+' '+w).width>920&&line){g.fillText(line,80,y);y+=116;line=''}
+ line=(line+' '+w).trim()}
+g.fillText(line,80,y);if(y>950||!line||!ok)gagal.push(i+1);
+g.font='bold 138px Arial';g.fillText('0'+(i+1),80,1240);g.beginPath();g.arc(836,1100,134,0,Math.PI*2);g.fill();g.fillStyle=warna[i];g.beginPath();g.arc(790,1100,54+i*8,0,Math.PI*2);g.fill()
+}
+$('#zip').disabled=$('button').disabled=gagal.length>0||teks.length!==7;
+$('#cek').textContent=teks.length!==7?'Perlu tujuh baris.':gagal.length?'Periksa slide '+gagal.join(', '):'Semua slide muat.'}
+document.oninput=draw;draw();$('button').onclick=()=>document.querySelectorAll('canvas')[+$('select').value-1].toBlob(b=>simpan('slide-0'+$('select').value+'.png',b));
+// ZIP tanpa kompresi. PNG sudah terkompresi.
+function zip(files){
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ const parts=[],toc=[];
+ let off=0;
+ for(const [name,bytes] of files){
+ let crc=0xffffffff;
+ for(const b of bytes){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ const n=[...new TextEncoder().encode(name)];
+ const common=[...u16(20),...u16(0),...u16(0),...u16(0),...u16(33),...u32(~crc),...u32(bytes.length),...u32(bytes.length),...u16(n.length),...u16(0)];
+ const h=new Uint8Array([80,75,3,4,...common,...n]);
+ parts.push(h,bytes);
+ toc.push(80,75,1,2,...u16(20),...common,...Array(10).fill(0),...u32(off),...n);
+ off+=h.length+bytes.length;
+ }
+ parts.push(new Uint8Array(toc),new Uint8Array([80,75,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(toc.length),...u32(off),0,0]));
+ return new Blob(parts,{type:'application/zip'});
+}
+$('#zip').onclick=async()=>{
+ const daftar=[...document.querySelectorAll('canvas')];
+ const body=$('#isi').value,seri=$('#seri').value;
+ const files=await Promise.all(daftar.map(async(c,i)=>['slide-0'+(i+1)+'.png',new Uint8Array(await (await new Promise(ok=>c.toBlob(ok))).arrayBuffer())]));
+ files.push(['naskah.txt',new TextEncoder().encode(body)],['judul.txt',new TextEncoder().encode(seri)]);
+ simpan('carousel.zip',zip(files));
+};
+</script></body></html>

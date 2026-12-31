@@ -1,0 +1,2 @@
+Tanggal pengamatan YYYY-MM-DD|jenis|URL lengkap|terbaca atau gagal|catatan singkat satu baris
+Urutkan dari pengamatan lama ke baru. Simpan URL yang sama untuk edisi berikutnya.

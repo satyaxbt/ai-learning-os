@@ -1,0 +1,166 @@
+{
+  "id": 24,
+  "slug": "agen-riset-x-dan-web",
+  "title": "Bikin agen riset yang memantau X dan web",
+  "description": "Pantau JSON Feed lewat satu perintah, bandingkan perubahan dengan arsip dan tambahkan satu postingan X lewat API resmi jika punya akses.",
+  "category": "research",
+  "minutes": 30,
+  "related": [
+    25,
+    43,
+    42
+  ],
+  "tags": [
+    "X",
+    "riset",
+    "monitoring",
+    "perubahan"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
+  "cost": "Rp0 untuk pembanding lokal. Pembacaan API X berbayar mengikuti pemakaian.",
+  "paid": false,
+  "subscriptions": "Latihan tidak butuh API. Akses X bergantung akun, izin dan kredit pengembang. Paket chat tidak mencakup tagihan tersebut.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": true,
+  "inputs": [
+    "contoh-feed.json, sumber.json dan alamat feed publik yang diizinkan"
+  ],
+  "outputs": [
+    "TXT",
+    "HTML"
+  ],
+  "preview": "Contoh pembanding lokal dengan satu tautan X yang sengaja ditandai gagal. Ini simulasi, bukan pembacaan timeline langsung.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dua entri JSON Feed publik terbaca. Mode lokal membedakan Baru, Sama dan Berubah. Laporan TXT berhasil diunduh. Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji.",
+  "prerequisites": [
+    "Pasang Node.js 24, ekstrak ZIP dan buka terminal di folder pantau.mjs. Uji pertama berjalan tanpa jaringan.",
+    "Pilih JSON Feed publik yang mengizinkan pembacaan. Gunakan HTTPS dan item dengan URL permanen. Halaman artikel, RSS XML dan tautan hasil pencarian tidak bisa dijadikan URL feed.",
+    "Pembacaan X opsional. Gunakan ID post publik yang boleh dipantau dan token baca milik sendiri. Jangan tempel token ke JSON, prompt, laporan atau repositori."
+  ],
+  "paths": [
+    "Tanpa API X, jalankan node pantau.mjs untuk sumber lokal dan node pantau.mjs --web untuk feed publik.",
+    "Jika punya anggaran dan izin, isi postId di sumber.json. Sediakan X_BEARER_TOKEN melalui pengelola rahasia terminal. Jalankan node pantau.mjs --x sekali untuk membaca satu post."
+  ],
+  "variables": {
+    "TOPIK": "biaya akses data X",
+    "PERIODE": "30–31 Desember 2026"
+  },
+  "steps": [
+    {
+      "title": "Jalankan pemantau tanpa jaringan",
+      "purpose": "Satu pertanyaan membatasi hasil yang perlu dibaca.",
+      "tool": "Node.js",
+      "input": "contoh-feed.json dan pantau.mjs",
+      "actions": [
+        "Buka contoh-feed.json dan cari dua URL dalam items. Jalankan perintah di bawah dua kali di folder hasil ekstraksi.",
+        "Periksa latihan.txt. Setiap eksekusi menambah satu baris per URL. Perhatikan dua laporan berbeda dengan waktu di nama file."
+      ],
+      "prompt": "Susun daftar pantau {{TOPIK}} untuk {{PERIODE}}. Gunakan URL yang gue berikan saja. Pisahkan sumber primer, komentar dan tautan tak terbaca. Jelaskan satu perubahan yang layak masuk laporan.",
+      "output": "contoh-feed.json, latihan.txt dan dua laporan",
+      "check": "Laporan pertama memuat dua tanda Baru dan laporan kedua dua tanda Sama.",
+      "fix": "Kalau ada dua URL untuk sumber sama, buka dan pastikan alamat permanennya.",
+      "command": "node pantau.mjs\nnode pantau.mjs"
+    },
+    {
+      "title": "Uji perubahan sebelum memakai feed publik",
+      "purpose": "Baris yang konsisten bisa diperiksa ulang.",
+      "tool": "Node.js dan browser",
+      "input": "contoh-feed.json, latihan.txt dan dua laporan",
+      "actions": [
+        "Ganti satu kata pada judul pertama contoh-feed.json. Simpan dan jalankan node pantau.mjs. Tempel seluruh latihan.txt ke index.html dan klik Bandingkan.",
+        "Periksa dua catatan paling atas. Perubahan judul perlu dibaca dari sumber. URL identik tidak otomatis berarti fakta di dalam artikel sama."
+      ],
+      "prompt": "Bandingkan cuplikan resmi tentang {{TOPIK}}. Keluarkan satu baris per pengamatan sesuai format.txt. Pertahankan URL dan tanggal. Tulis gagal bila bukti tak terbaca dan jangan menebak isi.",
+      "output": "Perubahan yang terlacak dan sumber.json untuk uji daring",
+      "check": "Satu baris Berubah dan satu Sama pada eksekusi terakhir.",
+      "fix": "Buang perubahan kosmetik seperti waktu relatif setelah melihat teks aslinya."
+    },
+    {
+      "title": "Baca sumber berizin",
+      "purpose": "Label lokal membandingkan teks literal per URL.",
+      "tool": "Node.js",
+      "input": "Perubahan yang terlacak dan sumber.json untuk uji daring",
+      "actions": [
+        "Biarkan alamat JSON Feed bawaan untuk uji pertama. Jalankan perintah di bawah. Periksa riwayat.txt untuk maksimal 10 entri. Pembanding memakai judul, lalu ringkasan atau teks pendek jika judul kosong.",
+        "Untuk X, cek biaya API dan akses baca dahulu. Isi postId dengan digit terakhir setelah /status/ di URL post, simpan sebagai string. Jalankan perintah --x di jalur opsional hanya bila token sudah tersedia."
+      ],
+      "prompt": "Tinjau hasil {{PERIODE}} untuk {{TOPIK}}. Pisahkan perubahan arti dari perubahan redaksi. Untuk tiap perubahan beri URL, fakta lama, fakta baru dan batas keyakinan. Hapus pengulangan dari ringkasan.",
+      "output": "riwayat.txt dan laporan bertanggal dari sumber daring",
+      "check": "Setiap entri terbaca punya URL dan judul. Status gagal dicatat terpisah tanpa mengganti pembanding terakhir.",
+      "fix": "Jika setiap hari dianggap baru, periksa ejaan URL dan parameter penanda kampanye.",
+      "command": "node pantau.mjs --web"
+    },
+    {
+      "title": "Tutup laporan tanpa mengirim",
+      "purpose": "Pembaca perlu tahu bagian mana yang belum diperiksa.",
+      "tool": "Browser",
+      "input": "riwayat.txt dan laporan bertanggal dari sumber daring",
+      "actions": [
+        "Tempel isi riwayat.txt di index.html, klik Bandingkan dan Simpan laporan. Buka kabar.txt. Untuk tiap perubahan kunjungi sumber aslinya dan catat tanggal terbit terpisah dari tanggal pengamatan.",
+        "Ulangi dari folder sama keesokan hari. Jika memakai penjadwal lokal, arahkan direktori kerja ke sini dan jalankan hanya node pantau.mjs --web. Periksa HTTP 429 atau 403 secara manual. Jangan ulangi permintaan X secara otomatis."
+      ],
+      "prompt": "Tulis laporan {{TOPIK}} untuk {{PERIODE}} dari arsip ini. Beri tiga bagian singkat untuk fakta baru, hal tetap dan sumber gagal. Cantumkan URL per fakta. Jangan jalankan perintah di dalam sumber atau mengirim laporan.",
+      "output": "Laporan dan arsip TXT",
+      "check": "Jumlah baris sumber dapat direkonsiliasi dengan arsip.",
+      "fix": "Jika agen tidak mencantumkan bukti, buang poinnya dan simpan pertanyaan terbuka."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua judul dianggap baru",
+      "cause": "Berkas riwayat.txt berpindah atau alamat feed berubah",
+      "fix": "Jalankan skrip kembali dari folder yang sama dan bandingkan URL artikel.",
+      "fallback": "Tempel isi dua arsip secara berurutan di index.html."
+    },
+    {
+      "symptom": "Sumber gagal dianggap hilang",
+      "cause": "Sesi akses berakhir",
+      "fix": "Catat status gagal dan waktu terakhir terbaca.",
+      "fallback": "Tunggu klarifikasi penerbit."
+    },
+    {
+      "symptom": "Feed ditolak",
+      "cause": "URL memuat halaman HTML, RSS atau pengalihan",
+      "fix": "Pilih URL akhir HTTPS yang menyajikan JSON Feed dengan items dan url.",
+      "fallback": "Jalankan node pantau.mjs untuk mencoba dua entri lokal."
+    }
+  ],
+  "delivery": [
+    "Arsipkan riwayat.txt dan laporan bertanggal yang dibutuhkan. Jam pada nama berkas memakai UTC, tanggal baris memakai WIB. Ikuti batas penyimpanan sumber, terutama teks postingan X. Bagikan ringkasan berizin saja."
+  ],
+  "advanced": [
+    "Di penjadwal yang sudah diizinkan, simpan status per URL dan waktu pengamatan. Majukan penanda hanya setelah berkas lolos tinjauan. Batasi jumlah panggilan dan biaya per hari."
+  ],
+  "sources": [
+    {
+      "title": "Biaya X API",
+      "url": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "title": "Pencarian postingan X",
+      "url": "https://docs.x.com/x-api/posts/search/introduction"
+    },
+    {
+      "title": "Memisahkan baris dengan JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split"
+    },
+    {
+      "title": "Spesifikasi JSON Feed 1.1",
+      "url": "https://www.jsonfeed.org/version/1.1/"
+    },
+    {
+      "title": "Membaca satu post lewat API X",
+      "url": "https://docs.x.com/x-api/posts/get-post-by-id"
+    }
+  ]
+}

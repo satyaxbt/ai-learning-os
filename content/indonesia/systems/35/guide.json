@@ -1,0 +1,176 @@
+{
+  "id": 35,
+  "slug": "animasi-produk-terurai",
+  "title": "Bikin animasi produk terurai lapis demi lapis",
+  "description": "Geser tutup, perapat dan saringan dalam satu sumbu, beri label lalu rakit lagi. Wadah tetap di titik awal.",
+  "category": "video",
+  "minutes": 30,
+  "related": [
+    32,
+    6,
+    38
+  ],
+  "tags": [
+    "animasi produk",
+    "Canvas",
+    "exploded view"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 5,
+  "processing": "Satu siklus berdurasi enam detik. Tunggu unduhan selesai sebelum menutup tab.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": true,
+  "inputs": [
+    "lapisan.csv dan ilustrasi wadah di index.html"
+  ],
+  "outputs": [
+    "HTML",
+    "MP4",
+    "WEBM",
+    "CSV"
+  ],
+  "preview": "Ilustrasi potongan 2D dari komponen rekaan. Video contoh.mp4 tersedia di ZIP. Tidak ada mesh 3D atau klaim konstruksi produk nyata.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai. Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM.",
+  "prerequisites": [
+    "Siapkan diagram produk berizin jika ingin mengganti bentuk. Jangan menebak komponen internal. Buka lapisan.csv untuk acuan koordinat.",
+    "Ekstrak ZIP. Buka index.html di Chrome yang mendukung WebM. Siapkan empat nama komponen pendek sesuai urutan dari bawah.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Gunakan contoh.mp4 sebagai acuan gerak.",
+    "Untuk video baru, gunakan kotak nama dan Rekam WebM di Chrome tanpa perekam layar terpisah."
+  ],
+  "variables": {
+    "PRODUK": "wadah bumbu empat bagian",
+    "DURASI": "6 detik"
+  },
+  "steps": [
+    {
+      "title": "Urutkan lapisan",
+      "purpose": "Komponen yang salah urut membuat demonstrasi membingungkan.",
+      "tool": "Editor teks",
+      "input": "lapisan.csv dan ilustrasi wadah di index.html",
+      "actions": [
+        "Baca empat baris lapisan.csv dari wadah ke tutup. Cek nilai pusat_x 305 untuk semuanya. Angka y makin kecil berarti posisi makin tinggi."
+      ],
+      "prompt": "Tulis tabel {{PRODUK}} dari acuan. Bedakan komponen terbukti, urutan dan dugaan. Pertahankan satu pusat horizontal.",
+      "output": "Daftar bagian",
+      "check": "Wadah berada paling bawah.",
+      "fix": "Cek urutan sebelum mengubah gerak."
+    },
+    {
+      "title": "Tentukan jarak",
+      "purpose": "Ruang antarbenda harus cukup untuk label.",
+      "tool": "Browser",
+      "input": "Daftar bagian",
+      "actions": [
+        "Di kotak nama masukkan Botol,Ring,Karet,Tutup. Empat label harus sesuai urutan dari bawah ke atas, maksimal 14 karakter per nama. CSV berfungsi sebagai catatan geometri.",
+        "Geser Jarak antarbagian ke 100. Badan tetap pada y 535. Tiga bagian lain naik 90, 180 dan 270 piksel."
+      ],
+      "prompt": "Periksa perpindahan {{PRODUK}} pada posisi terbuka. Sebutkan koordinat akhir dan bagian yang menyentuh label.",
+      "output": "Pose terbuka",
+      "check": "Pusat tutup berawal pada garis y 380 dan berakhir di 110.",
+      "fix": "Kurangi jarak jika tutup terpotong."
+    },
+    {
+      "title": "Susun tempo",
+      "purpose": "Jeda membantu penonton membaca nama bagian.",
+      "tool": "Canvas",
+      "input": "Pose terbuka",
+      "actions": [
+        "Klik Putar 6 detik. Fungsi progress menahan awal setengah detik, membuka dua detik, berhenti satu detik lalu merakit lagi. Kurva halus memakai a²(3−2a)."
+      ],
+      "prompt": "Audit fungsi progress untuk {{DURASI}}. Pastikan awal dan akhir identik, kecepatan mendekati nol saat berhenti dan wadah tidak bergeser.",
+      "output": "Siklus buka dan tutup",
+      "check": "Posisi akhir 0% terbuka.",
+      "fix": "Jika slider disentuh, mulai ulang pemutaran."
+    },
+    {
+      "title": "Periksa hasil",
+      "purpose": "Bandingkan susunan saat diam dan bergerak.",
+      "tool": "Browser",
+      "input": "Siklus buka dan tutup",
+      "actions": [
+        "Klik Rekam WebM dan biarkan tab aktif selama enam detik. Setelah lapisan.webm tersimpan, buka di browser.",
+        "Jeda di detik 3. Periksa label terbaru dan ruang antarkomponen. Bandingkan pose akhir dengan awal dan lihat contoh.mp4 jika gerak terasa patah."
+      ],
+      "prompt": "Beri catatan pemeriksaan {{PRODUK}} pada detik 0, 3 dan 6. Tunjukkan jika posisi akhir tidak kembali ke acuan.",
+      "output": "lapisan.webm 720 × 840",
+      "check": "Tidak ada bagian mengambang setelah tutup kembali.",
+      "fix": "Periksa ulang koefisien setiap lapisan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Tutup keluar",
+      "cause": "Jarak berlebihan",
+      "fix": "Turunkan amplitudo.",
+      "fallback": "Kembali ke 270."
+    },
+    {
+      "symptom": "Label bertumpuk",
+      "cause": "Tinggi lapisan berubah",
+      "fix": "Geser titik label.",
+      "fallback": "Persingkat nama."
+    },
+    {
+      "symptom": "CSV diubah tanpa efek",
+      "cause": "CSV hanya menjadi acuan geometri",
+      "fix": "Ubah empat nama melalui kotak teks di index.html. Untuk bentuk baru salin HTML dan sesuaikan nilai pada fungsi frame.",
+      "fallback": "Gunakan bentuk bawaan dan ubah hanya label."
+    }
+  ],
+  "delivery": [
+    "Simpan lapisan.webm beserta urutan nama terbaru dalam salinan lapisan.csv. Contoh MP4 memakai 25 fps. Rekaman lokal memakai WebM tanpa audio."
+  ],
+  "advanced": [
+    "Gunakan model CAD berizin jika perlu rotasi kamera dan permukaan belakang. Kunci sumbu lokal setiap objek sebelum menambah keyframe."
+  ],
+  "sources": [
+    {
+      "title": "Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "Merekam Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–2,5 dtk",
+      "visual": "Susunan utuh",
+      "camera": "Tetap",
+      "motion": "Naik vertikal",
+      "audio": "Hening",
+      "prompt": "Pisahkan {{PRODUK}} tanpa rotasi."
+    },
+    {
+      "time": "2,5–3,5 dtk",
+      "visual": "Nama empat bagian",
+      "camera": "Tetap",
+      "motion": "Diam",
+      "audio": "Hening",
+      "prompt": "Jaga seluruh label {{PRODUK}} terbaca."
+    },
+    {
+      "time": "3,5–6 dtk",
+      "visual": "Perakitan",
+      "camera": "Tetap",
+      "motion": "Turun lalu diam",
+      "audio": "Hening",
+      "prompt": "Tutup siklus {{DURASI}} pada susunan awal."
+    }
+  ]
+}

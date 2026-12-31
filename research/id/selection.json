@@ -1,0 +1,1467 @@
+[
+  {
+    "id": 1,
+    "slug": "anime-krl-terakhir",
+    "title": "Bikin film pendek anime dengan karakter yang konsisten",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "uji-lima-sudut-wajah",
+    "title": "Jaga wajah karakter tetap sama dari berbagai sudut kamera",
+    "category": "design",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "lembar-tokoh-produksi",
+    "title": "Bikin lembar referensi karakter untuk produksi video AI",
+    "category": "design",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "tambal-dua-detik-video",
+    "title": "Perbaiki satu adegan AI yang rusak tanpa mengulang seluruh video",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "FFmpeg · Potong dan gabungkan",
+        "url": "https://ffmpeg.org/ffmpeg-filters.html"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "bedah-ritme-video",
+    "title": "Bedah video referensi jadi rencana syuting",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "logo-simpul-tanpa-distorsi",
+    "title": "Animasikan logo tanpa merusak bentuk aslinya",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "MDN · Path2D",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Path2D"
+      },
+      {
+        "title": "MDN · Clipping",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clip"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "kamera-pasar-malam",
+    "title": "Atur gerak kamera sinematik di video AI",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Runway · Gen-4.5 dan Image to Video",
+        "url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5/"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "portofolio-meja-karya",
+    "title": "Bikin portofolio interaktif pakai AI",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Dialog HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog"
+      },
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "Mengikuti pengaturan gerak pengguna",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+      },
+      {
+        "title": "Pemutar audio di browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "cerita-gulir-bawah-laut",
+    "title": "Bikin website sinematik yang ceritanya bergerak saat di-scroll",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Perubahan posisi gulir",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event"
+      },
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "Mengikuti pengaturan gerak pengguna",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "screenshot-jadi-situs",
+    "title": "Ubah screenshot jadi website yang benar-benar berfungsi",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Validasi isian",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+      },
+      {
+        "title": "Variabel warna dan ukuran CSS",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties"
+      },
+      {
+        "title": "Masukan gambar di ChatGPT",
+        "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "kamera-analog-threejs",
+    "title": "Bikin website 3D interaktif dengan Three.js",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Three.js · Raycaster",
+        "url": "https://threejs.org/docs/pages/Raycaster.html"
+      },
+      {
+        "title": "Three.js · WebGLRenderer",
+        "url": "https://threejs.org/docs/pages/WebGLRenderer.html"
+      },
+      {
+        "title": "Three.js · OrthographicCamera",
+        "url": "https://threejs.org/docs/pages/OrthographicCamera.html"
+      },
+      {
+        "title": "Three.js · BoxGeometry",
+        "url": "https://threejs.org/docs/pages/BoxGeometry.html"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "desktop-warnet-retro",
+    "title": "Bikin sistem operasi retro di dalam browser",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Penyimpanan lokal browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+      },
+      {
+        "title": "Pemutar audio di browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+      },
+      {
+        "title": "URL sementara untuk berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      },
+      {
+        "title": "Input mouse, pena, dan sentuhan",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "landing-page-saas-interaktif",
+    "title": "Bikin landing page SaaS dengan animasi khusus",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Penggeser angka",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+      },
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "Mengikuti pengaturan gerak pengguna",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "poster-jadi-jadwal-festival",
+    "title": "Ubah desain statis jadi pengalaman interaktif",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "URL sementara untuk berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      },
+      {
+        "title": "Validasi isian",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "game-kurir-satu-tombol",
+    "title": "Bikin game browser sampai bisa dimainkan bareng teman bergantian",
+    "category": "creative",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Kanvas dan gambar di browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+      },
+      {
+        "title": "Mengatur waktu animasi",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+      },
+      {
+        "title": "Nama tombol keyboard",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "desa-pohon-threejs",
+    "title": "Bangun dunia 3D yang santai di Three.js",
+    "category": "creative",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Three.js · Group",
+        "url": "https://threejs.org/docs/pages/Group.html"
+      },
+      {
+        "title": "Three.js · OrthographicCamera",
+        "url": "https://threejs.org/docs/pages/OrthographicCamera.html"
+      },
+      {
+        "title": "Three.js · WebGLRenderer",
+        "url": "https://threejs.org/docs/pages/WebGLRenderer.html"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "karakter-2d-ke-3d",
+    "title": "Ubah karakter 2D jadi karakter 3D yang bisa dimainkan",
+    "category": "creative",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Three.js · ExtrudeGeometry",
+        "url": "https://threejs.org/docs/pages/ExtrudeGeometry.html"
+      },
+      {
+        "title": "Three.js · Bone",
+        "url": "https://threejs.org/docs/pages/Bone.html"
+      },
+      {
+        "title": "Three.js · Group",
+        "url": "https://threejs.org/docs/pages/Group.html"
+      },
+      {
+        "title": "Mengatur waktu animasi",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+      },
+      {
+        "title": "Nama tombol keyboard",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "sepuluh-aset-warung",
+    "title": "Bikin satu set aset 3D untuk satu dunia game",
+    "category": "creative",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Three.js · ObjectLoader",
+        "url": "https://threejs.org/docs/pages/ObjectLoader.html"
+      },
+      {
+        "title": "Three.js · Box3",
+        "url": "https://threejs.org/docs/pages/Box3.html"
+      },
+      {
+        "title": "Three.js · Object3D",
+        "url": "https://threejs.org/docs/pages/Object3D.html"
+      },
+      {
+        "title": "Three.js · Group",
+        "url": "https://threejs.org/docs/pages/Group.html"
+      },
+      {
+        "title": "Three.js · BoxGeometry",
+        "url": "https://threejs.org/docs/pages/BoxGeometry.html"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "racik-gaya-visual",
+    "title": "Gabungkan beberapa referensi jadi satu gaya visual baru",
+    "category": "design",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "Koordinat SVG dan viewBox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+      },
+      {
+        "title": "URL sementara untuk berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "dua-puluh-gaya-logo",
+    "title": "Eksplorasi satu logo dalam 20 gaya visual",
+    "category": "design",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "Koordinat SVG dan viewBox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+      },
+      {
+        "title": "URL sementara untuk berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "ikon-transit-kota",
+    "title": "Bikin satu paket ikon yang konsisten",
+    "category": "design",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Simbol SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol"
+      },
+      {
+        "title": "Koordinat SVG dan viewBox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+      },
+      {
+        "title": "Gambar vektor SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      },
+      {
+        "title": "URL sementara untuk berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "claude-code-dan-codex",
+    "title": "Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa",
+    "category": "automation",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Git worktree",
+        "url": "https://git-scm.com/docs/git-worktree"
+      },
+      {
+        "title": "Alur kerja Claude Code",
+        "url": "https://code.claude.com/docs/en/common-workflows"
+      },
+      {
+        "title": "Worktree di Codex",
+        "url": "https://developers.openai.com/codex/app/worktrees"
+      },
+      {
+        "title": "Pengujian Node.js",
+        "url": "https://nodejs.org/docs/latest-v24.x/api/test.html"
+      },
+      {
+        "title": "Biaya Claude Code",
+        "url": "https://code.claude.com/docs/en/costs"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "skill-poster-kedai",
+    "title": "Ubah pekerjaan berulang jadi skill AI sendiri",
+    "category": "automation",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Spesifikasi Agent Skills",
+        "url": "https://agentskills.io/specification"
+      },
+      {
+        "title": "Mengukur lebar teks di Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText"
+      },
+      {
+        "title": "Ekspor gambar dari Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+      },
+      {
+        "title": "Memasang skill proyek di Codex",
+        "url": "https://developers.openai.com/codex/skills/"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "agen-riset-x-dan-web",
+    "title": "Bikin agen riset yang memantau X dan web",
+    "category": "research",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Biaya X API",
+        "url": "https://docs.x.com/x-api/getting-started/pricing"
+      },
+      {
+        "title": "Pencarian postingan X",
+        "url": "https://docs.x.com/x-api/posts/search/introduction"
+      },
+      {
+        "title": "Memisahkan baris dengan JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split"
+      },
+      {
+        "title": "Spesifikasi JSON Feed 1.1",
+        "url": "https://www.jsonfeed.org/version/1.1/"
+      },
+      {
+        "title": "Membaca satu post lewat API X",
+        "url": "https://docs.x.com/x-api/posts/get-post-by-id"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "panduan-gaya-dari-postingan",
+    "title": "Bikin AI menulis seperti lo dari postingan lama",
+    "category": "content",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Arsip milik sendiri di X",
+        "url": "https://help.x.com/en/managing-your-account/how-to-download-your-x-archive"
+      },
+      {
+        "title": "Panduan prompt ChatGPT",
+        "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      },
+      {
+        "title": "Memisahkan baris dengan JavaScript",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "video-afiliasi-shopee-foto",
+    "title": "Bikin video affiliate Shopee dari foto produk tanpa beli barangnya",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Kling AI · Video Generation dan aset referensi",
+        "url": "https://app.klingai.com/llms.txt"
+      },
+      {
+        "title": "Douglas Perkins · Coffee and white saucer · CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Coffee_and_white_saucer.jpg"
+      },
+      {
+        "title": "Shopee · Ketentuan program",
+        "url": "https://help.shopee.co.id/portal/4/article/71217?previousPage=other+articles"
+      },
+      {
+        "title": "Shopee · Pengantar afiliasi",
+        "url": "https://help.shopee.co.id/portal/4/article/72053"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "dokumenter-kota-lama-semarang",
+    "title": "Bikin dokumenter pendek sejarah Indonesia dengan AI",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "A · Pemkot Semarang, Gereja Blenduk",
+        "url": "https://cagarbudaya.semarangkota.go.id/page/halaman/122"
+      },
+      {
+        "title": "B · Irfanuddin Wahid Marzuki, Pelestarian dan Pengelolaan Gereja Blenduk Semarang",
+        "url": "https://download.garuda.kemdikbud.go.id/article.php?article=953872&title=PELESTARIAN+DAN+PENGELOLAAN+GEREJA+BLENDUK+SEMARANG&val=14692#page=1"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "undangan-pernikahan-vertikal",
+    "title": "Bikin video undangan pernikahan sinematik",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "patungan-foto-struk",
+    "title": "Bikin aplikasi patungan dari foto struk",
+    "category": "web",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Pemilih berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file"
+      },
+      {
+        "title": "Masukan gambar di ChatGPT",
+        "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq"
+      },
+      {
+        "title": "Pembulatan ke bawah",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/floor"
+      },
+      {
+        "title": "URL sementara untuk berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "uji-klon-suara-sendiri",
+    "title": "Bikin klon suara sendiri dengan ElevenLabs",
+    "category": "content",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "ElevenLabs · Instant Voice Cloning",
+        "url": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning"
+      },
+      {
+        "title": "ElevenLabs · Text to Speech",
+        "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech"
+      },
+      {
+        "title": "ElevenLabs · Bahasa dan model",
+        "url": "https://elevenlabs.io/docs/overview/capabilities/voices"
+      },
+      {
+        "title": "ElevenLabs · Harga",
+        "url": "https://elevenlabs.io/pricing"
+      },
+      {
+        "title": "FFmpeg · Pemotongan dan ekspor audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "uji-ai-lokal-laptop",
+    "title": "Jalankan AI lokal di laptop spek rendah",
+    "category": "experimental",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Unduh Ollama",
+        "url": "https://ollama.com/download"
+      },
+      {
+        "title": "Qwen2.5 0.5B",
+        "url": "https://ollama.com/library/qwen2.5:0.5b"
+      },
+      {
+        "title": "Qwen2.5 1.5B",
+        "url": "https://ollama.com/library/qwen2.5:1.5b"
+      },
+      {
+        "title": "API lokal Ollama",
+        "url": "https://docs.ollama.com/api/generate"
+      },
+      {
+        "title": "Perintah Ollama",
+        "url": "https://docs.ollama.com/cli"
+      },
+      {
+        "title": "Daftar model terpasang di Ollama",
+        "url": "https://docs.ollama.com/api/tags"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "studio-blender-lewat-agen",
+    "title": "Kendalikan Blender lewat agen AI",
+    "category": "creative",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Unduh Blender",
+        "url": "https://www.blender.org/download/"
+      },
+      {
+        "title": "Kebutuhan perangkat Blender",
+        "url": "https://www.blender.org/download/requirements/"
+      },
+      {
+        "title": "Perintah terminal Blender",
+        "url": "https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html"
+      },
+      {
+        "title": "Geometri Blender Python",
+        "url": "https://docs.blender.org/api/main/bpy.ops.mesh.html"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "carousel-tujuh-slide",
+    "title": "Bikin carousel Instagram pakai Claude Code atau Codex",
+    "category": "design",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Ekspor gambar dari Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+      },
+      {
+        "title": "Mengukur lebar teks di Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText"
+      },
+      {
+        "title": "Alur kerja Claude Code",
+        "url": "https://code.claude.com/docs/en/common-workflows"
+      },
+      {
+        "title": "Worktree di Codex",
+        "url": "https://developers.openai.com/codex/app/worktrees"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "pemotong-klip-wawancara",
+    "title": "Bikin mesin pemotong klip sendiri dengan agen AI",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Filter FFmpeg",
+        "url": "https://ffmpeg.org/ffmpeg-filters.html"
+      },
+      {
+        "title": "Perintah FFmpeg",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "animasi-produk-terurai",
+    "title": "Bikin animasi produk terurai lapis demi lapis",
+    "category": "video",
+    "origin": "Usulan pengguna",
+    "sources": [
+      {
+        "title": "Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "Merekam Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "rekam-prompt-lab-peluncuran",
+    "title": "Ubah website yang sudah jadi ke video peluncuran 15 detik",
+    "category": "video",
+    "origin": "Eksperimen kreator",
+    "sources": [
+      {
+        "title": "Playwright · Tangkapan dan tindakan halaman",
+        "url": "https://playwright.dev/docs/api/class-page"
+      },
+      {
+        "title": "MDN · drawImage",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "roket-tiga-gaya",
+    "title": "Bikin tiga versi motion graphics dari satu naskah",
+    "category": "video",
+    "origin": "Eksperimen kreator",
+    "sources": [
+      {
+        "title": "NASA JPL · Simple Rocket Science",
+        "url": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/simple-rocket-science/"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "balapan-grafik-penjualan",
+    "title": "Ubah spreadsheet jadi video grafik balapan",
+    "category": "video",
+    "origin": "Eksperimen kreator",
+    "sources": [
+      {
+        "title": "Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "Merekam Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
+      },
+      {
+        "title": "Perekam browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "tegang-dari-desain-suara",
+    "title": "Bikin penonton tegang lewat suara dari satu adegan yang sama",
+    "category": "video",
+    "origin": "Eksperimen kreator",
+    "sources": [
+      {
+        "title": "MDN · Web Audio",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+      },
+      {
+        "title": "MDN · AudioBuffer",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "lirik-ikuti-vokal",
+    "title": "Bikin video lirik yang gerak hurufnya mengikuti vokal",
+    "category": "video",
+    "origin": "Eksperimen kreator",
+    "sources": [
+      {
+        "title": "MDN · Waktu pemutaran media",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime"
+      },
+      {
+        "title": "MDN · Animasi Canvas",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+      },
+      {
+        "title": "ChatGPT · Membuat dan menyunting gambar",
+        "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+      },
+      {
+        "title": "Playwright · Pilihan browser",
+        "url": "https://playwright.dev/docs/browsers"
+      },
+      {
+        "title": "FFmpeg · Opsi video dan audio",
+        "url": "https://ffmpeg.org/ffmpeg.html"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "bisnis-satu-orang",
+    "title": "Bangun bisnis satu orang dengan AI sampai siap terima order",
+    "category": "business",
+    "origin": "Revisi bisnis solo",
+    "sources": [
+      {
+        "title": "Rangkuman rencana bisnis satu halaman",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"
+      },
+      {
+        "title": "Memetakan biaya awal",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+      },
+      {
+        "title": "Formulir yang bisa diakses",
+        "url": "https://www.w3.org/WAI/tutorials/forms/"
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "mencari-klien-pertama",
+    "title": "Cari calon klien pertama meski followers masih sedikit",
+    "category": "business",
+    "origin": "Revisi bisnis solo",
+    "sources": [
+      {
+        "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+      },
+      {
+        "title": "Uji kegunaan dengan calon pengguna",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "enam-bot-satu-kreator",
+    "title": "Bikin tim konten enam bot buat satu kreator",
+    "category": "automation",
+    "origin": "Eksperimen kreator",
+    "sources": [
+      {
+        "title": "Catatan Satya tentang enam bot",
+        "url": "https://www.nurailabs.xyz/blog/satu-kreator-enam-bot"
+      },
+      {
+        "title": "Panduan prompt ChatGPT",
+        "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      },
+      {
+        "title": "Endpoint generasi teks lokal",
+        "url": "https://docs.ollama.com/api/generate"
+      },
+      {
+        "title": "Model Qwen2.5 ukuran 1.5B",
+        "url": "https://ollama.com/library/qwen2.5:1.5b"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "voice-note-jadi-proposal",
+    "title": "Ubah voice note klien jadi proposal dan rincian harga",
+    "category": "business",
+    "origin": "Revisi bisnis solo",
+    "sources": [
+      {
+        "title": "Rangkuman rencana bisnis satu halaman",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"
+      },
+      {
+        "title": "Memetakan biaya awal",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+      },
+      {
+        "title": "Struktur tabel",
+        "url": "https://www.w3.org/WAI/tutorials/tables/"
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "coretan-jadi-concept-art",
+    "title": "Ubah coretan jadi concept art sambil menggambar",
+    "category": "design",
+    "origin": "Teknik publik",
+    "sources": [
+      {
+        "title": "Petunjuk resmi plugin",
+        "url": "https://github.com/Acly/krita-ai-diffusion"
+      },
+      {
+        "title": "Unduh Krita",
+        "url": "https://krita.org/en/download/"
+      },
+      {
+        "title": "Versi plugin",
+        "url": "https://github.com/Acly/krita-ai-diffusion/releases/latest"
+      },
+      {
+        "title": "Transformasi SVG",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/transform"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "avatar-vtuber-webcam",
+    "title": "Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam",
+    "category": "experimental",
+    "origin": "Teknik publik",
+    "sources": [
+      {
+        "title": "Browser VTuber",
+        "url": "https://github.com/Galantryas/browser-vtuber"
+      },
+      {
+        "title": "Petunjuk Browser VTuber",
+        "url": "https://github.com/Galantryas/browser-vtuber/blob/main/README.md"
+      },
+      {
+        "title": "Izin kamera browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia"
+      },
+      {
+        "title": "Face Landmarker untuk browser",
+        "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "asisten-telegram-bisnis",
+    "title": "Bikin asisten bisnis di Telegram yang tahu kapan lo penuh",
+    "category": "business",
+    "origin": "Revisi bisnis solo",
+    "sources": [
+      {
+        "title": "Membuat bot uji Telegram",
+        "url": "https://core.telegram.org/bots/tutorial"
+      },
+      {
+        "title": "Referensi Telegram Bot API",
+        "url": "https://core.telegram.org/bots/api"
+      },
+      {
+        "title": "Codex untuk proyek lokal",
+        "url": "https://developers.openai.com/codex/quickstart/"
+      },
+      {
+        "title": "Memasang Node.js",
+        "url": "https://nodejs.org/en/download"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "tur-warkop-3d",
+    "title": "Ubah warkop asli jadi tur 3D di browser",
+    "category": "creative",
+    "origin": "Teknik publik",
+    "sources": [
+      {
+        "title": "Panduan Scaniverse Classic",
+        "url": "https://support.nianticspatial.com/hc/en-us/articles/59149506486683-Scaniverse-Classic-Guide-FAQ-Processing-Modes-Editing-Sharing-Exports"
+      },
+      {
+        "title": "Memilih berkas lokal",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "jual-produk-digital",
+    "title": "Kemas workflow carousel jadi produk digital yang bisa dijual",
+    "category": "business",
+    "origin": "Revisi bisnis solo",
+    "sources": [
+      {
+        "title": "Uji kegunaan dengan calon pengguna",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/"
+      },
+      {
+        "title": "Unduhan berkas dengan Blob",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob"
+      },
+      {
+        "title": "Struktur halaman yang bisa dinavigasi",
+        "url": "https://www.w3.org/WAI/tutorials/page-structure/"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "micro-saas-solo",
+    "title": "Bikin prototipe micro-SaaS untuk revisi video bertanda waktu",
+    "category": "business",
+    "origin": "Revisi bisnis solo",
+    "sources": [
+      {
+        "title": "Membaca waktu pemutaran video",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime"
+      },
+      {
+        "title": "Pembayaran dalam mode pengujian",
+        "url": "https://docs.stripe.com/testing"
+      },
+      {
+        "title": "Codex untuk proyek lokal",
+        "url": "https://developers.openai.com/codex/quickstart/"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "agensi-kreatif-solo",
+    "title": "Kelola tiga klien agensi kreatif seorang diri",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Rangkuman rencana bisnis satu halaman",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"
+      },
+      {
+        "title": "Struktur tabel",
+        "url": "https://www.w3.org/WAI/tutorials/tables/"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "media-ai-mandiri",
+    "title": "Jalankan media teknologi sendiri dengan bantuan AI",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Struktur halaman yang bisa dinavigasi",
+        "url": "https://www.w3.org/WAI/tutorials/page-structure/"
+      },
+      {
+        "title": "Struktur tabel",
+        "url": "https://www.w3.org/WAI/tutorials/tables/"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "validasi-sebelum-coding",
+    "title": "Uji ide startup sebelum nulis kode",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+      },
+      {
+        "title": "Uji kegunaan dengan calon pengguna",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/"
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "kursus-interaktif-sendiri",
+    "title": "Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Formulir yang bisa diakses",
+        "url": "https://www.w3.org/WAI/tutorials/forms/"
+      },
+      {
+        "title": "Uji kegunaan dengan calon pengguna",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/"
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "personal-brand-dari-nol",
+    "title": "Bangun personal brand dari eksperimen yang lo kerjakan sendiri",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Struktur halaman yang bisa dinavigasi",
+        "url": "https://www.w3.org/WAI/tutorials/page-structure/"
+      },
+      {
+        "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "sistem-operasional-bisnis",
+    "title": "Satukan order, revisi dan bukti pembayaran dalam satu dashboard",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Formulir yang bisa diakses",
+        "url": "https://www.w3.org/WAI/tutorials/forms/"
+      },
+      {
+        "title": "Struktur tabel",
+        "url": "https://www.w3.org/WAI/tutorials/tables/"
+      },
+      {
+        "title": "Codex untuk proyek lokal",
+        "url": "https://developers.openai.com/codex/quickstart/"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "brand-produk-fisik",
+    "title": "Rancang brand produk fisik sampai siap menguji sampel",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+      },
+      {
+        "title": "Memetakan biaya awal",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "youtube-multibahasa",
+    "title": "Bikin subtitle Indonesia dan Inggris untuk satu video YouTube",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "YouTube dan terjemahan judul",
+        "url": "https://support.google.com/youtube/answer/6289575?hl=en"
+      },
+      {
+        "title": "YouTube dan berkas subtitel",
+        "url": "https://support.google.com/youtube/answer/2734796?hl=en"
+      },
+      {
+        "title": "Teks untuk video HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+      },
+      {
+        "title": "Format WebVTT",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "agen-kerja-malam",
+    "title": "Jadwalkan agen malam yang menyiapkan draf saat lo tidur",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Pemicu jadwal di GitHub Actions",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      },
+      {
+        "title": "Mencegah dua proses berjalan bersamaan",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency"
+      },
+      {
+        "title": "Codex untuk proyek lokal",
+        "url": "https://developers.openai.com/codex/quickstart/"
+      },
+      {
+        "title": "API obrolan lokal Ollama",
+        "url": "https://docs.ollama.com/api/chat"
+      },
+      {
+        "title": "Penjadwalan tugas di Windows",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "repositori-menjadi-saas",
+    "title": "Uji ide layanan berbayar dari proyek open source dengan dua akun lokal",
+    "category": "business",
+    "origin": "Tambahan bisnis solo",
+    "sources": [
+      {
+        "title": "Definisi sumber terbuka",
+        "url": "https://opensource.org/osd"
+      },
+      {
+        "title": "Bagaimana jika lisensi tidak tertera?",
+        "url": "https://choosealicense.com/no-permission/"
+      },
+      {
+        "title": "Pembayaran dalam mode pengujian",
+        "url": "https://docs.stripe.com/testing"
+      },
+      {
+        "title": "Peladen HTTP Node.js",
+        "url": "https://nodejs.org/api/http.html"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "presentasi-profesional-codex",
+    "title": "Bikin presentasi profesional pakai Codex untuk bisnis atau tugas kelas",
+    "category": "content",
+    "origin": "Presentasi untuk bisnis dan pelajar",
+    "sources": [
+      {
+        "title": "Codex untuk proyek lokal",
+        "url": "https://developers.openai.com/codex/quickstart/"
+      },
+      {
+        "title": "Memberi konteks ke Codex",
+        "url": "https://developers.openai.com/codex/prompting/"
+      },
+      {
+        "title": "Cetak halaman web",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing"
+      },
+      {
+        "title": "Menjelaskan grafik",
+        "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+      }
+    ]
+  }
+]

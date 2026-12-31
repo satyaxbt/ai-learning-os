@@ -1,0 +1,165 @@
+{
+  "id": 43,
+  "slug": "enam-bot-satu-kreator",
+  "title": "Bikin tim konten enam bot buat satu kreator",
+  "description": "Ubah satu catatan bukti menjadi brief enam peran. Jalankan tiap peran di Ollama bila tersedia, lalu tahan draf sampai peninjau memeriksa klaim.",
+  "category": "automation",
+  "minutes": 30,
+  "related": [
+    24,
+    25,
+    33
+  ],
+  "tags": [
+    "tim konten",
+    "alur persetujuan",
+    "agen",
+    "Satya"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "Ollama",
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Brief dan persetujuan lokal tanpa akun. Mode Ollama memakai model lokal. ChatGPT opsional mengikuti kuota akun.",
+  "hardware": "Laptop dengan Node.js dan browser. Untuk jawaban otomatis sediakan ruang instalasi Ollama dan unduhan model 1.5B sekitar 986 MB. Kebutuhan RAM tergantung perangkat.",
+  "coding": false,
+  "inputs": [
+    "Satu ide, catatan bukti dan peran.md"
+  ],
+  "outputs": [
+    "TXT",
+    "JSON",
+    "MD"
+  ],
+  "preview": "Papan persetujuan lokal berdasarkan studi kasus Satya. Uji artikel dan hasil slide di sini bersifat simulasi.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran. Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten.",
+  "prerequisites": [
+    "Pasang Node.js 24. Ekstrak ZIP dan buka terminal di folder yang berisi tim.mjs, ide.json dan peran.md. Semua brief lokal bisa dibuat tanpa akun.",
+    "Untuk jawaban otomatis pasang Ollama, buka aplikasinya dan jalankan ollama pull qwen2.5:1.5b jika ruang serta kuota mencukupi. Uji satu peran di chat secara manual bila model lokal belum tersedia.",
+    "Gunakan bukti yang diizinkan. Hindari memasukkan token, data pelanggan dan kontrak rahasia."
+  ],
+  "paths": [
+    "Dengan node tim.mjs ide.json, lo dapat enam berkas instruksi yang bisa dikerjakan sendiri atau dibuka di sesi asisten terpisah.",
+    "Dengan model lokal, tim.mjs mengirim tugas bergiliran ke Ollama di 127.0.0.1. Jawaban tiga peran pertama dipakai sebagai konteks, R1 tetap jadi sumber utama."
+  ],
+  "variables": {
+    "IDE": "Apakah contoh penting masih muncul setelah artikel jadi enam slide?",
+    "BUKTI": "R1, contoh laptop mati hilang pada satu uji simulasi"
+  },
+  "steps": [
+    {
+      "title": "Bagi tugas",
+      "purpose": "Enam peran tersedia, tetapi satu ide cukup melewati beberapa saja.",
+      "tool": "Node.js",
+      "input": "Satu ide, catatan bukti dan peran.md",
+      "actions": [
+        "Buka ide.json. Periksa pertanyaan, sumber latihan, bukti dan daftar enam peran bernomor 0 sampai 5. Jalankan perintah berikut di folder ekstraksi.",
+        "Buka folder redaksi yang tercetak. Cek enam berkas dari 1-koordinator-brief.txt sampai 6-kerja-sama-brief.txt. Cocokkan dengan peran.md."
+      ],
+      "prompt": "Jadi koordinator untuk ide {{IDE}}. Pilih peran dari peran.md. Berikan tugas, bahan, hasil dan alasan melewati peran lain. Jangan menerbitkan.",
+      "output": "Enam brief peran beserta contoh ide dan bukti berizin",
+      "check": "Ada enam berkas berbeda yang memuat R1 yang sama.",
+      "fix": "Kalau kebutuhan sponsor belum jelas, pisahkan dari draf editorial.",
+      "command": "node tim.mjs ide.json"
+    },
+    {
+      "title": "Tautkan setiap fakta",
+      "purpose": "Pengalaman satu pengujian tidak berlaku untuk semua pengguna.",
+      "tool": "Browser",
+      "input": "Enam brief peran beserta contoh ide dan bukti berizin",
+      "actions": [
+        "Buka index.html. Ganti ide, sumber bertanggal dan isi R1 dengan satu observasi terverifikasi. Tulis temuan spesifik dan batas pengujian.",
+        "Matikan Motion dan Deal desk jika tidak diperlukan. Klik Unduh masukan bot dan pindahkan ide-baru.json ke folder tim.mjs. Jalankan perintah berikut untuk membuat empat brief saja."
+      ],
+      "prompt": "Jadi researcher. Dari {{BUKTI}}, bedakan pengamatan, klaim pembuat dan hal yang belum diketahui. Sertakan kode bukti dan satu kalimat yang harus ditolak.",
+      "output": "ide-baru.json dan folder redaksi berisi brief aktif",
+      "check": "Empat brief memuat pertanyaan dan sumber yang baru diisi.",
+      "fix": "Kembalikan catatan tanpa sumber sebelum menulis.",
+      "command": "node tim.mjs ide-baru.json"
+    },
+    {
+      "title": "Oper ke penulis dan desainer",
+      "purpose": "Bukti harus tetap terbawa sesudah dipadatkan.",
+      "tool": "Ollama atau editor teks",
+      "input": "ide-baru.json dan folder redaksi berisi brief aktif",
+      "actions": [
+        "Pilih salah satu jalur. Jika Ollama sudah siap, jalankan perintah di bawah. Jika manual, kerjakan 1-koordinator lalu 2-riset. Teruskan ringkasan yang sudah diperiksa ke 3-penulis dan 4-desain.",
+        "Buka jawaban penulis. Pilih satu pembuka, tambahkan [R1] tepat setelah observasi, hapus generalisasi dan pastikan contoh yang hilang tetap disebut. Tinjau pula kesesuaian arahan visual dengan bukti."
+      ],
+      "prompt": "Tulis dua pembuka untuk {{IDE}} berdasarkan {{BUKTI}}. Cantumkan batas satu uji simulasi. Buat arahan visual pembanding tanpa menambah hasil pribadi.",
+      "output": "Draf dan arahan visual",
+      "check": "Tidak ada janji keberhasilan umum.",
+      "fix": "Hapus kalimat yang tidak bisa ditelusuri.",
+      "command": "node tim.mjs ide-baru.json --model qwen2.5:1.5b"
+    },
+    {
+      "title": "Coba tolak satu klaim",
+      "purpose": "Keputusan akhir tetap di manusia.",
+      "tool": "Browser",
+      "input": "Draf dan arahan visual",
+      "actions": [
+        "Tempel draf hasil revisi ke index.html. Isi nama peninjau dan periksa setiap klaim terhadap sumber asli. Biarkan tanda masalah aktif jika masih ada kalimat tanpa bukti.",
+        "Setelah menghapus klaim bermasalah, hilangkan tanda masalah dan centang pemeriksaan R1. Klik Setujui draf lokal. Buka persetujuan.txt dan cek nama, waktu, sumber serta draf."
+      ],
+      "prompt": "Audit draf terhadap {{BUKTI}}. Beri status terima atau tahan per kalimat. Jangan mengirim pesan, menjadwalkan atau menerbitkan.",
+      "output": "persetujuan.txt",
+      "check": "Mengubah draf setelah pemeriksaan menghapus centang dan menahan ekspor berikutnya.",
+      "fix": "Jika sumber berubah, tarik keputusan dan ulangi tinjauan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua bot aktif",
+      "cause": "Tidak ada batas tugas",
+      "fix": "Matikan peran tanpa kebutuhan.",
+      "fallback": "Jalankan tiga peran inti."
+    },
+    {
+      "symptom": "Klaim kehilangan sumber",
+      "cause": "Catatan hanya berisi kesimpulan",
+      "fix": "Pertahankan kode R1.",
+      "fallback": "Baca ulang bahan asli."
+    },
+    {
+      "symptom": "Tombol persetujuan mati",
+      "cause": "Pemeriksaan belum selesai atau isi baru diubah",
+      "fix": "Isi nama, pastikan kode [R1] ada di draf, cocokkan fakta dan centang verifikasi. Hilangkan tanda masalah hanya sesudah klaimnya diperbaiki.",
+      "fallback": "Tahan publikasi. Simpan bukti, draf dan pertanyaan yang belum terjawab."
+    }
+  ],
+  "delivery": [
+    "Arsipkan ide-baru.json, folder redaksi dan persetujuan.txt bersama bukti asli. Persetujuan lokal mencatat peninjau dan waktu. Periksa izin distribusi secara terpisah."
+  ],
+  "advanced": [
+    "Gunakan kunci ide dan versi untuk menghindari pekerjaan ganda. Pada kegagalan ulangi satu peran sekali dari catatan terakhir. Tahan distribusi jika peran gagal."
+  ],
+  "sources": [
+    {
+      "title": "Catatan Satya tentang enam bot",
+      "url": "https://www.nurailabs.xyz/blog/satu-kreator-enam-bot"
+    },
+    {
+      "title": "Panduan prompt ChatGPT",
+      "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+    },
+    {
+      "title": "Endpoint generasi teks lokal",
+      "url": "https://docs.ollama.com/api/generate"
+    },
+    {
+      "title": "Model Qwen2.5 ukuran 1.5B",
+      "url": "https://ollama.com/library/qwen2.5:1.5b"
+    }
+  ]
+}

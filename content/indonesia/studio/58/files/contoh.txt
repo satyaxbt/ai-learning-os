@@ -1,0 +1,13 @@
+Buka index.html. Mulai dari tiga baris contoh delapan detik. Ganti terjemahan pada satu baris dan cek laju bacanya.
+
+Pasangan istilah dan satu cue — Urutan tindakan dan label di layar cocok pada kedua bahasa.
+
+Daftar cue tanpa tumpang tindih — Waktu yang bertumpuk ditolak. Kembalikan awal ke 3 dan periksa peringatan baca.
+
+Dua trek VTT yang selaras — Contoh tiga cue dimulai pada 0, 3, 5 dan berakhir pada 8 detik di kedua file.
+
+Paket lokalisasi dua bahasa — Pilih salah satu bahasa di pemutar dan pastikan hanya trek pilihan yang muncul.
+
+id.vtt dan en.vtt memiliki batas waktu yang sama. metadata.txt berisi dua judul dan catatan kepadatan tiap cue.
+
+Terjemahan ditulis atau diperiksa pengguna. Pengunggahan ke YouTube serta publikasi belum dilakukan.

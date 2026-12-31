@@ -1,0 +1,180 @@
+{
+  "id": 38,
+  "slug": "balapan-grafik-penjualan",
+  "title": "Ubah spreadsheet jadi video grafik balapan",
+  "description": "Lima menu saling mendahului selama dua belas bulan. Uji nilai seri dan data kosong lalu simpan video vertikal dengan sumber angka di sampingnya.",
+  "category": "video",
+  "minutes": 30,
+  "related": [
+    33,
+    35,
+    37
+  ],
+  "tags": [
+    "bar chart race",
+    "CSV",
+    "penjualan",
+    "WebM"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 5,
+  "processing": "Rekaman lokal sekitar 12 detik ditambah penyimpanan berkas.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": false,
+  "inputs": [
+    "menu.csv berisi 12 bulan dan lima menu rekaan"
+  ],
+  "outputs": [
+    "WEBM",
+    "MP4",
+    "CSV"
+  ],
+  "preview": "Grafik bulan Agustus dari data fiktif. Panel kanan berisi sumber angka. Video hanya merekam kanvas.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran. Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik.",
+  "prerequisites": [
+    "Gunakan browser dengan MediaRecorder untuk mengekspor WebM. Sediakan tabel angka bulanan, tanpa tanda ribuan dan tanpa data pribadi.",
+    "Ekstrak ZIP lalu buka menu.csv dan index.html berdampingan. Pastikan judul memuat tahun dan sumber boleh disertakan dalam video.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Pakai contoh MP4 untuk menunjukkan hasil tanpa merekam.",
+    "Untuk data sendiri tempel CSV lalu rekam WebM. Jaga tab tetap aktif selama perekaman."
+  ],
+  "variables": {
+    "UNIT": "porsi per bulan",
+    "TAHUN": "2026"
+  },
+  "steps": [
+    {
+      "title": "Siapkan tabel",
+      "purpose": "Satu bulan hilang bisa menggeser seluruh cerita.",
+      "tool": "Editor teks",
+      "input": "menu.csv berisi 12 bulan dan lima menu rekaan",
+      "actions": [
+        "Buka menu.csv. Pertahankan judul Bulan dan lima nama unik hingga 12 karakter. Awali nama dengan huruf. Gunakan angka utuh 0–9999.",
+        "Tempel tabel di index.html. Ganti Judul dan tahun serta Unit dan sumber supaya video mencantumkan asal data yang benar. Coba Toko Utara 2027 dan Porsi tiap bulan."
+      ],
+      "prompt": "Audit tabel {{TAHUN}} dalam {{UNIT}}. Laporkan sel kosong, nama ganda, bulan hilang dan angka seri. Jangan mengisi angka yang tidak diketahui.",
+      "output": "CSV bersih",
+      "check": "Ada 60 angka penjualan.",
+      "fix": "Minta ulang sumber jika nilai kosong. Nol hanya untuk penjualan nol."
+    },
+    {
+      "title": "Tes dua menu seri",
+      "purpose": "Peringkat harus bisa dijelaskan saat nilainya identik.",
+      "tool": "Browser",
+      "input": "CSV bersih",
+      "actions": [
+        "Tempel tabel di index.html. Mei memperlihatkan Kopi dan Teh sama-sama 92. Jika seri, kolom kiri tampil lebih dulu. Hapus satu nilai untuk memastikan pemutar berhenti lalu pulihkan."
+      ],
+      "prompt": "Hitung urutan Mei dan Agustus {{TAHUN}} berdasarkan {{UNIT}}. Gunakan urutan kolom untuk memecah seri dan tampilkan angka asal.",
+      "output": "Urutan terverifikasi",
+      "check": "Agustus dipimpin Jus dengan 95.",
+      "fix": "Jika salah, cek angka bulanan dan angka kumulatif."
+    },
+    {
+      "title": "Sinkronkan angka dan label",
+      "purpose": "Data asli perlu dibedakan dari transisi.",
+      "tool": "Canvas",
+      "input": "Urutan terverifikasi",
+      "actions": [
+        "Geser Posisi waktu ke awal tiap detik. Nama ikut batangnya. Selama 0,55 detik pertama nilai tetap, lalu interpolasi 0,45 detik. Jeda di awal detik untuk audit."
+      ],
+      "prompt": "Tinjau fungsi frame. Pastikan warna selalu mengikuti menu, skala memakai maksimum setahun dan angka transisi tidak dianggap observasi baru untuk {{TAHUN}}.",
+      "output": "Animasi 12 detik",
+      "check": "Desember memperlihatkan Kopi 139.",
+      "fix": "Jika dua label bertumpuk saat melintas, bandingkan saat jeda."
+    },
+    {
+      "title": "Rekam hasil",
+      "purpose": "Penonton cukup melihat video, editor tetap membutuhkan tabel.",
+      "tool": "Browser",
+      "input": "Animasi 12 detik",
+      "actions": [
+        "Klik Simpan CSV, lalu Rekam WebM. Biarkan tab aktif selama 12 detik. Buka menu.webm dan cek judul, tahun, satuan serta sumber di layar.",
+        "Bandingkan Januari, Agustus dan Desember dengan menu-final.csv. Bila hasil patah, tutup aplikasi berat lalu ulangi perekaman."
+      ],
+      "prompt": "Susun catatan pengantar grafik {{TAHUN}}. Sebutkan {{UNIT}}, sumber dan satu nilai seri. Hindari kesimpulan sebab-akibat.",
+      "output": "menu-final.csv dan menu.webm",
+      "check": "File vertikal memuat kedua belas bulan.",
+      "fix": "Jika browser tak mendukung WebM, simpan HTML bersama CSV dan gunakan contoh MP4 sebagai acuan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "CSV ditolak",
+      "cause": "Pemisah titik koma",
+      "fix": "Ekspor dengan koma.",
+      "fallback": "Ikuti menu.csv."
+    },
+    {
+      "symptom": "Rekaman patah",
+      "cause": "Tab tidak aktif",
+      "fix": "Tutup tab berat dan ulangi.",
+      "fallback": "Putar HTML langsung."
+    },
+    {
+      "symptom": "Tahun keliru",
+      "cause": "Kolom Judul dan tahun masih memakai nilai awal",
+      "fix": "Isi Judul dan tahun serta Unit dan sumber sebelum mengulang rekaman.",
+      "fallback": "Simpan CSV final terlebih dahulu supaya data tidak hilang saat memuat ulang."
+    }
+  ],
+  "delivery": [
+    "Simpan menu-final.csv bersama menu.webm. Catat sumber dan tahun yang dipakai. Contoh MP4 memakai 25 fps. Perekam WebM meminta 30 fps tanpa audio."
+  ],
+  "advanced": [
+    "Tambahkan catatan sumber dan tahun dinamis pada judul. Periksa label panjang dengan measureText sebelum ekspor."
+  ],
+  "sources": [
+    {
+      "title": "Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "Merekam Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
+    },
+    {
+      "title": "Perekam browser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–4 dtk",
+      "visual": "Jan–Apr",
+      "camera": "Tetap",
+      "motion": "Batang beralih",
+      "audio": "Hening",
+      "prompt": "Jaga lima nama menu tetap terlihat untuk {{TAHUN}}."
+    },
+    {
+      "time": "4–8 dtk",
+      "visual": "Mei–Agu",
+      "camera": "Tetap",
+      "motion": "Urutan berubah",
+      "audio": "Hening",
+      "prompt": "Perlihatkan nilai seri dalam {{UNIT}}."
+    },
+    {
+      "time": "8–12 dtk",
+      "visual": "Sep–Des",
+      "camera": "Tetap",
+      "motion": "Tahan hasil",
+      "audio": "Hening",
+      "prompt": "Berhenti pada angka Desember {{TAHUN}}."
+    }
+  ]
+}

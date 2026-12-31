@@ -1,0 +1,13 @@
+Buka index.html. Coba jual satu video 15 detik dengan 24 jam kerja bersih, delapan jam per video, dan empat permintaan.
+
+Spesifikasi jasa dan kontak — Calon klien tahu bentuk file dan revisi yang termasuk.
+
+Keputusan jumlah pesanan — Delapan jam memberi tiga slot dan nilai kotor Rp3.600.000. Sepuluh jam hanya muat dua order.
+
+penawaran.html — Formulir Pesan proyek muncul tanpa angka total omzet.
+
+brief.txt dan keputusan menerima atau menunda — Setiap janji bisa ditelusuri ke satu isian dan slot yang masih ada.
+
+Pelanggan dapat mengisi penawaran.html dan mengunduh brief.txt. Kapasitas internal tetap di kapasitas.txt.
+
+Klien perlu mengirim brief sendiri. Halaman tidak mengunci jadwal, memproses pembayaran atau mendirikan badan usaha.

@@ -1,0 +1,154 @@
+{
+  "id": 53,
+  "slug": "validasi-sebelum-coding",
+  "title": "Uji ide startup sebelum nulis kode",
+  "description": "Cari tahu apakah calon pengguna mau membawa masalah nyata ke sesi uji. Bandingkan jumlah orang yang bilang tertarik dengan yang benar-benar hadir.",
+  "minutes": 35,
+  "category": "business",
+  "related": [
+    42,
+    50
+  ],
+  "tags": [
+    "layanan revisi video manual",
+    "uji minat dengan bukti perilaku delapan editor",
+    "validasi startup",
+    "MVP"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "CSV wawancara anonim, kriteria hadir dan batas jumlah peserta"
+  ],
+  "outputs": [
+    "CSV",
+    "HTML",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Uji perubahan ambang dan penolakan ID ganda lulus. Data awal berisi lima masalah, tiga contoh dan satu kehadiran.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. CSV wawancara anonim, kriteria hadir dan batas jumlah peserta."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "layanan revisi video manual",
+    "TARGET": "uji minat dengan bukti perilaku delapan editor"
+  },
+  "steps": [
+    {
+      "title": "Cari kejadian terakhir",
+      "purpose": "Jawaban soal kejadian nyata lebih mudah diverifikasi.",
+      "tool": "Browser dan editor teks",
+      "input": "CSV wawancara anonim, kriteria hadir dan batas jumlah peserta",
+      "actions": [
+        "Tanyakan pada calon pengguna kapan terakhir mereka kehilangan posisi revisi video, bagaimana mencarinya dan berapa lama. Minta contoh yang boleh diperlihatkan.",
+        "Buat salinan wawancara.csv. Pertahankan header. Gunakan ID anonim dan isi masalah,contoh,hadir dengan 1 untuk ya atau 0 untuk tidak."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis lima pertanyaan wawancara tanpa membocorkan solusi. Minta contoh perilaku, waktu dan cara alternatif yang sudah dipakai. Hindari pertanyaan apakah ide saya bagus.",
+      "output": "CSV per orang",
+      "check": "Urutan 1,1,0 berarti mengalami masalah dan membawa contoh tetapi belum hadir.",
+      "fix": "Jangan ubah ketidaktahuan menjadi bukti. Pisahkan wawancara yang belum lengkap."
+    },
+    {
+      "title": "Tetapkan ambang sebelum uji",
+      "purpose": "Angka menyusut ketika komitmen meningkat.",
+      "tool": "Browser dan editor teks",
+      "input": "CSV per orang",
+      "actions": [
+        "Tulis alasan memilih minimal tiga kehadiran pada catatan eksperimen. Muat salinan CSV. Satu ID hanya boleh digunakan sekali.",
+        "Coba duplikasikan baris terakhir untuk melihat penolakan. Hapus duplikat, pastikan jumlah responden tetap delapan."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Cocokkan jumlah orang unik per tahap. Bedakan janji, penyerahan bukti dan hadir sungguhan. Tolak data ketika tahap lanjut melebihi tahap sebelumnya.",
+      "output": "Ringkasan perilaku yang dapat dihitung ulang",
+      "check": "Data awal menampilkan 8, 5, 3, 1 secara berurutan.",
+      "fix": "Pastikan separator berupa koma dan baris hadir memiliki bukti masalah serta contoh."
+    },
+    {
+      "title": "Kerjakan layanan manual",
+      "purpose": "Tes terkecil cukup memakai video berizin dan catatan waktu.",
+      "tool": "Browser dan editor teks",
+      "input": "Ringkasan perilaku yang dapat dihitung ulang",
+      "actions": [
+        "Undang pemberi contoh ke sesi singkat dengan persetujuan mereka. Berikan tugas mencari dua revisi, pertama dengan pesan biasa, kedua dengan daftar waktu.",
+        "Catat salah posisi dan durasi. Ubah hadir menjadi 1 hanya setelah sesi berlangsung. Simpan versi baru dan muat lagi."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis panduan fasilitator untuk dua tugas dan format observasi. Simpan durasi pencarian, pertanyaan lanjutan serta kegagalan. Jangan membuat data peserta.",
+      "output": "Catatan sesi dan daftar tindak lanjut",
+      "check": "ID yang sudah hadir hilang dari tindak-lanjut.txt.",
+      "fix": "Catat alasan batal tanpa menaikkan jumlah hadir."
+    },
+    {
+      "title": "Putuskan eksperimen berikutnya",
+      "purpose": "Keputusan perlu menyebut bukti yang kurang.",
+      "tool": "Browser dan editor teks",
+      "input": "Catatan sesi dan daftar tindak lanjut",
+      "actions": [
+        "Isi ide dan tindakan berikutnya sesuai masalah yang teramati. Unduh memo-validasi.html dan tindak-lanjut.txt.",
+        "Bandingkan satu kehadiran contoh dengan target tiga. Coba dua kehadiran tambahan di salinan latihan untuk melihat kapan rekomendasi berubah."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat memo satu halaman untuk lanjut terbatas, ubah asumsi atau tunda. Gunakan ambang yang sudah dicatat. Nyatakan satu pengamatan yang dapat membalik keputusan.",
+      "output": "Memo keputusan dan daftar tindak lanjut",
+      "check": "Hasil awal Tunda coding berubah menjadi Lanjut ke prototipe terbatas jika tiga peserta hadir.",
+      "fix": "Jangan geser target setelah melihat hasil. Tentukan uji pembayaran terpisah bila diperlukan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Peserta lebih banyak dari narasumber",
+      "cause": "Balasan dan orang dicampur",
+      "fix": "Hitung satu kali per ID peserta.",
+      "fallback": "Periksa catatan satu demi satu."
+    },
+    {
+      "symptom": "Pengguna mengikuti petunjuk fasilitator",
+      "cause": "Tugas membocorkan langkah",
+      "fix": "Beri tujuan saja.",
+      "fallback": "Ulangi dengan orang baru."
+    },
+    {
+      "symptom": "Semua minat dianggap transaksi",
+      "cause": "Komitmen belum terjadi",
+      "fix": "Bedakan sesi uji dari pembayaran.",
+      "fallback": "Uji kesediaan kembali pada minggu berikutnya."
+    }
+  ],
+  "delivery": [
+    "memo-validasi.html menampilkan hasil dari delapan responden. tindak-lanjut.txt hanya mencantumkan pemberi contoh yang belum hadir.",
+    "Hasil awal Tunda coding berubah menjadi Lanjut ke prototipe terbatas jika tiga peserta hadir.",
+    "Respons contoh fiktif. Kesediaan datang perlu dibuktikan di lapangan dan belum menunjukkan kesediaan membayar.",
+    "Arsipkan isian-53.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Pisahkan editor lepas dan studio kecil jika pola revisinya berbeda. Ulangi dengan dua kelompok terpisah."
+  ],
+  "sources": [
+    {
+      "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+    },
+    {
+      "title": "Uji kegunaan dengan calon pengguna",
+      "url": "https://www.nngroup.com/articles/usability-testing-101/"
+    }
+  ]
+}

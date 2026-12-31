@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang redaksi</title><style>
+:root{--bg:#f6f1df;--ink:#282763;--accent:#b33622;--paper:#fffdf6}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+#tim{display:grid;grid-template-columns:1fr 1fr;gap:10px}#tim label{padding:18px 12px;border-radius:8px;margin:0;background:#fffdf6}#tim label:has(:checked){background:#32357a;color:white}input{accent-color:#d86742}#status{color:#a43b26;font-weight:bold}aside{border-top:7px solid #e08640}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 43</b><span>Enam peran editorial • tinjauan lokal</span></header>
+<h1>Siapa yang perlu ikut?</h1><div class="grid"><section><label>Ide atau pertanyaan<textarea id="ide" rows="2">Apakah contoh penting masih muncul setelah artikel jadi enam slide?</textarea></label><label>Sumber dan tanggal<input id="sumber" value="Latihan artikel lokal · 31 Desember 2026"></label><label>Bukti R1<textarea id="bukti" rows="3">Satu uji menghasilkan enam slide. Contoh laptop mati hilang.</textarea></label><div id="tim"></div><p id="alur"></p></section><aside><button id="unduh">Unduh masukan bot</button><p>Jalankan tim.mjs untuk membuat brief setiap peran. Periksa sendiri semua kalimat dan tempel hasil suntingan.</p><label>Draf yang akan diperiksa<textarea id="draf" rows="5">Dalam satu uji, contoh laptop mati hilang saat artikel diringkas jadi enam slide. [R1]</textarea></label><label>Nama peninjau<input id="nama" placeholder="Isi nama lo"></label><h2>Periksa klaim</h2><label><input type="checkbox" id="valid"> Semua kalimat sudah gue cocokkan dengan R1.</label><label><input type="checkbox" id="salah" checked> Masih ada klaim tanpa bukti, misalnya “selalu sempurna”.</label><p id="status"></p><button id="acc">Setujui draf lokal</button></aside></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+const peran=['Koordinator','Researcher','Content assistant','Brand designer','Motion','Deal desk'];
+$('#tim').innerHTML=peran.map((s,i)=>'<label><input type="checkbox" '+(i<4?'checked':'')+(i<3?' disabled':'')+'>'+s+'</label>').join('');
+function cek(){
+ const aktif=[...document.querySelectorAll('#tim input')].flatMap((e,i)=>e.checked?[peran[i]]:[]);
+ $('#alur').textContent=aktif.join(' → ')+' → Kreator';
+ const hold=$('#salah').checked||!$('#valid').checked||!$('#draf').value.includes('[R1]')||['#ide','#bukti','#sumber','#nama'].some(k=>!$(k).value.trim());
+ $('#status').textContent=hold?'Lengkapi data dan nama, sertakan [R1], cek bukti lalu lepaskan tanda klaim bermasalah.':'Draf siap diperiksa kreator.';
+ $('#acc').disabled=hold;
+}
+document.oninput=e=>{if(e.target.matches('textarea,input:not([type=checkbox]),#tim input'))$('#valid').checked=false;cek()};cek();
+function input(){
+ const aktif=[...document.querySelectorAll('#tim input')].flatMap((e,i)=>e.checked?[i]:[]);
+ return {ide:$('#ide').value,sumber:$('#sumber').value,bukti:$('#bukti').value,aktif};
+}
+$('#unduh').onclick=()=>simpan('ide-baru.json',JSON.stringify(input(),null,2),'application/json');
+$('#acc').onclick=()=>simpan('persetujuan.txt',[$('#alur').textContent,$('#ide').value,$('#draf').value,'R1 · '+$('#sumber').value+' · '+$('#bukti').value,'Diperiksa oleh '+$('#nama').value+' · '+new Date().toISOString(),'Persetujuan lokal. Belum dikirim.'].join('\n\n'));
+</script></body></html>

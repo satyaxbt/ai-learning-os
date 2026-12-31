@@ -1,0 +1,516 @@
+{
+  "checked": "2026-12-31",
+  "note": "Indexed ages are the relative publication labels from public search. Discussion dates can reflect replies. Only exact publication dates enter the published field. Software and listings indicate supply or a commission brief, not audience scale. Indexed YouTube descriptions provide context only. No comment access or firsthand viewing is assumed. X and Indie Hackers yielded no usable public results in this pass.",
+  "sources": {
+    "20": {
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yvtexj/how_are_you_creating_visually_impressive_product/",
+      "title": "How are you creating visually impressive product videos with Claude Code?",
+      "published": null,
+      "indexedAge": "2 days ago",
+      "discussionDates": [
+        "December 28 2026",
+        "December 29 2026",
+        "December 30 2026"
+      ]
+    },
+    "21": {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1ysxhae/what_i_learned_about_keeping_ai_characters/",
+      "title": "What I learned about keeping AI characters consistent across shots, from talking to a bunch of ai filmmakers",
+      "published": null,
+      "indexedAge": "6 days ago",
+      "discussionDates": [
+        "December 30 2026",
+        "December 25 2026",
+        "December 27 2026"
+      ]
+    },
+    "22": {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1w484j8/what_i_learned_about_character_consistency_while/",
+      "title": "What I learned about character consistency while making a 12-Minute AI short film",
+      "published": null,
+      "indexedAge": "4 months ago",
+      "discussionDates": [
+        "September 03 2026",
+        "September 01 2026"
+      ]
+    },
+    "23": {
+      "url": "https://www.reddit.com/r/comfyui/comments/1ycbbwd/creating_an_aiassisted_action_thriller_series/",
+      "title": "Creating an AI-assisted action thriller series — experimenting with ComfyUI, character consistency, and Spanish dialogue",
+      "published": null,
+      "indexedAge": "3 weeks ago",
+      "discussionDates": [
+        "December 04 2026"
+      ]
+    },
+    "24": {
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yqmajb/how_are_people_making_smooth_motion_graphics/",
+      "title": "how are people making smooth motion graphics reels with claude??",
+      "published": null,
+      "indexedAge": "last week",
+      "discussionDates": [
+        "December 27 2026",
+        "December 30 2026"
+      ]
+    },
+    "26": {
+      "url": "https://www.reddit.com/r/FacelessVideos/comments/1ymg81l/one_thing_i_wish_i_understood_earlier_about/",
+      "title": "One thing I wish I understood earlier about creating AI storytelling videos",
+      "published": null,
+      "indexedAge": "2 weeks ago",
+      "discussionDates": []
+    },
+    "50": {
+      "url": "https://github.com/siddharthvaddem/openscreen",
+      "title": "GitHub - siddharthvaddem/openscreen: Create stunning demos for free. Open-source, no subscriptions, no watermarks, and free for commercial use. An alternative to Screen Studio. · GitHub",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "62": {
+      "url": "https://www.reddit.com/r/blender/comments/s9hwde",
+      "title": "Tried my hand at an exploded view animation",
+      "published": null,
+      "indexedAge": "4.9 years ago",
+      "discussionDates": []
+    },
+    "81": {
+      "url": "https://www.reddit.com/r/YouTubeCreators/comments/1yr8fkk/how_can_i_make_highquality_map_animation_videos/",
+      "title": "How can I make high-quality map animation videos with AI for YouTube? (Free or best tools)",
+      "published": null,
+      "indexedAge": "last week",
+      "discussionDates": [
+        "December 22 2026"
+      ]
+    },
+    "82": {
+      "url": "https://www.reddit.com/r/davinciresolve/comments/1yiqxl9/best_map_animating_app/",
+      "title": "Best map animating app",
+      "published": null,
+      "indexedAge": "2 weeks ago",
+      "discussionDates": [
+        "December 12 2026",
+        "December 24 2026",
+        "December 28 2026"
+      ]
+    },
+    "83": {
+      "url": "https://www.reddit.com/r/TravelTubers/comments/1v3nqot/how_do_you_create_maps_and_route_graphics_for/",
+      "title": "How do you create maps and route graphics for travel videos?",
+      "published": null,
+      "indexedAge": "5 months ago",
+      "discussionDates": [
+        "August 02 2026",
+        "October 01 2026"
+      ]
+    },
+    "91": {
+      "url": "https://github.com/SubtitleEdit/subtitleedit/discussions/13801",
+      "title": "speech-to-text out of sync with video? · SubtitleEdit subtitleedit · Discussion #13801 · GitHub",
+      "published": "2026-08-17",
+      "indexedAge": "4 months ago",
+      "discussionDates": []
+    },
+    "92": {
+      "url": "https://github.com/SubtitleEdit/subtitleedit/issues/8908",
+      "title": "Feature Request: Synchronize SRT with Whisper's Word-Level Timestamps JSON · Issue #8908 · SubtitleEdit/subtitleedit",
+      "published": "2024-10-14",
+      "indexedAge": "2.2 years ago",
+      "discussionDates": []
+    },
+    "110": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1htcku8",
+      "title": "Looping background? So first frame is the last?",
+      "published": null,
+      "indexedAge": "2.0 years ago",
+      "discussionDates": [
+        "January 04 2025"
+      ]
+    },
+    "112": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/199yvlw",
+      "title": "Seamless loop?",
+      "published": null,
+      "indexedAge": "3.0 years ago",
+      "discussionDates": [
+        "January 18 2024"
+      ]
+    },
+    "113": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/dsio7r",
+      "title": "Loading Spinner Help!",
+      "published": null,
+      "indexedAge": "7.2 years ago",
+      "discussionDates": []
+    },
+    "120": {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1ydanqa/what_type_of_storyboarding_do_you_do_if_at_all/",
+      "title": "What type of storyboarding do you do , if at all?",
+      "published": null,
+      "indexedAge": "3 weeks ago",
+      "discussionDates": []
+    },
+    "121": {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1yqx017/how_do_you_make_an_al_video_from_a_script/",
+      "title": "How do you make an Al video from a script?",
+      "published": null,
+      "indexedAge": "last week",
+      "discussionDates": []
+    },
+    "123": {
+      "url": "https://www.reddit.com/r/aifilmmaking/comments/1yknj1q/do_you_storyboard_with_still_images_first_or_go/",
+      "title": "Do you storyboard with still images first, or go straight to video?",
+      "published": null,
+      "indexedAge": "2 weeks ago",
+      "discussionDates": []
+    },
+    "370": {
+      "url": "https://www.reddit.com/r/podcasting/comments/1ylgfho/how_do_you_get_6_good_clips_out_of_a_2hour/",
+      "title": "How do you get 6 good clips out of a 2-hour podcast without losing your Sunday?",
+      "published": null,
+      "indexedAge": "2 weeks ago",
+      "discussionDates": [
+        "December 15 2026",
+        "December 25 2026",
+        "December 27 2026"
+      ]
+    },
+    "372": {
+      "url": "https://www.reddit.com/r/podcasting/comments/1yb8zh6/how_do_you_make_engaging_shortform_clips_from/",
+      "title": "How do you make engaging short-form clips from remote podcast interviews?",
+      "published": null,
+      "indexedAge": "4 weeks ago",
+      "discussionDates": [
+        "December 09 2026",
+        "December 18 2026"
+      ]
+    },
+    "373": {
+      "url": "https://www.reddit.com/r/podcasting/comments/1xib1df/shortform_clips_creation/",
+      "title": "Short-form clips creation",
+      "published": null,
+      "indexedAge": "2 months ago",
+      "discussionDates": [
+        "October 29 2026",
+        "October 30 2026"
+      ]
+    },
+    "380": {
+      "url": "https://www.producthunt.com/products/carousels-generator?launch=carousels-generator",
+      "title": "Carousels Generator: From prompt to branded LinkedIn carousel powered by AI | Product Hunt",
+      "published": null,
+      "indexedAge": "8 months ago",
+      "discussionDates": []
+    },
+    "390": {
+      "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1xho4y3/how_to_get_cgpt_to_write_in_my_voicestyle_using/",
+      "title": "How to get CGPT to write in my voice/style using old documents as examples?",
+      "published": null,
+      "indexedAge": "2 months ago",
+      "discussionDates": [
+        "October 28 2026",
+        "October 29 2026",
+        "October 30 2026"
+      ]
+    },
+    "391": {
+      "url": "https://www.reddit.com/r/VoiceAutomationAI/comments/1x0p6a0/how_do_you_get_ai_to_write_in_your_own_voice/",
+      "title": "How do you get AI to write in your own voice?",
+      "published": null,
+      "indexedAge": "2 months ago",
+      "discussionDates": [
+        "October 08 2026",
+        "October 12 2026"
+      ]
+    },
+    "393": {
+      "url": "https://www.reddit.com/r/WritingWithAI/comments/1ydpl1g/how_to_get_ai_agent_to_work/",
+      "title": "How to get AI agent to work?",
+      "published": null,
+      "indexedAge": "3 weeks ago",
+      "discussionDates": [
+        "December 05 2026",
+        "December 06 2026",
+        "December 07 2026"
+      ]
+    },
+    "400": {
+      "url": "https://github.com/Side-Products/tutorials-kit",
+      "title": "GitHub - Side-Products/tutorials-kit: Turn browser workflows into narrated tutorial videos, screenshots, and structured guides. · GitHub",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "402": {
+      "url": "https://github.com/vargHQ/awesome-ai-video-agents/blob/main/how-to/make-a-faceless-youtube-video.md",
+      "title": "awesome-ai-video-agents/how-to/make-a-faceless-youtube-video.md at main · vargHQ/awesome-ai-video-agents · GitHub",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "480": {
+      "url": "https://www.youtube.com/watch?v=TokO-g6Gd_Q",
+      "title": "How to: Motion Comics – Step-by-Step in 15 min (2.0) - YouTube",
+      "published": null,
+      "indexedAge": "1.4 years ago",
+      "discussionDates": []
+    },
+    "483": {
+      "url": "https://www.reddit.com/r/MotionDesign/comments/1y16002/my_first_experiment_with_a_panelbypanel_motion/",
+      "title": "My first experiment with a panel-by-panel motion comic made from game footage",
+      "published": null,
+      "indexedAge": "last month",
+      "discussionDates": [
+        "November 20 2026",
+        "November 21 2026",
+        "November 27 2026"
+      ]
+    },
+    "n0": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1qsdwml",
+      "title": "Excel Spreadsheet for Lower Thirds",
+      "published": null,
+      "indexedAge": "11 months ago",
+      "discussionDates": [
+        "January 31 2026",
+        "February 01 2026"
+      ]
+    },
+    "n1": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/11rsinw",
+      "title": "Dynamic lower third for TWO lines",
+      "published": null,
+      "indexedAge": "3.8 years ago",
+      "discussionDates": [
+        "March 15 2023"
+      ]
+    },
+    "m2": {
+      "url": "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory/discussions/161",
+      "title": "jbilcke-hf/ai-comic-factory · consistency of character",
+      "published": "2023-09-15",
+      "indexedAge": "3.3 years ago",
+      "discussionDates": []
+    },
+    "e1": {
+      "url": "https://news.ycombinator.com/item?id=48119092",
+      "title": "Show HN: I made a screen recording app to make demos like an Apple commercial | Hacker News",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "c2": {
+      "url": "https://www.upwork.com/freelance-jobs/apply/Exploded-View-Animation-Hardwood-Sports-Floor-System-from-Revit-BIM_~022132550360508145067/",
+      "title": "3D Exploded-View Animation of a Hardwood Sports Floor System (from Revit/BIM) - Freelance Job in Video & Animation - Less than 30 hrs/week - Less than 1 month - Upwork",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "r1": {
+      "url": "https://www.reddit.com/r/blender/comments/10rlrxx",
+      "title": "Drone assembly animation",
+      "published": null,
+      "indexedAge": "3.9 years ago",
+      "discussionDates": []
+    },
+    "f2": {
+      "url": "https://www.reddit.com/r/instructionaldesign/comments/1rq88sp/screen_recording_workflow_for_software_training/",
+      "title": "Screen recording workflow for software training - how do you handle zoom-ins and annotations without spending hours in post?",
+      "published": null,
+      "indexedAge": "9 months ago",
+      "discussionDates": []
+    },
+    "f1": {
+      "url": "https://www.reddit.com/r/macapps/comments/1wxe619/os_openscreen_20_a_screen_studio_alternative/",
+      "title": "[OS] OpenScreen 2.0: a Screen Studio alternative, polished on the first take, with transcript editing - Free",
+      "published": null,
+      "indexedAge": "2 months ago",
+      "discussionDates": [
+        "October 04 2026"
+      ]
+    },
+    "e4": {
+      "url": "https://news.ycombinator.com/item?id=51117169",
+      "title": "Show HN: Open-source screen recorder for Mac that zooms where and when you want | Hacker News",
+      "published": null,
+      "indexedAge": "yesterday",
+      "discussionDates": []
+    },
+    "o0": {
+      "url": "https://github.com/rampeled1/map-animator",
+      "title": "GitHub - rampeled1/map-animator: Map Animator - Turn your trip into an animated map video with 3D terrain, multi-leg routes, signs, overlays, and 4K MP4 export · GitHub",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "b0": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1wwggo7/am_i_dumb_i_dont_understand_text_animation/",
+      "title": "Am I dumb? I don't understand text animation.",
+      "published": null,
+      "indexedAge": "2 months ago",
+      "discussionDates": [
+        "October 03 2026",
+        "October 06 2026",
+        "October 07 2026"
+      ]
+    },
+    "b1": {
+      "url": "https://www.reddit.com/r/premiere/comments/1yceo07/how_is_this_text_effect_done_efficiently/",
+      "title": "how is this text effect done (efficiently)?",
+      "published": null,
+      "indexedAge": "3 weeks ago",
+      "discussionDates": [
+        "December 04 2026",
+        "December 05 2026"
+      ]
+    },
+    "j1": {
+      "url": "https://www.reddit.com/r/VideoEditors/comments/1xz7aup/need_help/",
+      "title": "Need help",
+      "published": null,
+      "indexedAge": "last month",
+      "discussionDates": [
+        "November 18 2026"
+      ]
+    },
+    "j4": {
+      "url": "https://www.reddit.com/r/VideoEditors/comments/1sh5b8w/how_can_i_recreate_this_match_cut_effect_so/",
+      "title": "How can i recreate this match cut effect so perfectly?",
+      "published": null,
+      "indexedAge": "8 months ago",
+      "discussionDates": [
+        "April 09 2026",
+        "April 10 2026",
+        "April 11 2026"
+      ]
+    },
+    "a2": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1yvjust/test_task_for_a_motion_design_job_got_not_quite/",
+      "title": "Test task for a motion design job got \"not quite at our level\". Can you help me figure out what's missing? (animated brand slide, AE)",
+      "published": null,
+      "indexedAge": "2 days ago",
+      "discussionDates": [
+        "December 28 2026"
+      ]
+    },
+    "h1": {
+      "url": "https://www.reddit.com/r/content_marketing/comments/1wscdze/how_long_does_copywriting_for_linkedin_take_you/",
+      "title": "How long does copywriting for LinkedIn take you?",
+      "published": null,
+      "indexedAge": "3 months ago",
+      "discussionDates": [
+        "September 28 2026",
+        "September 29 2026",
+        "September 30 2026"
+      ]
+    },
+    "h3": {
+      "url": "https://www.reddit.com/r/learndesign/comments/1yqplhi/any_tips_on_how_to_make_an_infographic_for_a/",
+      "title": "Any tips on how to make an infographic for a LinkedIn post or newsletter without it looking cramped?",
+      "published": null,
+      "indexedAge": "last week",
+      "discussionDates": [
+        "December 24 2026",
+        "December 25 2026"
+      ]
+    },
+    "h4": {
+      "url": "https://www.reddit.com/r/AgenticEntrepreneur/comments/1y83co2/carousels_from_slide_templates_that_the_agent/",
+      "title": "Carousels from slide templates that the agent fills in",
+      "published": null,
+      "indexedAge": "last month",
+      "discussionDates": [
+        "November 29 2026"
+      ]
+    },
+    "k4": {
+      "url": "https://www.reddit.com/r/FacelessVideos/comments/1u1zx8m/not_sure_how_to_make_faceless_educational_videos/",
+      "title": "not sure how to make faceless educational videos (for seo/tech topics)",
+      "published": null,
+      "indexedAge": "6 months ago",
+      "discussionDates": []
+    },
+    "i0": {
+      "url": "https://www.reddit.com/r/animation/comments/1nzhkmh",
+      "title": "need help making a motion comic panel",
+      "published": null,
+      "indexedAge": "1.2 years ago",
+      "discussionDates": [
+        "October 06 2025"
+      ]
+    },
+    "p0": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/194ubgz",
+      "title": "How do fintech companies make animated graphs like these? Anyone aware about it?",
+      "published": null,
+      "indexedAge": "3.0 years ago",
+      "discussionDates": [
+        "January 13 2024",
+        "February 13 2024",
+        "August 23 2025"
+      ]
+    },
+    "p2": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/rs38jk",
+      "title": "Animating charts / graphs / data...",
+      "published": null,
+      "indexedAge": "5.0 years ago",
+      "discussionDates": []
+    },
+    "c4": {
+      "url": "https://www.upwork.com/services/product/development-it-an-interactive-3d-exploded-view-of-your-product-built-with-three-js-2118928861989036463",
+      "title": "An interactive 3D exploded view of your product, built with three.js | Upwork",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "o4": {
+      "url": "https://github.com/luke-mapbox/flyover_routes",
+      "title": "GitHub - luke-mapbox/flyover_routes · GitHub",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "o3": {
+      "url": "https://github.com/rgiq2024/Map-Animator",
+      "title": "GitHub - rgiq2024/Map-Animator · GitHub",
+      "published": null,
+      "indexedAge": null,
+      "discussionDates": []
+    },
+    "j0": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1y51ibp/how_can_i_recreate_this_text_morph_animation/",
+      "title": "How can i recreate this text morph animation",
+      "published": null,
+      "indexedAge": "last month",
+      "discussionDates": [
+        "November 25 2026"
+      ]
+    },
+    "j2": {
+      "url": "https://www.reddit.com/r/AfterEffects/comments/1xhmzmo/please_help_the_shape_doesnt_morph_right/",
+      "title": "please help the shape doesn't morph right",
+      "published": null,
+      "indexedAge": "2 months ago",
+      "discussionDates": [
+        "October 28 2026",
+        "October 30 2026",
+        "October 31 2026"
+      ]
+    },
+    "q1": {
+      "url": "https://www.reddit.com/r/podcasting/comments/1pu3uv3/do_you_edit_out_all_the_uhms/",
+      "title": "do you edit out all the uhms?",
+      "published": null,
+      "indexedAge": "last year",
+      "discussionDates": []
+    },
+    "q4": {
+      "url": "https://www.reddit.com/r/podcasting/comments/1vxjbrs/new_podcast_need_help_with_audio_editing/",
+      "title": "New Podcast - need help with audio editing",
+      "published": null,
+      "indexedAge": "4 months ago",
+      "discussionDates": []
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": 34,
+  "slug": "pemotong-klip-wawancara",
+  "title": "Bikin mesin pemotong klip sendiri dengan agen AI",
+  "description": "Pilih jawaban beserta pertanyaannya, atur ulang waktu subtitle, lalu ekspor klip vertikal enam detik dari terminal.",
+  "category": "video",
+  "minutes": 40,
+  "related": [
+    5,
+    26,
+    36
+  ],
+  "tags": [
+    "FFmpeg",
+    "SRT",
+    "wawancara",
+    "klip"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 5,
+  "processing": "Render sampel beberapa detik hingga beberapa menit.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": true,
+  "inputs": [
+    "sumber.mp4 dan transkrip.txt atau wawancara berizin"
+  ],
+  "outputs": [
+    "MP4",
+    "SRT",
+    "HTML"
+  ],
+  "preview": "Pemilih klip dengan transkrip simulasi. Kotak warna menandai area teks. Video uji di paket memakai bentuk geometris tanpa audio.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25. Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin.",
+  "prerequisites": [
+    "Gunakan FFmpeg dengan encoder libx264 dan filter subtitles. Jalankan ffmpeg -filters untuk memeriksa. Siapkan izin narasumber sebelum mengolah rekaman sendiri.",
+    "Ekstrak seluruh ZIP ke folder baru. Buka terminal di folder sumber.mp4. Uji ffmpeg -version dan ffmpeg -filters sebelum menyiapkan subtitle.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Pilih 02 untuk latihan dengan sumber.mp4 dan transkrip.txt.",
+    "Untuk video sendiri, buat folder terpisah. Salin rekaman MP4 berizin sebagai sumber.mp4. Buka panel Pakai rekaman lo dan ikuti tahap 2–4."
+  ],
+  "variables": {
+    "TEMA": "harga tertutup judul di HP",
+    "MULAI": "6 detik",
+    "DURASI": "6 detik"
+  },
+  "steps": [
+    {
+      "title": "Tentukan batas kutipan",
+      "purpose": "Jawaban tanpa konteks bisa mengubah arti.",
+      "tool": "Editor teks",
+      "input": "sumber.mp4 dan transkrip.txt atau wawancara berizin",
+      "actions": [
+        "Lihat transkrip.txt. Dua pasangan pertanyaan dan jawaban masing-masing enam detik. Cek urutan dengan video asli untuk proyek sendiri."
+      ],
+      "prompt": "Dari transkrip {{TEMA}}, beri dua kandidat dengan waktu mulai, selesai, pertanyaan, jawaban dan kalimat yang hilang jika dipotong. Jangan buat kutipan baru.",
+      "output": "Dua kandidat lengkap",
+      "check": "Setiap klip memuat satu ide utuh.",
+      "fix": "Geser awal ke pertanyaan sebelumnya."
+    },
+    {
+      "title": "Pilih kandidat",
+      "purpose": "Pastikan posisi sumber sama dengan teks.",
+      "tool": "Browser",
+      "input": "Dua kandidat lengkap",
+      "actions": [
+        "Di index.html pilih 02. Pastikan rentang contoh 6–12 detik dan jawaban menjelaskan dua kata yang dihapus.",
+        "Untuk rentang sendiri, isi Mulai, Ganti teks dan Akhir dengan detik dari sumber. Coba 2.25, 4.5 dan 7.25 pada salinan latihan. Ubah kedua kalimat sesuai rekaman. Klik Terapkan waktu dan teks."
+      ],
+      "prompt": "Audit kandidat mulai {{MULAI}} sepanjang {{DURASI}}. Tunjukkan titik yang harus digeser jika kalimat atau napas terpotong.",
+      "output": "Batas klip terpilih",
+      "check": "Waktu harus berurutan dan berada di dalam durasi sumber.",
+      "fix": "Jika salah, periksa urutan cues di HTML."
+    },
+    {
+      "title": "Geser waktu subtitle",
+      "purpose": "Berkas SRT dimulai dari nol untuk klip baru.",
+      "tool": "Browser",
+      "input": "Batas klip terpilih",
+      "actions": [
+        "Klik Simpan subtitle. Pindahkan unduhan terbaru sebagai pilihan.srt ke folder sumber.mp4. Hindari memakai hasil lama dari unduhan bernomor ganda.",
+        "Untuk 02, bandingkan dengan dua.srt. Untuk rentang 2.25–7.25, pergantian teks harus muncul pada 00:00:02,250."
+      ],
+      "prompt": "Susun SRT kandidat {{MULAI}} berdurasi {{DURASI}}. Mulai dari nol, beri nomor berurutan dan jangan menambahkan teks di luar kutipan.",
+      "output": "Subtitle relatif",
+      "check": "Cue pertama dimulai dari nol. Cue terakhir berakhir di detik 6 untuk contoh 02 atau detik 5 untuk rentang sendiri.",
+      "fix": "Koreksi kode waktu sebelum render."
+    },
+    {
+      "title": "Potong dan tinjau",
+      "purpose": "Crop tengah bisa menghilangkan subjek.",
+      "tool": "FFmpeg",
+      "input": "Subtitle relatif",
+      "actions": [
+        "Jalankan perintah di bawah hanya untuk 02. Untuk video sendiri salin seluruh perintah dari panel index.html sesudah menerapkan waktu terbaru dan jalankan dari folder sumber.mp4.",
+        "Putar hasil. Pastikan wajah dan teks tidak terpotong saat gambar dipangkas ke tengah. Cocokkan audio dengan pergantian teks."
+      ],
+      "prompt": "Periksa perintah FFmpeg untuk klip {{TEMA}}. Pertahankan rasio 9:16, 30 fps dan subtitle relatif. Beri catatan jika sumber butuh crop berbeda.",
+      "output": "Klip H.264 vertikal",
+      "check": "Contoh 02 menghasilkan 6 detik, uji 2.25–7.25 menghasilkan 5 detik. Dua kalimat tampak bergantian.",
+      "fix": "Geser crop jika wajah keluar tepi.",
+      "command": "ffmpeg -n -ss 6 -i sumber.mp4 -t 6 -vf \"setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=pilihan.srt\" -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart hasil-2.mp4"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Subtitle hilang",
+      "cause": "Filter tidak tersedia",
+      "fix": "Cek ffmpeg -filters.",
+      "fallback": "Kirim SRT terpisah."
+    },
+    {
+      "symptom": "Waktu meleset",
+      "cause": "Masih memakai jam sumber",
+      "fix": "Kurangi waktu awal.",
+      "fallback": "Cek dua.srt."
+    },
+    {
+      "symptom": "Ekspor ditolak",
+      "cause": "Berkas sudah ada",
+      "fix": "Pilih nama baru.",
+      "fallback": "Pakai folder terpisah."
+    }
+  ],
+  "delivery": [
+    "Simpan hasil-2.mp4 atau hasil-sendiri.mp4 dengan pilihan.srt dan catatan waktu sumber. Putar ulang dengan audio bila ada. Tandai video latihan sebagai contoh sintetis."
+  ],
+  "advanced": [
+    "Pisahkan waktu mulai tiap cue dari indeks array agar panjang jawaban bisa berubah."
+  ],
+  "sources": [
+    {
+      "title": "Filter FFmpeg",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html"
+    },
+    {
+      "title": "Perintah FFmpeg",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–3 dtk",
+      "visual": "Pertanyaan",
+      "camera": "Tengah",
+      "motion": "Potong langsung",
+      "audio": "Contoh hening",
+      "prompt": "Tampilkan pertanyaan {{TEMA}} tanpa mengubah kata."
+    },
+    {
+      "time": "3–6 dtk",
+      "visual": "Jawaban",
+      "camera": "Tetap",
+      "motion": "Ganti subtitle",
+      "audio": "Contoh hening",
+      "prompt": "Tahan jawaban hingga akhir {{DURASI}}."
+    }
+  ]
+}

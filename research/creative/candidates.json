@@ -1,0 +1,1364 @@
+[
+  {
+    "id": 14,
+    "title": "Scroll through a 3D product reveal",
+    "category": "web",
+    "problem": "Mobile swipes fight orbit controls",
+    "output": "Scrubbable product exploded view",
+    "audience": "Portfolio developers",
+    "evidence": "Two forum questions cover touch conflicts and synchronized cameras.",
+    "urls": [
+      "https://discourse.threejs.org/t/orbit-controls-scroll-on-mobile-is-not-working/40658",
+      "https://discourse.threejs.org/t/smooth-camera-movement-like-on-soot-website-how-to-achieve-it/83239"
+    ],
+    "dates": [
+      "2022-07-23",
+      "2025-05-28"
+    ],
+    "solution": "Drag orbit widget",
+    "weakness": "Intercepts touch scroll",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Product microsites",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Independent poses are easy to verify on phones."
+  },
+  {
+    "id": 64,
+    "title": "Loop a pointer-driven hero badge",
+    "category": "web",
+    "problem": "Portfolio header feels inert",
+    "output": "Spring-loaded badge",
+    "audience": "Students",
+    "evidence": "Limited evidence from an Indonesian student asking how to animate a hero.",
+    "urls": [
+      "https://www.reddit.com/r/indotech/comments/1ycm4u1/pertanyaan_terkait_web_design/"
+    ],
+    "dates": [
+      "3 weeks ago"
+    ],
+    "solution": "Animated GIF",
+    "weakness": "Cannot follow input",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Profile customization",
+    "scores": [
+      3,
+      2,
+      5,
+      3,
+      2,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "A less substantial interaction than the chapter reveal."
+  },
+  {
+    "id": 15,
+    "title": "Turn a design handoff into a themeable ticket selector",
+    "category": "web",
+    "problem": "Handoff loses the meaning of component variants",
+    "output": "Token map and working tickets UI",
+    "audience": "Design engineers",
+    "evidence": "Developers ask how to interpret variants and report generated CSS errors.",
+    "urls": [
+      "https://forum.figma.com/share-your-feedback-26/why-does-reading-a-figma-file-still-feel-like-archaeology-in-2026-52613",
+      "https://forum.figma.com/ask-the-community-7/how-to-see-the-difference-between-variants-29955",
+      "https://forum.figma.com/report-a-problem-6/make-kit-creating-css-library-with-syntax-errors-from-figma-variables-54653"
+    ],
+    "dates": [
+      "2026-04-03",
+      "2024-07-01",
+      "2026-06-23"
+    ],
+    "solution": "Copy each frame as CSS",
+    "weakness": "Raw values drift when the theme changes",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Ticket sales prototypes",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Exposes semantic state mapping in a working control."
+  },
+  {
+    "id": 65,
+    "title": "Create a design token migration report",
+    "category": "web",
+    "problem": "CSS export contains unusable names",
+    "output": "Token lint report",
+    "audience": "Design system maintainers",
+    "evidence": "Limited evidence from one report of generated style errors.",
+    "urls": [
+      "https://forum.figma.com/report-a-problem-6/make-kit-creating-css-library-with-syntax-errors-from-figma-variables-54653"
+    ],
+    "dates": [
+      "2026-06-23"
+    ],
+    "solution": "Manual token search",
+    "weakness": "Misses aliases",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "System migrations",
+    "scores": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      2,
+      3
+    ],
+    "selected": false,
+    "rationale": "Needs a representative production system to assess coverage."
+  },
+  {
+    "id": 16,
+    "title": "Prototype a client proofing desk with revision history",
+    "category": "web",
+    "problem": "Conflicting reviewers approve different versions",
+    "output": "Local review log with version guards",
+    "audience": "Freelance studios",
+    "evidence": "Agency teams describe lost decisions and conflicting responses.",
+    "urls": [
+      "https://www.reddit.com/r/lowcode/comments/1ysdecp/whats_the_best_way_to_build_a_custom_client/",
+      "https://www.reddit.com/r/agency/comments/1k9iiz9/how_are_you_all_managing_client_approvals/"
+    ],
+    "dates": [
+      "2026-12-24",
+      "2025-04-28"
+    ],
+    "solution": "Email threads",
+    "weakness": "No reliable current-version check",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Studio proofing prototype",
+    "scores": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A local rehearsal isolates the decision logic and avoids storing real client data."
+  },
+  {
+    "id": 66,
+    "title": "Build a client intake portal",
+    "category": "web",
+    "problem": "Approvals arrive without complete briefs",
+    "output": "Hosted request forms",
+    "audience": "Digital agencies",
+    "evidence": "Limited evidence from one discussion of portal functions.",
+    "urls": [
+      "https://www.reddit.com/r/marketingagency/comments/1v7yh5p/client_portals/"
+    ],
+    "dates": [
+      "2026-07-27"
+    ],
+    "solution": "Shared inbox",
+    "weakness": "Intake needs repeated clarification",
+    "tools": [
+      "Browser",
+      "Hosted backend"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Agency onboarding",
+    "scores": [
+      4,
+      3,
+      2,
+      4,
+      3,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Requires hosted identity and client administration."
+  },
+  {
+    "id": 17,
+    "title": "Turn a stock sheet into an editable restock app",
+    "category": "web",
+    "problem": "Stock edits overwrite source rows",
+    "output": "Validated stock editor and replenishment file",
+    "audience": "Retail operators",
+    "evidence": "An app creator describes spreadsheet friction and HN discusses searchable CSV tables. Inventory is an editorial example.",
+    "urls": [
+      "https://www.reddit.com/r/WebApps/comments/1yegpv7/i_got_tired_of_seeing_businesses_struggle_with/",
+      "https://news.ycombinator.com/item?id=44057612"
+    ],
+    "dates": [
+      "2026-12-06",
+      "2025-05-22"
+    ],
+    "solution": "Shared spreadsheet",
+    "weakness": "Inconsistent stock units and unrestricted edits",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Small-shop inventory",
+    "scores": [
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "Offers a controlled import and export round trip."
+  },
+  {
+    "id": 67,
+    "title": "Publish a read-only CSV directory",
+    "category": "web",
+    "problem": "Search across an exported table is awkward",
+    "output": "Filterable contact directory",
+    "audience": "Event organizers",
+    "evidence": "Limited evidence from a community discussion of a searchable table.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=44057612"
+    ],
+    "dates": [
+      "2025-05-22"
+    ],
+    "solution": "Spreadsheet link",
+    "weakness": "Public view may expose extra fields",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Conference directories",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "The selected app covers discovery and validated editing."
+  },
+  {
+    "id": 18,
+    "title": "Build a local browser clipper for sourced quotes",
+    "category": "web",
+    "problem": "Saving a quote loses its attribution",
+    "output": "Browser popup with source and local records",
+    "audience": "Researchers",
+    "evidence": "HN discussions pair extension permissions with highlight capture and archival.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=34006202",
+      "https://news.ycombinator.com/item?id=43856801"
+    ],
+    "dates": [
+      "2022-12-15",
+      "2025-05-01"
+    ],
+    "solution": "Hosted clipping services",
+    "weakness": "Often more access than a manual quote needs",
+    "tools": [
+      "Chrome Extensions"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Editorial research",
+    "scores": [
+      4,
+      5,
+      4,
+      4,
+      4,
+      3,
+      4
+    ],
+    "selected": true,
+    "rationale": "Explicit paste and local storage keep permissions inspectable."
+  },
+  {
+    "id": 68,
+    "title": "Design a reading backlog sorter",
+    "category": "web",
+    "problem": "Too many links are never revisited",
+    "output": "Review queue",
+    "audience": "Readers",
+    "evidence": "Limited evidence from an Ask HN thread on bookmark services.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=31848210"
+    ],
+    "dates": [
+      "2022-06-23"
+    ],
+    "solution": "Browser favorites",
+    "weakness": "Folders provide no review schedule",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Study organization",
+    "scores": [
+      3,
+      4,
+      5,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Selection prioritizes attribution over triage."
+  },
+  {
+    "id": 19,
+    "title": "Turn survey counts into a scrolling data story",
+    "category": "web",
+    "problem": "Chart and narrative get out of sync",
+    "output": "Keyboard-accessible chart chapters",
+    "audience": "Newsroom teams",
+    "evidence": "Limited evidence from a client story project and public skills covering scene design and CSV stories.",
+    "urls": [
+      "https://github.com/iris-stories/codes2026-scrolly--hd-client-team",
+      "https://github.com/openai/plugins/blob/main/plugins/build-web-data-visualization/skills/scrollytelling-and-parallax-data-visualization/references/story-patterns-and-scene-contracts.md",
+      "https://github.com/anriueno/scrollytelling-kit/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null,
+      null
+    ],
+    "solution": "Slides with static charts",
+    "weakness": "Scroll state and backtracking absent",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Data journalism",
+    "scores": [
+      3,
+      4,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Concrete source counts support a testable narrative."
+  },
+  {
+    "id": 69,
+    "title": "Create a mobile parallax chapter template",
+    "category": "web",
+    "problem": "Story layouts collide on phones",
+    "output": "Decorative parallax sections",
+    "audience": "Personal publishers",
+    "evidence": "Limited evidence from templates detailing mobile constraints.",
+    "urls": [
+      "https://github.com/doodledood/claude-code-plugins/blob/main/claude-plugins/frontend-design/skills/scrollytelling/SKILL.md",
+      "https://github.com/iris-stories/codes2026-scrolly--hd-client-team"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Desktop parallax",
+    "weakness": "Content clips in small windows",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Long-form microsites",
+    "scores": [
+      3,
+      3,
+      4,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Lower utility than a chart with equivalent text."
+  },
+  {
+    "id": 20,
+    "title": "Redesign a booking form without losing selections",
+    "category": "web",
+    "problem": "AI restyling breaks working flows",
+    "output": "Switchable themes and behavior checks",
+    "audience": "Product teams",
+    "evidence": "One user reports destructive refactoring and another needs module-by-module consistency. Booking is the sample flow.",
+    "urls": [
+      "https://www.reddit.com/r/Anthropic/comments/1yeiesb/has_anyone_experienced_claude_completely/",
+      "https://www.reddit.com/r/Frontend/comments/1sg14qt/ai_framework_for_aligning_updated_web_application/"
+    ],
+    "dates": [
+      "3 weeks ago",
+      "8 months ago"
+    ],
+    "solution": "Regenerate whole page",
+    "weakness": "Loses field contracts",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Checkout redesigns",
+    "scores": [
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "selected": true,
+    "rationale": "Make behavior independently testable before changing style."
+  },
+  {
+    "id": 70,
+    "title": "Match an old interface after a framework port",
+    "category": "web",
+    "problem": "Legacy styles diverge across frameworks",
+    "output": "Side-by-side style diff",
+    "audience": "Migration teams",
+    "evidence": "Limited evidence from a Frontend migration question.",
+    "urls": [
+      "https://www.reddit.com/r/Frontend/comments/1sg14qt/ai_framework_for_aligning_updated_web_application/"
+    ],
+    "dates": [
+      "8 months ago"
+    ],
+    "solution": "Prompt with screenshots",
+    "weakness": "Cannot preserve application state",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Enterprise migration",
+    "scores": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Requires licensed legacy components."
+  },
+  {
+    "id": 21,
+    "title": "Turn a pencil mark into a compact brand manual",
+    "category": "design",
+    "problem": "Client receives a logo without usage rules",
+    "output": "Reusable mark and concise usage guide",
+    "audience": "Freelance designers",
+    "evidence": "Designers ask how to show misuse and what to include at handoff.",
+    "urls": [
+      "https://www.reddit.com/r/Design/comments/1y5yctm/should_my_brand_guide_show_logo_misuse_instead_of/",
+      "https://www.reddit.com/r/branding/comments/1yegkqs/brand_designers_what_have_you_changed_about_your/"
+    ],
+    "dates": [
+      "last month",
+      "3 weeks ago"
+    ],
+    "solution": "Logo folder",
+    "weakness": "No clear-space or misuse examples",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Brand starter kits",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      3
+    ],
+    "selected": true,
+    "rationale": "Couples editable geometry to rules a client can apply."
+  },
+  {
+    "id": 71,
+    "title": "Organize a print vendor logo handoff",
+    "category": "design",
+    "problem": "Partners request conflicting formats",
+    "output": "Vendor folder manifest",
+    "audience": "Print studios",
+    "evidence": "Limited evidence from a logo handoff question.",
+    "urls": [
+      "https://www.reddit.com/r/logodesign/comments/1y5971f/what_goes_in_your_logo_handoff_when_the_client/"
+    ],
+    "dates": [
+      "last month"
+    ],
+    "solution": "Mixed archive",
+    "weakness": "Version confusion",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Print fulfillment",
+    "scores": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      2,
+      2
+    ],
+    "selected": false,
+    "rationale": "Vendor-specific color proofing limits repeatability."
+  },
+  {
+    "id": 22,
+    "title": "Stage one product cutout in three studio sets",
+    "category": "design",
+    "problem": "Generated shots change labels and proportions",
+    "output": "Aligned product composites",
+    "audience": "Store owners",
+    "evidence": "Two shop owners explicitly ask how to preserve a real item in campaign visuals.",
+    "urls": [
+      "https://www.reddit.com/r/ecommerce/comments/1yslk1x/best_ai_tool_for_marketing_product_photos_that/",
+      "https://www.reddit.com/r/smallbusinessowner/comments/1yilu27/what_is_the_best_ai_product_photography_app_for/"
+    ],
+    "dates": [
+      "6 days ago",
+      "2 weeks ago"
+    ],
+    "solution": "Regenerate entire shot",
+    "weakness": "Label drift",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Catalog shoots",
+    "scores": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "A locked source layer allows direct comparison."
+  },
+  {
+    "id": 72,
+    "title": "Audit generated packshot drift",
+    "category": "design",
+    "problem": "Sellers miss distorted labels",
+    "output": "Before-and-after proof grid",
+    "audience": "Retouchers",
+    "evidence": "Sellers and tool builders discuss label changes.",
+    "urls": [
+      "https://www.reddit.com/r/ecommerce/comments/1yslk1x/best_ai_tool_for_marketing_product_photos_that/",
+      "https://www.reddit.com/r/productphotography/comments/1xlh8mm/ai_megathread_for_all_airelated_discussion/"
+    ],
+    "dates": [
+      "6 days ago",
+      "last month"
+    ],
+    "solution": "Spot inspection",
+    "weakness": "Inconsistent at scale",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Image quality review",
+    "scores": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Important as a checkpoint in the chosen workflow."
+  },
+  {
+    "id": 23,
+    "title": "Build a responsive logo family down to 16 pixels",
+    "category": "design",
+    "problem": "Detailed marks disappear at small sizes",
+    "output": "Three optical sizes and favicon assets",
+    "audience": "Brand leads",
+    "evidence": "Logo designers discuss legibility testing at tiny display sizes.",
+    "urls": [
+      "https://www.reddit.com/r/logodesign/comments/1ue8s5a",
+      "https://www.reddit.com/r/logodesign/comments/1rushl7"
+    ],
+    "dates": [
+      "2026-06-24",
+      "2026-03-15"
+    ],
+    "solution": "Scale full wordmark",
+    "weakness": "Thin counters close",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "App launch kits",
+    "scores": [
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "A practical proof at native pixel density complements guide creation."
+  },
+  {
+    "id": 73,
+    "title": "Repair a blurry navigation logotype",
+    "category": "design",
+    "problem": "Raster type breaks on zoom",
+    "output": "Sharper header asset",
+    "audience": "Web designers",
+    "evidence": "Designers report blur and mobile header sizing problems.",
+    "urls": [
+      "https://www.reddit.com/r/graphic_design/comments/gzjwjo",
+      "https://www.reddit.com/r/web_design/comments/1920htj"
+    ],
+    "dates": [
+      "2020-06-09",
+      "2024-01-09"
+    ],
+    "solution": "Upscale raster",
+    "weakness": "Cannot recover edges",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Website maintenance",
+    "scores": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      3,
+      2
+    ],
+    "selected": false,
+    "rationale": "Narrower than a responsive mark family."
+  },
+  {
+    "id": 24,
+    "title": "Art-direct a coordinated series of gig posters",
+    "category": "design",
+    "problem": "New event briefs scatter visual direction",
+    "output": "Three related poster editions",
+    "audience": "Venue teams",
+    "evidence": "Two design interviews document ongoing venue commissions and a community experiment explores style continuity.",
+    "urls": [
+      "https://www.itsnicethat.com/articles/mark-bohle-raffael-kormann-tonight-at-merlin-graphic-design-220121",
+      "https://www.itsnicethat.com/articles/carilla-karahan-twentynine-palms-graphic-design-project-260923",
+      "https://www.reddit.com/r/ChatGPTPro/comments/1liqjg2"
+    ],
+    "dates": [
+      "5.9 years ago",
+      "3.3 years ago",
+      "2025-06-23"
+    ],
+    "solution": "Copy last poster",
+    "weakness": "Either repetitive or hard to keep consistent",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Event campaigns",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Reusable visual constraints can survive changes in event details."
+  },
+  {
+    "id": 74,
+    "title": "Analyze prompts for visual consistency",
+    "category": "design",
+    "problem": "Style shifts over repeated prompts",
+    "output": "Visual scoring matrix",
+    "audience": "Illustrators",
+    "evidence": "Limited evidence from a multi-style experiment.",
+    "urls": [
+      "https://www.reddit.com/r/ChatGPTPro/comments/1liqjg2"
+    ],
+    "dates": [
+      "2025-06-23"
+    ],
+    "solution": "Single visual prompt",
+    "weakness": "No documented decision rule",
+    "tools": [
+      "Browser",
+      "Image generator"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Creative direction reviews",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Dependent on external image generation."
+  },
+  {
+    "id": 25,
+    "title": "Build a dimension plate for a product listing",
+    "category": "design",
+    "problem": "Shoppers cannot tell whether furniture fits",
+    "output": "Measured annotated product plate",
+    "audience": "Online sellers",
+    "evidence": "Baymard observed missing measurement problems and a need for explanatory graphics in related usability studies. Single publisher.",
+    "urls": [
+      "https://baymard.com/research-articles/dimensions-measurements-product-size-image",
+      "https://baymard.com/research-articles/product-images-descriptive-text"
+    ],
+    "dates": [
+      "2.2 years ago",
+      "2018-11-28"
+    ],
+    "solution": "Specifications below the fold",
+    "weakness": "Measurements detached from the relevant edge",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Product pages",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "Each dimension is testable against a source value."
+  },
+  {
+    "id": 75,
+    "title": "Build a contextual scale gallery",
+    "category": "design",
+    "problem": "Shoppers struggle to imagine size",
+    "output": "In-room product view",
+    "audience": "Furniture retailers",
+    "evidence": "Single publisher usability studies identify size ambiguity.",
+    "urls": [
+      "https://baymard.com/research-articles/in-scale-product-images",
+      "https://baymard.com/research-articles/dimensions-measurements-product-size-image"
+    ],
+    "dates": [
+      "2017-05-30",
+      "2.2 years ago"
+    ],
+    "solution": "Styled scenes",
+    "weakness": "Can mislead when scale is inferred",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Merchandising",
+    "scores": [
+      4,
+      5,
+      3,
+      4,
+      3,
+      4,
+      3
+    ],
+    "selected": false,
+    "rationale": "Additional physical references needed."
+  },
+  {
+    "id": 26,
+    "title": "Explain an article with linked editorial illustrations",
+    "category": "design",
+    "problem": "An abstract argument has no clear image",
+    "output": "Three related spot illustrations",
+    "audience": "Editors",
+    "evidence": "Editorial artists discuss translating arguments and internal states into visuals. Community experiments document consistency issues.",
+    "urls": [
+      "https://www.itsnicethat.com/features/igor-bastidas-illustration-spotlight-070926",
+      "https://www.itsnicethat.com/articles/hanneke-rozemuller-illustration-discover-230725",
+      "https://www.reddit.com/r/ChatGPTPro/comments/1liqjg2"
+    ],
+    "dates": [
+      "4 months ago",
+      "2025-07-23",
+      "2025-06-23"
+    ],
+    "solution": "One literal header illustration",
+    "weakness": "Cannot develop a visual argument",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Magazine commissions",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Ties a recurring metaphor to separate textual claims."
+  },
+  {
+    "id": 76,
+    "title": "Create an interactive concept diagram",
+    "category": "design",
+    "problem": "A complex article loses readers",
+    "output": "SVG drill-down",
+    "audience": "Technical writers",
+    "evidence": "HN examples and discussion of AI diagrams raise structural correctness concerns.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=43398434",
+      "https://news.ycombinator.com/item?id=47517683"
+    ],
+    "dates": [
+      "1.8 years ago",
+      null
+    ],
+    "solution": "Automatic diagram generation",
+    "weakness": "Relationships need manual review",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Technical explainers",
+    "scores": [
+      3,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Overlaps with the flagship explainer and evidence maps."
+  },
+  {
+    "id": 32,
+    "title": "Build a 3D room planner from a measured floor plan",
+    "category": "creative",
+    "problem": "A flat plan hides furniture conflicts",
+    "output": "Rotatable room with clearance checks",
+    "audience": "Interior designers",
+    "evidence": "A beginner requests walkthrough help. Two builders demonstrate AI-assisted and mobile plan conversion.",
+    "urls": [
+      "https://www.reddit.com/r/ClaudeCode/comments/1yspi6z/i_gave_claude_code_a_single_floor_plan_jpg_to/",
+      "https://discourse.threejs.org/t/walkable-apartment-tour-from-a-floor-plan-blender-bake-three-js-runs-on-mid-range-phones/99298",
+      "https://www.reddit.com/r/archviz/comments/1lz0ahs/best_way_to_turn_2d_floor_plans_into_a_3d/"
+    ],
+    "dates": [
+      "2026-12-24",
+      "2026-12-17",
+      "1.5 years ago"
+    ],
+    "solution": "Single AI room render",
+    "weakness": "No trustworthy scale or clearance",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Space planning demos",
+    "scores": [
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Measured boxes can be checked without guessing dimensions from a photo."
+  },
+  {
+    "id": 82,
+    "title": "Make a photoreal apartment walkthrough",
+    "category": "creative",
+    "problem": "Buyers need a convincing preview",
+    "output": "Baked real-time apartment",
+    "audience": "Property teams",
+    "evidence": "Limited evidence from a commercial walkthrough showcase.",
+    "urls": [
+      "https://discourse.threejs.org/t/walkable-apartment-tour-from-a-floor-plan-blender-bake-three-js-runs-on-mid-range-phones/99298"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "solution": "Offline renders",
+    "weakness": "No independent movement",
+    "tools": [
+      "Blender",
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Sales presentation",
+    "scores": [
+      4,
+      3,
+      2,
+      5,
+      3,
+      5,
+      3
+    ],
+    "selected": false,
+    "rationale": "Long production and asset licensing tail."
+  },
+  {
+    "id": 33,
+    "title": "Build a playable island portfolio",
+    "category": "creative",
+    "problem": "Projects are scattered across sites",
+    "output": "Walkable map with work samples",
+    "audience": "Creative developers",
+    "evidence": "Several makers use navigable scenes for portfolio discovery.",
+    "urls": [
+      "https://discourse.threejs.org/t/where-worlds-take-shape-a-playable-webgl-portfolio-built-with-three-js/92294",
+      "https://www.reddit.com/r/SideProject/comments/1wf9xbf/i_tried_to_make_a_portfolio_and_accidentally_made/",
+      "https://www.reddit.com/r/portfoliocritique/comments/1x6q26p/i_built_an_interactive_3d_portfolio_website_and/"
+    ],
+    "dates": [
+      "2026-06-18",
+      "2026-09-13",
+      "2026-10-15"
+    ],
+    "solution": "Project grid",
+    "weakness": "No spatial narrative",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Personal portfolio",
+    "scores": [
+      4,
+      4,
+      4,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Access by list keeps a playful interaction optional."
+  },
+  {
+    "id": 83,
+    "title": "Prototype a procedural sailing game",
+    "category": "creative",
+    "problem": "Large worlds need assets",
+    "output": "Island generator",
+    "audience": "Game makers",
+    "evidence": "Limited evidence from one procedural browser showcase.",
+    "urls": [
+      "https://discourse.threejs.org/t/tides-of-fortune-an-open-world-pirate-game-in-three-js-with-zero-asset-files/96867"
+    ],
+    "dates": [
+      "2026-11-08"
+    ],
+    "solution": "Imported asset packs",
+    "weakness": "Large download",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Game prototypes",
+    "scores": [
+      3,
+      2,
+      3,
+      4,
+      2,
+      5,
+      5
+    ],
+    "selected": false,
+    "rationale": "More moving parts than visitors need."
+  },
+  {
+    "id": 34,
+    "title": "Compare two pendulums in an interactive physics lab",
+    "category": "creative",
+    "problem": "Students struggle to relate length and period",
+    "output": "Two linked experiments with numeric check",
+    "audience": "Teachers",
+    "evidence": "Limited evidence from student and educational simulation repositories. No user-count inference.",
+    "urls": [
+      "https://github.com/himalipatil26/Physics-Projects/blob/main/Simple%20Pendulum%20Simulation/simple_pendulum.py",
+      "https://github.com/nitya-d/shm-pendulum-simulation/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Static equation",
+    "weakness": "Does not show phase divergence",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Lesson materials",
+    "scores": [
+      3,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "selected": true,
+    "rationale": "The prediction can be checked with a stopwatch."
+  },
+  {
+    "id": 84,
+    "title": "Visualize a chaotic double pendulum",
+    "category": "creative",
+    "problem": "Chaotic behavior is difficult to illustrate",
+    "output": "Trajectory tracer",
+    "audience": "Physics clubs",
+    "evidence": "Limited evidence from two browser implementations.",
+    "urls": [
+      "https://github.com/re0i/double-pendulum",
+      "https://github.com/NTDGit/double-pendulum/blob/main/README.md"
+    ],
+    "dates": [
+      null,
+      null
+    ],
+    "solution": "Recorded simulation",
+    "weakness": "Initial conditions fixed",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Science exhibits",
+    "scores": [
+      3,
+      3,
+      3,
+      4,
+      2,
+      5,
+      4
+    ],
+    "selected": false,
+    "rationale": "Difficult to validate integration drift for a first lab."
+  },
+  {
+    "id": 35,
+    "title": "Extrude a flat mark into a spinning 3D emblem",
+    "category": "creative",
+    "problem": "Flat logos lack depth and visible side faces",
+    "output": "Rotating custom mesh and export",
+    "audience": "Motion designers",
+    "evidence": "Two artists ask for extrusion or animation help.",
+    "urls": [
+      "https://www.reddit.com/r/blender/comments/1ybug5u/how_do_i_extrude_this_png_image/",
+      "https://www.reddit.com/r/blenderhelp/comments/1xeucej/how_to_edit_a_3d_logo/"
+    ],
+    "dates": [
+      "2026-12-03",
+      "2026-10-25"
+    ],
+    "solution": "Scale a flat plane",
+    "weakness": "Disappears edge-on",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Identity animation",
+    "scores": [
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "selected": true,
+    "rationale": "Side walls and rotations are directly inspectable."
+  },
+  {
+    "id": 85,
+    "title": "Turn a vector mark into a printable key ring",
+    "category": "creative",
+    "problem": "An SVG will not print as a solid",
+    "output": "Manifold print model",
+    "audience": "Makers",
+    "evidence": "Limited evidence from one beginner printing problem.",
+    "urls": [
+      "https://www.reddit.com/r/3Dprinting/comments/1wzkkqq/beginner_having_trouble_turning_an_svg_logo_to_3d/"
+    ],
+    "dates": [
+      "2026-10-07"
+    ],
+    "solution": "Online converters",
+    "weakness": "Holes and scale require inspection",
+    "tools": [
+      "3D printer",
+      "Mesh editor"
+    ],
+    "difficulty": "Advanced",
+    "cost": "Variable external costs, unpriced alternative",
+    "commercial": "Merchandising",
+    "scores": [
+      3,
+      3,
+      2,
+      4,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Physical validation requires printing."
+  },
+  {
+    "id": 36,
+    "title": "Draw a generative print with a pointer",
+    "category": "creative",
+    "problem": "A static particle demo lacks direct art control",
+    "output": "Gesture-directed image export",
+    "audience": "Creative coders",
+    "evidence": "A painter tutorial, an artist account and a Processing thread explore particle direction and field control.",
+    "urls": [
+      "https://openprocessing.org/%40theRussetPotato/803505",
+      "https://www.reddit.com/r/vibecoding/comments/1ygkyyr/i_vibecoded_a_230kparticle_art_film_from_my_old/",
+      "https://discourse.processing.org/t/rasterize-image-flowfield-with-noise-values-from-image/38176"
+    ],
+    "dates": [
+      "7.1 years ago",
+      "2026-12-09",
+      "2022-08-05"
+    ],
+    "solution": "Random trails",
+    "weakness": "Hard to replay an accepted composition",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Intermediate",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Editioned artwork",
+    "scores": [
+      4,
+      4,
+      5,
+      5,
+      3,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "A path and seed can reproduce the same stroke geometry."
+  },
+  {
+    "id": 86,
+    "title": "Make particles follow an image mask",
+    "category": "creative",
+    "problem": "A generic flow field obscures the subject",
+    "output": "Portrait flow renderer",
+    "audience": "Exhibition artists",
+    "evidence": "Limited evidence from one rasterization discussion.",
+    "urls": [
+      "https://discourse.processing.org/t/rasterize-image-flowfield-with-noise-values-from-image/38176"
+    ],
+    "dates": [
+      "2022-08-05"
+    ],
+    "solution": "Uniform field",
+    "weakness": "Poor contour fidelity",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Installations",
+    "scores": [
+      3,
+      3,
+      4,
+      4,
+      3,
+      5,
+      3
+    ],
+    "selected": false,
+    "rationale": "Pixel sampling requires additional input preparation."
+  },
+  {
+    "id": 49,
+    "title": "Curate a searchable digital exhibition",
+    "category": "experimental",
+    "problem": "Small archives need object context and flexible grouping",
+    "output": "Browsable collection with attribution",
+    "audience": "Teachers and curators",
+    "evidence": "Students request virtual exhibition tools. Archive volunteers discuss groupings and exhibit software.",
+    "urls": [
+      "https://www.reddit.com/r/vce/comments/1mc8d5e/good_websites_for_making_a_virtual_exhibition/",
+      "https://forum.omeka.org/t/exhibit-builder/7457",
+      "https://forum.omeka.org/t/whats-the-best-way-to-group-photos/21711"
+    ],
+    "dates": [
+      "2025-07-29",
+      "8.2 years ago",
+      "2024-03-05"
+    ],
+    "solution": "Single linear gallery",
+    "weakness": "No thematic links",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Educational collections",
+    "scores": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      5
+    ],
+    "selected": true,
+    "rationale": "Record-level credit and interpretive routes work locally."
+  },
+  {
+    "id": 99,
+    "title": "Repair an archive thumbnail index",
+    "category": "experimental",
+    "problem": "Multi-file exhibits show wrong thumbnails",
+    "output": "Media manifest checker",
+    "audience": "Archivists",
+    "evidence": "Limited evidence from an Omeka support case.",
+    "urls": [
+      "https://forum.omeka.org/t/exhibit-builder-unexpected-display-from-multi-file-items/29055"
+    ],
+    "dates": [
+      "2026-03-17"
+    ],
+    "solution": "Manual thumbnail correction",
+    "weakness": "Does not catch repeated imports",
+    "tools": [
+      "Browser"
+    ],
+    "difficulty": "Advanced",
+    "cost": "$0 local with existing hardware and inputs",
+    "commercial": "Digital preservation",
+    "scores": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "selected": false,
+    "rationale": "Tied to a specific publishing system."
+  }
+]

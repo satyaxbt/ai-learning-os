@@ -60,6 +60,7 @@ export function Shell({
     [menu, setMenu] = useState(false),
     [ids, setIds] = useState<string[]>([]),
     [available, setAvailable] = useState(true),
+    [analytics, setAnalytics] = useState(false),
     [session, setSession] = useState(0);
   function open() {
     setMenu(false);
@@ -68,6 +69,10 @@ export function Shell({
     dialog.current?.querySelector("input")?.focus();
   }
   useEffect(() => {
+    // The Vercel script is not served by a standalone loopback preview.
+    setAnalytics(
+      !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname),
+    );
     function sync() {
       try {
         const a = JSON.parse(localStorage.getItem("nurai:saved") || "[]");
@@ -188,9 +193,11 @@ export function Shell({
         </dialog>
         <main id="main-content">{children}</main>
         <Footer />
-        <Analytics
-          beforeSend={(e) => ({ ...e, url: e.url.split(/[?#]/)[0] })}
-        />
+        {analytics && (
+          <Analytics
+            beforeSend={(e) => ({ ...e, url: e.url.split(/[?#]/)[0] })}
+          />
+        )}
       </Saved.Provider>
     </Index.Provider>
   );

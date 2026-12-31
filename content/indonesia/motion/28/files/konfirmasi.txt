@@ -1,0 +1,9 @@
+CONTOH FIKTIF • V01
+Nama = Naya & Dipa
+Hari = Sabtu, 17 Juli 2027
+Jam = 10.00 WIB
+Gedung = Aula Rimbun
+Alamat = Jl. Contoh 17, Bandung
+Konfirmasi data = menunggu
+Persetujuan desain = menunggu
+Izin mengirim = belum

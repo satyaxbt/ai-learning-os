@@ -3,6 +3,12 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "workflows": "node scripts/workflows/tools-id.mjs && tsx scripts/workflows/export.ts",
+    "pretest": "npm run workflows",
+    "prereview": "npm run workflows",
+    "test:workflows": "node scripts/workflows/browser.mjs",
+    "prebuild": "npm run workflows",
+    "predev": "npm run workflows",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
