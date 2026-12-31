@@ -1,7 +1,7 @@
 {
   "id": 39,
   "slug": "tegang-dari-desain-suara",
-  "title": "Bikin penonton tegang lewat suara dari satu adegan yang sama",
+  "title": "Desain Suara untuk Membangun Ketegangan dalam Satu Adegan",
   "description": "Dengar satu adegan radar dalam beberapa campuran. Matikan suara ruang, sonar atau alarm, lalu uji apakah jeda sebelum balasan mengubah rasa tegang.",
   "category": "video",
   "tags": [
@@ -46,7 +46,7 @@
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Tombol di browser cukup untuk menguji lapisan dan menyimpan WAV. Gunakan FFmpeg hanya untuk menyatukan gambar dengan suara.",
@@ -63,9 +63,9 @@
       "tool": "Browser dan ChatGPT opsional",
       "input": "Daftar kejadian 20 detik",
       "actions": [
-        "Untuk mendengar hasil jadi, putar contoh/jeda.mp4 lalu contoh/utuh.mp4. Gambarnya sama, jadi jangan mengandalkan gerak indikator untuk membedakan suara. Di contoh/jeda.wav dan contoh/utuh.wav lo bisa mendengarkan campuran sebelum kompresi AAC.",
+        "Untuk mendengar hasil jadi, putar contoh/jeda.mp4 lalu contoh/utuh.mp4. Gambarnya sama, jadi jangan mengandalkan gerak indikator untuk membedakan suara. Dengarkan campuran suara sebelum kompresi AAC melalui contoh/jeda.wav dan contoh/utuh.wav.",
         "Baca cue.csv. Suara ruang mulai sejak nol. Pasangan sonar pertama ada di 0,35 dan 0,85 detik, berikutnya 3,15 dan 3,65. Alarm menyusul di 4,4. Balasan muncul setelah jeda.",
-        "Tekan Ulang lalu Putar. Dengarkan sekali tanpa melihat layar. Catat detik ketika ekspektasi lo berubah. Jangan naikkan volume untuk mencari suara yang sengaja hilang."
+        "Tekan Ulang lalu Putar. Dengarkan sekali tanpa melihat layar. Catat detik saat perkiraanmu tentang adegan berikutnya berubah. Jangan naikkan volume untuk mencari suara yang sengaja hilang."
       ],
       "prompt": "Dari cue.csv {{PROYEK}}, buat peta waktu {{DETAIL}}. Tandai bunyi utama, bunyi pendukung dan bagian yang tidak boleh diisi. Jangan menambah musik atau dialog.",
       "output": "Peta masuk-keluar efek",
@@ -188,7 +188,7 @@
   ],
   "delivery": [
     "Serahkan sektor.mp4 bersama mix.wav. Video memakai H.264 1280 × 720 pada 24 fps dan AAC. WAV sumber mono 48 kHz.",
-    "Untuk adegan buatan lo, gunakan video MP4 H.264 berdurasi 20 detik. Jalankan node suara.mjs adegan.mp4 mix.wav radar.mp4. Perintah memakai audio baru sebagai satu-satunya jalur suara. Simpan sumber asli.",
+    "Untuk adegan buatanmu, gunakan video MP4 H.264 berdurasi 20 detik. Jalankan node suara.mjs adegan.mp4 mix.wav radar.mp4. Perintah memakai audio baru sebagai satu-satunya jalur suara. Simpan sumber asli.",
     "Simpan versi WAV terpisah dan keterangan tertulis seperti dua ping pendek untuk aksesibilitas."
   ],
   "advanced": [

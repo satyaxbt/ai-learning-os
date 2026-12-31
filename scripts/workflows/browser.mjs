@@ -13,6 +13,31 @@ const context = await b.newContext({
   viewport: { width: 1440, height: 920 },
   permissions: ["clipboard-read", "clipboard-write"],
 });
+async function checkLanguage(scope, label) {
+  const text = await scope.evaluate((root) => {
+    const sections = [];
+    function collect(container) {
+      for (const child of container.childNodes) {
+        if (child.nodeType === Node.TEXT_NODE) sections.push(child.textContent);
+        else if (
+          child.nodeType === Node.ELEMENT_NODE &&
+          !child.matches("script, style, svg, template")
+        ) {
+          for (const attr of ["aria-label", "placeholder", "title", "alt"]) {
+            const value = child.getAttribute(attr);
+            if (value) sections.push(value);
+          }
+          if (child.shadowRoot) collect(child.shadowRoot);
+          collect(child);
+        }
+      }
+    }
+    collect(root);
+    return sections.join(" ");
+  });
+  const slang = text.match(/\b(?:lo|lu|gue|gua|nggak|bikin)\b/i);
+  assert(!slang, label + " / periksa sapaan dan gaya bahasa " + slang?.[0]);
+}
 function monitor(p) {
   p.on("pageerror", (e) => errors.push(p.url() + " " + e.message));
   p.on("console", (m) => {
@@ -68,6 +93,7 @@ try {
   await p.locator('header a[href="' + root + '"]').click();
   await p.waitForURL("**" + root);
   await count(items.length);
+  await checkLanguage(p.locator("main"), "Galeri");
   await screen(p, "collection");
   const first = items[0];
   await button("Putar " + first.title).click();
@@ -130,7 +156,7 @@ try {
   assert(matched.length > 0);
   await count(matched.length);
   await button("Atur ulang filter").click();
-  await button("Alat gue").click();
+  await button("Pilih alat").click();
   await button("Tampilkan yang cocok").click();
   await count(
     items.filter((w) => w.requiredTools.every((t) => t === "Browser")).length,
@@ -221,6 +247,7 @@ try {
           const response = await tab.goto(path, { timeout: 50000 });
           assert.equal(response.status(), 200, path);
           assert.equal(await tab.locator("main h1").innerText(), w.title);
+          await checkLanguage(tab.locator("main"), w.slug);
           for (const label of [
             "Mulai dari ZIP",
             "Cek hasil akhir",
@@ -266,6 +293,10 @@ try {
             await tab.getByText("Coba demo", { exact: true }).click();
             await tab.frameLocator("iframe").locator("body").waitFor();
             await tab.waitForTimeout(175);
+            await checkLanguage(
+              tab.frameLocator("iframe").locator("body"),
+              w.slug + " demo",
+            );
             await tab.getByRole("button", { name: "Tutup demo" }).click();
             demos++;
           }

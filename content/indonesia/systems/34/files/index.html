@@ -31,7 +31,7 @@ aside{background:#12121b;text-align:center}.layar{width:215px;aspect-ratio:9/16;
 @media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
 </style></head><body><main>
 <header><b>NuraiLabs · 34</b><span>Pemilih klip / transkrip simulasi</span></header>
-<h1>Potong, tapi jangan putus.</h1><div class="grid"><section><small>Pilih konteks</small><label><select><option>01 · Masalah di layar kecil</option><option>02 · Cara memperbaiki</option></select></label><article><p id="teks"></p></article><p id="waktu"></p><button>Simpan subtitle</button></section><aside><small>Bingkai subtitle</small><div class="layar"><p id="cuplikan"></p></div></aside></div><pre></pre><h2>Pakai rekaman lo</h2><p>Salin video MP4 ke folder baru dengan nama sumber.mp4. Masukkan tiga waktu dalam detik dan dua kalimat asli. Simpan subtitle yang baru di folder itu dan jalankan perintah di atas.</p><div class="row"><label>Mulai<input type="number" id="awal" value="6" min="0"></label><label>Ganti teks<input type="number" id="pisah" value="9" min="0"></label><label>Akhir<input type="number" id="akhir" value="12" min="0"></label></div><label>Kalimat pertama<input id="satu" value="Terus lo ubah apa?"></label><label>Kalimat kedua<input id="dua" value="Gue pendekin dua kata di judul."></label><button id="pakai">Terapkan waktu dan teks</button>
+<h1>Potong Klip Tanpa Kehilangan Konteks</h1><div class="grid"><section><small>Pilih konteks</small><label><select><option>01 · Masalah di layar kecil</option><option>02 · Cara memperbaiki</option></select></label><article><p id="teks"></p></article><p id="waktu"></p><button>Simpan subtitle</button></section><aside><small>Bingkai subtitle</small><div class="layar"><p id="cuplikan"></p></div></aside></div><pre></pre><h2>Gunakan rekaman sendiri</h2><p>Salin video MP4 ke folder baru dengan nama sumber.mp4. Masukkan tiga waktu dalam detik dan dua kalimat asli. Simpan subtitle yang baru di folder itu dan jalankan perintah di atas.</p><div class="row"><label>Mulai<input type="number" id="awal" value="6" min="0"></label><label>Ganti teks<input type="number" id="pisah" value="9" min="0"></label><label>Akhir<input type="number" id="akhir" value="12" min="0"></label></div><label>Kalimat pertama<input id="satu" value="Apa yang kamu ubah?"></label><label>Kalimat kedua<input id="dua" value="Saya menghapus dua kata dari judul."></label><button id="pakai">Terapkan waktu dan teks</button>
 </main>
 <script>
 'use strict';
@@ -41,7 +41,7 @@ const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:ti
 const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 
-const cues=[['Kenapa posternya direvisi?','Judulnya nutup harga di HP.'],['Terus lo ubah apa?','Gue pendekin dua kata di judul.']];
+const cues=[['Kenapa posternya perlu direvisi?','Judul menutupi harga di layar HP.'],['Apa yang kamu ubah?','Saya menghapus dua kata dari judul.']];
 let sendiri='';function show(){sendiri='';$('button').disabled=false;const i=$('select').selectedIndex;
 $('#teks').textContent=cues[i].join(' ');$('#cuplikan').textContent=cues[i][1];
 $('#waktu').textContent=(i*6)+'–'+(i*6+6)+' detik · 2 kalimat';

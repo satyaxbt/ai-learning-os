@@ -1,7 +1,7 @@
 {
   "id": 3,
   "slug": "lembar-tokoh-produksi",
-  "title": "Bikin lembar referensi karakter untuk produksi video AI",
+  "title": "Lembar Referensi Karakter untuk Video AI",
   "description": "Satukan tampak tubuh, ekspresi, ukuran tas dan warna di satu halaman. Uji hasilnya di adegan halte yang belum dilihat ilustrator.",
   "category": "design",
   "tags": [
@@ -52,7 +52,7 @@
   "steps": [
     {
       "title": "Tetapkan satuan badan",
-      "purpose": "Aksesori bisa kelihatan makin besar saat kamera mendekat.",
+      "purpose": "Aksesori bisa terlihat lebih besar saat kamera mendekat.",
       "tool": "Browser dan ChatGPT opsional",
       "input": "Desain karakter milik sendiri",
       "actions": [
@@ -71,7 +71,7 @@
       "input": "Tabel ukuran relatif",
       "actions": [
         "Isi Nama. Dari gambar asal, catat warna jaket, tas dan syal. Klik tiga kontrol warna lalu masukkan nilai sesuai desain. Kotak palet mengikuti nilai itu. Foto impor mempertahankan warna aslinya.",
-        "Isi Catatan dengan ukuran tas dan tinggi desain lo, misalnya Tas 97 × 67 • Tinggi 409 unit. Jika sudut badan tampak lebih kecil, sesuaikan Ukuran dan Geser Y sampai kaki kedua pose sejajar."
+        "Isi Catatan dengan ukuran tas dan tinggi desainmu, misalnya Tas 97 × 67 • Tinggi 409 unit. Jika sudut badan tampak lebih kecil, sesuaikan Ukuran dan Geser Y sampai kaki kedua pose sejajar."
       ],
       "prompt": "Buat kartu warna {{PROYEK}}. Tulis nilai heksadesimal untuk jaket, tas dan syal sesuai data. Pertahankan {{DETAIL}} di bawah cahaya sore.",
       "output": "Tiga warna dasar",

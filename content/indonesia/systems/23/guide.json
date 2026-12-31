@@ -1,8 +1,8 @@
 {
   "id": 23,
   "slug": "skill-poster-kedai",
-  "title": "Ubah pekerjaan berulang jadi skill AI sendiri",
-  "description": "Ambil aturan poster kedai yang sering lo ketik ulang. Simpan sebagai skill dan tes apakah agen berhenti saat harga belum ada.",
+  "title": "Menyusun Skill AI untuk Pekerjaan Berulang",
+  "description": "Simpan ketentuan desain poster kedai sebagai skill agar kamu tidak perlu menulis ulang instruksi yang sama. Uji apakah agen meminta harga saat data belum lengkap.",
   "category": "automation",
   "minutes": 25,
   "related": [
@@ -28,7 +28,7 @@
   "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": false,
   "inputs": [
@@ -43,9 +43,9 @@
   "lastVerified": "2026-12-31",
   "tested": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan. Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief.",
   "prerequisites": [
-    "Gunakan brief dan nama kedai yang boleh lo olah. Buka poster-kopi/contoh.txt dan siapkan editor teks UTF-8. SKILL.md di folder poster-kopi adalah contoh skill desain. SKILL.md di akar paket berisi instruksi menjalankan seluruh tutorial.",
+    "Gunakan brief dan nama kedai yang boleh kamu olah. Buka poster-kopi/contoh.txt dan siapkan editor teks UTF-8. SKILL.md di folder poster-kopi adalah contoh skill desain. SKILL.md di akar paket berisi instruksi menjalankan seluruh tutorial.",
     "Ekstrak ZIP dan buka index.html. Biarkan folder poster-kopi berada di sebelahnya. Jika menguji jalur Codex, gunakan subfolder proyek baru.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Tanpa agen, uji keluaran tiga baris di index.html dan unduh PNG.",

@@ -1,7 +1,7 @@
 {
   "id": 43,
   "slug": "enam-bot-satu-kreator",
-  "title": "Bikin tim konten enam bot buat satu kreator",
+  "title": "Tim Konten dengan Enam Bot untuk Satu Kreator",
   "description": "Ubah satu catatan bukti menjadi brief enam peran. Jalankan tiap peran di Ollama bila tersedia, lalu tahan draf sampai peninjau memeriksa klaim.",
   "category": "automation",
   "minutes": 30,
@@ -50,7 +50,7 @@
     "Gunakan bukti yang diizinkan. Hindari memasukkan token, data pelanggan dan kontrak rahasia."
   ],
   "paths": [
-    "Dengan node tim.mjs ide.json, lo dapat enam berkas instruksi yang bisa dikerjakan sendiri atau dibuka di sesi asisten terpisah.",
+    "Jalankan node tim.mjs ide.json untuk mendapatkan enam berkas instruksi yang bisa dikerjakan sendiri atau dibuka di sesi asisten terpisah.",
     "Dengan model lokal, tim.mjs mengirim tugas bergiliran ke Ollama di 127.0.0.1. Jawaban tiga peran pertama dipakai sebagai konteks, R1 tetap jadi sumber utama."
   ],
   "variables": {

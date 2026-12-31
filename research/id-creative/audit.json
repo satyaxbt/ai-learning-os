@@ -2,7 +2,7 @@
   {
     "id": 8,
     "before": "Kamera dan buku membuka animasi contoh. Pemilik portofolio harus menyunting skrip untuk memasang karya.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.",
     "finish": "Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.",
     "proof": "Di Chrome, satu MP4 uji dan satu gambar lokal ditanam di HTML. Video diputar, dilepas saat dialog ditutup dan gambar dibuka lewat buku.",
     "limit": "Gunakan satu klip MP4 atau WebM hingga 10 MB dan satu gambar hingga 4 MB. Kodek perlu didukung perangkat penerima."
@@ -10,7 +10,7 @@
   {
     "id": 9,
     "before": "Cerita bawaan terikat ke array dan tidak ada ekspor pembaca.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
     "finish": "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
     "proof": "Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh.",
     "limit": "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
@@ -18,7 +18,7 @@
   {
     "id": 10,
     "before": "Halaman latihan berhenti di pesan simulasi. Nama dan kelas tidak menghasilkan berkas.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara.",
     "finish": "Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt.",
     "proof": "Dari salinan baru di Chrome, satu gambar acuan dimuat lokal dan nama kelas diubah. Permintaan baru tersimpan di TXT. Filter hari dan kondisi kosong juga diuji.",
     "limit": "Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server."
@@ -26,7 +26,7 @@
   {
     "id": 11,
     "before": "Tur awal cuma memperlihatkan ilustrasi. Memasukkan foto menuntut penyuntingan JavaScript dan pengiriman banyak file.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.",
     "finish": "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
     "proof": "Dari salinan baru di Chrome, tiga gambar uji berbeda dimasukkan dan dilihat ulang di HTML mandiri. Setiap tombol menampilkan gambar dan label yang tepat. Klik lensa pada kanvas juga diuji.",
     "limit": "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2."
@@ -34,7 +34,7 @@
   {
     "id": 12,
     "before": "Pemutar menerima audio untuk sekali pakai. Tidak ada cara membagikan desktop dengan catatan awal dan rekaman.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.",
     "finish": "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
     "proof": "Dari salinan baru di Chrome, catatan awal diubah dan WAV uji tanpa suara berdurasi satu detik terbaca di HTML baru. Simpan lokal, muat ulang dan unduhan TXT diuji terpisah.",
     "limit": "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser."
@@ -42,7 +42,7 @@
   {
     "id": 13,
     "before": "Perhitungan terpaku pada lima hari berisi empat jam. Pengunjung tidak bisa membawa jadwal keluar.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.",
     "finish": "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
     "proof": "Dari salinan baru di Chrome, kapasitas diubah ke dua jam sehari. Beban 15 jam menghasilkan kelebihan lima jam di TXT. Contoh bawaan juga dicek pada batas persis.",
     "limit": "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
@@ -50,7 +50,7 @@
   {
     "id": 14,
     "before": "Poster bisa dicoba tapi daftar panggung dan jam hanya bisa diganti di dalam skrip.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.",
     "finish": "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
     "proof": "Dari salinan baru di Chrome, jam terbalik ditolak. Dua sesi buatan yang bertumpang tindih mengunci tombol simpan. Setelah salah satunya dilepas, rute TXT berhasil diunduh.",
     "limit": "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket."
@@ -58,7 +58,7 @@
   {
     "id": 15,
     "before": "Kedua pemain hanya punya nama A dan B. Mengubah tempo memerlukan penyuntingan JavaScript.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.",
     "finish": "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
     "proof": "Di Chrome, nama pemain baru muncul di HTML mandiri. Lima lompatan dengan tombol layar menghasilkan status Terkirim. Tabrakan, pergantian giliran dan spasi juga diuji.",
     "limit": "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
@@ -66,7 +66,7 @@
   {
     "id": 16,
     "before": "Desa hanya menjalankan tiga tugas bawaan. Membuat versi tema lain menuntut penyuntingan kode.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.",
     "finish": "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
     "proof": "Dari salinan baru di Chrome, tugas tengah diubah dan terlihat di HTML baru. Mulai ulang mengembalikan progres ke nol. Rute tiga rumah dan cahaya malam juga diuji.",
     "limit": "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi."
@@ -74,7 +74,7 @@
   {
     "id": 17,
     "before": "Robot bisa dimainkan tapi sketsa baru tidak mengubah geometri. Perlu cara menerjemahkan ukuran gambar menjadi volume.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.",
     "finish": "Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah.",
     "proof": "Dari salinan baru di Chrome, lebar dada diubah menjadi 150. Badan hasil ekspor memuat geometri ekstrusi. Tombol Lari serta perpindahan dengan Shift dan panah diuji.",
     "limit": "Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB."
@@ -82,15 +82,15 @@
   {
     "id": 18,
     "before": "Ukuran set dan lima material terkunci. Data ekspor masih membawa pergeseran panggung.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.",
-    "finish": "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set pilihan lo.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.",
+    "finish": "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
     "proof": "Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol.",
     "limit": "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain."
   },
   {
     "id": 19,
     "before": "Seri hanya bisa dicoba dengan warna dan benda bawaan. Mengganti satu bentuk berarti menyunting HTML.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.",
     "finish": "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
     "proof": "Dari salinan baru di Chrome, satu nama objek berisi tanda & berhasil diekspor sebagai teks SVG. Palet alternatif dan ukuran 1080 piksel diperiksa.",
     "limit": "Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar."
@@ -98,7 +98,7 @@
   {
     "id": 20,
     "before": "Satu tanda Pijar tertanam di kode. Mengunduh papan penuh memerlukan penggabungan kartu satu per satu.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.",
     "finish": "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
     "proof": "Dari salinan baru di Chrome, tag SVG mentah ditolak. Logo wajik baru muncul pada 20 petak ekspor dengan bayangannya. Lebar papan SVG 1000 piksel.",
     "limit": "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik."
@@ -106,7 +106,7 @@
   {
     "id": 21,
     "before": "Papan ikon tersedia, tetapi pengguna perlu mencari dan menyunting objek JavaScript untuk mengganti simbol.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.",
     "finish": "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
     "proof": "Dari salinan baru di Chrome, ikon pertama diganti Rumah dan ID baru muncul di ekspor. Jumlah 24 simbol dan lebar 16 pada SVG tunggal juga diuji.",
     "limit": "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
@@ -114,7 +114,7 @@
   {
     "id": 29,
     "before": "Pengguna harus menyunting JSON dan tidak bisa mengganti empat nama. Belum ada tagihan teks yang mudah dibaca.",
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama panggilan empat orang. Unduh hasil lalu buka patungan.html. Pilih foto struk dan isi menu melalui Masukkan menu tanpa JSON.",
+    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama panggilan empat orang. Unduh hasil lalu buka patungan.html. Pilih foto struk dan isi menu melalui Masukkan menu tanpa JSON.",
     "finish": "Tekan Gunakan dan hitung. Setelah muncul Cocok, simpan tagihan.txt dan patungan.json. Pastikan empat nilai bayar berjumlah sama dengan total struk.",
     "proof": "Dari salinan baru di Chrome, nama pertama diganti, foto lokal dimuat dan dua menu dimasukkan tanpa JSON. Total 12000 ditolak, 12001 diterima. Porsi pertama Rp5.501 tersimpan di TXT.",
     "limit": "Foto adalah acuan baca manual. Empat pemesan, maksimal 60 baris dan Rp10 juta per nilai termasuk total. Tidak ada OCR lokal, transfer atau pengiriman otomatis."

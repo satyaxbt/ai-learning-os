@@ -139,7 +139,7 @@ export function Reader({
           <ChevronDown size={17} />
         </summary>
         <div>
-          <span>Sesuai isian lo</span>
+          <span>Prompt sesuai isianmu</span>
           {invalid ? (
             <p>Lengkapi isian di bagian Sesuaikan prompt dulu.</p>
           ) : (
@@ -571,8 +571,8 @@ export function Reader({
           <section id="agent">
             <h2>Instruksi agen</h2>
             <p>
-              Buka folder hasil ekstrak di agen yang lo pakai, lalu tempel
-              instruksi ini. Periksa izin aksesnya dulu.
+              Buka folder hasil ekstraksi di aplikasi agen AI yang kamu gunakan.
+              Periksa izin aksesnya, lalu tempel instruksi berikut.
             </p>
             {prompt(master(g), "Lihat instruksi lengkap")}
             <div className={s.buttons}>

@@ -1,4 +1,4 @@
-# Bangun bisnis satu orang dengan AI sampai siap terima order
+# Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan
 
 ## Bahan
 

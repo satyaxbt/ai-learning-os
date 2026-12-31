@@ -1,7 +1,7 @@
 {
   "id": 6,
   "slug": "logo-simpul-tanpa-distorsi",
-  "title": "Animasikan logo tanpa merusak bentuk aslinya",
+  "title": "Animasi Logo Tanpa Mengubah Bentuk Asli",
   "description": "Buka logo lewat tujuh potongan cahaya. Bandingkan siluet terakhir dengan jalur SVG asli sebelum menyetujui ekspor.",
   "category": "video",
   "tags": [
@@ -45,7 +45,7 @@
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Pakai Path2D dan masker bawaan agar kontur tidak bergeser.",
@@ -65,7 +65,7 @@
         "Buka simpul.svg sebagai teks. Bandingkan atribut d dengan DATA.jalur. Titik tengah di 0,0 dan batas gambar berada dalam 440 × 240 unit.",
         "Untuk logo lain pusatkan jalur lebih dulu dan samakan ruang gambar. Pertahankan salinan asli untuk pemeriksaan luar.",
         "Format yang didukung adalah satu path langsung di bawah svg dengan fill-rule=\"evenodd\" dan viewBox=\"-220 -120 440 240\". Sisakan jarak setidaknya sepuluh unit dari tepi. Gabungkan bagian yang berlubang ke satu path. Jangan gunakan transform, stroke, filter atau huruf aktif.",
-        "Ganti simpul.svg dengan file lo. Di index.html pilih Muat simpul.svg sampai muncul Data siap. Nama tetap dari DATA.nama. Untuk mengubah warna, cari #ffe659 dan ganti kedua kemunculannya pada fungsi paint. Pertahankan putih di mode selisih."
+        "Ganti simpul.svg dengan berkasmu. Di index.html pilih Muat simpul.svg sampai muncul Data siap. Nama tetap dari DATA.nama. Untuk mengubah warna, cari #ffe659 dan ganti kedua kemunculannya pada fungsi paint. Pertahankan putih di mode selisih."
       ],
       "prompt": "Audit jalur SVG {{PROYEK}}. Tandai {{DETAIL}} dan aturan isi evenodd. Jangan ubah koordinat atau menambahkan titik baru.",
       "output": "Jalur acuan",
@@ -122,7 +122,7 @@
       "tool": "Node.js, Playwright dan FFmpeg",
       "actions": [
         "Simpan file SVG dengan nama simpul.svg tepat di samping render.mjs. Skrip otomatis memakai file itu, jadi lihat baris Memakai simpul.svg di terminal. Ubah DATA.nama di index.html agar teks di bawah simbol benar.",
-        "Putar MP4 dan bandingkan frame 89 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file.",
+        "Putar MP4 dan bandingkan frame 89 dengan PNG yang kamu simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file.",
         "Simpan satu gambar Acuan dari file yang sama. Buka hasil.mp4 di akhir dan bandingkan dengan PNG ini. Bila siluet asli sulit dibaca, periksa apakah ruang kosong di kanan dan kiri path seimbang."
       ],
       "command": "node render.mjs 0 hasil.mp4",

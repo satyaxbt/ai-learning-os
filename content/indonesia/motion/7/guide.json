@@ -1,7 +1,7 @@
 {
   "id": 7,
   "slug": "kamera-pasar-malam",
-  "title": "Atur gerak kamera sinematik di video AI",
+  "title": "Gerakan Kamera Sinematik untuk Video AI",
   "description": "Bandingkan dorongan kamera, orbit pendek, dan gerak mengikuti gerobak di pasar malam. Tentukan gerak mana yang membantu penonton membaca adegan.",
   "category": "video",
   "tags": [
@@ -40,13 +40,13 @@
   "preview": "Tiga potongan simulasi kamera dari proyeksi titik. Objek tetap berupa ilustrasi datar.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihan lo.",
+  "tested": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihanmu.",
   "prerequisites": [
     "Siapkan satu barang yang bergerak dan dua lapis latar. Demo memproyeksikan titik ruang ke layar. Objek digambar datar, jadi sisi belakang gerobak tidak pernah dibuat.",
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Bandingkan tiga gerakan dalam simulasi browser dengan pencahayaan dan durasi sama.",
@@ -59,11 +59,11 @@
   "steps": [
     {
       "title": "Tandai jarak depan dan belakang",
-      "purpose": "Paralaks baru kelihatan kalau ada lebih dari satu kedalaman.",
+      "purpose": "Efek paralaks baru terlihat jika ada lebih dari satu kedalaman.",
       "tool": "Browser dan ChatGPT opsional",
       "input": "Sketsa pasar",
       "actions": [
-        "Putar contoh/versi-0.mp4, versi-1.mp4 dan versi-2.mp4. Pilih satu tujuan, misalnya membaca nama gerobak selama enam detik. Ganti DATA.pasar di index.html dengan teks pendek milik lo lalu simpan dan muat ulang.",
+        "Putar contoh/versi-0.mp4, versi-1.mp4 dan versi-2.mp4. Pilih satu tujuan, misalnya membaca nama gerobak selama enam detik. Ganti DATA.pasar di index.html dengan teks pendek milikmu lalu simpan dan muat ulang.",
         "Lihat fungsi proy. Lampion dekat di z 5, gerobak z 7 dan kios di z 10 sampai 18. Simpan frame pertama dari setiap mode. Cek tulisan pada papan.",
         "Pakai warna biru gelap untuk malam dan aksen merah tetap pada gerobak."
       ],
@@ -123,7 +123,7 @@
       "tool": "Node.js, Playwright dan FFmpeg",
       "actions": [
         "Simpan index.html lalu jalankan perintah di bawah dari foldernya. Angka setelah render.mjs memilih versi, mulai dari 0. Tiap frame digambar lagi pada 24 fps, jadi hasil ekspor tidak bergantung pada lancarnya pratinjau.",
-        "Putar MP4 dan bandingkan frame 58 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+        "Putar MP4 dan bandingkan frame 58 dengan PNG yang kamu simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
       ],
       "command": "node render.mjs 2 ikuti.mp4",
       "prompt": "Lihat tiga PNG {{PROYEK}} pada detik 1, 3 dan 5. Untuk {{DETAIL}}, urutkan apa yang bergerak paling banyak di layar. Gerobak seharusnya dekat pusat. Sebutkan jika papan tertutup atau roda terpotong dan pada waktu berapa.",
@@ -138,7 +138,7 @@
       "input": "ikuti.mp4",
       "actions": [
         "Di halaman lokal pilih Mengikuti, klik Ulang, centang Sembunyikan judul lalu Simpan PNG. Bisa juga gunakan contoh/awal.png. Pastikan hak mengunggah gambar dan hapus data pribadi.",
-        "Di Runway web pilih Video dan Gen-4.5. Tarik satu PNG ke area prompt untuk Image to Video. Tempel prompt gerak di bawah. Pilih rasio 16:9 dan durasi 6 detik. Cek kredit yang akan dipakai dan tekan Generate hanya bila lo setuju.",
+        "Di Runway web pilih Video dan Gen-4.5. Tarik satu PNG ke area prompt untuk Image to Video. Tempel prompt gerak di bawah. Pilih rasio 16:9 dan durasi 6 detik. Cek kredit yang akan dipakai dan tekan Generate hanya bila kamu setuju.",
         "Unduh hasil melalui kontrol klip di akun bila tersedia, lalu simpan sebagai uji-ai.mp4. Bandingkan pada detik 1, 3 dan 5 dengan ikuti.mp4. Tulis perubahan bentuk papan dan jarak layar di kamera.csv. Kalau tak ada akses, simpan PNG dan prompt bersama hasil lokal."
       ],
       "prompt": "Buat satu shot enam detik untuk {{PROYEK}}. Kamera mengikuti gerobak secara sejajar dari kiri ke kanan. Gerobak tetap di tengah, kios bergeser ke kiri lebih lambat daripada lampion depan. Horizon stabil. Pertahankan {{DETAIL}}. Perlambat gerak menjelang akhir.",

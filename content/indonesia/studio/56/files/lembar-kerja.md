@@ -1,4 +1,4 @@
-# Satukan order, revisi dan bukti pembayaran dalam satu dashboard
+# Dashboard Pesanan, Revisi, dan Bukti Pembayaran
 
 ## Bahan
 

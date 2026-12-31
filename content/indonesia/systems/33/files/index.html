@@ -41,7 +41,7 @@ const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:ti
 const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 
-$('#isi').value='Kenapa teks di HP kepotong?\nMulai dari layar paling sempit.\nPasang judul terpanjang.\nHitung jumlah barisnya.\nCek sisa ruang di bawah.\nPendekkan satu frasa dulu.\nTes lagi sebelum kirim.';
+$('#isi').value='Mengapa teks di HP terpotong?\nMulai dari layar paling sempit.\nPasang judul terpanjang.\nHitung jumlah barisnya.\nCek sisa ruang di bawah.\nPendekkan satu frasa dulu.\nTes lagi sebelum kirim.';
 for(let i=1;i<=7;i++)$('select').add(new Option('Slide '+i,i));
 function draw(){
 const teks=$('#isi').value.split('\n'),judul=$('#seri').value.trim(),warna=['#173cca','#ff9e74','#fff6d5','#438b67','#5439b5','#ffe267','#14344b'];

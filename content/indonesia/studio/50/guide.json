@@ -1,8 +1,8 @@
 {
   "id": 50,
   "slug": "micro-saas-solo",
-  "title": "Bikin prototipe micro-SaaS untuk revisi video bertanda waktu",
-  "description": "Ubah komentar “bagian tadi dibesarin” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
+  "title": "Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu",
+  "description": "Ubah komentar “tolong perbesar bagian tadi” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
   "minutes": 120,
   "category": "business",
   "related": [

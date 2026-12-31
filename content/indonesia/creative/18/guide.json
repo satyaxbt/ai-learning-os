@@ -1,7 +1,7 @@
 {
   "id": 18,
   "slug": "sepuluh-aset-warung",
-  "title": "Bikin satu set aset 3D untuk satu dunia game",
+  "title": "Satu Set Aset 3D yang Konsisten untuk Game",
   "description": "Buat satu set 10 model warung. Gunakan bangku nyata sebagai patokan skala dan ekspor grup Three.js JSON dengan warna pilihan.",
   "category": "creative",
   "tags": [
@@ -21,10 +21,10 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
   "coding": false,
   "inputs": [
@@ -40,12 +40,12 @@
   "lastVerified": "2026-12-31",
   "tested": "Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Ukur bangku dari lantai ke permukaan duduk. Siapkan empat warna dan periksa konvensi meter di acuan.txt.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
   "paths": [
-    "Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set. Pilih Lihat hasil lalu Unduh hasil. Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set pilihan lo.",
+    "Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set. Pilih Lihat hasil lalu Unduh hasil. Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
     "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.",
     "Three.js 0.188.0 sudah tertanam di HTML. Untuk mengubah geometri lewat kode, cari const T = THREE di salinan file. Pertahankan pemberitahuan lisensi dan THREE-LICENSE.txt."
   ],
@@ -112,11 +112,11 @@
     },
     {
       "title": "Tetapkan satu ukuran untuk semua aset",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Ukur tinggi bangku nyata dari lantai ke permukaan duduk. Satu angka mengatur kesepuluh model. Warna baru diterapkan ke kelompok bahan yang sama.",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Ukur tinggi bangku nyata dari lantai ke permukaan duduk. Satu angka mengatur kesepuluh model. Warna baru diterapkan ke kelompok bahan yang sama.",
       "tool": "Browser",
       "input": "Set JSON Three.js",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.",
         "Isi nama set dan tinggi bangku 32–51 cm. Coba 50. Faktor skala setiap grup anak adalah 50/45. Galon awal 55 cm seharusnya menjadi sekitar 61,1 cm.",
         "Pilih warna kayu, plastik, tutup dan keramik. Pilih warna terang untuk satu kelompok dan gelap untuk kelompok lain supaya siluet tetap terbaca. Warna hitam tetap dipakai untuk detail.",
         "Di pratinjau, pilih Bangku lalu Galon. Putar meja untuk mengecek dasar benda. Jika ukurannya tidak sesuai, periksa kembali tinggi patokan.",
@@ -134,14 +134,14 @@
       "input": "Pratinjau aset-warung.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk aset-warung-proyek.html. Tekan Unduh hasil untuk aset-warung.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin aset-warung.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin aset-warung.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Tekan Unduh set 3D pada halaman hasil. Gunakan file JSON terbaru. Cari nama Bangku dan Nampan untuk memeriksa dua ujung urutan aset.",
-        "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set pilihan lo."
+        "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk aset-warung.html milik {{DUNIA}}. Fokus pada {{PATOKAN}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Label Bangku cocok dengan ukuran masukan. Posisi pijak setiap benda menyentuh bagian atas alasnya.",
+      "prompt": "Siapkan pemeriksaan akhir untuk aset-warung.html milik {{DUNIA}}. Fokus pada {{PATOKAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Label Bangku cocok dengan ukuran masukan. Posisi pijak setiap benda menyentuh bagian atas alasnya.",
       "output": "aset-warung.html dan warung.json",
-      "check": "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set pilihan lo.",
-      "fix": "Buka aset-warung-proyek.html lalu klik Buat versi lo. Masukkan tinggi dalam cm, bukan meter. Kembali ke 45 untuk membandingkan dengan acuan asli. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
+      "fix": "Buka aset-warung-proyek.html lalu klik Ubah contoh. Masukkan tinggi dalam cm, bukan meter. Kembali ke 45 untuk membandingkan dengan acuan asli. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -165,8 +165,8 @@
     }
   ],
   "delivery": [
-    "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set pilihan lo.",
-    "Simpan aset-warung-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
+    "Simpan aset-warung-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.",
     "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
   ],

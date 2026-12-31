@@ -10,15 +10,15 @@
   {
     "id": 2,
     "before": "Lima wajah bawaan hanya bisa dilihat dan disimpan.",
-    "start": "Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milik lo.",
+    "start": "Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milikmu.",
     "finish": "Simpan versi Lima sudut dan Garis ukur sebagai bersih.png dan ukur.png. Lima wajah harus terlihat tanpa tulisan Belum diisi.",
     "proof": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome.",
-    "limit": "Lo perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis."
+    "limit": "Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis."
   },
   {
     "id": 3,
     "before": "Lembar Lara belum menerima aset produksi karakter lain.",
-    "start": "Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambar lo. Isi nama, palet dan catatan.",
+    "start": "Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambarmu. Isi nama, palet dan catatan.",
     "finish": "Unduh acuan.png dan tes-halte.png. Cocokkan tinggi tas, syal dan jepit di kedua hasil.",
     "proof": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah.",
     "limit": "Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto."
@@ -82,7 +82,7 @@
   {
     "id": 30,
     "before": "Pembanding audio memerlukan dua hasil siap pakai dan belum membantu menyiapkan sampel.",
-    "start": "Rekam suara lo sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.",
+    "start": "Rekam suaramu sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.",
     "finish": "Setelah membuat klon privat sendiri di ElevenLabs, unduh klon-a.mp3. Bandingkan dengan asli.mp3 di index.html lalu simpan catatan-ucapan.txt.",
     "proof": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal.",
     "limit": "Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon."
@@ -90,10 +90,10 @@
   {
     "id": 36,
     "before": "Pengambilan otomatis terikat ke satu alamat Prompt Lab lokal.",
-    "start": "Taruh tiga PNG situs lo sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.",
+    "start": "Simpan tiga PNG dari situsmu sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.",
     "finish": "hasil.mp4 1280 × 720 dan vertikal.mp4 720 × 1280 masing-masing menunjukkan satu klik dan hasilnya selama 15 detik.",
     "proof": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame.",
-    "limit": "Kursor dianimasikan di atas tangkapan asli. Untuk situs lain lo perlu menentukan posisi klik dan mengambil tiga PNG sendiri."
+    "limit": "Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri."
   },
   {
     "id": 37,
@@ -114,9 +114,9 @@
   {
     "id": 40,
     "before": "Waktu kata perlu disalin manual dari CSV. Video berbunyi belum punya jalur uji tersendiri.",
-    "start": "Isi waktu.csv untuk rekaman vokal.wav milik lo sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.",
+    "start": "Isi waktu.csv untuk rekaman vokal.wav milikmu sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.",
     "finish": "vokal-final.mp4 berisi 360 frame dan suara 15 detik. Cek awal kata pertama, tengah dan terakhir dengan rekaman asli.",
     "proof": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal.",
-    "limit": "Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audio lo."
+    "limit": "Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu."
   }
 ]

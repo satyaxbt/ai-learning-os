@@ -1,8 +1,8 @@
 {
   "id": 30,
   "slug": "uji-klon-suara-sendiri",
-  "title": "Bikin klon suara sendiri dengan ElevenLabs",
-  "description": "Buat klon suara lo sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
+  "title": "Klon Suara Sendiri dengan ElevenLabs",
+  "description": "Buat klon suaramu sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
   "category": "content",
   "tags": [
     "ElevenLabs",
@@ -46,7 +46,7 @@
     "Kalau perlu memotong rekaman lokal, pasang Node.js 24 serta FFmpeg dan ffprobe di PATH. Pastikan ffmpeg -encoders memuat libmp3lame. Perintah pada tahap pertama bersifat opsional bila sampel sudah siap."
   ],
   "paths": [
-    "Tanpa akun lo bisa melatih pengucapan, memeriksa naskah dan membandingkan dua rekaman asli di browser. Ini tidak menghasilkan klon.",
+    "Tanpa akun, kamu bisa melatih pengucapan, memeriksa naskah dan membandingkan dua rekaman asli di browser. Ini tidak menghasilkan klon.",
     "Untuk klon, gunakan paket berbayar yang mendukung Instant Voice Cloning. Periksa biaya, hak penggunaan serta pengaturan data sebelum mengunggah file."
   ],
   "variables": {
@@ -66,7 +66,7 @@
       ],
       "prompt": "Baca teks {{PROYEK}} saja. Tandai pengucapan {{DETAIL}} yang bisa ambigu. Buat versi ejaan lengkap sambil menjaga arti. Jangan minta suara, data pribadi atau akses akun.",
       "output": "Sampel bersih dan audio pembanding",
-      "check": "Sampel hanya berisi suara lo dan tidak mengandung kalimat uji.",
+      "check": "Sampel hanya berisi suaramu dan tidak mengandung kalimat uji.",
       "fix": "Rekam ulang di ruang lebih tenang. Kalau termasuk suara pihak lain, jangan lanjutkan unggahan.",
       "command": "node siapkan.mjs rekaman.wav 0 75"
     },
@@ -77,7 +77,7 @@
       "input": "Sampel bersih dan audio pembanding",
       "actions": [
         "Di dasbor ElevenLabs buka Voices, tekan ikon tambah, pilih Instant Voice Clone. Kalau pilihan tidak tersedia, hentikan langkah ini dan cek paket. Jangan membeli otomatis.",
-        "Unggah hanya sampel milik lo yang sudah diperiksa. Beri nama internal, baca pernyataan hak dan persetujuan. Jika lo berhak serta setuju, konfirmasi sendiri lalu pilih Save voice. Jangan bagikan suara ke katalog publik.",
+        "Unggah hanya sampel milikmu yang sudah diperiksa. Beri nama internal, baca pernyataan hak dan persetujuan. Jika kamu berhak serta setuju, konfirmasi sendiri lalu pilih Save voice. Jangan bagikan suara ke katalog publik.",
         "Jika sampel gagal dikenali atau hasil terdengar bergema, hentikan percobaan. Ulangi rekaman di ruangan lebih tenang. Jangan menggunakan rekaman orang lain untuk mengisi waktu."
       ],
       "prompt": "Buat daftar pemeriksaan sebelum unggah untuk {{PROYEK}}. Pastikan satu pembicara adalah pemilik akun, izin pribadi, batas biaya dan akses privat. Hentikan di tahap keputusan manusia. Jangan unggah atau menyetujui apa pun.",
@@ -92,7 +92,7 @@
       "input": "Suara pribadi di My Voices",
       "actions": [
         "Di Voices buka My Voices lalu Use voice. Di Text to Speech pilih klon sendiri dan model yang mendukung bahasa Indonesia, misalnya Eleven Multilingual v2 bila tersedia. Tempel hanya kalimat uji awal dari skrip.txt.",
-        "Catat model dan sisa kredit. Kalau lo menyetujui biaya yang ditampilkan, tekan Generate. Unduh sebagai klon-a.mp3 lewat kontrol unduh hasil bila tersedia. Dengar dulu, baru pertimbangkan satu versi ejaan kedua dengan pengaturan sama."
+        "Catat model dan sisa kredit. Kalau kamu menyetujui biaya yang ditampilkan, tekan Generate. Unduh sebagai klon-a.mp3 lewat kontrol unduh hasil bila tersedia. Dengar dulu, baru pertimbangkan satu versi ejaan kedua dengan pengaturan sama."
       ],
       "prompt": "Ubah {{DETAIL}} dalam kalimat uji {{PROYEK}} menjadi ejaan yang mudah dibaca. Hasilkan satu versi dengan angka dan satu versi dengan kata. Hindari menambahkan klaim jadwal aktual.",
       "output": "Berkas hasil pertama",

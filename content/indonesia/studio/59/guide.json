@@ -1,7 +1,7 @@
 {
   "id": 59,
   "slug": "agen-kerja-malam",
-  "title": "Jadwalkan agen malam yang menyiapkan draf saat lo tidur",
+  "title": "Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman",
   "description": "Proses catatan menjadi draf lokal satu per satu, lewati sumber yang sudah selesai dan baca log pagi. Pasang jadwal Windows setelah uji di terminal.",
   "minutes": 80,
   "category": "business",

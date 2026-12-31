@@ -1,7 +1,7 @@
 {
   "id": 47,
   "slug": "asisten-telegram-bisnis",
-  "title": "Bikin asisten bisnis di Telegram yang tahu kapan lo penuh",
+  "title": "Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja",
   "description": "Cek sisa waktu setelah ada tawaran mendadak. Uji penghitungan di laptop, lalu hubungkan bot pribadi agar perintah /pagi bisa membaca jadwal terbaru.",
   "minutes": 85,
   "category": "business",

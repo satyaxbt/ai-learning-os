@@ -199,12 +199,11 @@ export function Gallery({
             <h1>
               {items.length} workflow AI
               <br />
-              buat proyek lo.
+              untuk proyekmu.
             </h1>
             <p>
-              Coba demonya, sesuaikan prompt, lalu unduh
-              <br className={s.break} /> bahan latihan buat mulai proyek lo
-              sendiri.
+              Coba demo, sesuaikan prompt, lalu unduh
+              <br className={s.break} /> bahan latihan untuk mencoba sendiri.
             </p>
             <a
               className={s.download}
@@ -252,7 +251,7 @@ export function Gallery({
             onClick={() => dialog.current?.showModal()}
           >
             <Layers3 size={18} />
-            Alat gue
+            Pilih alat
           </button>
           <button
             className={s.button}
@@ -314,7 +313,7 @@ export function Gallery({
         </nav>
         <dialog ref={dialog} className={s.dialog} aria-labelledby="stack-title">
           <div className={s.heading}>
-            <h2 id="stack-title">Alat gue</h2>
+            <h2 id="stack-title">Alat yang kamu gunakan</h2>
             <button
               aria-label="Tutup"
               className={s.save}
@@ -324,8 +323,8 @@ export function Gallery({
             </button>
           </div>
           <p>
-            Pilih alat yang lo punya. Hasilnya hanya menampilkan proyek yang
-            semua alat wajibnya tersedia. Pilihan tersimpan di browser ini.
+            Pilih alat yang kamu gunakan untuk melihat workflow yang sesuai.
+            Pilihanmu tersimpan di browser ini.
           </p>
           {tools.map((t) => (
             <label key={t}>
@@ -417,7 +416,7 @@ export function Gallery({
             <h3>
               {f.saved
                 ? "Belum ada simpanan yang cocok"
-                : "Workflow belum ketemu"}
+                : "Workflow tidak ditemukan"}
             </h3>
             <p>
               {f.saved

@@ -1,7 +1,7 @@
 {
   "id": 48,
   "slug": "tur-warkop-3d",
-  "title": "Ubah warkop asli jadi tur 3D di browser",
+  "title": "Tur 3D Warung Kopi di Browser",
   "description": "Buka mesh OBJ dari lokasi berizin, atur tiga sudut lewat penggeser lalu kirim satu tur HTML yang sudah memuat modelnya.",
   "category": "creative",
   "minutes": 75,
@@ -28,7 +28,7 @@
   "processing": "Pemrosesan pemindaian bergantung perangkat dan luas area.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "HP kompatibel dengan ruang untuk scan dan komputer dengan browser modern. Penampil membatasi OBJ hingga 6 MB, 50.000 titik dan 20.000 bidang.",
   "coding": false,
   "inputs": [
@@ -45,7 +45,7 @@
   "prerequisites": [
     "Minta izin pemilik. Pilih waktu tanpa pengunjung dan singkirkan dokumen, layar, wajah serta nomor kendaraan. Untuk jalur lapangan gunakan ponsel yang mendukung Scaniverse Classic.",
     "Ekstrak ZIP dan buka index.html. Pilih objek sederhana lebih dulu. Browser membaca model di memori, lalu tombol Simpan tur HTML membuat berkas dengan geometri yang tertanam.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Tanpa ponsel, pakai warkop.obj dan jalankan langkah 1, 3 dan 4.",

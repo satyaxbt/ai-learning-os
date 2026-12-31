@@ -2,7 +2,7 @@
   {
     "id": 1,
     "slug": "anime-krl-terakhir",
-    "title": "Bikin film pendek anime dengan karakter yang konsisten",
+    "title": "Film Pendek Anime dengan Karakter yang Konsisten",
     "description": "Animasikan kisah dua penumpang KRL yang hampir tertinggal karena satu kartu terselip. Jaga posisi tas dan jepit, lalu render film pendek 45 detik.",
     "category": "video",
     "tags": [
@@ -24,7 +24,7 @@
     "paid": false,
     "coding": true,
     "inputs": [
-      "Karakter orisinal Lara dan Bima atau desain lo",
+      "Karakter orisinal Lara dan Bima atau desainmu",
       "Tiga potongan cerita dan naskah dialog"
     ],
     "outputs": [
@@ -41,7 +41,7 @@
   {
     "id": 2,
     "slug": "uji-lima-sudut-wajah",
-    "title": "Jaga wajah karakter tetap sama dari berbagai sudut kamera",
+    "title": "Konsistensi Wajah Karakter dari Lima Sudut Kamera",
     "description": "Bandingkan lima gambar karakter dari depan sampai profil. Gunakan garis mata, pipi dan dagu untuk menandai bagian yang bergeser.",
     "category": "design",
     "tags": [
@@ -76,7 +76,7 @@
   {
     "id": 3,
     "slug": "lembar-tokoh-produksi",
-    "title": "Bikin lembar referensi karakter untuk produksi video AI",
+    "title": "Lembar Referensi Karakter untuk Video AI",
     "description": "Satukan tampak tubuh, ekspresi, ukuran tas dan warna di satu halaman. Uji hasilnya di adegan halte yang belum dilihat ilustrator.",
     "category": "design",
     "tags": [
@@ -111,7 +111,7 @@
   {
     "id": 4,
     "slug": "tambal-dua-detik-video",
-    "title": "Perbaiki satu adegan AI yang rusak tanpa mengulang seluruh video",
+    "title": "Perbaikan Satu Adegan Tanpa Mengulang Seluruh Video AI",
     "description": "Tandai dua detik bermasalah di tengah klip delapan detik. Ganti interval itu dan bandingkan kedua sambungan tanpa membuat ulang adegan yang sudah benar.",
     "category": "video",
     "tags": [
@@ -151,7 +151,7 @@
   {
     "id": 5,
     "slug": "bedah-ritme-video",
-    "title": "Bedah video referensi jadi rencana syuting",
+    "title": "Dari Video Referensi ke Rencana Produksi",
     "description": "Baca potongan, skala dan arah putar dalam referensi 15 detik. Pindahkan ritmenya ke konsep jam meja dengan daftar syuting sendiri.",
     "category": "video",
     "tags": [
@@ -191,7 +191,7 @@
   {
     "id": 6,
     "slug": "logo-simpul-tanpa-distorsi",
-    "title": "Animasikan logo tanpa merusak bentuk aslinya",
+    "title": "Animasi Logo Tanpa Mengubah Bentuk Asli",
     "description": "Buka logo lewat tujuh potongan cahaya. Bandingkan siluet terakhir dengan jalur SVG asli sebelum menyetujui ekspor.",
     "category": "video",
     "tags": [
@@ -230,7 +230,7 @@
   {
     "id": 7,
     "slug": "kamera-pasar-malam",
-    "title": "Atur gerak kamera sinematik di video AI",
+    "title": "Gerakan Kamera Sinematik untuk Video AI",
     "description": "Bandingkan dorongan kamera, orbit pendek, dan gerak mengikuti gerobak di pasar malam. Tentukan gerak mana yang membantu penonton membaca adegan.",
     "category": "video",
     "tags": [
@@ -270,7 +270,7 @@
   {
     "id": 8,
     "slug": "portofolio-meja-karya",
-    "title": "Bikin portofolio interaktif pakai AI",
+    "title": "Portofolio Interaktif dengan AI",
     "description": "Susun portofolio dua karya dengan kamera pemutar film dan buku ilustrasi. Keduanya bisa dibuka langsung dari satu HTML.",
     "category": "web",
     "tags": [
@@ -306,7 +306,7 @@
   {
     "id": 9,
     "slug": "cerita-gulir-bawah-laut",
-    "title": "Bikin website sinematik yang ceritanya bergerak saat di-scroll",
+    "title": "Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir",
     "description": "Ganti narasi dan warna untuk membuat cerita tiga bab di bawah laut. Guliran pembaca menggerakkan pari dan membuka pemandangan kota.",
     "category": "web",
     "tags": [
@@ -342,7 +342,7 @@
   {
     "id": 10,
     "slug": "screenshot-jadi-situs",
-    "title": "Ubah screenshot jadi website yang benar-benar berfungsi",
+    "title": "Dari Tangkapan Layar ke Website Katalog Kelas",
     "description": "Bangun ulang tampilan katalog kelas dari screenshot acuan. Pengunjung dapat mencari kelas, memilih jadwal dan menyimpan permintaan dalam TXT.",
     "category": "web",
     "tags": [
@@ -379,7 +379,7 @@
   {
     "id": 11,
     "slug": "kamera-analog-threejs",
-    "title": "Bikin website 3D interaktif dengan Three.js",
+    "title": "Website 3D Interaktif dengan Three.js",
     "description": "Rakit tur kamera 3D di Three.js. Ganti warna badan, atur sudut awal, pasang tiga foto sendiri, lalu simpan website yang bisa dibuka tanpa internet.",
     "category": "web",
     "tags": [
@@ -401,7 +401,7 @@
     "paid": false,
     "coding": false,
     "inputs": [
-      "komponen.txt dan gambar acuan milik lo",
+      "komponen.txt dan gambar acuan milikmu",
       "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan."
     ],
     "outputs": [
@@ -416,7 +416,7 @@
   {
     "id": 12,
     "slug": "desktop-warnet-retro",
-    "title": "Bikin sistem operasi retro di dalam browser",
+    "title": "Simulasi Desktop Retro di Browser",
     "description": "Buat desktop retro dengan catatan yang bisa diunduh dan rekaman sendiri yang ikut terbawa dalam satu HTML.",
     "category": "web",
     "tags": [
@@ -453,7 +453,7 @@
   {
     "id": 13,
     "slug": "landing-page-saas-interaktif",
-    "title": "Bikin landing page SaaS dengan animasi khusus",
+    "title": "Landing Page SaaS dengan Animasi Interaktif",
     "description": "Buat landing page kalkulator kerja dengan merek sendiri. Pengunjung dapat mengatur beban kerja, melihat grafik dan mengunduh rencana Senin–Jumat.",
     "category": "web",
     "tags": [
@@ -490,7 +490,7 @@
   {
     "id": 14,
     "slug": "poster-jadi-jadwal-festival",
-    "title": "Ubah desain statis jadi pengalaman interaktif",
+    "title": "Dari Poster Statis ke Jadwal Festival Interaktif",
     "description": "Ubah jadwal festival satu hari menjadi poster interaktif. Pengunjung memilih rute bebas bentrok dan membawa berkas jadwal sendiri.",
     "category": "web",
     "tags": [
@@ -527,7 +527,7 @@
   {
     "id": 15,
     "slug": "game-kurir-satu-tombol",
-    "title": "Bikin game browser sampai bisa dimainkan bareng teman bergantian",
+    "title": "Game Browser untuk Dua Pemain Bergiliran",
     "description": "Buat gim kurir dua pemain dengan nama, warna dan tempo pilihan. Main bergantian lewat tombol, sentuhan atau spasi.",
     "category": "creative",
     "tags": [
@@ -563,7 +563,7 @@
   {
     "id": 16,
     "slug": "desa-pohon-threejs",
-    "title": "Bangun dunia 3D yang santai di Three.js",
+    "title": "Desa 3D Interaktif dengan Three.js",
     "description": "Bangun desa pohon 3D dengan tiga misi sendiri. Tentukan suasana awal, atur warna rumah dan tampilkan pesan penutup setelah semua lampu menyala.",
     "category": "creative",
     "tags": [
@@ -600,7 +600,7 @@
   {
     "id": 17,
     "slug": "karakter-2d-ke-3d",
-    "title": "Ubah karakter 2D jadi karakter 3D yang bisa dimainkan",
+    "title": "Dari Sketsa 2D ke Karakter 3D yang Bisa Dimainkan",
     "description": "Terjemahkan sketsa robot 2D menjadi karakter Three.js. Bentuk badan dari empat ukuran, pasang warna dan kendalikan lewat keyboard.",
     "category": "creative",
     "tags": [
@@ -637,7 +637,7 @@
   {
     "id": 18,
     "slug": "sepuluh-aset-warung",
-    "title": "Bikin satu set aset 3D untuk satu dunia game",
+    "title": "Satu Set Aset 3D yang Konsisten untuk Game",
     "description": "Buat satu set 10 model warung. Gunakan bangku nyata sebagai patokan skala dan ekspor grup Three.js JSON dengan warna pilihan.",
     "category": "creative",
     "tags": [
@@ -675,7 +675,7 @@
   {
     "id": 19,
     "slug": "racik-gaya-visual",
-    "title": "Gabungkan beberapa referensi jadi satu gaya visual baru",
+    "title": "Pengembangan Gaya Visual dari Beberapa Referensi",
     "description": "Satukan pilihan warna, arsiran, bayangan dan horizon untuk tiga ilustrasi. Simpan hasil sebagai satu berkas SVG.",
     "category": "design",
     "tags": [
@@ -712,7 +712,7 @@
   {
     "id": 20,
     "slug": "dua-puluh-gaya-logo",
-    "title": "Eksplorasi satu logo dalam 20 gaya visual",
+    "title": "Eksplorasi Satu Logo dalam 20 Gaya Visual",
     "description": "Pakai kontur logo sendiri di 20 versi grafis. Simpan seluruh papan sebagai SVG atau ambil petak yang dipilih.",
     "category": "design",
     "tags": [
@@ -749,7 +749,7 @@
   {
     "id": 21,
     "slug": "ikon-transit-kota",
-    "title": "Bikin satu paket ikon yang konsisten",
+    "title": "Paket Ikon dengan Gaya yang Konsisten",
     "description": "Buat paket 24 ikon aplikasi. Sesuaikan nama, jalur, tebal serta warna, lalu unduh SVG tunggal atau pustaka simbol.",
     "category": "design",
     "tags": [
@@ -786,7 +786,7 @@
   {
     "id": 22,
     "slug": "claude-code-dan-codex",
-    "title": "Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa",
+    "title": "Kolaborasi Claude Code dan Codex dalam Satu Proyek",
     "description": "Pisahkan implementasi dan tes pencarian menu, lalu gabungkan hasil kedua agen jadi aplikasi terminal dengan laporan tes.",
     "category": "automation",
     "tags": [
@@ -825,8 +825,8 @@
   {
     "id": 23,
     "slug": "skill-poster-kedai",
-    "title": "Ubah pekerjaan berulang jadi skill AI sendiri",
-    "description": "Ambil aturan poster kedai yang sering lo ketik ulang. Simpan sebagai skill dan tes apakah agen berhenti saat harga belum ada.",
+    "title": "Menyusun Skill AI untuk Pekerjaan Berulang",
+    "description": "Simpan ketentuan desain poster kedai sebagai skill agar kamu tidak perlu menulis ulang instruksi yang sama. Uji apakah agen meminta harga saat data belum lengkap.",
     "category": "automation",
     "tags": [
       "Agent Skills",
@@ -861,7 +861,7 @@
   {
     "id": 24,
     "slug": "agen-riset-x-dan-web",
-    "title": "Bikin agen riset yang memantau X dan web",
+    "title": "Agen Riset untuk Memantau X dan Web",
     "description": "Pantau JSON Feed lewat satu perintah, bandingkan perubahan dengan arsip dan tambahkan satu postingan X lewat API resmi jika punya akses.",
     "category": "research",
     "tags": [
@@ -897,8 +897,8 @@
   {
     "id": 25,
     "slug": "panduan-gaya-dari-postingan",
-    "title": "Bikin AI menulis seperti lo dari postingan lama",
-    "description": "Simpan satu post buat tes akhir. Pakai tiga post lain untuk menyusun panduan gaya dan menulis topik baru tanpa mengarang pengalaman.",
+    "title": "Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya",
+    "description": "Gunakan tiga unggahanmu untuk menyusun panduan gaya tulisan. Tulis draf baru, lalu bandingkan dengan unggahan keempat yang kamu sisihkan untuk pengujian.",
     "category": "content",
     "tags": [
       "gaya tulisan",
@@ -931,8 +931,8 @@
   {
     "id": 26,
     "slug": "video-afiliasi-shopee-foto",
-    "title": "Bikin video affiliate Shopee dari foto produk tanpa beli barangnya",
-    "description": "Bikin draf promosi 20 detik dari satu foto produk berizin. Susun tiga potongan, tampilkan hubungan afiliasi dan cek tiap klaim sebelum dikirim ke penjual.",
+    "title": "Video Afiliasi Shopee dari Foto Produk Tanpa Membeli Barang",
+    "description": "Buat draf promosi 20 detik dari satu foto produk berizin. Susun tiga potongan, tampilkan hubungan afiliasi dan cek tiap klaim sebelum dikirim ke penjual.",
     "category": "video",
     "tags": [
       "Shopee",
@@ -973,7 +973,7 @@
   {
     "id": 27,
     "slug": "dokumenter-kota-lama-semarang",
-    "title": "Bikin dokumenter pendek sejarah Indonesia dengan AI",
+    "title": "Dokumenter Pendek Sejarah Indonesia dengan AI",
     "description": "Susun dokumenter satu menit tentang Gereja Blenduk di Kota Lama Semarang. Kaitkan setiap klaim ke sumber dan bedakan bangunan awal dari tahap pemugaran.",
     "category": "video",
     "tags": [
@@ -1013,7 +1013,7 @@
   {
     "id": 28,
     "slug": "undangan-pernikahan-vertikal",
-    "title": "Bikin video undangan pernikahan sinematik",
+    "title": "Video Undangan Pernikahan Sinematik",
     "description": "Rangkai undangan vertikal 18 detik dengan nama, jam dan alamat yang tetap terbaca tanpa audio. Sisakan satu kartu lengkap untuk disimpan tamu.",
     "category": "video",
     "tags": [
@@ -1052,7 +1052,7 @@
   {
     "id": 29,
     "slug": "patungan-foto-struk",
-    "title": "Bikin aplikasi patungan dari foto struk",
+    "title": "Aplikasi Patungan dari Foto Struk",
     "description": "Buat kalkulator empat orang dari foto struk. Ketik baris menu tanpa JSON, cocokkan pajak dan layanan, lalu simpan rincian TXT dan JSON.",
     "category": "web",
     "tags": [
@@ -1091,8 +1091,8 @@
   {
     "id": 30,
     "slug": "uji-klon-suara-sendiri",
-    "title": "Bikin klon suara sendiri dengan ElevenLabs",
-    "description": "Buat klon suara lo sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
+    "title": "Klon Suara Sendiri dengan ElevenLabs",
+    "description": "Buat klon suaramu sendiri di ElevenLabs, lalu uji tempat, angka dan singkatan dengan satu kalimat yang sengaja disisihkan. Bandingkan dua rekaman di browser.",
     "category": "content",
     "tags": [
       "ElevenLabs",
@@ -1131,7 +1131,7 @@
   {
     "id": 31,
     "slug": "uji-ai-lokal-laptop",
-    "title": "Jalankan AI lokal di laptop spek rendah",
+    "title": "Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas",
     "description": "Jalankan tiga ringkasan bahasa Indonesia per model lewat Ollama. Simpan respons asli dan median waktu ke JSON sebelum membandingkan akurasi.",
     "category": "experimental",
     "tags": [
@@ -1166,7 +1166,7 @@
   {
     "id": 32,
     "slug": "studio-blender-lewat-agen",
-    "title": "Kendalikan Blender lewat agen AI",
+    "title": "Mengendalikan Blender dengan Agen AI",
     "description": "Minta agen menyusun dua silinder, lantai dan dua lampu. Ganti warna badan produk tanpa menggeser sudut kamera.",
     "category": "creative",
     "tags": [
@@ -1203,7 +1203,7 @@
   {
     "id": 33,
     "slug": "carousel-tujuh-slide",
-    "title": "Bikin carousel Instagram pakai Claude Code atau Codex",
+    "title": "Carousel Instagram dengan Claude Code atau Codex",
     "description": "Ubah naskah jadi tujuh PNG. Ganti judul seri sekali lalu cek apakah kata terpanjang masih muat di layar HP.",
     "category": "design",
     "tags": [
@@ -1241,7 +1241,7 @@
   {
     "id": 34,
     "slug": "pemotong-klip-wawancara",
-    "title": "Bikin mesin pemotong klip sendiri dengan agen AI",
+    "title": "Pemotongan Klip Video dengan Agen AI",
     "description": "Pilih jawaban beserta pertanyaannya, atur ulang waktu subtitle, lalu ekspor klip vertikal enam detik dari terminal.",
     "category": "video",
     "tags": [
@@ -1278,7 +1278,7 @@
   {
     "id": 35,
     "slug": "animasi-produk-terurai",
-    "title": "Bikin animasi produk terurai lapis demi lapis",
+    "title": "Animasi Komponen Produk dalam Tampilan Terurai",
     "description": "Geser tutup, perapat dan saringan dalam satu sumbu, beri label lalu rakit lagi. Wadah tetap di titik awal.",
     "category": "video",
     "tags": [
@@ -1314,7 +1314,7 @@
   {
     "id": 36,
     "slug": "rekam-prompt-lab-peluncuran",
-    "title": "Ubah website yang sudah jadi ke video peluncuran 15 detik",
+    "title": "Dari Website ke Video Peluncuran 15 Detik",
     "description": "Ubah satu interaksi nyata Prompt Lab menjadi trailer 15 detik. Tampilkan keadaan awal, klik dan hasil dengan susunan khusus untuk layar lebar dan vertikal.",
     "category": "video",
     "tags": [
@@ -1354,7 +1354,7 @@
   {
     "id": 37,
     "slug": "roket-tiga-gaya",
-    "title": "Bikin tiga versi motion graphics dari satu naskah",
+    "title": "Tiga Versi Motion Graphics dari Satu Naskah",
     "description": "Uji satu penjelasan 12 detik dalam tiga gaya. Berhenti di detik kelima dan ganti tampilan tanpa menggeser waktu untuk melihat arah gerak yang paling jelas.",
     "category": "video",
     "tags": [
@@ -1394,7 +1394,7 @@
   {
     "id": 38,
     "slug": "balapan-grafik-penjualan",
-    "title": "Ubah spreadsheet jadi video grafik balapan",
+    "title": "Dari Spreadsheet ke Video Peringkat dengan Grafik Batang",
     "description": "Lima menu saling mendahului selama dua belas bulan. Uji nilai seri dan data kosong lalu simpan video vertikal dengan sumber angka di sampingnya.",
     "category": "video",
     "tags": [
@@ -1430,7 +1430,7 @@
   {
     "id": 39,
     "slug": "tegang-dari-desain-suara",
-    "title": "Bikin penonton tegang lewat suara dari satu adegan yang sama",
+    "title": "Desain Suara untuk Membangun Ketegangan dalam Satu Adegan",
     "description": "Dengar satu adegan radar dalam beberapa campuran. Matikan suara ruang, sonar atau alarm, lalu uji apakah jeda sebelum balasan mengubah rasa tegang.",
     "category": "video",
     "tags": [
@@ -1470,8 +1470,8 @@
   {
     "id": 40,
     "slug": "lirik-ikuti-vokal",
-    "title": "Bikin video lirik yang gerak hurufnya mengikuti vokal",
-    "description": "Susun dua animasi huruf untuk vokal orisinal 15 detik. Koreksi waktu awal dan akhir kata panjang sambil memutar rekaman lo sendiri.",
+    "title": "Video Lirik dengan Animasi Huruf yang Mengikuti Vokal",
+    "description": "Susun dua animasi huruf untuk vokal orisinal 15 detik. Koreksi waktu awal dan akhir kata panjang sambil memutar rekamanmu sendiri.",
     "category": "video",
     "tags": [
       "Lirik",
@@ -1510,8 +1510,8 @@
   {
     "id": 41,
     "slug": "bisnis-satu-orang",
-    "title": "Bangun bisnis satu orang dengan AI sampai siap terima order",
-    "description": "Jual satu paket video demo aplikasi. Hitung berapa pesanan yang muat minggu ini, buat halaman jasa dan tangani brief pertama dari sisi pelanggan dan pemilik.",
+    "title": "Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan",
+    "description": "Tentukan paket jasa video demo aplikasi dan hitung kapasitas mingguanmu. Buat halaman penawaran, lalu uji formulir pemesanan dari sisi pelanggan dan pemilik usaha.",
     "category": "business",
     "tags": [
       "Studio Sela, studio video satu orang",
@@ -1547,7 +1547,7 @@
   {
     "id": 42,
     "slug": "mencari-klien-pertama",
-    "title": "Cari calon klien pertama meski followers masih sedikit",
+    "title": "Mencari Klien Pertama dengan Contoh Karya",
     "description": "Coba fitur produk sebelum menawarkan jasa. Susun sketsa demo 15 detik dan pisahkan draf yang punya bukti dari calon yang masih perlu dicek.",
     "category": "business",
     "tags": [
@@ -1583,7 +1583,7 @@
   {
     "id": 43,
     "slug": "enam-bot-satu-kreator",
-    "title": "Bikin tim konten enam bot buat satu kreator",
+    "title": "Tim Konten dengan Enam Bot untuk Satu Kreator",
     "description": "Ubah satu catatan bukti menjadi brief enam peran. Jalankan tiap peran di Ollama bila tersedia, lalu tahan draf sampai peninjau memeriksa klaim.",
     "category": "automation",
     "tags": [
@@ -1621,7 +1621,7 @@
   {
     "id": 44,
     "slug": "voice-note-jadi-proposal",
-    "title": "Ubah voice note klien jadi proposal dan rincian harga",
+    "title": "Dari Pesan Suara Klien ke Proposal dan Rincian Harga",
     "description": "Kalimat “sekalian versi Inggris” mengubah jumlah file. Uji apakah harga dan jadwal ikut berubah saat permintaan klien bertambah.",
     "category": "business",
     "tags": [
@@ -1658,7 +1658,7 @@
   {
     "id": 45,
     "slug": "coretan-jadi-concept-art",
-    "title": "Ubah coretan jadi concept art sambil menggambar",
+    "title": "Dari Sketsa ke Concept Art dengan Live Painting",
     "description": "Gambar pantulan cahaya di gang selepas hujan, geser gerobak dan ekspor konsep jadi SVG serta PNG. Coba Live Painting bila versi Krita cocok.",
     "category": "design",
     "tags": [
@@ -1695,7 +1695,7 @@
   {
     "id": 46,
     "slug": "avatar-vtuber-webcam",
-    "title": "Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam",
+    "title": "Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam",
     "description": "Hubungkan webcam ke robot 2D lewat MediaPipe di browser. Uji kemiringan kepala, mata dan mulut, lalu simpan pose sebagai SVG tanpa video wajah.",
     "category": "experimental",
     "tags": [
@@ -1733,7 +1733,7 @@
   {
     "id": 47,
     "slug": "asisten-telegram-bisnis",
-    "title": "Bikin asisten bisnis di Telegram yang tahu kapan lo penuh",
+    "title": "Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja",
     "description": "Cek sisa waktu setelah ada tawaran mendadak. Uji penghitungan di laptop, lalu hubungkan bot pribadi agar perintah /pagi bisa membaca jadwal terbaru.",
     "category": "business",
     "tags": [
@@ -1770,7 +1770,7 @@
   {
     "id": 48,
     "slug": "tur-warkop-3d",
-    "title": "Ubah warkop asli jadi tur 3D di browser",
+    "title": "Tur 3D Warung Kopi di Browser",
     "description": "Buka mesh OBJ dari lokasi berizin, atur tiga sudut lewat penggeser lalu kirim satu tur HTML yang sudah memuat modelnya.",
     "category": "creative",
     "tags": [
@@ -1806,8 +1806,8 @@
   {
     "id": 49,
     "slug": "jual-produk-digital",
-    "title": "Kemas workflow carousel jadi produk digital yang bisa dijual",
-    "description": "Uji apakah pembeli baru bisa membuat tujuh slide tanpa chat dengan pembuatnya. Bikin paket mandiri dari workflow yang selama ini cuma jalan di laptop lo.",
+    "title": "Mengemas Workflow Carousel sebagai Produk Digital",
+    "description": "Uji apakah pembeli bisa membuat tujuh slide dengan mengikuti panduan di dalam paket. Kemas editor, contoh, dan petunjuk dalam satu paket yang bisa digunakan di perangkat lain.",
     "category": "business",
     "tags": [
       "paket carousel tujuh slide",
@@ -1843,8 +1843,8 @@
   {
     "id": 50,
     "slug": "micro-saas-solo",
-    "title": "Bikin prototipe micro-SaaS untuk revisi video bertanda waktu",
-    "description": "Ubah komentar “bagian tadi dibesarin” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
+    "title": "Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu",
+    "description": "Ubah komentar “tolong perbesar bagian tadi” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
     "category": "business",
     "tags": [
       "Ruang Revisi, aplikasi ulasan video",
@@ -1878,7 +1878,7 @@
   {
     "id": 51,
     "slug": "agensi-kreatif-solo",
-    "title": "Kelola tiga klien agensi kreatif seorang diri",
+    "title": "Mengelola Tiga Klien Agensi Kreatif secara Mandiri",
     "description": "Saat dua revisi menyela hari produksi, hitung klien mana yang masih bisa dilayani. Pisahkan berkas dan standar persetujuan tiap merek.",
     "category": "business",
     "tags": [
@@ -1914,8 +1914,8 @@
   {
     "id": 52,
     "slug": "media-ai-mandiri",
-    "title": "Jalankan media teknologi sendiri dengan bantuan AI",
-    "description": "Ubah satu pengumuman produk jadi berita pendek yang bisa dipertanggungjawabkan. Tunjukkan apa yang lo coba sendiri dan apa yang masih sebatas klaim pembuatnya.",
+    "title": "Mengelola Media Teknologi dengan Bantuan AI",
+    "description": "Ubah pengumuman produk menjadi berita pendek yang bisa dipertanggungjawabkan. Pisahkan hasil pengujianmu dari klaim pembuat produk.",
     "category": "business",
     "tags": [
       "buletin Alat Jumat",
@@ -1950,7 +1950,7 @@
   {
     "id": 53,
     "slug": "validasi-sebelum-coding",
-    "title": "Uji ide startup sebelum nulis kode",
+    "title": "Validasi Ide Startup Sebelum Menulis Kode",
     "description": "Cari tahu apakah calon pengguna mau membawa masalah nyata ke sesi uji. Bandingkan jumlah orang yang bilang tertarik dengan yang benar-benar hadir.",
     "category": "business",
     "tags": [
@@ -1987,7 +1987,7 @@
   {
     "id": 54,
     "slug": "kursus-interaktif-sendiri",
-    "title": "Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP",
+    "title": "Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel",
     "description": "Mulai dari satu soal fotografi produk. Siswa memilih tindakan untuk mengurangi silau pada label botol, lalu membuktikannya dengan foto kedua.",
     "category": "business",
     "tags": [
@@ -2023,7 +2023,7 @@
   {
     "id": 55,
     "slug": "personal-brand-dari-nol",
-    "title": "Bangun personal brand dari eksperimen yang lo kerjakan sendiri",
+    "title": "Membangun Personal Brand dari Eksperimen Sendiri",
     "description": "Mulai dari tiga rekaman yang sudah ada di laptop. Susun seri konten dengan ciri khas yang bisa dikenal tanpa melihat nama akun.",
     "category": "business",
     "tags": [
@@ -2058,7 +2058,7 @@
   {
     "id": 56,
     "slug": "sistem-operasional-bisnis",
-    "title": "Satukan order, revisi dan bukti pembayaran dalam satu dashboard",
+    "title": "Dashboard Pesanan, Revisi, dan Bukti Pembayaran",
     "description": "Satukan brief, status produksi dan invoice dalam satu ID proyek. Cek kenapa proyek yang hasilnya sudah disetujui belum boleh masuk arsip.",
     "category": "business",
     "tags": [
@@ -2093,7 +2093,7 @@
   {
     "id": 57,
     "slug": "brand-produk-fisik",
-    "title": "Rancang brand produk fisik sampai siap menguji sampel",
+    "title": "Perancangan Merek Produk Fisik hingga Uji Sampel",
     "description": "Bangun merek tote bag lokal dari brief, spesifikasi bahan dan jumlah pesanan. Cek berapa tas yang belum punya pembeli saat vendor menetapkan minimum produksi.",
     "category": "business",
     "tags": [
@@ -2130,8 +2130,8 @@
   {
     "id": 58,
     "slug": "youtube-multibahasa",
-    "title": "Bikin subtitle Indonesia dan Inggris untuk satu video YouTube",
-    "description": "Siapkan judul, deskripsi dan subtitle bahasa Inggris. Uji apakah penonton sempat membaca terjemahan sebelum tampilan layar berganti.",
+    "title": "Subtitle Indonesia dan Inggris untuk Satu Video YouTube",
+    "description": "Siapkan judul, deskripsi, serta subtitle dalam bahasa Indonesia dan Inggris. Uji apakah penonton sempat membaca terjemahan sebelum tampilan layar berganti.",
     "category": "business",
     "tags": [
       "tutorial aplikasi kasir berbahasa Indonesia",
@@ -2166,7 +2166,7 @@
   {
     "id": 59,
     "slug": "agen-kerja-malam",
-    "title": "Jadwalkan agen malam yang menyiapkan draf saat lo tidur",
+    "title": "Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman",
     "description": "Proses catatan menjadi draf lokal satu per satu, lewati sumber yang sudah selesai dan baca log pagi. Pasang jadwal Windows setelah uji di terminal.",
     "category": "business",
     "tags": [
@@ -2205,7 +2205,7 @@
   {
     "id": 60,
     "slug": "repositori-menjadi-saas",
-    "title": "Uji ide layanan berbayar dari proyek open source dengan dua akun lokal",
+    "title": "Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal",
     "description": "Coba konversi CSV untuk dua tim yang punya daftar hasil dan kuota masing-masing. Gunakan temuan uji untuk menilai apakah fitur tim layak ditawarkan.",
     "category": "business",
     "tags": [
@@ -2241,8 +2241,8 @@
   {
     "id": 61,
     "slug": "presentasi-profesional-codex",
-    "title": "Bikin presentasi profesional pakai Codex untuk bisnis atau tugas kelas",
-    "description": "Punya catatan mentah dan lima menit buat presentasi? Pilih pitch satu video untuk calon klien atau materi statistika untuk kelas. Edit enam slide, cek hitungan, lalu ekspor PDF tanpa menyertakan catatan pembicara.",
+    "title": "Presentasi Profesional untuk Bisnis dan Tugas Kelas dengan Codex",
+    "description": "Ubah catatanmu menjadi enam slide untuk presentasi lima menit. Pilih contoh penawaran jasa video atau materi statistika, periksa angkanya, lalu ekspor PDF tanpa catatan pembicara.",
     "category": "content",
     "tags": [
       "presentasi",

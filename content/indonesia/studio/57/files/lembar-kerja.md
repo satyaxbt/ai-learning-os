@@ -1,4 +1,4 @@
-# Rancang brand produk fisik sampai siap menguji sampel
+# Perancangan Merek Produk Fisik hingga Uji Sampel
 
 ## Bahan
 

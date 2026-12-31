@@ -1,7 +1,7 @@
 {
   "id": 11,
   "slug": "kamera-analog-threejs",
-  "title": "Bikin website 3D interaktif dengan Three.js",
+  "title": "Website 3D Interaktif dengan Three.js",
   "description": "Rakit tur kamera 3D di Three.js. Ganti warna badan, atur sudut awal, pasang tiga foto sendiri, lalu simpan website yang bisa dibuka tanpa internet.",
   "category": "web",
   "tags": [
@@ -21,14 +21,14 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
   "coding": false,
   "inputs": [
-    "komponen.txt dan gambar acuan milik lo",
+    "komponen.txt dan gambar acuan milikmu",
     "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan."
   ],
   "outputs": [
@@ -39,7 +39,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, tiga gambar uji berbeda dimasukkan dan dilihat ulang di HTML mandiri. Setiap tombol menampilkan gambar dan label yang tepat. Klik lensa pada kanvas juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Siapkan tiga foto JPG, PNG atau WebP masing-masing maksimal 4 MB. Coba fokus dekat, jejak gerak dan objek yang diberi lampu. Hapus lokasi dan data pribadi. Untuk latihan tanpa foto, pakai ilustrasi bawaan.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -57,10 +57,10 @@
       "title": "Petakan kontrol",
       "purpose": "Pengunjung perlu tahu apa yang bisa disentuh.",
       "tool": "Three.js",
-      "input": "komponen.txt dan gambar acuan milik lo",
+      "input": "komponen.txt dan gambar acuan milikmu",
       "actions": [
-        "Buka komponen.txt di folder yang sama. Catat hubungan 0 = Lensa, 1 = Rana dan 2 = Lampu. Ketiga bagian ini sudah dibuat di Three.js sehingga lo bisa langsung fokus pada cerita tur.",
-        "Kembali ke index.html. Tekan Lensa, Rana dan Lampu bergantian. Lihat penjelasan di bawah gambar berubah. Tentukan pelajaran dari tiap foto lo sebelum memasukkannya."
+        "Buka komponen.txt di folder yang sama. Catat hubungan 0 = Lensa, 1 = Rana dan 2 = Lampu. Ketiga bagian ini sudah dibuat di Three.js sehingga kamu bisa langsung fokus pada cerita tur.",
+        "Kembali ke index.html. Tekan Lensa, Rana dan Lampu bergantian. Lihat penjelasan di bawah gambar berubah. Tentukan pelajaran dari setiap foto sebelum memasukkannya."
       ],
       "prompt": "Buat tabel bagian {{OBJEK}}, fungsi, ID dan contoh visual yang sesuai. Jelaskan {{BAGIAN}} untuk pemula dan tandai ilustrasi yang memerlukan foto tambahan.",
       "output": "Daftar bagian kamera",
@@ -101,7 +101,7 @@
       "tool": "Three.js",
       "input": "Titik interaksi",
       "actions": [
-        "Klik Rana dan amati jejak lingkaran. Ini contoh grafis gerak. Beri nama tiga foto lo sesuai fungsi, misalnya lensa.jpg, rana.jpg dan lampu.jpg.",
+        "Klik Rana dan amati jejak lingkaran. Ini contoh grafis gerak. Beri nama ketiga fotomu sesuai fungsi, misalnya lensa.jpg, rana.jpg dan lampu.jpg.",
         "Buka ketiganya di luar browser. Pastikan foto cukup jelas saat dilihat kecil. Catat satu hal yang betul-betul bisa dilihat di tiap gambar."
       ],
       "prompt": "Buat daftar tiga foto uji untuk {{OBJEK}} dengan satu variabel kamera berubah per foto. Bedakan bukti foto dan ilustrasi konsep. Sertakan teks alternatif.",
@@ -111,11 +111,11 @@
     },
     {
       "title": "Pasang foto dan identitas tur",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Ubah judul, warna dan sudut. Tambahkan tiga foto milik lo. Biarkan kosong untuk memakai ilustrasi bawaan. Tiap foto maksimal 4 MB dalam format JPG, PNG atau WebP. Hapus data lokasi sebelum berbagi.",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Ubah judul, warna dan sudut. Tambahkan tiga foto milikmu. Biarkan kosong untuk memakai ilustrasi bawaan. Tiap foto maksimal 4 MB dalam format JPG, PNG atau WebP. Hapus data lokasi sebelum berbagi.",
       "tool": "Browser",
       "input": "Tur kamera lokal",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.",
         "Untuk latihan, ganti nama tur menjadi Kamera Rani, pilih warna badan biru dan isi sudut 0. Ubah satu hal per percobaan supaya perbedaannya terlihat.",
         "Di Foto lensa pilih foto dengan subjek tajam dan latar kabur. Pada Rana pilih foto gerak. Pada Lampu pilih objek yang diterangi. Tunggu gambar kecil tampil di tiap isian. Lepas berkas hanya jika ingin menghapus pilihan itu.",
         "Tulis ulang tiga keterangan sesuai yang tampak. Contoh untuk Rana, “Lampu kendaraan jadi garis saat rana dibuka lebih lama.” Jangan menebak angka setelan yang tidak tercatat.",
@@ -133,14 +133,14 @@
       "input": "Pratinjau tur-kamera.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk tur-kamera-proyek.html. Tekan Unduh hasil untuk tur-kamera.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin tur-kamera.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin tur-kamera.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Tekan Lampu, setel Sudut ke 0° lalu klik kaca lensa. Gunakan Tab dan Enter untuk membuka Rana. Geser ke 180° dan kembali. Pastikan orbit tetap mulus dan gambar tetap terlihat.",
         "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk tur-kamera.html milik {{OBJEK}}. Fokus pada {{BAGIAN}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Setiap foto memunculkan label Foto pilihan. Kolom yang kosong menampilkan Ilustrasi konsep. Nama, warna dan pose berubah sesuai masukan.",
+      "prompt": "Siapkan pemeriksaan akhir untuk tur-kamera.html milik {{OBJEK}}. Fokus pada {{BAGIAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Setiap foto memunculkan label Foto pilihan. Kolom yang kosong menampilkan Ilustrasi konsep. Nama, warna dan pose berubah sesuai masukan.",
       "output": "tur-kamera.html",
       "check": "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
-      "fix": "Buka tur-kamera-proyek.html lalu klik Buat versi lo. Kalau gambar tidak muncul, pilih JPG di bawah 4 MB dan tunggu gambar mini. Periksa apakah file dipasang di bagian yang benar. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka tur-kamera-proyek.html lalu klik Ubah contoh. Kalau gambar tidak muncul, pilih JPG di bawah 4 MB dan tunggu gambar mini. Periksa apakah file dipasang di bagian yang benar. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -165,7 +165,7 @@
   ],
   "delivery": [
     "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
-    "Simpan tur-kamera-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan tur-kamera-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2.",
     "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
   ],

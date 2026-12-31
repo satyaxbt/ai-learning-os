@@ -1,8 +1,8 @@
 {
   "id": 26,
   "slug": "video-afiliasi-shopee-foto",
-  "title": "Bikin video affiliate Shopee dari foto produk tanpa beli barangnya",
-  "description": "Bikin draf promosi 20 detik dari satu foto produk berizin. Susun tiga potongan, tampilkan hubungan afiliasi dan cek tiap klaim sebelum dikirim ke penjual.",
+  "title": "Video Afiliasi Shopee dari Foto Produk Tanpa Membeli Barang",
+  "description": "Buat draf promosi 20 detik dari satu foto produk berizin. Susun tiga potongan, tampilkan hubungan afiliasi dan cek tiap klaim sebelum dikirim ke penjual.",
   "category": "video",
   "tags": [
     "Shopee",
@@ -26,7 +26,7 @@
   "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
   "cost": "Rp0 untuk render lokal. Jika memakai ChatGPT atau Kling AI, periksa paket, kuota dan biaya per percobaan di akun sebelum lanjut.",
   "paid": false,
-  "subscriptions": "Contoh lokal tanpa akun. Akun dan hak penggunaan komersial diperlukan sesuai layanan eksternal pilihan lo. Cek Billing Rules Kling sebelum membuat klip.",
+  "subscriptions": "Contoh lokal tanpa akun. Akun dan hak penggunaan komersial diperlukan sesuai layanan eksternal pilihanmu. Cek Billing Rules Kling sebelum membuat klip.",
   "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
   "coding": true,
   "inputs": [
@@ -48,7 +48,7 @@
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Gunakan foto latihan CC0 dan naskah lokal untuk membuat MP4 tanpa akun. Untuk materi jualan, gunakan file asli penjual yang sesuai barang dan diizinkan untuk promosi.",
@@ -80,7 +80,7 @@
       "tool": "Browser",
       "input": "Naskah dan bukti",
       "actions": [
-        "Gunakan produk.jpg bawaan untuk latihan. Bila lo punya foto lain, ganti dengan JPG bernama produk.jpg. Bila file PNG, pindahkan JPG contoh ke tempat lain lalu taruh produk.png sebagai satu-satunya foto. Gunakan nama ekstensi yang sesuai format.",
+        "Gunakan produk.jpg bawaan untuk latihan. Bila kamu punya foto lain, ganti dengan JPG bernama produk.jpg. Bila file PNG, pindahkan JPG contoh ke tempat lain lalu taruh produk.png sebagai satu-satunya foto. Gunakan nama ekstensi yang sesuai format.",
         "Latar bawaan berupa bidang warna dari kode. Untuk alternatif, buat latar kosong memakai prompt berikut di ChatGPT Images. Simpan PNG 720 × 1280 sebagai latar.png di folder yang sama. Bila memakai produk potongan, cek tepi transparan terhadap latar terang dan gelap.",
         "Untuk latar bergerak, opsi Kling ada di tips lanjutan. Uji tanpa akun dengan menyalin contoh/latar.mp4 ke samping render.mjs. Gunakan satu latar saja. Latar bergerak baru terlihat pada MP4 hasil render. Tenangkan gerak di sekitar label."
       ],
@@ -125,7 +125,7 @@
       "tool": "Node.js, Playwright dan FFmpeg",
       "actions": [
         "Simpan index.html lalu jalankan perintah di bawah dari foldernya. Angka setelah render.mjs memilih versi, mulai dari 0. Tiap frame digambar lagi pada 24 fps, jadi hasil ekspor tidak bergantung pada lancarnya pratinjau.",
-        "Putar MP4 dan bandingkan frame 175 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+        "Putar MP4 dan bandingkan frame 175 dengan PNG yang kamu simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
       ],
       "command": "node render.mjs 0 hasil.mp4",
       "prompt": "Audit video {{PROYEK}} dan foto asli. Cocokkan {{DETAIL}}, tampilan afiliasi, batas detik 5 dan 13, serta ajakan memeriksa etalase. Tunjukkan klaim tanpa bukti.",
@@ -186,7 +186,7 @@
     "Untuk menambah narasi sendiri, rekam naskah 20 detik ke suara.wav lalu jalankan node suara.mjs hasil.mp4 suara.wav promosi.mp4. Dengarkan sambil memeriksa apakah fitur yang disebut sedang terlihat."
   ],
   "advanced": [
-    "Untuk latar bergerak di Kling AI, buka Video Generation. Masukkan gambar latar kosong sebagai referensi bila akun lo mendukung, tanpa foto produk atau tulisan. Minta gerakan yang tetap di pinggir dan pusat bingkai kosong. Pilih 9:16 bila tersedia. Periksa biaya, izin promosi, ketentuan watermark dan durasi sebelum menekan Generate.",
+    "Untuk latar bergerak di Kling AI, buka Video Generation. Masukkan gambar latar kosong sebagai referensi bila akunmu mendukung, tanpa foto produk atau tulisan. Minta gerakan yang tetap di pinggir dan pusat bingkai kosong. Pilih 9:16 bila tersedia. Periksa biaya, izin promosi, ketentuan watermark dan durasi sebelum menekan Generate.",
     "Contoh arahan untuk Kling AI — Kamera terkunci di depan meja warna madu. Bayangan daun di ujung kanan bergerak pelan lalu kembali ke posisi awal. Tengah gambar tetap polos dan terang. Tanpa barang, tulisan, logo, orang, musik atau suara.",
     "Jika hasil aman dipakai, unduh MP4 dengan fitur akun dan simpan sebagai latar.mp4. Keluarkan latar.png dari folder render. Isi VISUALISASI AI di label. Jalankan node render.mjs 0 visual.mp4. Periksa sambungan ulang dan label. Bila posisi putaran mengganggu, kembali ke latar diam.",
     "Pisahkan satu folder per varian. Minta pemilik foto menyetujui tangkapan frame terdekat sebelum mengekspor semua varian."

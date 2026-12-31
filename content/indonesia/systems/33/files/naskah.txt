@@ -1,4 +1,4 @@
-Kenapa teks di HP kepotong?
+Mengapa teks di HP terpotong?
 Mulai dari layar paling sempit.
 Pasang judul terpanjang.
 Hitung jumlah barisnya.

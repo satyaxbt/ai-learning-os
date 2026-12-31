@@ -1,7 +1,7 @@
 {
   "id": 32,
   "slug": "studio-blender-lewat-agen",
-  "title": "Kendalikan Blender lewat agen AI",
+  "title": "Mengendalikan Blender dengan Agen AI",
   "description": "Minta agen menyusun dua silinder, lantai dan dua lampu. Ganti warna badan produk tanpa menggeser sudut kamera.",
   "category": "creative",
   "minutes": 45,
@@ -28,7 +28,7 @@
   "processing": "Dua render CPU dengan empat utas pada mesin uji membutuhkan sekitar 38–43 detik per gambar. Waktu perangkat lain bisa berbeda.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Desktop sesuai persyaratan Blender, acuan 8 GB RAM dan 2 GB VRAM dengan GPU yang didukung. Sisakan ruang untuk dua proyek.",
   "coding": true,
   "inputs": [
@@ -50,7 +50,7 @@
   ],
   "paths": [
     "Gunakan skrip bawaan tanpa agen untuk dua varian.",
-    "Dengan Codex, beri akses hanya ke salinan skrip. Agen menyiapkan perubahan dan lo memeriksa sebelum proses render dijalankan."
+    "Dengan Codex, beri akses hanya ke salinan skrip. Periksa perubahan yang disiapkan agen sebelum memulai render."
   ],
   "variables": {
     "PRODUK": "wadah tabung dua bagian",
@@ -73,14 +73,14 @@
     },
     {
       "title": "Siapkan proses terpisah",
-      "purpose": "Proyek aktif lo harus tetap utuh.",
+      "purpose": "Pastikan proyek yang sedang kamu kerjakan tetap utuh.",
       "tool": "Terminal",
       "input": "Daftar komponen terkunci",
       "actions": [
         "Periksa versi. Pastikan studio-laut dan studio-bata belum ada di folder kerja.",
         "Cek dua lampu area berdaya 580 dan 250, lensa 57 mm, lantai dan bevel 0,05. Kamera mengarah ke ketinggian 1,1. Tidak ada tekstur eksternal atau simulasi fisika."
       ],
-      "prompt": "Periksa API Blender terpasang terhadap studio.py untuk {{PRODUK}}. Usulkan koreksi minimal dalam diff. Jangan instal add-on atau buka berkas kerja gue.",
+      "prompt": "Periksa API Blender terpasang terhadap studio.py untuk {{PRODUK}}. Usulkan koreksi minimal dalam diff. Jangan instal add-on atau buka berkas kerja saya.",
       "output": "Skrip yang sudah ditinjau",
       "check": "Nama versi dan lokasi Blender jelas.",
       "fix": "Cek lokasi aplikasi sebelum mengubah Python.",

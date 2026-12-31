@@ -1,8 +1,8 @@
 {
   "id": 40,
   "slug": "lirik-ikuti-vokal",
-  "title": "Bikin video lirik yang gerak hurufnya mengikuti vokal",
-  "description": "Susun dua animasi huruf untuk vokal orisinal 15 detik. Koreksi waktu awal dan akhir kata panjang sambil memutar rekaman lo sendiri.",
+  "title": "Video Lirik dengan Animasi Huruf yang Mengikuti Vokal",
+  "description": "Susun dua animasi huruf untuk vokal orisinal 15 detik. Koreksi waktu awal dan akhir kata panjang sambil memutar rekamanmu sendiri.",
   "category": "video",
   "tags": [
     "Lirik",
@@ -40,17 +40,17 @@
   "preview": "Gerak kata latihan di atas latar senja. Cuplikan bisu ini tidak menguji kecocokan dengan vokal tertentu.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal. Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audio lo.",
+  "tested": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal. Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu.",
   "prerequisites": [
-    "Gunakan lagu dan teks buatan lo sendiri yang seluruh haknya lo pegang. Siapkan potongan WAV 15 detik. Paket hanya menyertakan kata latihan, waktu contoh dan grafik bisu. Tidak ada lagu atau suara bawaan.",
+    "Gunakan lagu dan teks ciptaanmu sendiri. Pastikan kamu memiliki seluruh hak atas keduanya. Siapkan potongan WAV 15 detik. Paket hanya menyertakan kata latihan, waktu contoh dan grafik bisu. Tidak ada lagu atau suara bawaan.",
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Jalankan contoh tanpa audio untuk mengecek ritme visual. Pilih file vokal lokal saat siap menguji sinkronisasi.",
-    "Gunakan ChatGPT untuk mengecek urutan dan format waktu dari catatan milik lo. Jangan minta model melengkapi lirik atau menebak melodi."
+    "Gunakan ChatGPT untuk mengecek urutan dan format waktu dari catatan milikmu. Jangan minta model melengkapi lirik atau menebak melodi."
   ],
   "variables": {
     "PROYEK": "Lewat jembatan",
@@ -66,7 +66,7 @@
         "Buka waktu.csv. Satu baris berisi kata, mulai dan selesai dalam detik. Dengarkan rekaman sendiri berulang kali. Catat awal konsonan dan saat vokal selesai. Pertahankan diam di depan.",
         "Pertahankan tajuk kata,mulai,selesai. Beri satu kata hingga 14 huruf per baris. Contoh baris jembatan,3.40,6.40 memakai titik desimal. Urutkan waktu 0–15 detik tanpa tumpang tindih. Simpan CSV berformat UTF-8 di samping render.mjs."
       ],
-      "prompt": "Periksa tabel waktu {{PROYEK}} yang gue berikan. Tandai waktu terbalik atau tumpang tindih. Cek {{DETAIL}}. Jangan tambah kata, melodi atau waktu yang tidak ada di data.",
+      "prompt": "Periksa tabel waktu {{PROYEK}} yang saya berikan. Tandai waktu terbalik atau tumpang tindih. Cek {{DETAIL}}. Jangan tambah kata, melodi atau waktu yang tidak ada di data.",
       "output": "Daftar waktu per kata",
       "check": "Jumlah kata, nilai awal dan akhir sama.",
       "fix": "Hapus baris kosong dan periksa satuan milidetik.",
@@ -78,11 +78,11 @@
       "tool": "Browser",
       "input": "Daftar waktu per kata",
       "actions": [
-        "Klik Muat waktu.csv di index.html. Pilih file yang sudah lo simpan. Setelah muncul Data siap, putar dari nol. Jika pesan merah atau teks Gagal membaca muncul, cek batas waktu dan jumlah kolom pada baris yang disebut.",
+        "Klik Muat waktu.csv di index.html. Pilih file yang sudah kamu simpan. Setelah muncul Data siap, putar dari nol. Jika pesan merah atau teks Gagal membaca muncul, cek batas waktu dan jumlah kolom pada baris yang disebut.",
         "Pilih rekaman lewat Vokal sendiri. Tekan Ulang lalu Putar. Pemutar mengikuti currentTime berkas audio. Hentikan sesudah serangan kata ketiga dan lihat nomor frame.",
         "Bila semua kata terlambat empat frame, kurangi setiap nilai awal dan akhir sekitar 0,167 detik. Bila hanya satu kata salah, ubah baris itu saja. Simpan dan pilih ulang audio setelah muat ulang."
       ],
-      "prompt": "Bandingkan waktu yang gue ukur dengan {{DETAIL}} pada 24 fps. Tulis selisih setiap batas dalam frame. Jangan menyatakan sinkron tanpa data dengar aktual.",
+      "prompt": "Bandingkan waktu yang saya ukur dengan {{DETAIL}} pada 24 fps. Tulis selisih setiap batas dalam frame. Jangan menyatakan sinkron tanpa data dengar aktual.",
       "output": "Daftar koreksi frame",
       "check": "Kata awal dan akhir tidak terus menjauh dari suara.",
       "fix": "Cek apakah versi audio sudah dipotong di bagian depan."
@@ -107,16 +107,16 @@
       "tool": "Browser",
       "input": "Pilihan gerak",
       "actions": [
-        "Tonton tanpa audio, lalu dengan rekaman lo. Periksa kata di awal, tengah dan ujung. Lihat apakah kata terakhir tetap diam setelah suara selesai. Simpan satu PNG untuk tiap pola.",
-        "Simpan satu PNG per pola. Untuk tiap koreksi, ubah waktu.csv, simpan dan muat lagi di halaman. Letakkan rekaman lo sebagai vokal.wav 15 detik di samping index.html untuk tahap ekspor."
+        "Tonton tanpa audio, lalu dengan rekamanmu. Periksa kata di awal, tengah dan ujung. Lihat apakah kata terakhir tetap diam setelah suara selesai. Simpan satu PNG untuk tiap pola.",
+        "Simpan satu PNG per pola. Untuk tiap koreksi, ubah waktu.csv, simpan dan muat lagi di halaman. Simpan rekaman 15 detik dengan nama vokal.wav di samping index.html untuk tahap ekspor."
       ],
-      "prompt": "Buat lembar uji {{PROYEK}} berisi waktu, kata dari data gue, gerak, bukti lihat dan catatan dengar. Tandai bagian yang belum didengar. Jangan menghasilkan audio.",
+      "prompt": "Buat lembar uji {{PROYEK}} berisi waktu, kata dari data saya, gerak, bukti lihat dan catatan dengar. Tandai bagian yang belum didengar. Jangan menghasilkan audio.",
       "output": "Waktu final pilihan",
       "check": "Teks yang tampil sama persis dengan teks pemilik dan klip cukup 15 detik.",
-      "fix": "Pendekkan pilihan bagian lagu memakai materi lo sendiri bila terlalu padat."
+      "fix": "Jika terlalu padat, pilih bagian yang lebih pendek dari lagu ciptaanmu."
     },
     {
-      "title": "Render dua pola dan pasang vokal lo",
+      "title": "Render dua pola dan pasang vokalmu",
       "purpose": "Periksa gerak kata ketiga di detik kelima.",
       "input": "Waktu final pilihan",
       "tool": "Node.js, Playwright dan FFmpeg",
@@ -126,7 +126,7 @@
       ],
       "command": "node render.mjs 0 hasil.mp4\nnode render.mjs 1 lompat.mp4\nnode suara.mjs hasil.mp4 vokal.wav vokal-final.mp4",
       "prompt": "Validasi waktu.csv milik pembuat {{PROYEK}}. Periksa {{DETAIL}}. Hitung frame mulai setiap sorotan dengan membulatkan waktu mulai dikali 24 ke atas. Tandai rentang terbalik, tumpang tindih atau lebih dari 15 detik. Jangan menambah kata atau nada.",
-      "output": "Dua video bisu dan vokal-final.mp4 jika ada vokal lo",
+      "output": "Dua video bisu dan vokal-final.mp4 jika rekaman vokal tersedia",
       "check": "Putar vokal-final.mp4. Pada 24 fps selisih satu frame sekitar 42 milidetik. Pastikan sorotan akhir kata tidak tertinggal dari suku kata terakhir.",
       "fix": "Jika audio ditolak, pastikan durasi WAV tepat 15 detik dengan ffprobe -v error -show_entries format=duration vokal.wav. Pakai nama file baru untuk tiap render."
     }
