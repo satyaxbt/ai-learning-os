@@ -1,0 +1,220 @@
+{
+  "id": 68,
+  "slug": "bedah-kurva-motion-design",
+  "title": "Cara Bedah Gerak Video Referensi dan Bikin Versi Sendiri",
+  "description": "Ukur ancang-ancang, kecepatan dan pantulan dari satu objek di video. Pakai kurva yang terukur untuk menggerakkan desain baru dengan warna, bentuk dan arah berbeda.",
+  "category": "video",
+  "tags": [
+    "Motion analysis",
+    "Easing",
+    "Python",
+    "Motion design"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Python",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "Claude Code",
+    "Node.js"
+  ],
+  "setup": 25,
+  "minutes": 125,
+  "processing": "Analisis 144 frame berjalan lokal. Siapkan beberapa menit untuk memasang dependensi, menulis grafik dan merender perbandingan.",
+  "cost": "Gratis dengan video latihan atau aset yang sudah kamu miliki. Claude Code opsional memakai akses akun. Izin pemrosesan referensi pihak lain mungkin terpisah.",
+  "paid": false,
+  "subscriptions": "Render contoh bisa dijalankan tanpa layanan cloud. Sesi Claude Code opsional memerlukan akses paket atau biaya API tersendiri.",
+  "hardware": "Python 3.11, FFmpeg dengan libx264 dan komputer dengan ruang kosong sekitar 500 MB. Pemrosesan memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Satu shot referensi yang diizinkan",
+    "Warna benda utama dan titik awal-akhir",
+    "Tujuan gerak untuk komposisi baru"
+  ],
+  "outputs": [
+    "CSV lintasan",
+    "Grafik PNG",
+    "Dua MP4",
+    "Python"
+  ],
+  "preview": "Klip kiri adalah referensi orisinal. Panel kanan memakai perubahan posisi terukur sebagai sudut dan radius. Garis vertikal mengikuti frame aktif.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Klip latihan dibuat lokal lalu 144 frame hasil encoding dibaca kembali. Data menunjukkan overshoot 7,16 persen. Kurva dipakai untuk render grafis kedua dan perbandingan. Mengukur pusat piksel berdasarkan warna. Benda harus terisolasi dan bergerak mendatar. Pan kamera, perubahan skala atau occlusion dapat mengacaukan hasil. Tidak mengidentifikasi preset asli.",
+  "prerequisites": [
+    "Gunakan klip buatanmu atau yang izinnya mencakup analisis. Pilih satu shot 16:9 berdurasi enam detik dengan satu objek berwarna khas, latar stabil dan perpindahan X setidaknya 180 px setelah diskalakan ke 1280 × 720.",
+    "Ekstrak ZIP ke folder baru. Pasang Python 3.11 dan FFmpeg yang mendukung libx264. Pastikan python --version dan ffmpeg -version berjalan. Perintah contoh untuk Windows. Di macOS dan Linux gunakan python3 dan .venv/bin/python."
+  ],
+  "paths": [
+    "Untuk uji pertama gunakan acuan.mp4 bawaan. Folder hasil berisi berkas pembanding. File kerja baru akan muncul di direktori utama.",
+    "Untuk review agen, buka Claude Code di folder proyek lalu arahkan ke skills/bedah-kurva-motion-design/SKILL.md. Cukup lampirkan kurva.csv dan grafik jika video tidak boleh dibagikan."
+  ],
+  "variables": {
+    "PROYEK": "Dari blok biru ke pusaran panah",
+    "DETAIL": "satu shot horizontal enam detik, sampel 24 fps dan kurva gerak tanpa menyalin gambar"
+  },
+  "steps": [
+    {
+      "title": "Ambil satu shot yang bisa diukur",
+      "purpose": "Bedakan gerak satu objek dari ritme edit seluruh video.",
+      "tool": "Python dan FFmpeg",
+      "input": "Satu shot referensi yang diizinkan",
+      "actions": [
+        "Pakai acuan.mp4 yang tersedia. Untuk video sendiri, ambil enam detik di bagian tanpa cut. Contoh perintah ffmpeg -n -ss 2 -i sumber.mp4 -t 6 -vf fps=24,scale=1280:720 -an -c:v libx264 bahan.mp4. Gunakan sumber 16:9 agar bentuk tidak tertarik.",
+        "Periksa f0 dan f143. Cari warna isi objek, bukan tepi antialias. Ubah TARGET pada bedah.py sesuai RGB hasil sampling. Warna latihan 26,85,227 dengan toleransi 48 per kanal."
+      ],
+      "output": "Video siap dianalisis",
+      "prompt": "Periksa kelayakan satu shot untuk {{PROYEK}}. Gunakan {{DETAIL}}. Bedakan gerak objek, perubahan skala dan gerak kamera. Tandai bagian yang tidak bisa diukur tanpa tracking tambahan.",
+      "check": "Objek tampak sepanjang enam detik dan tidak berbagi warna dominan dengan latar.",
+      "fix": "Jika warna sama muncul di benda lain, pilih shot lain atau mask area yang mengganggu di editor sebelum mengukur.",
+      "command": "python -m venv .venv\n.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+    },
+    {
+      "title": "Ukur pusat warna dari frame hasil encoding",
+      "purpose": "Gunakan data video aktual supaya perubahan akibat kompresi ikut terukur.",
+      "tool": "NumPy, Pillow dan FFmpeg",
+      "input": "Video siap dianalisis",
+      "actions": [
+        "Jalankan perintah ini. Untuk klip sendiri, ganti acuan.mp4 dengan bahan.mp4. FFmpeg mengeluarkan RGB, script membaca setiap piksel ketiga, menyeleksi warna lalu menghitung rata-rata koordinat X dan Y.",
+        "Buka kurva.csv. Bandingkan kolom sampel di awal, tengah dan akhir. Lonjakan tajam yang tidak terlihat pada objek menandakan pengukuran ikut menangkap benda lain. Periksa frame itu sebelum meneruskan."
+      ],
+      "output": "kurva.csv dan kurva.png",
+      "prompt": "Baca hasil pengukuran {{PROYEK}}. Tunjukkan tiga frame dengan perubahan terbesar pada jumlah sampel. Bandingkan dengan dx_px_per_frame. Sebutkan kapan data belum cukup untuk menilai kecepatan.",
+      "check": "Ada 144 baris data dan indeks terakhir 143. Progres dimulai 0 dan berakhir 1.",
+      "fix": "Jika jumlah piksel terlalu sedikit, pilih warna bagian tengah, periksa kompresi lalu ulangi di folder baru.",
+      "command": ".venv\\Scripts\\python.exe bedah.py acuan.mp4"
+    },
+    {
+      "title": "Bedakan easing, ancang-ancang dan spring",
+      "purpose": "Jangan menyimpulkan preset yang tidak dapat diidentifikasi dari klip.",
+      "tool": "Python dan Claude Code opsional",
+      "input": "kurva.csv dan kurva.png",
+      "actions": [
+        "Hitung progres (x saat ini − x awal) / (x akhir − x awal). Amati minimum pada f20. Pada f42 nilainya 0,50501. Puncaknya f67 sekitar 1,0716. Jadi objek melewati sasaran 7,16 persen dari jarak total.",
+        "Lihat dx_px_per_frame. Gradien yang bertambah lalu mengecil menunjukkan percepatan dan perlambatan. Pembalikan arah berulang dengan amplitudo mengecil menyerupai spring teredam. Ini tidak menentukan stiffness dan damping asli secara unik."
+      ],
+      "output": "Tiga penanda waktu dan hipotesis kurva",
+      "prompt": "Baca kurva.csv untuk {{PROYEK}} tanpa membuka video pihak lain. Cari minimum sebelum bergerak, titik pertama melewati 0,5 dan maksimum. Hitung overshoot dalam persen terhadap rentang. Jangan menyatakan merek plugin atau parameter spring sebagai fakta.",
+      "check": "Kurva punya bagian di bawah nol dan di atas satu. Keduanya dipertahankan.",
+      "fix": "Jika bentuk terlalu datar, periksa apakah ada clamp 0–1 sebelum merender desain baru."
+    },
+    {
+      "title": "Transfer ritme ke bahasa bentuk lain",
+      "purpose": "Warisi hubungan waktunya tanpa mengambil bentuk visual.",
+      "tool": "Pillow",
+      "input": "Tiga penanda waktu dan hipotesis kurva",
+      "actions": [
+        "Buka fungsi baru di bedah.py. Progres mengatur rotasi 0,82π serta radius 68 + 164v dengan aksen gelombang. Dua puluh empat panah memenuhi lingkaran. Setiap pasangan tertunda satu frame lewat k//2.",
+        "Bandingkan dengan sumber. Arah horizontal menjadi radial, kotak menjadi panah dan warna biru menjadi merah, kuning serta ungu. Kamera tetap agar perubahan timing mudah dinilai. Ganti jumlah panah atau palet, lalu beri nama keluaran baru di fungsi tulis."
+      ],
+      "output": "arah-baru.mp4",
+      "prompt": "Untuk {{PROYEK}}, usulkan komposisi orisinal yang mengubah sumbu, siluet, jarak dan palet. Pertahankan tiga titik kurva yang terukur. Jelaskan cara mencegah kliping saat v melewati satu.",
+      "check": "Bingkai baru menunjukkan gerak radial. Tidak ada piksel sumber pada desain panah.",
+      "fix": "Kalau gerak seperti berputar terus, kecilkan faktor 0,82π dan cek ulang penanda f67."
+    },
+    {
+      "title": "Tunjukkan hubungan waktu kepada penonton",
+      "purpose": "Grafik yang bergerak menjadi bukti saat desain awal dan akhir berbeda.",
+      "tool": "Python dan FFmpeg",
+      "input": "arah-baru.mp4",
+      "actions": [
+        "Jalankan banding.py dari folder yang memuat kurva.png dan arah-baru.mp4. Tambahkan bahan.mp4 sesudah nama script bila memakai klip sendiri. Panel bawah menampilkan kurva dan penunjuk waktu. Teks tetap diam agar tidak dikira objek yang diukur.",
+        "Tonton sekali tanpa suara. Jika penonton tidak melihat pantulan yang sama, kecilkan offset k//2. Pasang efek.wav untuk versi presentasi. Bunyi sapuan dekat awal percepatan dan ketukan menandai fase balik. Gunakan suara baru untuk materi klien."
+      ],
+      "output": "perbandingan.mp4 dan analisis.mp4",
+      "prompt": "Bandingkan gerak visual {{PROYEK}} dengan grafik pada f20, f42 dan f67. Catat bagian yang tertunda karena stagger serta satu cara menyederhanakan bukti untuk penonton baru.",
+      "check": "Kedua panel berakhir pada f143. Penanda bergerak dari kiri ke kanan dan video 6 detik.",
+      "fix": "Jika clip sudah ada, pindahkan hasil sebelumnya. Script sengaja tidak menimpa MP4.",
+      "command": ".venv\\Scripts\\python.exe banding.py\nffmpeg -n -i perbandingan.mp4 -i efek.wav -map 0:v -map 1:a -c:v copy -c:a aac analisis.mp4"
+    }
+  ],
+  "shots": [
+    {
+      "time": "f0–20",
+      "visual": "Gerak mundur",
+      "camera": "Kunci kamera",
+      "motion": "Progres negatif, minimum f20",
+      "audio": "Ketuk f6",
+      "prompt": "Tentukan titik balik awal {{PROYEK}} dengan satuan frame."
+    },
+    {
+      "time": "f21–42",
+      "visual": "Laju meningkat",
+      "camera": "Posisi X menjadi sudut",
+      "motion": "Progres melewati 0,5 pada f42",
+      "audio": "Sapu f22",
+      "prompt": "Tandai perbedaan kemiringan kurva {{PROYEK}} sebelum dan sesudah f42."
+    },
+    {
+      "time": "f43–67",
+      "visual": "Melewati target",
+      "camera": "Perbesar radius tanpa zoom kamera",
+      "motion": "Puncak f67 mencapai sekitar 1,0716",
+      "audio": "Aksen f51 dan f63",
+      "prompt": "Ukur overshoot {{PROYEK}} dari data, bukan dari ukuran bentuk baru."
+    },
+    {
+      "time": "f68–143",
+      "visual": "Pantulan mengecil",
+      "camera": "Frame stabil",
+      "motion": "Panah menyusul tiap dua indeks",
+      "audio": "Ketuk f78 lalu sapu f99",
+      "prompt": "Uji kapan gerak {{PROYEK}} tampak diam meski posisi piksel berfluktuasi kecil."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Kurva meloncat",
+      "cause": "Warna target juga ada di latar",
+      "fix": "Persempit toleransi.",
+      "fallback": "Pilih referensi lebih bersih."
+    },
+    {
+      "symptom": "Tidak ada gerak terukur",
+      "cause": "Perpindahan dominan vertikal",
+      "fix": "Gunakan klip horizontal yang panjang.",
+      "fallback": "Buat versi script dengan normalisasi Y dan pengujian baru."
+    },
+    {
+      "symptom": "Panah tertinggal jauh",
+      "cause": "Offset membesar setiap elemen",
+      "fix": "Ubah k//2 ke k//4.",
+      "fallback": "Uji tanpa offset."
+    }
+  ],
+  "delivery": [
+    "Untuk presentasi yang diizinkan, serahkan analisis.mp4 dan kurva.csv. Jika izin referensi hanya untuk studi internal, kirim arah-baru.mp4 saja.",
+    "Data latihan dihasilkan dari video orisinal. Jika ingin membangun ulang acuan, jalankan bedah.py di folder baru tanpa acuan.mp4."
+  ],
+  "advanced": [
+    "Tambahkan pembanding dengan interpolasi linear. Gunakan posisi awal dan akhir sama lalu hitung selisih X terhadap lintasan ukur. Bandingkan puncak dan waktu berhenti tanpa mengklaim preset sumber."
+  ],
+  "sources": [
+    {
+      "title": "NumPy · Menemukan koordinat piksel",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.nonzero.html"
+    },
+    {
+      "title": "Pillow · Menggambar grafik",
+      "url": "https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html"
+    },
+    {
+      "title": "Python · Lingkungan virtual",
+      "url": "https://docs.python.org/3/library/venv.html"
+    },
+    {
+      "title": "FFmpeg · Pemilihan stream dan codec",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    }
+  ],
+  "related": [
+    5,
+    64,
+    40
+  ]
+}

@@ -2,7 +2,9 @@ import fs from "node:fs";
 const read = (path) =>
   JSON.parse(fs.readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
 const base = read("research/tool-verification.json");
-const tools = read("research/id-systems/tools.json");
+const tools = ["systems", "motion", "motion-design", "creative"].flatMap(
+  (group) => read("research/id-" + group + "/tools.json"),
+);
 function tool(
   name,
   version,
@@ -101,13 +103,16 @@ tool(
 );
 tool(
   "ElevenLabs",
-  "Instant Voice Cloning di ElevenCreative.",
-  "Membuat suara dari rekaman sendiri dan memeriksa hasil pelafalan.",
+  "ElevenCreative · Voice Cloning, Text to Speech dan Sound Effects.",
+  "Menguji suara sendiri, menghasilkan dialog Indonesia dan membuat efek terpisah dari deskripsi. Music API mendukung rencana komposisi untuk materi orisinal.",
   "Mikrofon, browser dan akses internet.",
   "Gunakan suara sendiri. Periksa hak penggunaan hasil sesuai paket dan izin materi.",
   [
     "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning",
     "https://elevenlabs.io/pricing",
+    "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+    "https://elevenlabs.io/docs/eleven-creative/playground/sound-effects",
+    "https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans",
   ],
   "Pembuatan klon instan perlu paket yang mendukungnya, seperti Starter. Cek harga dan kredit saat masuk.",
   "Periksa kuota API di akun ElevenLabs. Tidak ada panggilan otomatis dari contoh.",
@@ -129,25 +134,31 @@ tool(
 );
 tool(
   "Runway",
-  "Gen-4.5 di web.",
-  "Mengubah gambar awal dan instruksi gerak atau deskripsi adegan menjadi klip pendek.",
+  "Gen-4 Image References, Gen-4.5 dan Edit Studio.",
+  "Membuat still dari beberapa acuan, menganimasikan satu gambar awal atau menyunting klip lewat Edit Studio.",
   "Browser desktop, koneksi internet, akun dengan akses model.",
   "Gunakan gambar berizin. Cek ketentuan paket sebelum menyerahkan video komersial.",
   [
     "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
     "https://runwayml.com/pricing",
+    "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References",
+    "https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio",
   ],
-  "Dokumentasi mencantumkan Standard ke atas dan 12 kredit per detik. Periksa tarif di akun sebelum mencoba.",
+  "Untuk Gen-4.5, dokumentasi mencantumkan Standard ke atas dan 12 kredit per detik. Periksa tarif di akun sebelum mencoba.",
   "Jalur web. Contoh lokal tidak memanggil API.",
-  "Klip 2–10 detik, 720p, 24 atau 25 fps. Periksa hasil sebelum mengolah klip berikutnya.",
+  "Gen-4.5 menghasilkan klip 2–10 detik, 720p, 24 atau 25 fps. Periksa hasil sebelum mengolah klip berikutnya.",
 );
 tool(
   "Kling AI",
-  "Video Generation di web sesuai pilihan akun.",
-  "Membuat gerak dari deskripsi atau gambar referensi untuk dipakai sebagai latar.",
+  "Kling 4.0 melalui Higgsfield atau versi yang tersedia di akun langsung.",
+  "Membuat gerak dari deskripsi atau gambar referensi untuk mengarahkan satu shot. Mode dan tarif bergantung pada platform.",
   "Browser dan internet. Siapkan gambar berizin dan ruang penyimpanan video.",
   "Periksa izin gambar, penggunaan hasil dan ketentuan akun sebelum membuat materi afiliasi.",
-  ["https://app.klingai.com/", "https://app.klingai.com/llms.txt"],
+  [
+    "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling",
+    "https://higgsfield.ai/pricing",
+    "https://app.klingai.com/",
+  ],
   "Cek Billing Rules dan kredit sebelum memulai. Tarif bergantung pilihan model.",
   "Contoh lokal tidak memakai API Kling.",
   "Unduh klip jika tersedia di akun dan cek durasi, format serta watermark sebelum impor.",

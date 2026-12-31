@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Selat Sunyi · Tiga bab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 Arial,
+          sans-serif;
+        color: var(--ink, #151922);
+        background: var(--paper, #f5f5ef);
+      }
+      button,
+      textarea,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+      }
+      button,
+      a,
+      input[type="range"],
+      select,
+      summary {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        border: 1px solid currentColor;
+        padding: 10px 17px;
+        border-radius: 32px;
+        background: transparent;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      button:hover {
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      input,
+      textarea,
+      select {
+        border: 1px solid currentColor;
+        padding: 10px 12px;
+        border-radius: 0.55rem;
+        background: transparent;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #2298ff;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        letter-spacing: -0.05em;
+        line-height: 1;
+      }
+      small,
+      .mono {
+        font:
+          600 12px/1.4 "Courier New",
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      svg,
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      output {
+        display: block;
+      }
+      button.primary {
+        color: var(--paper, #fff);
+        background: var(--ink, #151922);
+        border-color: transparent;
+      }
+      main {
+        width: min(1130px, 92%);
+        margin: auto;
+        padding: 4vh 0;
+      }
+      h1 {
+        font-size: clamp(40px, 5.7vw, 90px);
+        letter-spacing: -0.075em;
+      }
+      header {
+        margin-bottom: 3vh;
+      }
+      button[aria-pressed="true"] {
+        color: var(--paper);
+        background: var(--ink);
+      }
+      button:disabled {
+        cursor: not-allowed;
+      }
+      p {
+        font-size: clamp(16px, 1.5vw, 23px);
+      }
+      @media (max-width: 670px) {
+        .row {
+          gap: 10px;
+        }
+        button {
+          font-size: 14px;
+          padding: 10px 13px;
+        }
+      }
+      :root {
+        --paper: #0b163f;
+        --ink: #fff7d6;
+      }
+      main {
+        padding: 0;
+        width: auto;
+        height: 340vh;
+      }
+      section {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+      }
+      section > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      article,
+      footer {
+        position: absolute;
+        left: 7%;
+        right: 7%;
+        z-index: 1;
+        text-shadow: 0 2px 12px #133459;
+      }
+      article {
+        top: 11%;
+        max-width: 550px;
+      }
+      footer {
+        bottom: 7%;
+      }
+      h1 {
+        font: normal clamp(55px, 9vw, 150px)/0.96 Georgia;
+        margin: 14px 0;
+      }
+      button {
+        background: #102351d9;
+      }
+      @media (max-width: 620px) {
+        article {
+          top: 6%;
+        }
+        h1 {
+          font-size: 15vw;
+        }
+        .buih {
+          display: none;
+        }
+      }
+      article {
+        overflow: auto;
+        max-height: 62svh;
+      }
+      @media (max-height: 480px) {
+        article {
+          top: 3%;
+          max-height: 65svh;
+        }
+        h1 {
+          font-size: 52px;
+        }
+        footer {
+          bottom: 2%;
+        }
+      }
+      h1,
+      h2,
+      output,
+      p,
+      button,
+      small,
+      .row > *,
+      strong {
+        overflow-wrap: anywhere;
+      }
+      main > * {
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1280 720"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            <linearGradient id="laut" x2="0" y2="1">
+              <stop stop-color="#2ac8e8" />
+              <stop offset=".48" stop-color="#135ea8" />
+              <stop offset="1" stop-color="#14184b" />
+            </linearGradient>
+          </defs>
+          <rect width="1280" height="720" fill="url(#laut)" />
+          <g id="sinar" fill="#dffae7" opacity=".2">
+            <path
+              d="M200 0H520L120 720H0ZM640 0H720L370 720H200ZM800 0H1000L1250 720H1030Z"
+            />
+          </g>
+          <path
+            id="ombak"
+            d="M0 0H1280V128Q1110 80 940 135T600 136T265 140T0 116Z"
+            fill="#99ece4"
+          />
+          <g id="istana">
+            <g transform="translate(0 451)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(93 465)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(186 479)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(279 355)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(372 369)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(465 383)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(558 259)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(651 273)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(744 287)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(837 227)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(930 305)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(1023 383)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(1116 323)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#65539a" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+            <g transform="translate(1209 401)">
+              <path d="M0 380V68L41 0L82 68V380Z" fill="#695caf" />
+              <path d="M0 68L41 0L82 68Z" fill="#f59970" />
+              <rect
+                x="26"
+                y="87"
+                width="30"
+                height="52"
+                rx="15"
+                fill="#ffe591"
+              />
+            </g>
+          </g>
+          <g class="buih" stroke="#a6ffff" fill="none">
+            <circle cx="0" cy="50" r="2" />
+            <circle cx="131" cy="97" r="3" />
+            <circle cx="262" cy="144" r="4" />
+            <circle cx="393" cy="191" r="5" />
+            <circle cx="524" cy="238" r="6" />
+            <circle cx="655" cy="285" r="7" />
+            <circle cx="786" cy="332" r="2" />
+            <circle cx="917" cy="379" r="3" />
+            <circle cx="1048" cy="426" r="4" />
+            <circle cx="1179" cy="473" r="5" />
+            <circle cx="43" cy="520" r="6" />
+            <circle cx="174" cy="567" r="7" />
+            <circle cx="305" cy="614" r="2" />
+            <circle cx="436" cy="661" r="3" />
+            <circle cx="567" cy="83" r="4" />
+            <circle cx="698" cy="130" r="5" />
+            <circle cx="829" cy="177" r="6" />
+            <circle cx="960" cy="224" r="7" />
+            <circle cx="1091" cy="271" r="2" />
+            <circle cx="1222" cy="318" r="3" />
+            <circle cx="86" cy="365" r="4" />
+            <circle cx="217" cy="412" r="5" />
+            <circle cx="348" cy="459" r="6" />
+            <circle cx="479" cy="506" r="7" />
+            <circle cx="610" cy="553" r="2" />
+            <circle cx="741" cy="600" r="3" />
+            <circle cx="872" cy="647" r="4" />
+            <circle cx="1003" cy="69" r="5" />
+            <circle cx="1134" cy="116" r="6" />
+            <circle cx="1265" cy="163" r="7" />
+            <circle cx="129" cy="210" r="2" />
+            <circle cx="260" cy="257" r="3" />
+            <circle cx="391" cy="304" r="4" />
+            <circle cx="522" cy="351" r="5" />
+            <circle cx="653" cy="398" r="6" />
+            <circle cx="784" cy="445" r="7" />
+            <circle cx="915" cy="492" r="2" />
+            <circle cx="1046" cy="539" r="3" />
+            <circle cx="1177" cy="586" r="4" />
+            <circle cx="41" cy="633" r="5" />
+            <circle cx="172" cy="55" r="6" />
+            <circle cx="303" cy="102" r="7" />
+          </g>
+          <g id="pari" transform="translate(790 322)">
+            <path
+              d="M-292 -88Q-119 -53 -64 -95Q-25 -122 35 -93Q132 -49 298 -103Q138 0 69 40L-3 86Q-118 5 -292 -88Z"
+              fill="#172752"
+            />
+            <path d="M-162 -52Q-8 -93 180 -54Q48 -43 -7 52Z" fill="#5bcebf" />
+            <path
+              d="M0 66Q-53 172 165 222"
+              stroke="#162452"
+              stroke-width="11"
+              fill="none"
+            />
+          </g>
+          <path
+            fill="#101636"
+            d="M0 467Q207 678 393 611T702 650Q1061 597 1280 433V720H0Z"
+          />
+        </svg>
+        <article>
+          <small></small>
+          <h1></h1>
+          <p></p>
+        </article>
+        <footer class="row">
+          <button id="atas">↑ Naik</button
+          ><button id="ringan" aria-pressed="false">Mode ringan</button
+          ><button id="bawah">Turun ↓</button>
+        </footer>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script src="timeline.js"></script>
+  </body>
+</html>

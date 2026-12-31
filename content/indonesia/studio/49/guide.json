@@ -1,9 +1,9 @@
 {
   "id": 49,
   "slug": "jual-produk-digital",
-  "title": "Mengemas Workflow Carousel sebagai Produk Digital",
+  "title": "Cara Mengemas Template Carousel Jadi Produk Digital",
   "description": "Uji apakah pembeli bisa membuat tujuh slide dengan mengikuti panduan di dalam paket. Kemas editor, contoh, dan petunjuk dalam satu paket yang bisa digunakan di perangkat lain.",
-  "minutes": 55,
+  "minutes": 65,
   "category": "business",
   "related": [
     33,
@@ -40,7 +40,7 @@
     "JSON"
   ],
   "preview": "Contoh tampilan editor tujuh slide pada materi kedua.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
   "tested": "Kedua ZIP diekstrak. Dimensi tujuh PNG, nama merek saat dibuka ulang dan pemuatan contoh kedua diperiksa.",
   "prerequisites": [
@@ -111,6 +111,20 @@
       "output": "paket-carousel.zip dan deskripsi produk",
       "check": "Penguji bisa mengganti nama dan menghasilkan tujuh PNG dengan bahan di dalam ZIP.",
       "fix": "Tambahkan instruksi yang kurang sebelum membuka penjualan."
+    },
+    {
+      "title": "Uji paket tanpa memandu pembeli",
+      "tool": "Browser dan catatan rilis",
+      "purpose": "Pisahkan kesalahan panduan dari masalah editor.",
+      "actions": [
+        "Berikan salinan paket kepada penguji yang bersedia. Minta ia mengganti nama dan satu judul panjang tanpa bantuan. Catat waktu serta pertanyaan pertama.",
+        "Buka PNG hasilnya pada layar HP. Perbaiki petunjuk atau tata letak sesuai masalah, naikkan nomor versi, lalu ulangi dengan ZIP yang baru."
+      ],
+      "prompt": "Baca catatan-rilis.txt {{PROYEK}}. Pilah kendala menjadi instruksi, editor atau keterbatasan format. Tulis catatan versi dan satu contoh yang perlu diperbarui.",
+      "input": "paket-carousel.zip dan deskripsi produk",
+      "output": "Paket versi baru dan log dukungan",
+      "check": "Nama merek lama hilang dari tujuh slide.",
+      "fix": "Sertakan contoh pendek yang lolos dan panjang maksimum hasil uji."
     }
   ],
   "troubleshooting": [

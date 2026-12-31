@@ -1,7 +1,7 @@
 {
   "id": 14,
   "slug": "poster-jadi-jadwal-festival",
-  "title": "Dari Poster Statis ke Jadwal Festival Interaktif",
+  "title": "Cara Bikin Jadwal Festival Interaktif dari Poster",
   "description": "Ubah jadwal festival satu hari menjadi poster interaktif. Pengunjung memilih rute bebas bentrok dan membawa berkas jadwal sendiri.",
   "category": "web",
   "tags": [
@@ -10,7 +10,7 @@
     "jadwal",
     "interaksi"
   ],
-  "difficulty": "Beginner",
+  "difficulty": "Intermediate",
   "requiredTools": [
     "Browser"
   ],
@@ -18,17 +18,18 @@
     "ChatGPT",
     "Codex"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 70,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
     "poster.svg dan jadwal.csv",
-    "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi."
+    "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi.",
+    "pemeriksaan-sesi.csv"
   ],
   "outputs": [
     "HTML",
@@ -39,12 +40,11 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, jam terbalik ditolak. Dua sesi buatan yang bertumpang tindih mengunci tombol simpan. Setelah salah satunya dilepas, rute TXT berhasil diunduh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP. Buka poster.svg, jadwal.csv dan pemeriksaan-sesi.csv. Tentukan satu tanggal serta zona waktu untuk semua sesi sebelum mengisi agenda.",
+    "Siapkan nama acara dan jadwal terkonfirmasi dari satu hari. Lihat poster.svg serta jadwal.csv untuk urutan informasi."
   ],
   "paths": [
-    "Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |. Pilih Lihat hasil lalu Unduh hasil. Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
+    "Verifikasi jadwal dengan penyelenggara. Gunakan Ubah contoh untuk menampilkan jadwal yang sudah disahkan dan uji konflik sebelum publikasi.",
     "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket."
   ],
   "variables": {
@@ -67,10 +67,24 @@
       "fix": "Tandai sesi tanpa waktu dan keluarkan dulu dari daftar yang bisa dipilih."
     },
     {
+      "title": "Baca poster dan verifikasi jadwal sumber",
+      "tool": "ChatGPT",
+      "purpose": "Poster kerap memuat judul besar tetapi tidak mencantumkan jam selesai atau zona waktu.",
+      "actions": [
+        "Untuk poster sendiri, lampirkan salinan PNG yang diizinkan beserta jadwal tertulis. Minta ekstraksi data mentah. Jika poster tidak menyebut jam selesai, tandai kosong dan tanyakan pengelola sebelum menayangkan sesi.",
+        "Susun baris sesuai format agenda. Panggung bernama hampir sama perlu ID berbeda. Bandingkan data dengan pemeriksaan-sesi.csv dan pisahkan sesi yang melewati tengah malam ke agenda bertanggal lain."
+      ],
+      "prompt": "Dari poster {{FESTIVAL}} dan jadwal pendamping, keluarkan Nama | Panggung | Mulai | Selesai. Pertahankan ejaan {{PANGGUNG}}. Jangan melengkapi waktu yang hilang atau mengubah zona waktu. Buat daftar terpisah jika ada selisih nama, jam, tanggal atau sesi lintas malam.",
+      "output": "Data sesi yang telah dicocokkan",
+      "check": "Setiap jam bisa dilacak ke sumber dan sesi yang belum lengkap ditahan.",
+      "fix": "Gunakan konfirmasi tertulis terbaru dari pengelola. Jangan menebak akhir sesi lewat durasi rata-rata.",
+      "input": "Daftar sesi satu hari"
+    },
+    {
       "title": "Tentukan arti bentrok",
       "purpose": "Dua pertunjukan bisa bersinggungan tanpa saling memakan waktu.",
       "tool": "Browser",
-      "input": "Daftar sesi satu hari",
+      "input": "Data sesi yang telah dicocokkan",
       "actions": [
         "Ubah 15.45 menjadi 15 × 60 + 45 atau 945 menit. Fungsi menit melakukan ini untuk semua jam. Dua sesi bentrok bila awal masing-masing lebih kecil dari akhir sesi lainnya.",
         "Pilih Pijar dan Rimbun. Pertunjukan bersamaan selama 15 menit meski panggung berbeda."
@@ -110,7 +124,7 @@
     },
     {
       "title": "Masukkan jadwal acara ke poster",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Gunakan jam 24 jam dengan titik. Satu baris untuk tiap sesi, semuanya di tanggal dan zona waktu yang sama. Batas sesi yang saling menyentuh diperbolehkan.",
+      "purpose": "Gunakan jam 24 jam dengan titik. Satu baris untuk tiap sesi, semuanya di tanggal dan zona waktu yang sama. Batas sesi yang saling menyentuh diperbolehkan.",
       "tool": "Browser",
       "input": "Jadwal pribadi TXT",
       "actions": [
@@ -126,19 +140,18 @@
       "fix": "Cek nomor baris pada peringatan. Gunakan 09.00, bukan 9, dan hapus baris kosong di tengah daftar."
     },
     {
-      "title": "Ekspor dan buka jadwal-acara.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Pastikan rute bisa dipakai di lokasi",
+      "purpose": "Waktu yang tidak tumpang tindih belum tentu cukup untuk berpindah panggung.",
       "tool": "Browser",
       "input": "Pratinjau jadwal-acara.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk jadwal-acara-proyek.html. Tekan Unduh hasil untuk jadwal-acara.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin jadwal-acara.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Unduh jadwal-acara.html. Coba dua sesi yang bersambung persis. Catat jika pindah panggung perlu jeda meski tombol Simpan jadwal sudah aktif.",
         "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk jadwal-acara.html milik {{FESTIVAL}}. Fokus pada {{PANGGUNG}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Sesi otomatis berurutan berdasarkan jam mulai. Jam akhir harus lebih besar dari jam mulai dan konflik memblokir penyimpanan.",
+      "prompt": "Cocokkan rute.txt di {{FESTIVAL}} dengan daftar sesi terakhir dan panggung {{PANGGUNG}}. Tandai perubahan lokasi tanpa jeda berjalan. Pisahkan bentrok waktu dari risiko perpindahan fisik.",
       "output": "jadwal-acara.html dan rute.txt",
-      "check": "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
-      "fix": "Buka jadwal-acara-proyek.html lalu klik Ubah contoh. Cek nomor baris pada peringatan. Gunakan 09.00, bukan 9, dan hapus baris kosong di tengah daftar. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Buka jadwal-acara.html dan periksa tanggal, tempat serta zona waktu. Unduh rute.txt sebagai pengunjung. Cantumkan tanggal pembaruan jadwal di catatan pengelola.",
+      "fix": "Jika ada perubahan panggung, koreksi baris sumber dan minta pengunjung mengunduh ulang rute setelah revisi."
     }
   ],
   "troubleshooting": [
@@ -162,9 +175,7 @@
     }
   ],
   "delivery": [
-    "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
-    "Simpan jadwal-acara-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket."
+    "Buka jadwal-acara.html dan periksa tanggal, tempat serta zona waktu. Unduh rute.txt sebagai pengunjung. Cantumkan tanggal pembaruan jadwal di catatan pengelola."
   ],
   "advanced": [
     "Tambahkan jeda jalan kaki untuk dua panggung berbeda. Jelaskan kalau sesi bersambung aman secara jam tetapi sulit dijangkau secara fisik."

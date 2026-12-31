@@ -1,9 +1,9 @@
 {
   "id": 54,
   "slug": "kursus-interaktif-sendiri",
-  "title": "Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel",
+  "title": "Cara Bikin Kelas Interaktif yang Bisa Dibuka di HP",
   "description": "Mulai dari satu soal fotografi produk. Siswa memilih tindakan untuk mengurangi silau pada label botol, lalu membuktikannya dengan foto kedua.",
-  "minutes": 60,
+  "minutes": 70,
   "category": "business",
   "related": [
     33,
@@ -39,7 +39,7 @@
     "JSON"
   ],
   "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
   "tested": "Kelas hasil ekspor dibuka ulang di Chrome. Jawaban salah menahan tugas dan tiga jawaban benar membukanya.",
   "prerequisites": [
@@ -110,6 +110,20 @@
       "output": "kelas.html yang bisa dipakai ulang tanpa editor",
       "check": "Materi, tombol, umpan balik dan tugas akhir bisa digunakan pada layar kecil.",
       "fix": "Jika penampil lampiran tidak menjalankan tombol, pilih Buka dengan browser atau gunakan laptop."
+    },
+    {
+      "title": "Bandingkan bukti sebelum dan sesudah kelas",
+      "tool": "Kamera HP",
+      "purpose": "Ukur hasil dari perubahan foto siswa.",
+      "actions": [
+        "Pertahankan jarak dan kunci eksposur jika tersedia. Ambil foto awal, geser cahaya dan ambil foto kedua. Beri label A dan B tanpa menyebut mana yang baru.",
+        "Gunakan rubrik-foto.csv. Minta siswa menunjukkan satu perubahan dan alasan teknisnya. Bandingkan hasil praktik dengan jawaban kuis."
+      ],
+      "prompt": "Baca dua deskripsi foto dari {{PROYEK}}. Beri umpan balik yang menunjuk lokasi silau dan satu percobaan berikutnya. Tandai kriteria yang belum bisa dinilai.",
+      "input": "kelas.html yang bisa dipakai ulang tanpa editor",
+      "output": "Dua foto dan rubrik belajar",
+      "check": "Perbaikan terlihat tanpa harus mengetahui urutan foto.",
+      "fix": "Ulangi dengan satu variabel saja agar penyebabnya jelas."
     }
   ],
   "troubleshooting": [

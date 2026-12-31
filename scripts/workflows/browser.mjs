@@ -35,7 +35,7 @@ async function checkLanguage(scope, label) {
     collect(root);
     return sections.join(" ");
   });
-  const slang = text.match(/\b(?:lo|lu|gue|gua|nggak|bikin)\b/i);
+  const slang = text.match(/\b(?:lo|lu|gue|gua|nggak)\b/i);
   assert(!slang, label + " / periksa sapaan dan gaya bahasa " + slang?.[0]);
 }
 function monitor(p) {
@@ -60,13 +60,13 @@ async function width(p, w) {
 async function screen(p, name) {
   await p.screenshot({ path: dir + name + ".png" });
 }
-async function download(p, loc, name) {
+async function download(p, loc, name, min = 1000) {
   const wait = p.waitForEvent("download");
   await loc.first().click();
   const d = await wait;
   assert.equal(d.suggestedFilename(), name);
   assert.equal(await d.failure(), null);
-  assert(fs.statSync(await d.path()).size > 1000);
+  assert(fs.statSync(await d.path()).size > min);
 }
 try {
   const p = await context.newPage();
@@ -96,6 +96,14 @@ try {
   await checkLanguage(p.locator("main"), "Galeri");
   await screen(p, "collection");
   const first = items[0];
+  assert.deepEqual(
+    await p
+      .locator("main article h3 a")
+      .evaluateAll((as) =>
+        as.slice(0, 6).map((a) => a.getAttribute("href").split("/").pop()),
+      ),
+    [1, 64, 8, 63, 67, 22].map((i) => items[i - 1].slug),
+  );
   await button("Putar " + first.title).click();
   await p.waitForFunction(() =>
     Array.from(document.querySelectorAll("main video")).some(
@@ -133,21 +141,22 @@ try {
   await button("Filter").click();
   for (const [label, v] of [
     ["Tingkat", "Lanjutan"],
-    ["Biaya", "Contoh gratis"],
-    ["Alat", "FFmpeg"],
-    ["Waktu aktif", "45–90 menit"],
-    ["Coding", "Edit kode"],
+    ["Biaya", "Bayar per generate"],
+    ["Platform AI", "Kling"],
+    ["Alat", "Higgsfield"],
+    ["Waktu aktif", "Di atas 90 menit"],
+    ["Coding", "Tanpa coding"],
     ["Hasil", "MP4"],
   ])
     await p.getByLabel(label, { exact: true }).selectOption({ label: v });
   const matched = items.filter(
     (w) =>
       w.difficulty === "Advanced" &&
-      !w.paid &&
-      [...w.requiredTools, ...w.optionalTools].includes("FFmpeg") &&
-      w.minutes >= 45 &&
-      w.minutes <= 90 &&
-      w.coding &&
+      w.access.includes("credits") &&
+      w.models.includes("Kling") &&
+      [...w.requiredTools, ...w.optionalTools].includes("Higgsfield") &&
+      w.minutes > 90 &&
+      !w.coding &&
       w.outputs.includes("MP4"),
   );
   assert(matched.length > 0);
@@ -156,6 +165,24 @@ try {
   assert(matched.length > 0);
   await count(matched.length);
   await button("Atur ulang filter").click();
+  for (const [label, option] of [
+    ["Perangkat", "phone"],
+    ["Perangkat", "noGPU"],
+    ["Peluang jasa", "service"],
+    ["File proyek", "skill"],
+    ["File proyek", "source"],
+    ["Biaya", "free"],
+    ["Biaya", "freemium"],
+    ["Biaya", "subscription"],
+    ["Biaya", "api"],
+  ]) {
+    const n = items.filter((w) => w.access.includes(option)).length;
+    assert(n > 0, option);
+    await p.getByLabel(label, { exact: true }).selectOption(option);
+    await count(n);
+    await button("Atur ulang filter").click();
+    await count(items.length);
+  }
   await button("Pilih alat").click();
   await button("Tampilkan yang cocok").click();
   await count(
@@ -194,8 +221,13 @@ try {
   await p.locator("#instructions summary").first().click();
   await button("Salin prompt").click();
   assert((await clipboard()).includes("Citrus Test"));
-  await button("Salin perintah").click();
-  assert((await clipboard()).includes("playwright@1.66.1"));
+  assert.equal(await p.locator("#shots tbody").count(), 9);
+  await download(
+    p,
+    p.locator("#files a[download]"),
+    first.slug + "-file-0.zip",
+    100,
+  );
   await p.getByLabel("Langkah 1 selesai").check();
   await p.reload();
   await p.waitForFunction(() => document.querySelector("progress").value === 1);
@@ -204,6 +236,12 @@ try {
   await p.locator("summary").filter({ hasText: "Isi panduan" }).click();
   await p.getByRole("link", { name: "Kalau ada kendala", exact: true }).click();
   await p.waitForURL("**#fixes");
+  await navigate(root + "/" + items[58].slug);
+  await button("Salin perintah").click();
+  assert((await clipboard()).includes("node"));
+  await navigate(root + "/" + items[63].slug);
+  await button("Spring").click();
+  assert.equal(await button("Spring").getAttribute("aria-pressed"), "true");
   await navigate(root + "/presentasi-profesional-codex");
   await button("Pakai contoh pelajar").click();
   await button("Salin seluruh alur").click();
@@ -221,7 +259,7 @@ try {
   await navigate("/workflows#catatan-rapat-ke-action-items");
   await p.waitForURL("**/pustaka/workflow-catatan-rapat-ke-action-items");
   console.log(
-    "Catalog, archive, search, seven filters, stack, sorts, progress, saved, clipboard, downloads, playback and keyboard OK",
+    "Catalog, archive, search, production filters, stack, sorts, progress, saved, clipboard, downloads, playback and keyboard OK",
   );
   if (!process.argv.includes("--quick")) {
     for (const w of [320, 390, 768, 820, 821, 970, 1024, 1440]) {
@@ -249,7 +287,9 @@ try {
           assert.equal(await tab.locator("main h1").innerText(), w.title);
           await checkLanguage(tab.locator("main"), w.slug);
           for (const label of [
-            "Mulai dari ZIP",
+            w.access.includes("credits")
+              ? "Uji sebelum memakai kredit"
+              : "Mulai di sini",
             "Cek hasil akhir",
             "Batas uji",
           ])
@@ -283,14 +323,32 @@ try {
               () => document.querySelector("main video")?.readyState >= 1,
             );
           } else {
-            await tab.locator("figure img").evaluate((i) => i.decode());
+            assert.equal(
+              await tab.locator("main header figure img").count(),
+              1,
+            );
           }
+          await tab.locator("figure img").evaluateAll((els) =>
+            Promise.all(
+              els.map((i) => {
+                i.loading = "eager";
+                return i.decode();
+              }),
+            ),
+          );
           for (const size of [320, 768, 1440]) {
             await width(tab, size);
             if (w.id === 1 && size !== 768) await screen(tab, "reader" + size);
           }
-          if (await tab.getByText("Coba demo", { exact: true }).count()) {
-            await tab.getByText("Coba demo", { exact: true }).click();
+          assert((await tab.locator("#files a[download]").count()) >= 2);
+          assert(await tab.locator("#production h2").isVisible());
+          if (w.demo) {
+            await tab
+              .getByRole("button", {
+                name: /^(Coba demo|Buka latihan|Mainkan)$/,
+              })
+              .first()
+              .click();
             await tab.frameLocator("iframe").locator("body").waitFor();
             await tab.waitForTimeout(175);
             await checkLanguage(

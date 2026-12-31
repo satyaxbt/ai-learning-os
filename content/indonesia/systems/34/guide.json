@@ -1,10 +1,10 @@
 {
   "id": 34,
   "slug": "pemotong-klip-wawancara",
-  "title": "Pemotongan Klip Video dengan Agen AI",
-  "description": "Pilih jawaban beserta pertanyaannya, atur ulang waktu subtitle, lalu ekspor klip vertikal enam detik dari terminal.",
+  "title": "Cara Bikin Pemotong Klip Video dengan Transkrip AI",
+  "description": "Transkripsikan ucapan di laptop, pilih rentang yang masih punya konteks, lalu ekspor klip vertikal dengan subtitle yang dimulai dari nol.",
   "category": "video",
-  "minutes": 40,
+  "minutes": 50,
   "related": [
     5,
     26,
@@ -18,39 +18,44 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser",
+    "Python",
+    "faster-whisper",
     "FFmpeg"
   ],
   "optionalTools": [
-    "Codex"
+    "Codex",
+    "DaVinci Resolve",
+    "Browser"
   ],
-  "setup": 5,
-  "processing": "Render sampel beberapa detik hingga beberapa menit.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "setup": 25,
+  "processing": "Waktu mengikuti durasi rekaman serta CPU. Gunakan uji singkat sebelum memproses satu wawancara penuh.",
+  "cost": "Transkripsi CPU dan ekspor FFmpeg lokal tidak memakai kredit. Pilihan kutipan dengan Codex mengikuti kuota paket atau biaya API.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
-  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "subscriptions": "Model Whisper small diunduh saat pertama dipakai. Tidak perlu akun transkripsi. Untuk agen editor opsional, cek jatah Codex sebelum memasukkan transkrip berizin.",
+  "hardware": "Komputer dengan Python 3.11, FFmpeg dan FFprobe. Contoh memakai CPU int8 dan tiga utas. Sediakan ruang untuk bobot sekitar 484 MB, lingkungan Python dan media.",
   "coding": true,
   "inputs": [
-    "sumber.mp4 dan transkrip.txt atau wawancara berizin"
+    "Rekaman MP4 bersuara yang boleh diolah atau sumber.mp4 latihan",
+    "klip.py dan brief-editor.md di folder edit"
   ],
   "outputs": [
     "MP4",
     "SRT",
-    "HTML"
+    "JSON",
+    "PY"
   ],
-  "preview": "Pemilih klip dengan transkrip simulasi. Kotak warna menandai area teks. Video uji di paket memakai bentuk geometris tanpa audio.",
-  "status": "End-to-end tested",
+  "preview": "Paket menyediakan video sintetis tanpa suara untuk latihan potong. edit/asr-uji-en.json menunjukkan transkrip aktual dari uji suara sintetis berbahasa Inggris.",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25. Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin.",
+  "tested": "Whisper small lokal membaca suara sintetis Inggris menjadi enam cue. Empat cue pilihan menghasilkan MP4 H.264 dengan AAC selama delapan detik. Demo tanpa suara menghasilkan enam detik. Uji suara menggunakan bahan sintetis internal. Akurasi percakapan Indonesia, framing wajah asli dan sesi Codex belum diuji.",
   "prerequisites": [
-    "Gunakan FFmpeg dengan encoder libx264 dan filter subtitles. Jalankan ffmpeg -filters untuk memeriksa. Siapkan izin narasumber sebelum mengolah rekaman sendiri.",
-    "Ekstrak seluruh ZIP ke folder baru. Buka terminal di folder sumber.mp4. Uji ffmpeg -version dan ffmpeg -filters sebelum menyiapkan subtitle.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Ekstrak ZIP dan buat folder kerja baru. Salin klip.py serta rekaman berizin sebagai sumber.mp4. Gunakan nama file sesuai contoh.",
+    "Pasang Python 3.11 dan FFmpeg dengan libx264, FFprobe dan filter subtitles. Periksa ffmpeg -filters. Perintah Python di bawah menggunakan Windows PowerShell.",
+    "Sediakan izin narasumber untuk transkripsi, penggunaan asisten serta distribusi klip secara terpisah."
   ],
   "paths": [
-    "Pilih 02 untuk latihan dengan sumber.mp4 dan transkrip.txt.",
-    "Untuk video sendiri, buat folder terpisah. Salin rekaman MP4 berizin sebagai sumber.mp4. Buka panel Gunakan rekaman sendiri dan ikuti tahap 2–4."
+    "Jalur suara asli memakai faster-whisper. Pilih rentang sendiri atau minta Codex membandingkan dua opsi dari JSON berizin.",
+    "Untuk latihan tanpa model, simpan klip.py, sumber.mp4 sintetis, edit/ucapan.json dan edit/pilihan.json dalam satu folder baru. Jalankan langsung python klip.py potong. Gunakan index.html untuk latihan dua kalimat secara manual."
   ],
   "variables": {
     "TEMA": "harga tertutup judul di HP",
@@ -59,60 +64,77 @@
   },
   "steps": [
     {
-      "title": "Tentukan batas kutipan",
-      "purpose": "Jawaban tanpa konteks bisa mengubah arti.",
-      "tool": "Editor teks",
-      "input": "sumber.mp4 dan transkrip.txt atau wawancara berizin",
+      "title": "Pisahkan sumber dan alat kerja",
+      "purpose": "Instalasi model dilakukan di lingkungan terpisah agar dependensi tidak tercampur.",
+      "tool": "Python dan FFmpeg",
+      "input": "Rekaman MP4 bersuara yang boleh diolah atau sumber.mp4 latihan",
       "actions": [
-        "Lihat transkrip.txt. Dua pasangan pertanyaan dan jawaban masing-masing enam detik. Cek urutan dengan video asli untuk proyek sendiri."
+        "Jalankan perintah dari folder kerja baru. Gunakan Python 3.11 dan faster-whisper 1.2.1. Pada macOS atau Linux ganti jalur Python lingkungan menjadi asr/bin/python.",
+        "Putar sumber.mp4. Jika tidak ada ucapan seperti pada video latihan, gunakan ucapan.json bawaan dan lewati transkripsi."
       ],
-      "prompt": "Dari transkrip {{TEMA}}, beri dua kandidat dengan waktu mulai, selesai, pertanyaan, jawaban dan kalimat yang hilang jika dipotong. Jangan buat kutipan baru.",
-      "output": "Dua kandidat lengkap",
-      "check": "Setiap klip memuat satu ide utuh.",
-      "fix": "Geser awal ke pertanyaan sebelumnya."
+      "prompt": "Tinjau bahan untuk {{TEMA}}. Sebutkan kebutuhan izin, kualitas suara, format orientasi dan kata teknis yang perlu kamus. Jangan mengunggah rekaman.",
+      "output": "Lingkungan ASR dan sumber yang sudah diperiksa",
+      "check": "FFprobe membaca video. Untuk jalur suara harus ada satu stream audio.",
+      "fix": "Jika tidak ada stream audio, cari rekaman asli sebelum memakai transkripsi.",
+      "command": "python -m venv asr\n.\\asr\\Scripts\\python.exe -m pip install faster-whisper==1.2.1\nffprobe -v error -show_entries stream=codec_name,codec_type -of csv sumber.mp4"
     },
     {
-      "title": "Pilih kandidat",
-      "purpose": "Pastikan posisi sumber sama dengan teks.",
-      "tool": "Browser",
-      "input": "Dua kandidat lengkap",
+      "title": "Turunkan waktu ucapan dari audio",
+      "purpose": "Kutipan yang akurat memerlukan timestamp, bukan perkiraan berdasarkan jumlah kata.",
+      "tool": "faster-whisper",
+      "input": "Lingkungan ASR dan sumber yang sudah diperiksa",
       "actions": [
-        "Di index.html pilih 02. Pastikan rentang contoh 6–12 detik dan jawaban menjelaskan dua kata yang dihapus.",
-        "Untuk rentang sendiri, isi Mulai, Ganti teks dan Akhir dengan detik dari sumber. Coba 2.25, 4.5 dan 7.25 pada salinan latihan. Ubah kedua kalimat sesuai rekaman. Klik Terapkan waktu dan teks."
+        "Jalankan mode transkrip. Model small menghasilkan waktu kata. Skrip mengelompokkan ucapan pendek dan menyimpan ucapan.json. Untuk cache yang sudah terisi tambahkan --offline.",
+        "Baca setiap ujung kalimat sambil mendengar sumber. Betulkan nama, negasi, pemenggalan dan baris berdurasi nol. Pertahankan id berurutan dan waktu yang tidak tumpang tindih."
       ],
-      "prompt": "Audit kandidat mulai {{MULAI}} sepanjang {{DURASI}}. Tunjukkan titik yang harus digeser jika kalimat atau napas terpotong.",
-      "output": "Batas klip terpilih",
-      "check": "Waktu harus berurutan dan berada di dalam durasi sumber.",
-      "fix": "Jika salah, periksa urutan cues di HTML."
+      "prompt": "Tandai istilah dan nama yang perlu didengar ulang pada transkrip {{TEMA}}. Kutip nomor id saja untuk bagian meragukan. Jangan mengganti kata yang tidak jelas tanpa bukti audio.",
+      "output": "ucapan.json berisi id, awal, akhir dan teks",
+      "check": "Setiap waktu dalam detik berada di dalam durasi sumber. Pemisahan kata tidak memutus negasi.",
+      "fix": "Bila bahasa campuran, periksa bagian bermasalah secara manual. Ganti --bahasa id ke en hanya untuk sumber berbahasa Inggris.",
+      "command": ".\\asr\\Scripts\\python.exe klip.py transkrip --bahasa id"
     },
     {
-      "title": "Geser waktu subtitle",
-      "purpose": "Berkas SRT dimulai dari nol untuk klip baru.",
-      "tool": "Browser",
-      "input": "Batas klip terpilih",
+      "title": "Pilih rentang dan framing",
+      "purpose": "Konteks sebelum dan sesudah kutipan menentukan apakah klip layak dipakai.",
+      "tool": "Codex atau editor teks",
+      "input": "ucapan.json berisi id, awal, akhir dan teks",
       "actions": [
-        "Klik Simpan subtitle. Pindahkan unduhan terbaru sebagai pilihan.srt ke folder sumber.mp4. Hindari memakai hasil lama dari unduhan bernomor ganda.",
-        "Untuk 02, bandingkan dengan dua.srt. Untuk rentang 2.25–7.25, pergantian teks harus muncul pada 00:00:02,250."
+        "Baca edit/brief-editor.md. Untuk jalur agen berikan hanya JSON yang disetujui dan minta dua pilihan. Dengarkan dua kalimat di kedua sisi setiap pilihan.",
+        "Tulis pilihan.json mengikuti edit/pilihan.json. Untuk demo, id 3 sampai 4 mengambil detik 6–12. Pilih bingkai utuh untuk dua wajah di sisi berlainan, atau tengah untuk subjek sentral."
       ],
-      "prompt": "Susun SRT kandidat {{MULAI}} berdurasi {{DURASI}}. Mulai dari nol, beri nomor berurutan dan jangan menambahkan teks di luar kutipan.",
-      "output": "Subtitle relatif",
-      "check": "Cue pertama dimulai dari nol. Cue terakhir berakhir di detik 6 untuk contoh 02 atau detik 5 untuk rentang sendiri.",
-      "fix": "Koreksi kode waktu sebelum render."
+      "prompt": "Baca ucapan.json untuk {{TEMA}}. Usulkan satu rentang sekitar {{DURASI}} dengan konteks utuh dan satu alternatif. Bandingkan dengan titik awal {{MULAI}} hanya jika id terkait ada. Beri alasan, lalu keluarkan objek JSON dari_id, sampai_id dan bingkai. Jangan mengubah transkrip.",
+      "output": "pilihan.json yang disetujui",
+      "check": "Kedua ID ada dan urut. Seluruh klip berlangsung antara 1 dan 90 detik.",
+      "fix": "Jika kata pertama ikut terpotong, revisi batas waktu sumber sambil melihat gelombang audio."
     },
     {
-      "title": "Potong dan tinjau",
-      "purpose": "Crop tengah bisa menghilangkan subjek.",
-      "tool": "FFmpeg",
-      "input": "Subtitle relatif",
+      "title": "Potong video dan hitung ulang cue",
+      "purpose": "Awal subtitle harus merujuk awal klip pendek.",
+      "tool": "Python dan FFmpeg",
+      "input": "pilihan.json yang disetujui",
       "actions": [
-        "Jalankan perintah di bawah hanya untuk 02. Untuk video sendiri salin seluruh perintah dari panel index.html sesudah menerapkan waktu terbaru dan jalankan dari folder sumber.mp4.",
-        "Putar hasil. Pastikan wajah dan teks tidak terpotong saat gambar dipangkas ke tengah. Cocokkan audio dengan pergantian teks."
+        "Jalankan mode potong dari folder empat berkas. Skrip mengecek batas, menulis klip.srt dan membakar subtitle ke klip.mp4. Audio asli dikodekan sebagai AAC bila tersedia.",
+        "Untuk sumber contoh, periksa dua cue mulai 0 dan 3 detik. Untuk rekaman asli, hindari baris lebih dari 42 karakter dan baca peringatan kecepatan teks."
       ],
-      "prompt": "Periksa perintah FFmpeg untuk klip {{TEMA}}. Pertahankan rasio 9:16, 30 fps dan subtitle relatif. Beri catatan jika sumber butuh crop berbeda.",
-      "output": "Klip H.264 vertikal",
-      "check": "Contoh 02 menghasilkan 6 detik, uji 2.25–7.25 menghasilkan 5 detik. Dua kalimat tampak bergantian.",
-      "fix": "Geser crop jika wajah keluar tepi.",
-      "command": "ffmpeg -n -ss 6 -i sumber.mp4 -t 6 -vf \"setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=pilihan.srt\" -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart hasil-2.mp4"
+      "prompt": "Hitung durasi dan waktu subtitle relatif untuk klip {{TEMA}} dari id yang dipilih. Tandai celah, tumpang tindih dan baris yang sulit dibaca. Jangan mengubah isi jawaban.",
+      "output": "klip.mp4 dan klip.srt",
+      "check": "Hasil memuat video 1080 × 1920 dengan dua teks pada demo. Rekaman bersuara tetap memiliki stream audio.",
+      "fix": "Bila perlu potong ulang gunakan folder revisi baru. Skrip menolak menimpa keluaran.",
+      "command": "python klip.py potong\nffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv klip.mp4"
+    },
+    {
+      "title": "Periksa di HP sebelum menerbitkan",
+      "purpose": "Crop vertikal bisa menghilangkan bukti visual atau pembicara.",
+      "tool": "Pemutar video atau DaVinci Resolve",
+      "input": "klip.mp4 dan klip.srt",
+      "actions": [
+        "Tonton sekali tanpa audio untuk keterbacaan, lalu dengan audio untuk sinkronisasi. Bandingkan akhir kalimat dengan rekaman panjang.",
+        "Cek ruang tombol platform dan posisi wajah. Jika perlu gunakan mode utuh atau atur kamera di editor. Simpan keputusan dan persetujuan."
+      ],
+      "prompt": "Susun catatan persetujuan klip {{TEMA}}. Pisahkan konteks, framing, sinkronisasi dan izin. Tandai belum diperiksa bila video atau catatan peninjau tidak tersedia.",
+      "output": "Klip siap diajukan ke peninjau",
+      "check": "Peninjau dapat mengidentifikasi narasumber, pertanyaan dan jawaban yang utuh.",
+      "fix": "Tahan distribusi bila konteks, atribusi atau izin belum jelas."
     }
   ],
   "troubleshooting": [
@@ -136,12 +158,24 @@
     }
   ],
   "delivery": [
-    "Simpan hasil-2.mp4 atau hasil-sendiri.mp4 dengan pilihan.srt dan catatan waktu sumber. Putar ulang dengan audio bila ada. Tandai video latihan sebagai contoh sintetis."
+    "Kemas klip.mp4, klip.srt, pilihan.json serta catatan peninjau. Pisahkan rekaman penuh dan transkrip privat dari paket distribusi."
   ],
   "advanced": [
-    "Pisahkan waktu mulai tiap cue dari indeks array agar panjang jawaban bisa berubah."
+    "Untuk narasumber bergantian, buat versi utuh lalu tata ulang framing di DaVinci Resolve berdasarkan pergantian pembicara. Gunakan keyframe posisi seperlunya dan awasi teks di tepian."
   ],
   "sources": [
+    {
+      "title": "faster-whisper dan waktu per kata",
+      "url": "https://github.com/SYSTRAN/faster-whisper"
+    },
+    {
+      "title": "Whisper OpenAI",
+      "url": "https://github.com/openai/whisper"
+    },
+    {
+      "title": "DaVinci Resolve",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+    },
     {
       "title": "Filter FFmpeg",
       "url": "https://ffmpeg.org/ffmpeg-filters.html"
@@ -153,20 +187,20 @@
   ],
   "shots": [
     {
-      "time": "0–3 dtk",
-      "visual": "Pertanyaan",
-      "camera": "Tengah",
-      "motion": "Potong langsung",
-      "audio": "Contoh hening",
-      "prompt": "Tampilkan pertanyaan {{TEMA}} tanpa mengubah kata."
+      "time": "0–3 detik",
+      "visual": "Pertanyaan tentang revisi poster",
+      "camera": "Bingkai tengah",
+      "motion": "Biarkan pertanyaan selesai",
+      "audio": "Dengarkan bagian sebelum jawaban",
+      "prompt": "Pastikan pertanyaan untuk {{TEMA}} tidak mengubah arti jawaban."
     },
     {
-      "time": "3–6 dtk",
-      "visual": "Jawaban",
-      "camera": "Tetap",
-      "motion": "Ganti subtitle",
-      "audio": "Contoh hening",
-      "prompt": "Tahan jawaban hingga akhir {{DURASI}}."
+      "time": "3–6 detik",
+      "visual": "Jawaban menghapus dua kata",
+      "camera": "Jaga ruang aman subtitle",
+      "motion": "Teks berganti satu kali",
+      "audio": "Cek kata terakhir sebelum potong",
+      "prompt": "Cek durasi {{DURASI}} dari awal {{MULAI}} terhadap batas ucapan kedua."
     }
   ]
 }

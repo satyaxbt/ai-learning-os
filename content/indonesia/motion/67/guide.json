@@ -1,0 +1,227 @@
+{
+  "id": 67,
+  "slug": "iklan-produk-cinematic-blender",
+  "title": "Cara Bikin Iklan Produk Cinematic di Blender",
+  "description": "Buat iklan soda KALA dari model kaleng, label melengkung, embun dan dua irisan jeruk. Atur pantulan, arah kamera dan bunyi saat kaleng menyentuh meja.",
+  "category": "video",
+  "tags": [
+    "Blender",
+    "Product commercial",
+    "Lighting",
+    "3D"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Blender",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "Claude Code",
+    "Node.js"
+  ],
+  "setup": 30,
+  "minutes": 210,
+  "processing": "Di mesin uji, 216 frame EEVEE 720p selesai sekitar 3 menit 21 detik. Ulangi tes empat frame lebih dulu.",
+  "cost": "Render lokal Rp0 di perangkat yang tersedia. Claude Code opsional mengikuti kuota atau tarif akun. Anggarkan terpisah untuk model kemasan, font, talent atau lisensi merek klien.",
+  "paid": false,
+  "subscriptions": "Render contoh bisa dijalankan tanpa layanan cloud. Sesi Claude Code opsional memerlukan akses paket atau biaya API tersendiri.",
+  "hardware": "Blender 5.2.3 LTS dan GPU kompatibel EEVEE. Contoh dirender dengan GTX 1650 4 GB. Siapkan ruang 2 GB untuk urutan PNG.",
+  "coding": true,
+  "inputs": [
+    "Brief produk dan ukuran label",
+    "kala.blend siap dibuka atau iklan.py sebagai pembangun scene",
+    "Efek nonmusik efek.wav"
+  ],
+  "outputs": [
+    "MP4",
+    "Scene .blend",
+    "Urutan PNG",
+    "Peta pencahayaan",
+    "Timeline CSV"
+  ],
+  "preview": "Iklan sembilan detik dari render 3D Blender EEVEE. KALA merupakan produk fiktif. Semua bentuk dan efek dibuat khusus untuk latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tiga kamera dan material dibuat lewat Python Blender. EEVEE merender 216 frame 1280 × 720. Jarak huruf, arah strip light dan tekstur jeruk diperbaiki setelah uji still. Model dan merek fiktif. Contoh tidak mewakili formula, dimensi pabrik, simulasi cairan atau persetujuan iklan komersial.",
+  "prerequisites": [
+    "Unduh Blender 5.2 LTS dan FFmpeg berisi libx264, AAC serta ffprobe. Buka terminal di folder kala.blend. Uji blender --version dan ffmpeg -version. Jika Blender tidak di PATH, gunakan jalur program di komputer kamu. Di PowerShell awali jalur yang dikutip dengan &.",
+    "Simpan salinan proyek. iklan.py menginisialisasi scene kosong dan menyimpan kala.blend. Jalankan perintah di proses Blender baru dalam folder salinan. Hindari menjalankannya di editor berisi pekerjaan lain.",
+    "Pelajari STUDIO.md. Gunakan label fiktif untuk latihan. Untuk produk klien, minta file cetak asli, ukuran kemasan, panduan warna, persetujuan klaim dan lisensi aset."
+  ],
+  "paths": [
+    "Untuk mengubah kamera dan pencahayaan secara visual, buka kala.blend. Geser keyframe di Dope Sheet, simpan versi baru dan render melalui menu Render Animation.",
+    "Untuk mengubah bentuk, varian atau teks sablon secara presisi, edit iklan.py dan bangun ulang. Buka Claude Code dari folder salinan bila ingin peninjauan script. Arahkan ke skills/iklan-produk-cinematic-blender/SKILL.md dan tinjau diff sebelum menjalankan hasil."
+  ],
+  "variables": {
+    "PROYEK": "KALA, soda jeruk merah",
+    "DETAIL": "kaleng merah dengan logo krem, dua irisan jeruk, tiga kamera dan durasi 216 frame"
+  },
+  "steps": [
+    {
+      "title": "Mulai dari packshot akhir",
+      "purpose": "Pastikan produk bisa dikenali sebelum menghabiskan waktu untuk detail.",
+      "tool": "Blender dan Claude Code opsional",
+      "input": "Brief produk dan ukuran label",
+      "actions": [
+        "Buka kala.blend lalu pilih frame 193 dalam tampilan kamera. Lihat tiga lapis perhatian. Nama KALA paling besar, lambang matahari di tengah, varian di bawah. Pakai frame ini sebagai patokan seluruh shot.",
+        "Untuk mulai dari script, buka iklan.py. Ganti BRAND dan VARIAN. Label ini memakai glyph yang dibengkokkan ke permukaan. Untuk logo dengan proporsi khusus, minta desain vektor asli dan petakan pada UV produk sebelum persetujuan. Jalankan perintah berikut hanya di folder kerja terpisah."
+      ],
+      "output": "Scene yang punya identitas jelas",
+      "prompt": "Baca STUDIO.md dan iklan.py untuk {{PROYEK}}. Pertahankan {{DETAIL}}. Beri peta bagian model, saran satu perubahan agar merek lebih jelas dan titik yang perlu verifikasi pemilik merek. Jangan mengganti klaim atau menjalankan script.",
+      "check": "Scene memiliki objek 01 • Kaleng dan tiga marker kamera.",
+      "fix": "Jika kata terjepit, kurangi ukuran di letter atau pecah varian ke baris terpisah. Hindari memperlebar badan hanya demi logo.",
+      "command": "blender --background --factory-startup --python-exit-code 1 --python iklan.py"
+    },
+    {
+      "title": "Bangun pantulan dari bentuk dasar",
+      "purpose": "Satu garis cahaya yang konsisten memperlihatkan bahan dan kelengkungan.",
+      "tool": "Blender Shader Editor",
+      "input": "Scene yang punya identitas jelas",
+      "actions": [
+        "Di material Cat delima, lihat Metallic 0,47 dan Roughness 0,27. Bandingkan dengan Aluminium yang lebih reflektif. Gerakkan Strip kanan sepanjang sumbu Y sedikit demi sedikit sambil melihat frame 29.",
+        "Catat sisi logo yang tertutup cahaya. Geser sumber, bukan warna logo. Cyclorama yang kasar menahan pantulan persegi softbox. Pertahankan AgX saat membandingkan revisi dan pakai sampel warna cetak untuk produk nyata."
+      ],
+      "output": "Dua still untuk membandingkan pantulan",
+      "prompt": "Periksa gambar makro dan packshot {{PROYEK}}. Tandai bagian tinta yang menyatu dengan strip light dan bedakan dari permukaan logam. Beri satu revisi posisi lampu tanpa mengubah warna merek.",
+      "check": "Embun terbaca di tepi. K dan A tetap memiliki kontras terhadap merah.",
+      "fix": "Kalau lantai memantulkan bentuk kotak, naikkan roughness Panggung dari nilai uji yang terlalu licin. Contoh akhir memakai 0,67."
+    },
+    {
+      "title": "Sinkronkan tiga kamera dan satu rig",
+      "purpose": "Pusat rotasi yang sama menjaga sablon, tutup dan embun bergerak bersama.",
+      "tool": "Blender Camera dan Graph Editor",
+      "input": "Dua still untuk membandingkan pantulan",
+      "actions": [
+        "Scrub frame 46–54. Gerak balik kecil menyiapkan putaran ke kanan. Bandingkan lensa A 68 mm, B 45 mm dan C 48 mm. Kamera berganti pada f49 dan f137. Pastikan gerak kemasan berlanjut melintasi kedua cut.",
+        "Lihat slice_rig. Offset irisan kedua lima frame, jadi keduanya tidak jatuh bersamaan. Pada keyframe f165, f172 dan f185, tinggi pusat 1,80 → 1,86 → 1,80. Pantulan dibuat dengan keyframe. Di Graph Editor gunakan handle Auto Clamped jika posisi menembus lantai."
+      ],
+      "output": "Empat frame tinjauan",
+      "prompt": "Susun uji transisi {{PROYEK}} di 48/49 dan 136/137. Pertahankan {{DETAIL}}. Tandai hal yang perlu dirasakan sekali lihat dan bedakan gerak kamera dari putaran produk.",
+      "check": "Frame uji menampilkan variasi sudut yang jelas. Kedua irisan tidak menutupi tulisan pada akhir film.",
+      "fix": "Jika jeruk dan kaleng berpotongan, geser posisi lateral pada frame 90 dan 95. Periksa dari atas sebelum menilai lagi lewat kamera.",
+      "command": "blender -b kala.blend -f 1,43,96,193"
+    },
+    {
+      "title": "Uji bahan frame demi frame",
+      "purpose": "Simpan PNG supaya satu kesalahan bisa diperbaiki tanpa mengulang film.",
+      "tool": "Blender EEVEE",
+      "input": "Empat frame tinjauan",
+      "actions": [
+        "Buka folder bingkai. Bandingkan sablon pada f0043.png dengan f0193.png. Lihat tepi bergerigi, pantulan, dan benturan huruf. Simpan revisi scene sebelum merender penuh.",
+        "Jalankan perintah dari folder yang berisi kala.blend. Gunakan -s 85 -e 110 -a bila hanya merender ulang bagian putar. Pastikan semua gambar berasal dari versi material yang sama."
+      ],
+      "output": "216 PNG bernomor",
+      "prompt": "Buat daftar kontrol frame dari {{PROYEK}}. Pilih satu untuk sablon, satu untuk embun dan satu untuk batas bawah kaleng. Tulis nomor ulang render jika bidang merah berubah antarkamera.",
+      "check": "Urutan lengkap dimulai dari f0001.png dan berakhir di f0216.png.",
+      "fix": "Jika render terlalu berat, gunakan resolusi 50 persen untuk uji. Kembalikan ke 100 persen dan render ulang semua frame untuk master.",
+      "command": "blender -b kala.blend -s 1 -e 216 -a"
+    },
+    {
+      "title": "Kunci benturan ke suara dan lakukan uji ingatan",
+      "purpose": "Penonton harus mengenali produk walau perangkatnya dibisukan.",
+      "tool": "FFmpeg",
+      "input": "216 PNG bernomor",
+      "actions": [
+        "Jalankan perintah di bawah. Isyarat suara dihitung dari nol. Bunyi kontak f164 pada WAV jatuh pada frame 165 di Blender. Gunakan node bunyi.mjs hanya bila ingin menggeser cue dan membuat ulang WAV.",
+        "Putar sekali tanpa audio. Minta penonton menyebut merek dan rasa. Jika yang diingat hanya warna merah, ulangi shot C dengan strip light lebih jauh dari tulisan dan tahan logo sampai selesai."
+      ],
+      "output": "kala.mp4",
+      "prompt": "Bandingkan packshot {{PROYEK}} dengan brief {{DETAIL}}. Baca merek dan varian dari still akhir tanpa mengecek naskah. Bila tertutup cahaya, tunjuk lampu yang perlu digeser dan jelaskan alasan visualnya.",
+      "check": "Sembilan detik pada 24 fps. Tidak ada bingkai gelap di awal atau suara terputus di akhir.",
+      "fix": "Kalau ketukan terlambat, periksa -framerate sebelum input dan -start_number 1. Jangan memperbaiki offset dengan mengubah fps output.",
+      "command": "ffmpeg -n -framerate 24 -start_number 1 -i bingkai/f%04d.png -i efek.wav -map 0:v -map 1:a -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart kala.mp4"
+    }
+  ],
+  "shots": [
+    {
+      "time": "f1–48",
+      "visual": "Detail embun dan nama",
+      "camera": "A, 68 mm dari kiri",
+      "motion": "Putar −54° menuju −8° dengan perlambatan",
+      "audio": "Desis ringan di awal",
+      "prompt": "Rencanakan makro {{PROYEK}} dengan satu pantulan yang menjelaskan lengkung kemasan."
+    },
+    {
+      "time": "f49–95",
+      "visual": "Kaleng berputar di udara",
+      "camera": "B, 45 mm lebih lebar",
+      "motion": "Ancang-ancang f54, jeruk kedua tertinggal 5 frame",
+      "audio": "Benturan f49 dan desis",
+      "prompt": "Periksa arah sudut {{PROYEK}} dari f48 ke f49 sebelum menambahkan irisan."
+    },
+    {
+      "time": "f96–136",
+      "visual": "Jeruk turun di dua sisi",
+      "camera": "Kamera B mendekat pelan",
+      "motion": "Kurva Bézier menahan akhir putaran",
+      "audio": "Sapuan menjelang cut",
+      "prompt": "Cari dua irisan {{PROYEK}} di f96 dan cek apakah varian masih terlihat."
+    },
+    {
+      "time": "f137–185",
+      "visual": "Tiba di meja",
+      "camera": "C, 48 mm dekat garis produk",
+      "motion": "Pantulan pendek f165–172–185",
+      "audio": "Kontak pada f165 Blender",
+      "prompt": "Rancang satu pantulan untuk {{PROYEK}}. Cek benturan bagian bawah dan jarak bayangan."
+    },
+    {
+      "time": "f186–216",
+      "visual": "Packshot akhir",
+      "camera": "Kunci sumbu tengah",
+      "motion": "Tidak ada rotasi logo, tahan 31 frame",
+      "audio": "Biarkan desis mereda",
+      "prompt": "Uji apakah nama dan rasa {{PROYEK}} dapat dikenali tanpa suara pada bingkai akhir."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Sablon pecah",
+      "cause": "Permukaan teks terlalu jauh dari badan",
+      "fix": "Periksa radius di wrap dan kepadatan mesh.",
+      "fallback": "Kembali ke mesh dalam kala.blend."
+    },
+    {
+      "symptom": "Kamera yang salah aktif",
+      "cause": "Marker adegan dipindah",
+      "fix": "Cek ikatan kamera pada f1, f49 dan f137.",
+      "fallback": "Render empat still uji."
+    },
+    {
+      "symptom": "Film berhenti di tengah",
+      "cause": "Ada nomor PNG yang hilang",
+      "fix": "Render nomor tersebut dengan -f.",
+      "fallback": "Ekspor ulang urutan penuh ke folder kosong."
+    }
+  ],
+  "delivery": [
+    "Simpan kala.mp4, scene final, catatan perubahan dan urutan PNG. Gunakan frame 193 untuk bukti baca merek.",
+    "Tinjau kontras dan rasio warna pada perangkat sasaran. Dapatkan persetujuan materi produk sebelum distribusi."
+  ],
+  "advanced": [
+    "Untuk versi 9:16, atur kembali jarak kamera dan lintasan kedua irisan. Uji frame 96 agar aset samping tetap bisa terbaca. Hindari memotong bagian tengah dari master horizontal."
+  ],
+  "sources": [
+    {
+      "title": "Blender · Operator render",
+      "url": "https://docs.blender.org/api/main/bpy.ops.render.html"
+    },
+    {
+      "title": "Blender · Transformasi tampilan",
+      "url": "https://docs.blender.org/manual/en/5.2/render/color_management/displays_views.html"
+    },
+    {
+      "title": "FFmpeg · Pemilihan stream dan codec",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    }
+  ],
+  "related": [
+    65,
+    26,
+    68
+  ]
+}

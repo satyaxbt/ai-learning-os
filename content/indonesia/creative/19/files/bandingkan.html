@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jam Pulang · Papan seleksi</title>
+    <style>
+      body {
+        background: #f4ecdf;
+        color: #321f4f;
+        font: 17px/1.5 Arial;
+        margin: 4vw auto;
+        width: min(90vw, 1280px);
+      }
+      h1 {
+        font: normal clamp(40px, 6vw, 82px)/1 Georgia;
+        letter-spacing: -0.05em;
+        margin: 0.3em 0;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+      }
+      label {
+        display: block;
+        font-weight: bold;
+      }
+      input,
+      button {
+        font: inherit;
+        max-width: 100%;
+        color: inherit;
+      }
+      input {
+        display: block;
+        font-size: 14px;
+        margin: 6px 0 14px;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #321f4f;
+        background: white;
+      }
+      button {
+        border: 0;
+        border-radius: 50px;
+        color: #fff;
+        background: #321f4f;
+        padding: 12px 19px;
+        margin: 18px 0;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mana yang paling konsisten?</h1>
+    <p>
+      Masukkan tiga hasil dari sesi generasi kamu. Gambar diproses di perangkat
+      ini. Periksa warna, arah bayangan dan tekstur pada skala yang sama.
+    </p>
+    <section>
+      <label
+        >01 · Kontrol<input
+          type="file"
+          accept="image/png,image/jpeg,image/webp" /></label
+      ><label
+        >02 · Revisi lokal<input
+          type="file"
+          accept="image/png,image/jpeg,image/webp" /></label
+      ><label
+        >03 · Uji subjek baru<input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+      /></label>
+    </section>
+    <canvas
+      width="1800"
+      height="864"
+      aria-label="Kontrol, revisi dan subjek baru"
+    ></canvas>
+    <button disabled>Simpan papan PNG</button>
+    <p role="status" id="status"></p>
+    <script>
+      const kanvas = document.querySelector("canvas"),
+        ctx = kanvas.getContext("2d"),
+        tombol = document.querySelector("button"),
+        foto = [null, null, null],
+        msg = document.querySelector("#status");
+      function gambar() {
+        ctx.fillStyle = "#fff9f0";
+        ctx.fillRect(0, 0, 1800, 864);
+        foto.forEach((img, i) => {
+          const x = i * 600 + 20;
+          ctx.fillStyle = "#eee4ce";
+          ctx.fillRect(x, 20, 560, 720);
+          if (img) {
+            const s = Math.min(560 / img.width, 720 / img.height),
+              w = img.width * s,
+              h = img.height * s;
+            ctx.drawImage(img, x + (560 - w) / 2, 20 + (720 - h) / 2, w, h);
+          }
+          ctx.fillStyle = "#321f4f";
+          ctx.font = "bold 37px Arial";
+          ctx.fillText(
+            ["01   Kontrol", "02   Revisi lokal", "03   Subjek baru"][i],
+            x,
+            807,
+          );
+        });
+        tombol.disabled = foto.some((v) => !v);
+      }
+      document.querySelectorAll("input").forEach(
+        (el, i) =>
+          (el.onchange = async () => {
+            const file = el.files[0];
+            if (!file) return;
+            msg.textContent = "";
+            foto[i]?.close();
+            foto[i] = null;
+            gambar();
+            if (
+              file.size > 16000000 ||
+              !["image/webp", "image/jpeg", "image/png"].includes(file.type)
+            ) {
+              msg.textContent = "Gunakan JPG, WebP atau PNG hingga 16 MB.";
+              return;
+            }
+            try {
+              foto[i] = await createImageBitmap(file);
+              gambar();
+            } catch {
+              msg.textContent = "Gambar gagal dibaca. Coba PNG lain.";
+            }
+          }),
+      );
+      tombol.onclick = () =>
+        kanvas.toBlob((blob) => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "papan-seleksi.png";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+        });
+      gambar();
+    </script>
+  </body>
+</html>

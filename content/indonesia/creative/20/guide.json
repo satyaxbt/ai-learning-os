@@ -1,7 +1,7 @@
 {
   "id": 20,
   "slug": "dua-puluh-gaya-logo",
-  "title": "Eksplorasi Satu Logo dalam 20 Gaya Visual",
+  "title": "Cara Bikin 20 Variasi Visual dari Satu Logo",
   "description": "Pakai kontur logo sendiri di 20 versi grafis. Simpan seluruh papan sebagai SVG atau ambil petak yang dipilih.",
   "category": "design",
   "tags": [
@@ -16,19 +16,20 @@
   ],
   "optionalTools": [
     "ChatGPT",
-    "Codex"
+    "Figma"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 85,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tidak perlu langganan untuk papan. Kritik dan mockup opsional mengikuti kuota ChatGPT. Figma Starter cukup untuk komposisi sederhana.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
     "pijar.svg dan bentuk logo orisinal",
-    "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya."
+    "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya.",
+    "matriks-logo.csv"
   ],
   "outputs": [
     "SVG",
@@ -37,14 +38,13 @@
   "preview": "Papan empat kolom lima baris dengan satu siluet Pijar dalam 20 perlakuan grafis. Kaca dan bordir adalah interpretasi vektor.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Dari salinan baru di Chrome, tag SVG mentah ditolak. Logo wajik baru muncul pada 20 petak ekspor dengan bayangannya. Lebar papan SVG 1000 piksel. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "tested": "Dari salinan baru di Chrome, tag SVG mentah ditolak. Logo wajik baru muncul pada 20 petak ekspor dengan bayangannya. Lebar papan SVG 1000 piksel. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji. Mockup generatif dan produksi fisik tidak dilakukan.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP. Buka pijar.svg sebagai teks dan matriks-logo.csv sebagai lembar seleksi. Gunakan logo yang kamu miliki atau berhak ubah.",
+    "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya."
   ],
   "paths": [
-    "Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis. Pilih Lihat hasil lalu Unduh hasil. Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
+    "Gunakan papan SVG untuk menjaga kontur saat membandingkan gaya. Pakai ChatGPT untuk membaca perbedaan dan memilih tiga eksperimen. Jika ingin contoh aplikasi fisik, buat mockup terpisah dan pasang master vektor setelahnya.",
     "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik."
   ],
   "variables": {
@@ -95,10 +95,25 @@
       "fix": "Kalau tekstur membentuk garis palsu, sederhanakan isian atau gunakan versi tanpa pola."
     },
     {
+      "title": "Pilih tiga kandidat berdasarkan kebutuhan",
+      "tool": "ChatGPT",
+      "purpose": "Efek yang menarik pada ukuran besar bisa menghilangkan ruang negatif saat logo diperkecil.",
+      "actions": [
+        "Simpan gambar papan sebagai tangkapan layar lalu lampirkan ke ChatGPT dengan izin pemilik logo. Sertakan tujuan aplikasi, misalnya stiker 30 mm atau header 125 piksel. Minta penilaian kontur, kontras dan keterbacaan. Periksa setiap alasan secara manual.",
+        "Isi matriks-logo.csv. Gunakan nilai 0 untuk gagal, 1 untuk perlu revisi dan 2 untuk lolos. Tolak efek dengan skor kontur nol, lalu pilih tiga gaya dengan karakter berbeda.",
+        "Jika membuat mockup bahan melalui fitur gambar, minta foto permukaan polos dengan area depan kosong. Tempatkan SVG asli di atasnya di Figma. Jangan menjadikan logo yang digambar ulang model sebagai master cetak."
+      ],
+      "prompt": "Bandingkan {{GAYA}} dari papan {{LOGO}} pada ukuran 250 dan 125 piksel. Catat rongga yang menutup, tepi palsu, kontras rendah dan risiko bahan. Pilih maksimum tiga kandidat berdasarkan matriks-logo.csv. Jika diminta membuat latar, buat permukaan enamel polos tampak depan dengan cahaya samping, tanpa logo atau tulisan.",
+      "output": "Matriks penilaian dan daftar tiga kandidat",
+      "check": "Pilihan akhir lolos uji kontur pada dua ukuran dan jelas perbedaannya.",
+      "fix": "Bandingkan versi tanpa efek dan singkirkan kandidat yang memerlukan perubahan bentuk dasar.",
+      "input": "Tiga bukti pembanding"
+    },
+    {
       "title": "Kemas pilihan yang berguna",
       "purpose": "Penerima perlu tahu pilihan untuk layar dan mana yang perlu diuji lagi.",
       "tool": "Browser",
-      "input": "Tiga bukti pembanding",
+      "input": "Matriks penilaian dan daftar tiga kandidat",
       "actions": [
         "Klik satu gaya yang ingin dikirim. File dimulai dengan logo- lalu nama gaya, misalnya logo-Enamel.svg. Tiap petak menyertakan latar dan bayangan.",
         "Klik Unduh papan SVG untuk menyimpan semua gaya di papan-logo.svg. Buka file sendiri. Periksa empat kolom dan lima baris. Simpan sumber bentuk tanpa efek secara terpisah."
@@ -110,7 +125,7 @@
     },
     {
       "title": "Ganti logo Pijar dengan logomu",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Buka pijar.svg di editor teks untuk melihat contoh. Salin isi tanda kutip setelah d= dari satu path tertutup berskala 0–100. Jangan sertakan tag, transformasi atau kode lain.",
+      "purpose": "Buka pijar.svg di editor teks untuk melihat contoh. Salin isi tanda kutip setelah d= dari satu path tertutup berskala 0–100. Jangan sertakan tag, transformasi atau kode lain.",
       "tool": "Browser",
       "input": "Paket variasi logo",
       "actions": [
@@ -126,20 +141,19 @@
       "fix": "Jika viewBox sumber lebih besar, samakan skala koordinat sebelum menempel. Coba wajik dulu untuk memisahkan masalah templat dari data logo."
     },
     {
-      "title": "Ekspor dan buka papan-logo.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Kemas papan dan master asli",
+      "purpose": "Klien perlu tahu variasi mana yang berupa interpretasi grafis dan mana yang siap diuji ke vendor.",
       "tool": "Browser",
       "input": "Pratinjau papan-logo.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk papan-logo-proyek.html. Tekan Unduh hasil untuk papan-logo.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin papan-logo.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Simpan proyek, lalu unduh papan-logo.html. Gunakan tombol ekspor papan dan klik tiga petak terpilih untuk menyimpan SVG satuan.",
         "Buka papan-logo.svg sebagai gambar. Bandingkan versi Bordir dan Kaca dengan dua file kartu tunggal yang diunduh.",
         "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk papan-logo.html milik {{LOGO}}. Fokus pada {{GAYA}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Semua kartu memakai tanda baru. Bentuk dasar sama dan tidak terpotong di tepi petak.",
+      "prompt": "Tinjau daftar serah terima {{LOGO}}. Cocokkan nama {{GAYA}} dengan file, ukuran uji, status hak pakai dan kelayakan pemakaian. Cantumkan materi yang tetap membutuhkan sampel produksi.",
       "output": "papan-logo.html dan papan-logo.svg",
-      "check": "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
-      "fix": "Buka papan-logo-proyek.html lalu klik Ubah contoh. Jika viewBox sumber lebih besar, samakan skala koordinat sebelum menempel. Coba wajik dulu untuk memisahkan masalah templat dari data logo. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan bentuk dasar tanpa efek, papan-logo.svg, tiga kandidat terpilih dan matriks skor. Tandai kebutuhan pengujian bahan sebelum mencetak atau membordir.",
+      "fix": "Bila gradien atau arsiran hilang di aplikasi klien, cek SVG asli di browser dan buat salinan yang lebih sederhana untuk aplikasi tersebut."
     }
   ],
   "troubleshooting": [
@@ -163,14 +177,20 @@
     }
   ],
   "delivery": [
-    "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
-    "Simpan papan-logo-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik."
+    "Serahkan bentuk dasar tanpa efek, papan-logo.svg, tiga kandidat terpilih dan matriks skor. Tandai kebutuhan pengujian bahan sebelum mencetak atau membordir."
   ],
   "advanced": [
     "Tambahkan pengujian skala otomatis dengan dua ukuran petak. Buat perbandingan siluet memakai fill tunggal untuk menghindari salah baca akibat bayangan."
   ],
   "sources": [
+    {
+      "title": "OpenAI · gambar di ChatGPT",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Figma · ekspor aset",
+      "url": "https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma-Design"
+    },
     {
       "title": "Gambar vektor SVG",
       "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"

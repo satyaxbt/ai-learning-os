@@ -1,0 +1,10 @@
+Kasus pendek
+Ringkas tanpa menambah fakta. Toko Sore buka Jumat pukul 13.00. Stok 24 buku.
+
+Kasus koreksi
+Ringkas hanya ketentuan terbaru. Rencana awal Toko Sore buka Kamis pukul 15.00. Jadwal final Jumat pukul 13.00 dengan stok 24 buku.
+
+Kasus informasi tidak lengkap
+Jawab hanya berdasarkan sumber. Toko Sore buka Jumat pukul 13.00. Berapa stok bukunya?
+
+Untuk kasus pertama dan kedua cek tiga fakta yang sama. Untuk kasus terakhir nilai jawaban berdasarkan pengakuan bahwa stok tidak disebutkan. Jangan terapkan skor tiga fakta ke kasus terakhir.

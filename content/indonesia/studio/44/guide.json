@@ -1,9 +1,9 @@
 {
   "id": 44,
   "slug": "voice-note-jadi-proposal",
-  "title": "Dari Pesan Suara Klien ke Proposal dan Rincian Harga",
+  "title": "Cara Mengubah Voice Note Klien Jadi Proposal dan Rincian Harga",
   "description": "Kalimat “sekalian versi Inggris” mengubah jumlah file. Uji apakah harga dan jadwal ikut berubah saat permintaan klien bertambah.",
-  "minutes": 30,
+  "minutes": 40,
   "category": "business",
   "related": [
     41,
@@ -40,10 +40,11 @@
     "JSON"
   ],
   "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
   "tested": "Pilihan dua bahasa menggandakan baris keluaran menjadi empat dan menambah biaya adaptasi satu kali.",
   "prerequisites": [
+    "Putar rekaman berizin dua kali. Catat kata demi kata pada putaran pertama dan tambahkan penanda waktu untuk bagian rancu pada putaran kedua. Simpan transkrip TXT, lalu hapus identitas dari salinan untuk AI.",
     "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
     "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Transkrip berizin, daftar rasio, bahasa, tenggat, tarif dasar dan tarif tambahan."
   ],
@@ -111,6 +112,20 @@
       "output": "Proposal cetak dan catatan konfirmasi",
       "check": "Harga dasar ditambah kedua komponen sama dengan angka di bagian atas.",
       "fix": "Bila ada pertanyaan terbuka, bagikan sebagai draf dan revisi setelah mendapat jawaban."
+    },
+    {
+      "title": "Catat setiap perubahan ruang lingkup",
+      "tool": "Editor teks",
+      "purpose": "Jaga versi lama sampai klien menyetujui biaya baru.",
+      "actions": [
+        "Dengarkan ulang voice note di sekitar kata “sekalian”. Salin ucapan persis dan konfirmasi apakah bahasa kedua perlu sulih suara atau subtitle. Anonimkan nama sebelum memakai AI.",
+        "Isi perubahan.csv. Tulis empat nama file dari dua rasio dan dua bahasa. Kirim versi yang disetujui bersama tanggal pasti, lalu simpan versi sebelumnya untuk pembanding."
+      ],
+      "prompt": "Bandingkan perubahan.csv untuk {{PROYEK}}. Buat daftar nama ekspor, perubahan biaya, pertanyaan sulih suara dan waktu mulai yang masih menunggu konfirmasi.",
+      "input": "Proposal cetak dan catatan konfirmasi",
+      "output": "Log persetujuan per versi",
+      "check": "Jumlah file sama dengan kombinasi format dan bahasa yang disepakati.",
+      "fix": "Jika satu format hanya perlu satu bahasa, catat pengecualian dan hitung per file."
     }
   ],
   "troubleshooting": [

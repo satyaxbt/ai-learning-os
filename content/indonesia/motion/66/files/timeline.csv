@@ -1,0 +1,6 @@
+"masuk","keluar_eksklusif","fps","detik_masuk","detik_keluar","visual","kamera","gerak","audio"
+"0","60","30","0.000","2.000","Lingkaran dan jari-jari","Tahan skala tetap","Tulis pertanyaan, munculkan radius","Ketuk f23"
+"60","150","30","2.000","5.000","Dua kelompok warna","Bidang pandang tetap","Ganti radius dengan 20 juring","Aksen f73"
+"150","255","30","5.000","8.500","Juring tersusun bergantian","Pusat bergeser melalui objek","Stagger 20 persen dan kurva kubik","Sapuan f150"
+"255","360","30","8.500","12.000","Busur dan tinggi","Garis ukur di kanan","Sorotan muncul sesudah bentuk diam","Aksen f253 lalu sapu f305"
+"360","450","30","12.000","15.000","Persamaan akhir","Tidak ada zoom","Tulisan terakhir masuk selama 1,2 detik","Ketuk f394 lalu jeda"

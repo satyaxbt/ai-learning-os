@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Higgsfield",
+    "version": "Video · Kling 4.0 dan Lipsync Studio",
+    "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling",
+    "capabilities": "Pilih References untuk acuan karakter, Frames untuk mengatur pose awal dan akhir, atau Edit video untuk klip yang sudah ada. Periksa jenis input tiap model lip sync.",
+    "pricing": "Biaya tergantung model, resolusi dan durasi. Periksa saldo serta tarif setiap percobaan.",
+    "api": "Cek penagihan terpisah jika mengintegrasikan API.",
+    "export": "Unduh tiap take tanpa menimpa sumber. Cek penanda dan izin pemakaian.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [
+      "https://higgsfield.ai/pricing",
+      "https://higgsfield.ai/lipsync-studio"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Gemini",
+    "version": "Gemini Omni 1.2 Flash di Google AI Studio",
+    "url": "https://aistudio.google.com/docs/omni",
+    "capabilities": "Mengolah beberapa referensi menjadi klip, termasuk audio. Coba satu adegan dengan paling banyak enam gambar acuan.",
+    "pricing": "Periksa akses model dan tarif proyek. Langganan aplikasi dan penagihan API terpisah.",
+    "api": "Cek penagihan terpisah jika mengintegrasikan API.",
+    "export": "Unduh klip dan cek sinkronisasi audio serta penanda konten AI.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Veo",
+    "version": "Veo 3.1 di Google Cloud",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate",
+    "capabilities": "Alternatif image-to-video jika tim memiliki proyek cloud dengan akses ke model ini.",
+    "pricing": "Periksa ketersediaan wilayah, penagihan proyek dan tarif generasi.",
+    "api": "Cek penagihan terpisah jika mengintegrasikan API.",
+    "export": "Simpan file video dan periksa format serta penanda asal.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "GPT Image",
+    "version": "OpenAI Image API",
+    "url": "https://developers.openai.com/api/docs/guides/image-generation/",
+    "capabilities": "Membuat variasi gambar atau mengedit bagian tertentu dalam pipeline yang membutuhkan otomatisasi. Untuk langkah manual gunakan ChatGPT Images.",
+    "pricing": "API ditagih terpisah sesuai model dan opsi gambar.",
+    "api": "Gunakan kunci API di server. Jangan simpan kunci di proyek publik.",
+    "export": "Simpan gambar yang dikembalikan sebelum melanjutkan ke tahap video.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Browser dan internet untuk pemrosesan cloud.",
+    "sources": [
+      "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "ComfyUI",
+    "version": "Wan 2.2 · TI2V 5B dan first/last frame 14B",
+    "url": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+    "capabilities": "Graf node yang bisa disimpan untuk membandingkan generasi lokal dari frame awal atau pasangan frame.",
+    "pricing": "Tanpa tarif per generasi saat seluruh node dan bobot berjalan lokal. Perangkat, listrik atau sewa GPU tetap perlu dihitung.",
+    "api": "Alur ini bisa dijalankan tanpa API.",
+    "export": "Simpan hasil dan workflow JSON. Catat versi model.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "GPU yang kompatibel, ruang untuk bobot, RAM dan VRAM sesuai model.",
+    "sources": [
+      "https://github.com/Wan-Video/Wan2.2"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "DaVinci Resolve",
+    "version": "Edit, Fusion, Color, Fairlight, Deliver",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+    "capabilities": "Menyusun klip, melacak mask, mencocokkan warna, mencampur suara dan mengekspor hasil.",
+    "pricing": "Edisi gratis untuk editing dasar. Sejumlah fitur, codec dan akselerasi memerlukan Studio atau dukungan sistem.",
+    "api": "Alur ini bisa dijalankan tanpa API.",
+    "export": "Uji MP4 H.264 dan audio AAC pada perangkat tujuan. Hindari efek khusus Studio pada versi gratis.",
+    "commercial": "Periksa lisensi bahan, model dan ketentuan penggunaan hasil sebelum publikasi.",
+    "regions": "Cek ketersediaan versi dan fitur di wilayah akun.",
+    "hardware": "Komputer dengan GPU dan driver yang didukung, penyimpanan cache dan media.",
+    "sources": [
+      "https://www.blackmagicdesign.com/products/davinciresolve"
+    ],
+    "checked": "2026-12-31"
+  }
+]

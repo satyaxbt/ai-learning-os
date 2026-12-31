@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Figma",
+    "url": "https://www.figma.com/pricing/",
+    "version": "Figma Design · aplikasi web",
+    "capabilities": "Menyusun referensi, variabel warna, komponen dan frame desktop serta ponsel sebelum implementasi.",
+    "pricing": "Starter gratis untuk latihan dengan akses terbatas. Periksa jenis seat dan periode tagihan sebelum memilih paket tim.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Ekspor aset SVG, PNG atau JPG. Pastikan hak font dan aset sumber.",
+    "commercial": "Periksa izin kolaborator dan lisensi aset sebelum menyerahkan file klien.",
+    "hardware": "Browser modern dan koneksi internet.",
+    "sources": [
+      "https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma-Design",
+      "https://www.figma.com/pricing/"
+    ],
+    "regions": "Periksa layanan dan paket di wilayah akun sebelum mendaftar.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "GSAP",
+    "url": "https://gsap.com/docs/v3/",
+    "version": "GSAP 3 dengan ScrollTrigger",
+    "capabilities": "Menyusun timeline, durasi, pinning dan progres yang mengikuti guliran.",
+    "pricing": "Standard No Charge untuk pemakaian biasa seperti situs portofolio.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Kode JavaScript di proyek. Plugin perlu dimuat dan didaftarkan.",
+    "commercial": "Lisensi membatasi produk pembuat animasi yang bersaing. Baca klausulnya bila membuat editor.",
+    "hardware": "Browser modern. Modul lokal untuk penggunaan tanpa jaringan.",
+    "sources": [
+      "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+      "https://gsap.com/community/standard-license/"
+    ],
+    "regions": "Pustaka dijalankan di perangkat sendiri.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Cloudflare Pages",
+    "url": "https://developers.cloudflare.com/pages/",
+    "version": "Pages · Direct Upload",
+    "capabilities": "Mengunggah hasil build statis dan menghubungkan subdomain milik sendiri.",
+    "pricing": "Free tersedia dalam batas platform. Domain kustom dibeli terpisah. Kuota unggah dashboard berbeda dari batas build Git.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Situs publik dengan alamat pages.dev. Pertahankan salinan folder build secara lokal.",
+    "commercial": "Pastikan izin publikasi karya, data kontak dan domain.",
+    "hardware": "Akun Cloudflare, browser dan koneksi internet untuk publikasi.",
+    "sources": [
+      "https://developers.cloudflare.com/pages/get-started/direct-upload/",
+      "https://developers.cloudflare.com/pages/configuration/custom-domains/",
+      "https://developers.cloudflare.com/pages/platform/limits/"
+    ],
+    "regions": "Periksa layanan dan paket di wilayah akun sebelum mendaftar.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Meshy",
+    "url": "https://www.meshy.ai/pricing",
+    "version": "Meshy · Text to 3D dan rigging",
+    "capabilities": "Menguji bentuk prop, membuat model 3D dari deskripsi dan mengecek kecocokan rangka karakter sebelum masuk Blender.",
+    "pricing": "Free mencantumkan 100 kredit bulanan. Model yang dapat diunduh, biaya tekstur dan percobaan bergantung fitur. Lihat estimasi setiap job.",
+    "api": "Akses dan kredit API mengikuti platform developer. Contoh tidak memanggil API.",
+    "export": "Periksa opsi GLB atau FBX dan lisensi unduhan pada akun. Simpan sumber dan atribusi.",
+    "commercial": "Aset Free berlisensi CC BY 4.0 sesuai halaman paket. Sertakan atribusi, sumber, lisensi dan perubahan. Jangan unggah desain rahasia ke proyek publik.",
+    "hardware": "Koneksi internet untuk generasi cloud. Gunakan perangkat 3D untuk membersihkan mesh.",
+    "sources": [
+      "https://docs.meshy.ai/en/api/text-to-3d",
+      "https://docs.meshy.ai/en/api/rigging-and-animation",
+      "https://www.meshy.ai/pricing"
+    ],
+    "regions": "Periksa layanan dan paket di wilayah akun sebelum mendaftar.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Rapier",
+    "url": "https://rapier.rs/docs/user_guides/javascript/getting_started_js/",
+    "version": "Rapier 3D untuk JavaScript dan WebAssembly",
+    "capabilities": "Menghitung pergerakan karakter kinematik, kontak dan tumbukan di dunia 3D.",
+    "pricing": "Gratis, pustaka sumber terbuka.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Data transformasi untuk sinkronisasi mesh. Tidak mengekspor model grafis.",
+    "commercial": "Repositori rapier.js berlisensi Apache 2.0. Periksa kewajiban distribusi.",
+    "hardware": "Browser yang mendukung WebAssembly. Butuh hosting modul atau bundler yang sesuai.",
+    "sources": [
+      "https://rapier.rs/docs/user_guides/javascript/character_controller/",
+      "https://github.com/dimforge/rapier.js"
+    ],
+    "regions": "Pustaka dijalankan di perangkat sendiri.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "React Three Fiber",
+    "url": "https://r3f.docs.pmnd.rs/getting-started/installation",
+    "version": "Fiber 9 untuk React 19 atau Fiber 8 untuk React 18",
+    "capabilities": "Mengelola komponen adegan Three.js dan siklus render dalam aplikasi React.",
+    "pricing": "Gratis, pustaka sumber terbuka.",
+    "api": "Tutorial ini tidak memerlukan API berbayar untuk alat ini.",
+    "export": "Komponen kode dan build aplikasi web.",
+    "commercial": "MIT untuk pustaka, lisensi aset permainan terpisah.",
+    "hardware": "Toolchain React dan perangkat dengan dukungan WebGL.",
+    "sources": [
+      "https://r3f.docs.pmnd.rs/advanced/scaling-performance",
+      "https://github.com/pmndrs/react-three-fiber"
+    ],
+    "regions": "Pustaka dijalankan di perangkat sendiri.",
+    "checked": "2026-12-31"
+  }
+]

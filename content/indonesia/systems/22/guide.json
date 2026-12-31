@@ -1,150 +1,246 @@
 {
   "id": 22,
   "slug": "claude-code-dan-codex",
-  "title": "Kolaborasi Claude Code dan Codex dalam Satu Proyek",
-  "description": "Pisahkan implementasi dan tes pencarian menu, lalu gabungkan hasil kedua agen jadi aplikasi terminal dengan laporan tes.",
+  "title": "Cara Bikin Claude Code dan Codex Kerja Bareng di Satu Proyek",
+  "description": "Claude Code menulis fitur, Codex menguji kontraknya, dan peninjau lain memeriksa patch. Ubah satu berkas konfigurasi untuk membagi tugas berikutnya.",
   "category": "automation",
-  "minutes": 40,
+  "minutes": 75,
   "related": [
     23,
     10,
     13
   ],
   "tags": [
-    "Git",
-    "worktree",
-    "agen coding",
-    "pengujian"
+    "multi-agent",
+    "routing dinamis",
+    "Git worktree",
+    "code review",
+    "handoff"
   ],
   "difficulty": "Advanced",
   "requiredTools": [
-    "Browser",
+    "Git",
+    "Claude Code",
+    "Codex",
     "Node.js"
   ],
   "optionalTools": [
-    "Git",
-    "Claude Code",
-    "Codex"
+    "Browser"
   ],
-  "setup": 20,
-  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
-  "cost": "Rp0 untuk tes lokal. Sesi kedua agen bergantung akses dan kuota.",
+  "setup": 30,
+  "processing": "Persiapan Git bergantung pada ukuran repo. Anggarkan dua sesi penulis dan satu pemeriksaan independen.",
+  "cost": "Git dan uji lokal gratis. Dua sesi agen membutuhkan akses masing-masing. API menghitung pemakaian model dan token secara terpisah.",
   "paid": true,
-  "subscriptions": "Perlu akses Claude Code dan Codex untuk jalur dua agen. Periksa tagihan tiap akun. Jangan aktifkan API otomatis.",
-  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "subscriptions": "Pilih akun Claude yang mencakup Claude Code atau akses API Anthropic. Untuk Codex, pilih paket ChatGPT yang memenuhi syarat atau kunci API OpenAI. Periksa kuota dan sumber tagihan di masing-masing layanan. Batas di tugas.json hanya dipakai saat merencanakan.",
+  "hardware": "Desktop dengan Git, Node.js 24, dua terminal untuk agen dan satu untuk integrasi. Siapkan ruang untuk repo dasar plus tiga worktree. GPU khusus tidak diperlukan.",
   "coding": true,
   "inputs": [
-    "Folder fitur dan uji dari paket, plus repositori latihan terpisah"
+    "Repo bersih, tugas.json dan tiga dokumen proyek di aturan/",
+    "Akses CLI yang diizinkan dan kuota untuk dua sesi berbeda"
   ],
   "outputs": [
-    "MJS",
-    "TXT",
-    "HTML"
+    "PATCH",
+    "JSON",
+    "MD",
+    "TAP",
+    "MJS"
   ],
-  "preview": "Simulasi filter di browser. Tiga tes Node terpisah tersedia dalam paket.",
+  "preview": "Diagram dari bukti.json dan log tes Node. Kedua nama agen menunjukkan rute yang direncanakan. Uji Git memakai dua berkas contoh.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu. Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna.",
+  "tested": "Git membuat dua worktree penulis dan satu review terpisah pada clone lokal. Patch lolos git apply --check dan tiga tes Node lulus. Jalur manual, konflik dan batas anggaran diuji. Berkas penulis saat uji berasal dari paket. Versi dan opsi CLI diperiksa tanpa panggilan model. Tagihan aktual dan persetujuan manusia belum diuji.",
   "prerequisites": [
-    "Pasang Node.js 24. Pastikan node --version mencetak v24. Siapkan Git hanya jika ingin membuat dua worktree.",
-    "Ekstrak ZIP dan buka terminal di folder yang berisi gabung.mjs. Perintah penggabungan menjalankan kode JavaScript. Tinjau kedua berkas milik agen sebelum menjalankannya.",
-    "Untuk dua agen, gunakan repositori latihan bersih dengan minimal satu commit. Jangan berikan akses produksi, kunci API atau izin push."
+    "Pasang Git serta Node.js 24. Pasang Claude Code dan Codex CLI dari dokumentasi resmi. Buka terminal di folder ekstraksi. Gunakan repo latihan bernama proyek di dalamnya.",
+    "Sudah punya repo tim? Tinjau izin, hook, MCP dan aturan yang ada dengan pemiliknya. Jangan menimpa konfigurasi. Gunakan clone kerja khusus dan pisahkan folder run dari repo.",
+    "Untuk repo baru ikuti operasi.md bagian Persiapan satu kali. Perintah di sana membuat satu commit awal lokal. Dapatkan persetujuan pemilik sebelum mengubah riwayat tim."
   ],
   "paths": [
-    "Tanpa agen, lakukan tahap 1 dan langsung ke tahap 4 memakai folder fitur dan uji bawaan.",
-    "Untuk kerja paralel, lakukan keempat tahap. Repositori latihan dan folder ZIP harus terpisah."
+    "Mulai dari tugas.json untuk menyiapkan dua sesi interaktif dan satu review terpisah. ruang.mjs mengatur penugasan dan Git. Operator membuka setiap CLI dan mengirim brief.",
+    "Belum punya akses kedua model? Coba node gabung.mjs lalu node hasil/menu.mjs \" ES \". Buka index.html untuk latihan filter. Jalankan rute lengkap dengan dua berkas contoh sesuai operasi.md untuk belajar Git."
   ],
   "variables": {
-    "FITUR": "cari menu tanpa membedakan kapital dan spasi luar",
+    "TIKET": "menu-17",
+    "FITUR": "pencarian menu tanpa membedakan kapital dan spasi tepi",
     "MENU": "Es kopi, Teh panas, Es jeruk"
   },
   "steps": [
     {
-      "title": "Sepakati hasil pencarian",
-      "purpose": "Penulis tes butuh aturan yang bisa dihitung.",
-      "tool": "Browser",
-      "input": "index.html dan daftar.txt",
-      "actions": [
-        "Buka index.html. Ketik ES dengan spasi di kiri dan kanan. Coba soda, lalu kosongkan kotak. Klik Periksa tiga contoh.",
-        "Baca daftar.txt. Sepakati fungsi cari(items,q) yang mengembalikan menu dalam urutan awal, mengabaikan kapital dan spasi tepi kueri."
-      ],
-      "prompt": "Susun kontrak {{FITUR}} untuk daftar {{MENU}}. Sebutkan keluaran tepat untuk kueri ES dengan spasi, soda dan string kosong. Jangan tulis implementasi.",
-      "output": "Kontrak tiga kasus",
-      "check": "Urutan jumlah hasilnya 2, 0, 3.",
-      "fix": "Samakan dulu arti masukan kosong sebelum membagi tugas."
-    },
-    {
-      "title": "Siapkan dua worktree bila memakai agen",
-      "purpose": "Dua agen bisa menimpa berkas kalau berbagi satu direktori.",
-      "tool": "Git",
-      "input": "Kontrak tiga kasus",
-      "actions": [
-        "Dari repositori latihan, jalankan git status --short lalu git rev-parse HEAD. Hentikan jika ada perubahan atau cabang fitur-menu dan tes-menu sudah ada.",
-        "Jalankan dua perintah berikut dari repositori yang sama. Periksa git rev-parse HEAD di kedua worktree dan catat jalur lengkapnya."
-      ],
-      "prompt": "Periksa rencana dua worktree untuk {{FITUR}}. Kembalikan direktori, cabang, revisi dasar dan berkas yang boleh ditulis. Hentikan jika direktori sudah ada.",
-      "output": "Dua worktree dengan revisi sama",
-      "check": "Dua nilai HEAD cocok.",
-      "fix": "Jika nama bentrok, pilih nama baru. Jangan hapus cabang yang belum diperiksa.",
-      "command": "git worktree add -b fitur-menu ../fitur-menu HEAD\ngit worktree add -b tes-menu ../tes-menu HEAD"
-    },
-    {
-      "title": "Berikan batas yang berbeda",
-      "purpose": "Tes harus menguji kontrak tanpa menyalin logika fitur.",
+      "title": "Periksa dua CLI dan sumber tagihannya",
+      "purpose": "Pilih sesi yang memang tersedia sebelum membagi pekerjaan.",
       "tool": "Claude Code dan Codex",
-      "input": "Dua worktree dengan revisi sama",
+      "input": "Repo bersih, tugas.json dan tiga dokumen proyek di aturan/",
       "actions": [
-        "Buka Claude Code di fitur-menu untuk membuat cari.mjs. Buka Codex di tes-menu untuk membuat cari.test.mjs dengan import {cari} from \"./cari.mjs\". Kirim kontrak dan prompt ke masing-masing dengan peran yang sesuai.",
-        "Di setiap worktree, jalankan git status --short. Periksa isi berkas. Salin hanya dua berkas yang disetujui ke folder baru kode-agen dan tes-agen di samping gabung.mjs."
+        "Jalankan perintah berikut satu per satu. Jika belum masuk, gunakan claude auth login atau codex login sesuai kebijakan tim. Baca hasilnya sendiri tanpa menempel identitas akun ke prompt.",
+        "Periksa apakah shell memasok kunci API tanpa mencetak nilainya. Tinjau .claude/settings.json, .codex/config.toml dan instruksi lokal yang aktif. Periksa jatah di /usage pada Claude Code dan /status pada Codex."
       ],
-      "prompt": "Tugas {{FITUR}} dengan daftar {{MENU}}. Claude Code hanya membuat cari.mjs berisi named export cari. Codex hanya membuat cari.test.mjs dengan node:test dan node:assert/strict, impor dari ./cari.mjs. Uji ketiga keluaran kontrak. Jangan instal paket, commit atau push. Laporkan daftar berkas.",
-      "output": "Dua berkas untuk ditinjau dari folder fitur dan uji atau kode-agen dan tes-agen",
-      "check": "Tiap folder hanya punya satu berkas baru.",
-      "fix": "Kalau penguji mengubah fitur, minta versi tes saja di folder baru."
+      "prompt": "Bantu inventarisasi {{TIKET}} berdasarkan nama file konfigurasi dan status akses yang saya berikan. Laporkan agen, fungsi, sumber tagihan, izin edit dan bagian yang belum diketahui. Jangan membaca atau menampilkan isi token.",
+      "output": "Inventaris akses dan batas sesi",
+      "check": "Kamu tahu CLI mana yang aktif, siapa pembayar dan kapan proses harus berhenti.",
+      "fix": "Jika autentikasi meragukan, tandai agen tidak aktif di tugas.json dan jangan mulai sesi.",
+      "command": "git --version\nnode --version\nclaude --version\ncodex --version\nclaude auth status\ncodex login status"
     },
     {
-      "title": "Gabungkan di folder pemeriksaan",
-      "purpose": "Satu proses Node memastikan kontrak dan implementasi benar-benar cocok.",
-      "tool": "Node.js",
-      "input": "Dua berkas untuk ditinjau dari folder fitur dan uji atau kode-agen dan tes-agen",
+      "title": "Jadikan kontrak sebagai memori proyek",
+      "purpose": "Penulis dan penguji perlu menyepakati perilaku yang sama tanpa berbagi riwayat chat.",
+      "tool": "Git dan editor",
+      "input": "Inventaris akses dan batas sesi",
       "actions": [
-        "Dari folder ekstraksi, pakai perintah di bawah untuk contoh. Untuk hasil agen, ganti baris pertama dengan node gabung.mjs kode-agen tes-agen hasil lalu jalankan tiga kueri.",
-        "Skrip membuat folder baru dan menolak menimpa hasil lama. Untuk ulangan pakai node gabung.mjs fitur uji hasil-2 lalu gunakan jalur hasil-2/menu.mjs. Periksa tes.txt sebelum membagikan kode."
+        "Baca aturan/KONTRAK.md. Uji ES dengan spasi di kedua sisi, soda, dan kueri kosong di index.html. Urutan jumlah hasilnya 2, 0, 3.",
+        "Gabungkan aturan yang sudah ditinjau ke AGENTS.md dan CLAUDE.md. Untuk proyek latihan ikuti perintah awal di operasi.md. Di proyek lama periksa juga instruksi pada subfolder yang dituju."
       ],
-      "prompt": "Baca hasil tes {{FITUR}}. Jelaskan kasus gagal memakai masukan persisnya, usulkan perubahan di berkas pemiliknya dan minta uji ulang. Jangan menggabungkan cabang.",
-      "output": "Aplikasi menu dan tes.txt",
-      "check": "Tiga uji lulus. ES menghasilkan Es kopi dan Es jeruk. soda menampilkan Menu tidak ditemukan. Tanpa kueri tampil tiga menu.",
-      "fix": "Jika ES gagal, periksa apakah fungsi menormalkan kueri dan setiap nama, tanpa mengubah data asli.",
-      "command": "node gabung.mjs\nnode hasil/menu.mjs \" ES \"\nnode hasil/menu.mjs soda\nnode hasil/menu.mjs"
+      "prompt": "Rumuskan kontrak {{FITUR}} untuk {{MENU}}. Tentukan keluaran literal untuk tiga kueri, urutan asli, serta larangan mengubah input. Tandai keputusan yang perlu pemilik proyek. Jangan tulis fungsi.",
+      "output": "KONTRAK.md dan revisi dasar",
+      "check": "git status --short kosong di proyek dan git rev-parse HEAD mencetak revisi yang disepakati.",
+      "fix": "Jika ada perubahan lama, kembalikan ke pemiliknya atau gunakan clone bersih.",
+      "command": "git -C proyek status --short\ngit -C proyek rev-parse HEAD"
+    },
+    {
+      "title": "Rutekan tiket berdasarkan kemampuan dan anggaran",
+      "purpose": "Tugas paralel hanya aman jika daftar berkasnya terpisah.",
+      "tool": "Node.js",
+      "input": "KONTRAK.md dan revisi dasar",
+      "actions": [
+        "Buka tugas.json. Agen aktif pertama yang cocok dan belum dipakai mendapat tugas. Matikan satu agen dan coba rute lagi. Peran yang tersisa berpindah ke manual. Pulihkan nilainya sebelum lanjut.",
+        "Contoh menyisihkan US$1,50 dari batas rencana US$2 dan mengizinkan dua sesi. Ini contoh perhitungan, bukan tarif vendor. Jika sudah terpakai US$1, rute berhenti. Isi angka sendiri dan cek tarif model.",
+        "Daftar berkas ganda memicu galat. Risiko selain rendah menahan tugas untuk keputusan manusia. Jangan menurunkan risiko sekadar untuk meloloskan pemeriksaan."
+      ],
+      "prompt": "Untuk {{TIKET}} tulis matriks pemilik berkas, input, pengujian, cadangan jika agen tidak aktif, dan kondisi berhenti bila jatah habis. Jangan beri izin publish.",
+      "output": "Rute tugas yang disetujui",
+      "check": "Claude Code menerima cari.mjs dan Codex menerima cari.test.mjs. Status SIAP hanya mengizinkan tahap persiapan.",
+      "fix": "Pisahkan ketergantungan bersama dan jalankan rute lagi sebelum membuat worktree.",
+      "command": "node ruang.mjs rute"
+    },
+    {
+      "title": "Buka dua worktree dari HEAD yang sama",
+      "purpose": "Perubahan tiap penulis perlu tetap terpisah sampai siap diperiksa.",
+      "tool": "Git dan Node.js",
+      "input": "Rute tugas yang disetujui",
+      "actions": [
+        "Jalankan siapkan dari folder ekstraksi. Periksa run-menu-17/rute.json, fitur.txt dan tes.txt. Kedua cabang dibuat dari revisi yang tercatat.",
+        "Buka terminal di masing-masing folder fitur dan tes dalam run-menu-17. Bandingkan git rev-parse HEAD dengan basis tiket. Git worktree memisahkan file kerja. Riwayat dan referensi Git tetap dibagi."
+      ],
+      "prompt": "Audit daftar worktree {{TIKET}}. Periksa path, nama cabang, SHA dasar dan berkas tiap penulis. Tahan operasi jika ada basis berbeda atau direktori dipakai tiket lain.",
+      "output": "Dua worktree dan dua brief",
+      "check": "Ada cabang nurai/menu-17-fitur dan nurai/menu-17-tes tanpa perubahan di proyek.",
+      "fix": "Jika nama bertabrakan, pertahankan run lama dan pilih ID baru.",
+      "command": "node ruang.mjs siapkan\ngit -C proyek worktree list"
+    },
+    {
+      "title": "Jalankan dua sesi paralel",
+      "purpose": "Pisahkan logika fitur dari penyusunan ekspektasi agar tes tidak sekadar mengikuti kode.",
+      "tool": "Claude Code dan Codex",
+      "input": "Dua worktree dan dua brief",
+      "actions": [
+        "Di terminal fitur jalankan claude lalu tempel isi fitur.txt. Di terminal tes jalankan codex lalu tempel isi tes.txt. Ikuti hasil rute jika operator mengubah urutan penugasan.",
+        "Minta setiap agen mengulangi kontrak dan batas edit sebelum bekerja. Penulis tes boleh menyatakan fungsi belum tersedia. Setelah satu draf, hentikan kedua sesi dan baca git status --short, file baru serta diff per folder."
+      ],
+      "prompt": "Kamu menangani satu peran untuk {{TIKET}}. Baca brief yang saya tempel dan KONTRAK.md. Sebutkan satu berkas milikmu. Penyusun fitur membuat {{FITUR}}. Penguji menulis ekspektasi literal dengan node:test. Jangan menyunting berkas peran lain, melakukan commit atau menambah paket. Laporkan apa yang belum bisa diuji.",
+      "output": "Dua perubahan yang sudah diperiksa pemilik",
+      "check": "Setiap worktree memuat tepat satu perubahan sesuai daftar. Tidak ada instalasi atau commit baru.",
+      "fix": "Jika kuota habis simpan diff dan berkas baru secara terpisah. Jangan menjalankan ulang dua penulis untuk satu kesalahan."
+    },
+    {
+      "title": "Gabungkan sementara dan cari regresi",
+      "purpose": "Patch harus bisa diterapkan pada basis yang tidak berubah.",
+      "tool": "Git dan Node.js",
+      "input": "Dua perubahan yang sudah diperiksa pemilik",
+      "actions": [
+        "Jalankan baris pertama. Baca run-menu-17/usulan.patch dan periksa worktree review yang terpisah. Git memeriksa kebersihan diff dan penerapan patch tanpa menyentuh repo dasar.",
+        "Sesudah kode dinyatakan aman untuk dijalankan, jalankan perintah tes. Periksa tes.tap untuk tiga hasil ok dan nol kegagalan. Uji negatif di salinan terpisah dengan menghapus normalisasi kapital, lalu pastikan tes mendeteksi regresi."
+      ],
+      "prompt": "Tinjau patch {{TIKET}} terhadap kontrak {{FITUR}}. Tunjukkan baris bermasalah, input minimal, hasil seharusnya dan dampaknya. Cari satu kasus yang masih lolos ketika perilaku rusak. Jangan mengedit.",
+      "output": "usulan.patch dan tes.tap",
+      "check": "Patch dapat diterapkan dan pengujian gagal bila perilaku yang wajib sengaja dirusak di salinan uji.",
+      "fix": "Jika gagal, arahkan bukti ke pemilik berkas. Gunakan tiket revisi baru agar review lama tetap utuh.",
+      "command": "node ruang.mjs review\nnode --test --test-reporter=tap --test-reporter-destination=run-menu-17/tes.tap run-menu-17/review/cari.test.mjs"
+    },
+    {
+      "title": "Serahkan ke peninjau independen",
+      "purpose": "Keputusan penerimaan perlu bukti yang dapat dibaca tanpa membuka percakapan lama.",
+      "tool": "Git dan peninjau",
+      "input": "usulan.patch dan tes.tap",
+      "actions": [
+        "Berikan kontrak, patch, basis dan tes.tap ke rekan yang tidak menulis salah satu perubahan. Untuk pemeriksaan tambahan yang memakai kuota, jalankan codex review --uncommitted dari folder review dalam sesi baru. Jangan hitung sesi baru sebagai persetujuan manusia.",
+        "Isi serah-terima.md termasuk risiko dan biaya aktual. Periksa ulang basis. Setelah disetujui, integrator memasukkan perubahan melalui cabang terpisah dan mencatat keputusan serta pengujian di KONTRAK.md."
+      ],
+      "prompt": "Susun serah terima {{TIKET}} dari rute, patch dan log terlampir. Bedakan hasil tes, komentar reviewer, kebutuhan revisi dan persetujuan pemilik. Jangan menyatakan selesai jika salah satu bukti hilang.",
+      "output": "Laporan review dan memori keputusan",
+      "check": "Peninjau dapat mengulang pengujian, menemukan basis dan menyebutkan siapa yang menyetujui.",
+      "fix": "Jika penerimaan ditolak, simpan catatan penyebab dan buat ID baru. Hindari menghapus cabang yang masih berisi pekerjaan.",
+      "command": "git -C proyek apply --check ../run-menu-17/usulan.patch"
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Modul tidak ditemukan",
-      "cause": "Salah satu nama berkas berbeda",
-      "fix": "Periksa keberadaan fitur/cari.mjs dan uji/cari.test.mjs. Pastikan tes mengimpor ./cari.mjs.",
-      "fallback": "Jalankan node gabung.mjs fitur uji hasil-2 dengan folder hasil baru."
+      "symptom": "Kedua agen mengubah berkas yang sama",
+      "cause": "Pemilik ganda atau kontrak belum disepakati",
+      "fix": "Periksa tugas.json. Pindahkan perubahan bersama ke tiket prasyarat dengan satu penulis.",
+      "fallback": "Tahan dua diff dan mintalah keputusan integrator."
     },
     {
-      "symptom": "Nama cabang sudah ada",
-      "cause": "Latihan pernah dijalankan",
-      "fix": "Ganti nama cabang dan lokasi worktree.",
-      "fallback": "Mulai di repositori latihan baru."
+      "symptom": "Sesi berhenti karena kuota",
+      "cause": "Kuota paket dan jatah tiket berbeda",
+      "fix": "Simpan status dan perubahan lokal. Catat sisa tugas. Pada tiket baru nonaktifkan agen yang kehabisan kuota.",
+      "fallback": "Lanjutkan bagian yang tersisa secara manual tanpa beralih ke API berbayar."
     },
     {
-      "symptom": "Tes nol kasus",
-      "cause": "Berkas hanya berisi fungsi tanpa test()",
-      "fix": "Minta tiga pemanggilan test().",
-      "fallback": "Bandingkan dengan uji/cari.test.mjs."
+      "symptom": "Review menolak basis",
+      "cause": "HEAD berpindah atau config berubah di tengah tiket",
+      "fix": "Bandingkan rute.json dengan git rev-parse HEAD. Pertahankan bukti dan buat ID revisi pada basis yang sama-sama disetujui.",
+      "fallback": "Uji ulang patch pada clone bersih sebelum meminta review baru."
+    },
+    {
+      "symptom": "Tes hijau tetapi regresi lolos",
+      "cause": "Ekspektasi mengikuti kode yang keliru",
+      "fix": "Ubah filter pada salinan uji agar peka kapital. Pastikan kueri ES gagal dan tes tidak bergantung pada implementasi.",
+      "fallback": "Minta peninjau menulis satu kasus negatif dari kontrak."
     }
   ],
   "delivery": [
-    "Buka hasil/tes.txt dan periksa tiga tes lulus tanpa kegagalan. Ubah hasil/daftar.txt sesuai menu kedai, satu nama per baris. Folder hasil bisa dipindah utuh ke komputer lain yang punya Node.js."
+    "Simpan rute.json, usulan.patch, tes.tap dan serah-terima.md di arsip internal tiket. Cantumkan revisi dasar, peninjau, status keputusan, biaya aktual dan bukti regresi.",
+    "Integrator membawa perubahan yang disetujui ke cabang integrasi bersih. Ulangi tes di sana. Bersihkan hanya worktree milikmu yang sudah kosong dan terarsip."
   ],
   "advanced": [
-    "Tambahkan uji bahwa array asli tidak berubah. Tetapkan satu orang untuk menggabungkan berkas bersama dan meninjau perubahan daftar dependensi."
+    "Pakai kembali rute untuk normalisasi SKU. Satu penulis menangani src/normalisasi.mjs dan satu penguji menangani test/normalisasi.test.mjs. Jika keduanya perlu mengubah skema, selesaikan skema lebih dulu sebagai tiket tunggal.",
+    "Untuk pemeriksaan statis, tinjau aturan/peninjau.md sebelum menambahkannya sebagai .claude/agents/peninjau.md pada basis berikutnya. Read, Grep dan Glob cukup untuk inspeksi. Tes dijalankan oleh integrator. Contoh aturan/config.toml.contoh menunjukkan konfigurasi Codex baca-saja untuk sesi review."
   ],
   "sources": [
+    {
+      "title": "Autentikasi Claude Code",
+      "url": "https://code.claude.com/docs/en/authentication"
+    },
+    {
+      "title": "Instruksi proyek Claude Code",
+      "url": "https://code.claude.com/docs/en/memory"
+    },
+    {
+      "title": "Subagen khusus Claude Code",
+      "url": "https://code.claude.com/docs/en/sub-agents"
+    },
+    {
+      "title": "Masuk ke Codex",
+      "url": "https://developers.openai.com/codex/auth/"
+    },
+    {
+      "title": "AGENTS.md di Codex",
+      "url": "https://developers.openai.com/codex/guides/agents-md/"
+    },
+    {
+      "title": "Konfigurasi CLI Codex",
+      "url": "https://developers.openai.com/codex/config-basic/"
+    },
+    {
+      "title": "Perintah Codex",
+      "url": "https://developers.openai.com/codex/cli/reference/"
+    },
+    {
+      "title": "Pemakaian Codex",
+      "url": "https://developers.openai.com/codex/pricing/"
+    },
+    {
+      "title": "Memeriksa patch Git",
+      "url": "https://git-scm.com/docs/git-apply"
+    },
     {
       "title": "Git worktree",
       "url": "https://git-scm.com/docs/git-worktree"

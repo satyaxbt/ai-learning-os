@@ -1,8 +1,8 @@
 {
   "id": 19,
   "slug": "racik-gaya-visual",
-  "title": "Pengembangan Gaya Visual dari Beberapa Referensi",
-  "description": "Satukan pilihan warna, arsiran, bayangan dan horizon untuk tiga ilustrasi. Simpan hasil sebagai satu berkas SVG.",
+  "title": "Cara Bikin Style Gambar AI dari Beberapa Referensi",
+  "description": "Beri setiap acuan satu tugas, generate gambar kontrol, lalu uji apakah gayanya bertahan saat lampu diganti botol dan mangkuk.",
   "category": "design",
   "tags": [
     "referensi",
@@ -12,40 +12,38 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
+    "ChatGPT",
     "Browser"
   ],
-  "optionalTools": [
-    "ChatGPT",
-    "Codex"
-  ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "optionalTools": [],
+  "setup": 10,
+  "minutes": 95,
+  "processing": "Mulai dari satu gambar kontrol, satu revisi bila diperlukan dan dua uji subjek. Waktu antre dan jumlah percobaan mengikuti model serta akun.",
+  "cost": "Bisa mulai tanpa biaya tambahan bila akun masih punya jatah pembuatan gambar. Jika jatah habis, tunggu reset atau periksa pilihan paket sebelum melanjutkan.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
-  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "subscriptions": "Pakai ChatGPT dengan fitur unggah gambar dan pembuatan gambar. Akses langganan tetap memiliki batas pemakaian. Alur ini tidak memakai Images API.",
+  "hardware": "HP atau laptop dengan akses internet untuk generasi. Pembanding lokal menerima JPG, PNG atau WebP hingga 16 MB per hasil.",
   "coding": false,
   "inputs": [
-    "acuan.svg dan tiga subjek",
-    "Buka acuan.svg atau siapkan gambar berizin. Catat tiga warna, nama benda dan jalur SVG jika ingin mengganti siluet."
+    "Tiga PNG referensi buatan sendiri atau berizin",
+    "Lampu, botol dan mangkuk sebagai uji lintas subjek"
   ],
   "outputs": [
-    "SVG",
-    "HTML"
+    "Gambar AI dari ChatGPT",
+    "Papan PNG",
+    "Catatan CSV"
   ],
-  "preview": "Lampu, botol dan mangkuk memakai palet senja serta arsiran yang sama. Ketiga sumber contoh digambar khusus untuk latihan.",
+  "preview": "Contoh manual Jam Pulang. Tiga siluet SVG memperlihatkan keputusan palet, cahaya dan arsiran. Tidak ada hasil generasi AI yang diklaim dari gambar ini.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Dari salinan baru di Chrome, satu nama objek berisi tanda & berhasil diekspor sebagai teks SVG. Palet alternatif dan ukuran 1080 piksel diperiksa. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "tested": "Ketiga acuan dibuat dari ilustrasi orisinal. Pembanding lokal diuji dengan PNG acuan untuk memeriksa tata letak dan ekspor. Generasi gambar di akun eksternal belum dijalankan.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Buka acuan.svg atau siapkan gambar berizin. Catat tiga warna, nama benda dan jalur SVG jika ingin mengganti siluet.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP, buka A-palet.png, B-cahaya.png dan C-tekstur.png. Lampirkan ketiga acuan berizin ke ChatGPT Images dan gunakan prompt kontrol untuk satu gambar.",
+    "Periksa kredit dan hak pakai materi. Potong data pribadi sebelum mengunggah contoh. Jika memakai acuan klien, minta persetujuan untuk mengirimnya ke layanan cloud."
   ],
   "paths": [
-    "Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan. Pilih Lihat hasil lalu Unduh hasil. Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
-    "Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar."
+    "Jalur utama memakai ChatGPT Images. Catat model yang benar-benar terlihat di akun. Jika batas jumlah gambar per pesan berbeda, sertakan acuan secara bertahap dengan label A, B dan C.",
+    "Untuk memahami efek tiap keputusan secara gratis, gunakan Ubah contoh di index.html lalu ganti palet dan arsiran. Ini latihan manual terpisah dari generasi."
   ],
   "variables": {
     "SERI": "Jam pulang",
@@ -53,134 +51,112 @@
   },
   "steps": [
     {
-      "title": "Catat satu keputusan per acuan",
-      "purpose": "Menyalin keseluruhan komposisi membuat tiga sumber saling berebut perhatian.",
-      "tool": "Browser",
-      "input": "acuan.svg dan tiga subjek",
+      "title": "Pisahkan peran tiga acuan",
+      "tool": "ChatGPT",
+      "purpose": "Satu gambar rujukan bisa mengandung banyak keputusan yang saling bertentangan.",
+      "input": "Tiga PNG referensi buatan sendiri atau berizin",
       "actions": [
-        "Buka acuan.svg. Panel kiri memberi hubungan warna jingga dan merah. Panel tengah memberi arah bayangan ke kanan. Panel kanan menunjukkan arsiran diagonal.",
-        "Catat hue, kontras, arah cahaya dan jarak garis. Tentukan sendiri horizon rendah sebagai aturan komposisi baru. Jangan memindahkan bentuk subjek dari acuan."
+        "Buka tiga PNG. Catat A hanya untuk warna, B hanya untuk arah cahaya dan C hanya untuk ritme arsiran. Tentukan horizon sendiri pada sekitar 62% tinggi bidang.",
+        "Lampirkan gambar menggunakan tombol tambah. Identifikasi setiap masukan lewat nama dan ciri visual. Minta analisis teks sebelum membuat gambar supaya konflik terlihat."
       ],
-      "prompt": "Bedah tiga acuan {{SERI}} menjadi palet, arah cahaya, tekstur dan komposisi. Ambil satu sifat terukur dari setiap acuan. Buat satu aturan komposisi baru yang bisa diterapkan ke {{SUBJEK}}.",
-      "output": "Catatan empat unsur",
-      "check": "Setiap keputusan bisa dijelaskan tanpa menyebut nama seniman.",
-      "fix": "Jika deskripsi masih berupa kata sifat, ganti dengan arah, posisi atau kode warna."
+      "prompt": "Jangan buat gambar dulu. Saya menyusun seri {{SERI}} untuk {{SUBJEK}}. Dari A yang jingga ambil hanya relasi warna, B dengan kotak terang hanya arah bayangan, C hanya arah dan jarak garis. Tulis tabel tiga aturan, hal yang tidak boleh dibawa dan potensi konflik. Jangan meniru komposisi sumber.",
+      "output": "Resep visual yang dapat diperiksa",
+      "check": "Setiap acuan mempunyai satu fungsi dan batas.",
+      "fix": "Jika model menyebut ciri yang tidak tampak, lampirkan ulang gambar bersangkutan dan jelaskan posisinya."
     },
     {
-      "title": "Pisahkan variabel yang berubah",
-      "purpose": "Perbandingan berguna ketika hanya satu hal diganti.",
-      "tool": "Browser",
-      "input": "Catatan empat unsur",
+      "title": "Generate satu kontrol sebelum membuat seri",
+      "tool": "ChatGPT",
+      "purpose": "Lampu menjadi patokan untuk menilai gaya sebelum bahan lain berubah.",
+      "input": "Resep visual yang dapat diperiksa",
       "actions": [
-        "Buka index.html. Hilangkan centang Palet utama. Perhatikan perubahan palet di ketiga panel. Nyalakan kembali dan coba Arsiran, Bayangan serta Horizon rendah satu per satu.",
-        "Warna awal memakai #fdb76f, #d4534a dan #37265a. Posisi horizon berubah dari y 287 ke 175 pada bidang 360 × 465."
+        "Pilih pembuatan gambar di ChatGPT atau minta gambar langsung dalam percakapan yang berisi acuan. Mulai dengan satu lampu. Jangan meminta ketiga subjek dalam satu kolase.",
+        "Unduh hasil pertama dengan nama lampu-A1. Catat prompt, model yang tampak, tanggal dan jumlah percobaan di log-generasi.csv. Jika warna merek perlu presisi, cocokkan manual setelah ekspor."
       ],
-      "prompt": "Buat matriks perbandingan {{SERI}} dengan empat pengaturan sumber. Beri satu perubahan per baris serta ciri yang harus tetap pada {{SUBJEK}}.",
-      "output": "Empat perbandingan gaya",
-      "check": "Siluet tiga subjek tetap sama selama pengaturan berubah.",
-      "fix": "Jika bingung kombinasi awal, muat ulang untuk mengaktifkan keempat pilihan."
+      "prompt": "Buat satu ilustrasi vertikal 4:5 untuk seri {{SERI}}. Satu lampu meja berkaki ramping dan tudung trapesium, tampak depan, tinggi sekitar setengah kanvas, alas dekat 72% tinggi gambar. Ambil jingga dan merah tanah dari A, gunakan ungu tua untuk siluet. Bayangan pendek jatuh ke kanan bawah mengikuti B. Arsiran diagonal tipis naik ke kanan mengikuti C. Horizon rendah di 62%. Bidang datar, ruang tenang di atas, tanpa teks, tanpa logo dan tanpa panel tambahan.",
+      "output": "Kontrol lampu A1",
+      "check": "Benda terbaca saat dikecilkan. Skala, bayangan dan horizon mendekati aturan.",
+      "fix": "Jika ada benda tambahan, sebutkan jumlah dan ruang kosong secara eksplisit saat merevisi kontrol."
     },
     {
-      "title": "Uji siluet dan cahaya",
-      "purpose": "Aturan yang cocok pada satu objek belum tentu cocok pada bentuk lain.",
-      "tool": "Browser",
-      "input": "Empat perbandingan gaya",
+      "title": "Perbaiki satu bagian tanpa menggeser semua elemen",
+      "tool": "ChatGPT",
+      "purpose": "Revisi lokal memudahkan perbandingan dengan versi awal.",
+      "input": "Kontrol lampu A1",
       "actions": [
-        "Tutup label dengan tangan dan kenali ketiga benda. Bandingkan arah bayangan. Periksa apakah potongan terang di balik lampu masih memisahkan siluet dari latar.",
-        "Jika mengedit bentuk, gunakan kolom Siluet pada editor dengan path orisinal. Gunakan batas 360 × 465 dan dekatkan dasar ke y 330 agar bayangan masuk akal."
+        "Buka gambar kontrol dalam percakapan atau unggah ulang file asli. Jika alat seleksi tersedia, pilih bagian yang bermasalah dengan sedikit ruang di tepi. Jika tidak, sebut area secara spasial.",
+        "Ubah satu masalah saja, misalnya arah bayangan. Simpan sebagai lampu-A2. Tinjau juga sisi yang tidak dipilih karena edit bisa memengaruhi area lain."
       ],
-      "prompt": "Tinjau lembar {{SERI}} untuk kontras, arah bayangan, garis horizon dan perbedaan siluet. Ajukan satu koreksi lokal pada objek terlemah tanpa mengubah palet.",
-      "output": "Tiga subjek satu keluarga",
-      "check": "Benda tetap dapat dibedakan tanpa mengandalkan judul.",
-      "fix": "Kalau dua bentuk serupa, ubah kontur salah satunya sebelum mengubah palet bersama."
+      "prompt": "Edit hanya area di bawah alas lampu pada {{SERI}}. Arahkan satu bayangan pendek ke kanan bawah sesuai B. Pertahankan tinggi lampu, posisi alas, warna latar, bentuk tudung dan ritme garis C. Jangan menambah sumber cahaya atau tulisan.",
+      "output": "Versi pembanding A2",
+      "check": "Perubahan utama sesuai permintaan dan tidak mengganggu siluet.",
+      "fix": "Jika komposisi bergeser, kembali ke A1. Mulai revisi baru dari sumber yang stabil."
     },
     {
-      "title": "Simpan keputusan akhir",
-      "purpose": "File hasil perlu menyimpan keadaan yang benar saat pilihan berubah.",
-      "tool": "Browser",
-      "input": "Tiga subjek satu keluarga",
+      "title": "Pindahkan gaya ke dua benda baru",
+      "tool": "ChatGPT",
+      "purpose": "Gaya yang konsisten harus bekerja pada siluet tinggi dan lebar.",
+      "input": "Versi pembanding A2",
       "actions": [
-        "Pilih kombinasi akhir. Tekan Unduh SVG dan buka seri.svg secara terpisah. Periksa ketiga panel dan label saat diperbesar.",
-        "Simpan daftar empat pilihan sebagai catatan. Memuat ulang halaman akan mengembalikan keadaan awal, sedangkan SVG menyimpan hasil saat diunduh."
+        "Tentukan satu master dengan kualitas keseluruhan tertinggi. Lampirkan kembali master dan tiga acuan asli. Minta versi botol dengan bahu membulat. Ulangi terpisah untuk mangkuk dari master yang sama.",
+        "Pertahankan horizon, dasar, arah bayangan dan rasio gambar. Untuk mangkuk, biarkan lebar menyesuaikan bentuk. Jangan meminta semua subjek setinggi lampu.",
+        "Bandingkan hasil pada ukuran penuh dan saat dikecilkan. Beri nilai 0 bila aturan hilang, 1 bila mendekati dan 2 bila terpenuhi untuk warna, bayangan, tekstur dan siluet."
       ],
-      "prompt": "Tulis panduan satu halaman untuk meneruskan {{SERI}} ke ilustrator lain. Cantumkan nilai warna, proporsi, tekstur, aturan siluet dan hal yang tetap perlu diperiksa manusia.",
-      "output": "Papan gaya SVG",
-      "check": "Ukuran papan 1080 × 465. Tidak ada bidang yang kosong.",
-      "fix": "Jika satu panel hilang di aplikasi tujuan, buka ulang di browser dan cek dukungan SVG bersarang."
+      "prompt": "Jadikan master {{SERI}} sebagai acuan perlakuan visual saja. Buat satu botol tanpa label untuk uji seri {{SUBJEK}}. Ganti seluruh bentuk lampu dengan botol berbahu bulat. Pertahankan horizon 62%, dasar 72%, rasio 4:5, hubungan warna A, arah bayangan B dan jarak arsiran C. Jangan memindahkan tudung lampu ke botol. Untuk uji berikutnya tunggu instruksi penggantian subjek.",
+      "output": "Master dan dua uji subjek",
+      "check": "Ketiga benda dapat dikenali tanpa label dan tetap terasa seperti satu seri.",
+      "fix": "Jika tudung atau kaki lampu ikut tersalin, kurangi peran master dan jelaskan bentuk negatif yang harus hilang."
     },
     {
-      "title": "Rancang siluet dengan palet pilihanmu",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Pakai acuan sebagai pembanding warna dan arah cahaya saja. Untuk mengganti siluet, masukkan nilai d dari satu path di bidang 360 × 465. Sisakan area label di bawah y = 360.",
+      "title": "Buat papan seleksi dan catat keputusan",
       "tool": "Browser",
-      "input": "Papan gaya SVG",
+      "purpose": "Pisahkan bukti uji dari gambar final untuk klien.",
+      "input": "Master dan dua uji subjek",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.",
-        "Pilih acuan gambar maksimal 4 MB bila ingin membandingkan warna. Acuan hanya tampil di editor dan tidak ikut ekspor. Pilih tiga warna yang berbeda tingkat terangnya.",
-        "Gunakan nama benda maksimal 14 karakter. Untuk contoh baru, ubah objek pertama menjadi Rumah dan masukkan M75 190L180 95L285 190V330H75Z pada Siluet 1.",
-        "Gunakan bidang 360 × 465. M memulai garis, L menarik garis, V dan H menuju posisi vertikal dan horizontal. Z menutup bidang. Sisakan ruang label di bawah y 360.",
-        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+        "Buka bandingkan.html dan masukkan A1, A2 dan satu uji subjek. Tekan Simpan papan PNG. Susun pilihan final menjadi folder terpisah berisi ketiga subjek asli. Papan hanya untuk review.",
+        "Pilih versi dengan nilai minimal 7 dari 8 sebagai aturan kerja proyek ini. Tolak hasil dengan siluet yang tidak terbaca meskipun warnanya cocok. Jika tidak ada yang lolos, revisi satu aturan dominan terlebih dahulu."
       ],
-      "prompt": "Tuliskan tiga siluet sederhana untuk {{SUBJEK}} dalam seri {{SERI}}. Hanya nilai d dengan koordinat 0–360 untuk X dan 0–330 untuk Y, dasar di 330 dan garis tertutup. Jelaskan bidang negatif yang perlu diperiksa.",
-      "output": "Pratinjau seri-ilustrasi.html",
-      "check": "Nama dan siluet baru tampil. Ketiga panel berbagi palet saat kotak Palet utama dicentang.",
-      "fix": "Hilangkan tag SVG dan pertahankan isi atribut d saja. Kembalikan ujung bentuk ke kisaran y 330 bila tampak melayang."
-    },
-    {
-      "title": "Ekspor dan buka seri-ilustrasi.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
-      "tool": "Browser",
-      "input": "Pratinjau seri-ilustrasi.html",
-      "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk seri-ilustrasi-proyek.html. Tekan Unduh hasil untuk seri-ilustrasi.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin seri-ilustrasi.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
-        "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465."
-      ],
-      "prompt": "Siapkan pemeriksaan akhir untuk seri-ilustrasi.html milik {{SERI}}. Fokus pada {{SUBJEK}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Nama dan siluet baru tampil. Ketiga panel berbagi palet saat kotak Palet utama dicentang.",
-      "output": "seri-ilustrasi.html dan seri.svg",
-      "check": "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
-      "fix": "Buka seri-ilustrasi-proyek.html lalu klik Ubah contoh. Hilangkan tag SVG dan pertahankan isi atribut d saja. Kembalikan ujung bentuk ke kisaran y 330 bila tampak melayang. Ulangi Unduh hasil dan buka salinan terbaru."
+      "prompt": "Baca log untuk {{SERI}} dan periksa {{SUBJEK}}. Laporkan kontrol yang paling stabil, penyimpangan pada tiap benda dan satu tindakan koreksi. Jangan mengisi skor jika gambar atau data belum saya berikan.",
+      "output": "Papan seleksi, log dan tiga file terpilih",
+      "check": "File asli, prompt, izin dan alasan seleksi dapat dicocokkan.",
+      "fix": "Jika file terlalu besar untuk pembanding, simpan salinan tinjau lebih kecil dan pertahankan master asli."
     }
   ],
   "troubleshooting": [
     {
-      "symptom": "Bayangan tampak terpisah",
-      "cause": "Dasar benda terlalu tinggi",
-      "fix": "Geser path mendekati y 330",
-      "fallback": "Matikan Bayangan"
+      "symptom": "Warna berubah tiap subjek",
+      "cause": "Input terakhir menggantikan arah palet",
+      "fix": "Kembalikan A dan master bersama.",
+      "fallback": "Samakan warna di editor dengan palet yang disepakati."
     },
     {
-      "symptom": "Tekstur mengganggu",
-      "cause": "Arsiran terlalu menonjol",
-      "fix": "Turunkan opacity garis",
-      "fallback": "Hilangkan Arsiran"
+      "symptom": "Hasil menyalin subjek kontrol",
+      "cause": "Model menafsirkan master sebagai isi utama",
+      "fix": "Pisahkan peran master dari definisi benda baru.",
+      "fallback": "Mulai dengan tiga acuan awal tanpa gambar kontrol."
     },
     {
-      "symptom": "Label terpotong",
-      "cause": "Nama terlalu panjang",
-      "fix": "Singkat nama objek di editor",
-      "fallback": "Turunkan ukuran huruf semua label"
+      "symptom": "Garis menutup bentuk",
+      "cause": "Tekstur terlalu padat",
+      "fix": "Minta pengurangan frekuensi dan kontras arsiran saja.",
+      "fallback": "Simpan versi tanpa tekstur sebagai alternatif."
     }
   ],
   "delivery": [
-    "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
-    "Simpan seri-ilustrasi-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar."
+    "Simpan master, hasil lampu, botol dan mangkuk pada ukuran unduhan aslinya bersama log-generasi.csv. Pisahkan papan komparasi dari file final siap edit.",
+    "Catat izin penggunaan, model yang tampak, perubahan manual dan elemen yang belum konsisten. Pastikan hak publikasi sebelum menawarkan seri sebagai proyek komersial."
   ],
   "advanced": [
-    "Uji aturan pada benda keempat dengan mengganti satu panel di salinan. Cek apakah pengamat masih mengenali keluarga visualnya tanpa melihat judul."
+    "Buat percobaan tanpa satu acuan secara bergantian. Jika melepas C tidak mengubah hasil, kurangi detail di prompt dan buat ukuran arsiran lebih spesifik. Jangan menganggap satu pasangan gambar cukup untuk menilai konsistensi model."
   ],
   "sources": [
     {
-      "title": "Gambar vektor SVG",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+      "title": "OpenAI · Images in ChatGPT",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
     },
     {
-      "title": "Koordinat SVG dan viewBox",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
-    },
-    {
-      "title": "URL sementara untuk berkas lokal",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+      "title": "OpenAI · mengunggah referensi",
+      "url": "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq"
     }
   ],
   "related": [

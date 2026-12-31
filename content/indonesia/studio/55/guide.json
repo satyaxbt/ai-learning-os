@@ -1,9 +1,9 @@
 {
   "id": 55,
   "slug": "personal-brand-dari-nol",
-  "title": "Membangun Personal Brand dari Eksperimen Sendiri",
+  "title": "Cara Membangun Personal Brand dari Eksperimen Sendiri",
   "description": "Mulai dari tiga rekaman yang sudah ada di laptop. Susun seri konten dengan ciri khas yang bisa dikenal tanpa melihat nama akun.",
-  "minutes": 35,
+  "minutes": 45,
   "category": "business",
   "related": [
     25,
@@ -109,6 +109,20 @@
       "output": "Naskah seri final dan arsip bukti",
       "check": "Ketiga tulisan menyebut kejadian yang dapat ditunjuk ulang.",
       "fix": "Jika suara masih generik, ambil satu kalimat alami dari catatan kerja sendiri dan baca draf keras-keras."
+    },
+    {
+      "title": "Uji apakah pembaca mengenali sudut pandangmu",
+      "tool": "Editor teks dan ChatGPT",
+      "purpose": "Pisahkan ciri tulisan dari kata pembuka yang berulang.",
+      "actions": [
+        "Ambil dua tulisanmu yang belum dipakai sebagai latihan. Hilangkan nama akun. Minta pembaca membandingkan cara menjelaskan bukti dengan draf ketiga.",
+        "Lengkapi bukti-post.csv. Ganti satu kalimat umum per tulisan dengan keputusan yang bisa ditelusuri ke timecode."
+      ],
+      "prompt": "Bandingkan dua contoh tulisan saya dengan draf {{PROYEK}}. Petakan ritme kalimat, jenis bukti dan cara mengakui keterbatasan. Tunjukkan bagian draf yang tidak cocok dan revisi tanpa menyalin frasa khas.",
+      "input": "Naskah seri final dan arsip bukti",
+      "output": "Tiga draf dengan bukti editorial",
+      "check": "Setiap tulisan menarik kesimpulan berbeda dari adegan yang benar-benar terlihat.",
+      "fix": "Jika ketiganya terasa sama, ubah pertanyaan yang dijawab tiap tulisan."
     }
   ],
   "troubleshooting": [

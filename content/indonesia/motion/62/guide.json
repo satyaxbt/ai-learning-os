@@ -1,0 +1,352 @@
+{
+  "id": 62,
+  "category": "video",
+  "difficulty": "Advanced",
+  "lastVerified": "2026-12-31",
+  "slug": "video-ai-panjang-konsisten",
+  "title": "Cara Bikin Video AI Panjang dengan Karakter dan Visual yang Tetap Konsisten",
+  "description": "Rangkai sepuluh klip menjadi cerita satu menit. Ikuti Rani mengantar amplop dari gang ke studio cetak sambil menjaga wajah, kostum, arah langkah dan cahaya.",
+  "variables": {
+    "TOKOH": "Rani, kurir dewasa berponi pendek, alis kanan bercelah, jas hujan kunyit dengan dua kancing hitam dan tas selempang biru di pinggul kiri",
+    "BENDA": "amplop merah tertutup dengan satu segel putih",
+    "TEMPAT": "gang di tepi sungai dan studio cetak di ujung gang saat fajar"
+  },
+  "related": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "tags": [
+    "Kling",
+    "Image to video",
+    "Continuity",
+    "Drift"
+  ],
+  "prerequisites": [
+    "Ekstrak shot-list.csv, sambungan.csv dan biaya.csv. Pisahkan folder master, take dan edit. Gunakan karakter orisinal atau bahan dengan persetujuan tertulis.",
+    "Siapkan akun untuk membuat gambar dan video. Periksa akses ke model, durasi, resolusi dan biaya sebelum unggah."
+  ],
+  "paths": [
+    "Higgsfield menyediakan Kling 4.0. Gunakan Frames ketika pose masuk harus tepat dan References saat perlu merancang sudut baru. Kredit Higgsfield dan akun Kling langsung terpisah.",
+    "Di Runway, pilih Gen-4.5 Image to Video untuk satu frame awal dan instruksi gerak. Durasi 2–10 detik, 720p. Cek tarif sebelum generate. Untuk batas akhir yang ketat, gunakan model dengan input dua frame.",
+    "Di Google AI Studio, pilih Gemini Omni 1.2 Flash bila tersedia. Uji dua referensi identitas dan satu lokasi dalam satu klip singkat. Periksa wilayah dan biaya. Veo 3.1 di Google Cloud memakai akses proyek tersendiri. Kuota konsumen dan API terpisah.",
+    "Untuk GPU lokal, buka template video Wan 2.2 di ComfyUI. Mulai dari TI2V 5B, pasang model, encoder dan VAE sesuai catatan template, masukkan PNG dan turunkan resolusi saat memori penuh. Jalur first/last frame 14B memakai bobot lain dan membutuhkan lebih banyak memori. Periksa lisensi, waktu, VRAM dan biaya sewa sebelum memilihnya."
+  ],
+  "delivery": [
+    "Simpan salinan bersih, project Resolve, audio berizin dan log versi model. Jaga PNG master terpisah dari still hasil kompresi."
+  ],
+  "advanced": [
+    "Jika produksi berlanjut ke episode lain, jadikan M0 acuan lintas episode. Tambah versi kostum dengan ID sendiri, lalu ulangi tes tiga shot sebelum produksi berikutnya."
+  ],
+  "sources": [
+    {
+      "title": "Kling 4.0 di Higgsfield · References, Frames dan Edit",
+      "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling"
+    },
+    {
+      "title": "Higgsfield · Paket dan kredit",
+      "url": "https://higgsfield.ai/pricing"
+    },
+    {
+      "title": "Runway · Gen-4 Image References",
+      "url": "https://help.runwayml.com/hc/en-us/articles/40042718905875-Creating-with-Gen-4-Image-References"
+    },
+    {
+      "title": "Runway · Gen-4.5 dan tarif per detik",
+      "url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5"
+    },
+    {
+      "title": "Runway · Paket",
+      "url": "https://runwayml.com/pricing"
+    },
+    {
+      "title": "ChatGPT Images · Membuat dan mengedit gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Google AI Studio · Gemini Omni",
+      "url": "https://aistudio.google.com/docs/omni"
+    },
+    {
+      "title": "Google Cloud · Veo 3.1",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate"
+    },
+    {
+      "title": "ComfyUI · Wan 2.2 dan contoh workflow",
+      "url": "https://docs.comfy.org/tutorials/video/wan/wan2_2"
+    },
+    {
+      "title": "Wan 2.2 · Kebutuhan perangkat dan model",
+      "url": "https://github.com/Wan-Video/Wan2.2"
+    },
+    {
+      "title": "Blackmagic Design · Pelatihan penyuntingan, Fusion, Color dan Fairlight",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    }
+  ],
+  "requiredTools": [
+    "ChatGPT",
+    "Higgsfield",
+    "Kling AI",
+    "DaVinci Resolve"
+  ],
+  "optionalTools": [
+    "Runway",
+    "Gemini",
+    "ComfyUI",
+    "Veo"
+  ],
+  "setup": 45,
+  "minutes": 360,
+  "processing": "Tambahkan waktu antrean, penggantian take dan render.",
+  "cost": "Untuk jalur Runway Gen-4.5, tiga tes × 8 detik × 12 = 288 kredit. Jika semuanya lolos, total sepuluh take 960 kredit. Dua putaran penuh 1.920 kredit, di luar gambar dan suara.",
+  "subscriptions": "Tarif Kling di Higgsfield mengikuti mode dan resolusi. Masukkan harga yang tampil ke biaya.csv. Cek saldo sebelum tes karena langganan belum tentu mencakup semua take.",
+  "hardware": "Laptop untuk editing, koneksi stabil dan ruang untuk file asli serta cache. Generasi di cloud. Cek dukungan GPU editor sebelum mengunduhnya.",
+  "paid": true,
+  "coding": false,
+  "status": "Requires external access",
+  "tested": "Rencana 1.440 frame, sembilan sambungan dan biaya per putaran diperiksa terhadap mode input yang didokumentasikan.",
+  "inputs": [
+    "Potret netral",
+    "Dua latar",
+    "Acuan amplop"
+  ],
+  "outputs": [
+    "MP4",
+    "PNG",
+    "CSV"
+  ],
+  "preview": "Storyboard ilustratif Kiriman Pagi. Tiga panel memperlihatkan arah perjalanan, pintu dan tujuan. Video AI final belum dibuat.",
+  "steps": [
+    {
+      "title": "Pilih master yang tetap terbaca saat dipotong",
+      "purpose": "Satu frame cantik dengan rambut tertiup angin sering menjadi acuan yang buruk.",
+      "tool": "ChatGPT Images",
+      "input": "Potret netral · Dua latar · Acuan amplop",
+      "actions": [
+        "Gambar Rani sesuai ciri di bagian isian di latar netral dengan sumber cahaya lembut. Pilih master M0 dengan kedua mata tajam, tangan terpisah dan semua kancing tampak. Simpan crop wajah F0 dan badan B0 sebagai PNG asli.",
+        "Simpan satu gambar properti E0. Jangan memakai screenshot kiriman chat sebagai master. Catat versi dan asal setiap file."
+      ],
+      "prompt": "Buat satu character master horizontal orisinal untuk {{TOKOH}} berdiri santai. Cahaya netral, lensa normal, seluruh tubuh tampak. Pastikan kedua mata jelas, poni tidak menutup alis, dua kancing terpisah, tangan kanan kosong.",
+      "output": "M0, F0, B0 dan E0",
+      "check": "Seseorang bisa menunjukkan sisi alis dan letak tas tanpa keterangan.",
+      "fix": "Tolak pose tertutup. Pilih ulang sebelum membuat sudut lain."
+    },
+    {
+      "title": "Pisahkan identitas, kostum dan ekspresi",
+      "purpose": "Sediakan referensi sesuai sudut tujuan agar model tidak harus menebak sisi wajah.",
+      "tool": "ChatGPT Images atau Gen-4 Image References",
+      "input": "M0, F0, B0 dan E0",
+      "actions": [
+        "Dari M0 dan F0 minta satu gambar per angle, lalu buat contact sheet depan, 45°, profil kanan dan belakang. Tambahkan versi serius dan lega dari F0. Simpan file tunggal untuk produksi.",
+        "Beri tanda di salinan kerja pada alis kanan, panjang poni, dua kancing dan tas. Sembunyikan atribut yang terhalang secara alami."
+      ],
+      "prompt": "Pertahankan {{TOKOH}} berdasarkan F0 dan M0. Gambar profil kanan anatomi, arah hidung ke kanan layar. Tali dari bahu kanan ke pinggul kiri. Jangan membalik foto. Pertahankan garis rambut dan proporsi rahang saat ia tersenyum tipis.",
+      "output": "Lembar sudut dan detail kostum",
+      "check": "Saat dilihat berurutan, tinggi dahi dan ukuran kerah stabil.",
+      "fix": "Gunakan satu crop sudut terdekat. Hapus referensi cahaya yang juga mengandung orang berbeda."
+    },
+    {
+      "title": "Petakan dua lokasi dan satu arah perjalanan",
+      "purpose": "Kamera harus bisa berpindah masuk ruangan tanpa membuat kurir seolah berbalik.",
+      "tool": "ChatGPT Images + Resolve",
+      "input": "Lembar sudut dan detail kostum",
+      "actions": [
+        "Buat dua plate kosong. A memperlihatkan gang dan pintu biru di kanan. B memperlihatkan pintu yang sama di kiri serta lampu meja di kanan. Gunakan sketsa denah untuk menandai sisi kamera.",
+        "Tentukan arah gerak kiri ke kanan, suhu fajar kebiruan dan lampu kuning saat masuk. Ambil satu still warna per lokasi."
+      ],
+      "prompt": "Gambar plate A untuk {{TEMPAT}}, kamera setinggi dada, pagar sungai memanjang, cahaya biru lembut dari kiri, pintu biru tua di kanan. Tanpa orang. Buat B sebagai gambar terpisah dari dalam studio, pintu di kiri dan lampu tungsten di meja kanan.",
+      "output": "Plate A, B dan arah cahaya",
+      "check": "Mata mengikuti jalur masuk tanpa harus menebak posisi pintu.",
+      "fix": "Bila perlu menyeberangi sumbu, sisipkan insert netral amplop sebelum beralih."
+    },
+    {
+      "title": "Rakit satu menit dari gambar diam",
+      "purpose": "Hitung durasi yang terpakai sesudah trimming.",
+      "tool": "DaVinci Resolve",
+      "input": "Plate A, B dan arah cahaya",
+      "actions": [
+        "Atur timeline 24 fps. Bagi menjadi 10 bagian masing-masing 144 frame. Taruh still pertama tiap shot di V1 dan bunyi sementara di A1. Beri nomor S01 sampai S10.",
+        "Rencanakan 8 detik per klip untuk menyimpan 6 detik terbaik. Idealnya sisakan satu detik di awal dan akhir. Geser rentang itu jika keyframe wajib terlihat. Putar tanpa suara sebelum membeli kredit."
+      ],
+      "prompt": "Untuk {{TEMPAT}}, baca shot-list.csv. Buat contact sheet plan 2 × 5 dengan satu pose masuk dan keluar tiap panel. Hitung frame final dan detik cadangan. Tandai bagian ketika {{BENDA}} berpindah tempat.",
+      "output": "10 keyframe dan 1.440 frame target",
+      "check": "Pose terakhir S07 bisa disambung ke S08 tanpa tangan meloncat.",
+      "fix": "Perbaiki sketsa posisi tangan, lalu perbarui kedua keyframe."
+    },
+    {
+      "title": "Uji tiga shot terjauh sebelum produksi penuh",
+      "purpose": "Pilih reference-to-video ketika framing boleh berubah, misalnya wide pembuka.",
+      "tool": "Higgsfield · Kling 4.0 References",
+      "input": "10 keyframe dan 1.440 frame target",
+      "actions": [
+        "Buka Video, Kling 4.0, References. Tambahkan M0, B0 dan A sebagai elemen terpisah. Pilih nama yang tersedia melalui @ dan nyatakan perannya. Minta S01 sepanjang 8 detik. Di S06 dan S10 gunakan B untuk lokasi, jangan ubah M0.",
+        "Unduh file asli ketiganya. Susun awal, tengah dan akhir di bawah master. Berhenti jika ciri muka berubah saat tokoh masuk ke cahaya hangat."
+      ],
+      "prompt": "Gunakan acuan kurir untuk identitas dan acuan lokasi untuk bentuk ruangan. {{TOKOH}} berjalan dari kiri ke kanan layar. Kamera stabil, satu aksi sepanjang enam detik di tengah. Tahan sebentar di awal dan akhir. Perlihatkan dua kancing jas.",
+      "output": "Uji S01, S06 dan S10",
+      "check": "Arah jalan dan panjang jas tetap. Tas tidak pindah pinggul saat melewati pintu.",
+      "fix": "Jika komposisi berubah, buat still gabungan lebih dulu lalu beralih ke image-to-video."
+    },
+    {
+      "title": "Gunakan frame awal untuk komposisi ketat",
+      "purpose": "Image-to-video mengunci acuan awal lebih kuat. Detail masih dapat melenceng di tengah.",
+      "tool": "Kling 4.0 Frames atau Runway Gen-4.5",
+      "input": "Uji S01, S06 dan S10",
+      "actions": [
+        "Masukkan PNG yang disetujui untuk S02 atau S09 ke Start frame di Frames. Di Runway gunakan Image to Video. Tulis satu aksi dan satu gerak kamera sesuai daftar shot. Hindari mendeskripsikan kostum baru.",
+        "Untuk S08 di Kling 4.0 standar, masukkan juga End frame berupa amplop di meja. Pilih dua gambar dengan ukuran tangan dan sudut kamera sama. Mode Flash hanya menerima frame awal di Frames."
+      ],
+      "prompt": "S08. Posisi kamera tetap. Tangan kanan menurunkan {{BENDA}} ke meja dalam satu lengkungan halus. Lepaskan setelah menyentuh meja dan tarik jari. Tidak ada amplop kedua. Tahan posisi akhir.",
+      "output": "Take tengah dan pasangan frame S08",
+      "check": "Segel terlihat di awal, tengah dan akhir. Tangan berakhir di sisi yang diharapkan.",
+      "fix": "Jika model meleburkan jari, kurangi jarak gerak kedua frame atau potong ketika tangan berhenti."
+    },
+    {
+      "title": "Putuskan kapan frame terakhir layak dipakai lagi",
+      "purpose": "Gunakan kesinambungan piksel hanya untuk gerak yang benar-benar berlanjut.",
+      "tool": "Resolve · Color dan Kling Frames",
+      "input": "Take tengah dan pasangan frame S08",
+      "actions": [
+        "Untuk perpanjangan satu take, temukan frame terakhir yang masih tajam, tanpa kedipan atau objek menutupi wajah. Di Color gunakan Grab Still dan ekspor PNG dari Gallery. Periksa pada ukuran 100% terhadap F0 dan B0.",
+        "Pakai PNG itu sebagai awal potongan lanjutan dengan skala, lensa dan arah sama. Potong sumber di frame itu dan buang frame kembar di sambungan. Bandingkan lagi ke M0 setelah satu sambungan.",
+        "Jangan teruskan S05 ke S06 sebagai master. Kusen menutupi wajah dan cahaya berubah. Kembali ke M0+B lalu potong saat layar sebagian gelap."
+      ],
+      "prompt": "Bandingkan F0 dan calon frame lanjutan {{TOKOH}}. Tandai blur, blok kompresi, mata tertutup, tepi rambut dan hilangnya kancing. Pilih lanjut, ambil frame lebih awal, atau kembali ke master. Sebutkan risiko yang tersisa.",
+      "output": "Log sambungan dan titik reset",
+      "check": "Tidak ada kedipan ganda atau degradasi wajah bertahap.",
+      "fix": "Jika langkah terputus, potong pada kontak kaki berikutnya dan pilih rentang lain dari sisa delapan detik."
+    },
+    {
+      "title": "Perbaiki satu bagian tanpa membayar ulang semuanya",
+      "purpose": "Pisahkan kesalahan warna, arah dan bentuk sebelum mengambil keputusan.",
+      "tool": "DaVinci Resolve + model video pilihan",
+      "input": "Log sambungan dan titik reset",
+      "actions": [
+        "Cocokkan posisi kaki, tangan dan amplop pada dua sisi tiap cut. Lihat perpindahan objek selama enam frame sebelum dan sesudah cut. Gerak yang tiba-tiba berbalik perlu take lain.",
+        "Jika hanya S07 gagal, kunci S06 dan S08. Buat ulang S07 dari B0 dan plate B, pakai ujung tetangga sebagai panduan posisi. Letakkan pengganti di V2 dan bandingkan dengan mengaktifkan track bergantian."
+      ],
+      "prompt": "Periksa sambungan S06 sampai S08 untuk {{BENDA}}. Dalam tabel, tulis tangan pembawa, letak segel, arah pergelangan dan posisi akhir. Usulkan satu koreksi termurah dan sebutkan bagian yang perlu digenerate ulang jika koreksi itu gagal.",
+      "output": "Potongan terpilih 10 × 6 detik",
+      "check": "Gerak tangan melambat saat menyentuh meja. Amplop hanya muncul satu kali.",
+      "fix": "Gunakan insert meja sebagai jembatan jika salah satu sudut tidak bisa disambung."
+    },
+    {
+      "title": "Cocokkan warna dan ekspor satu menit",
+      "purpose": "Perubahan warna ruangan boleh terasa selama identitas tetap terbaca.",
+      "tool": "DaVinci Resolve · Color dan Deliver",
+      "input": "Potongan terpilih 10 × 6 detik",
+      "actions": [
+        "Pilih acuan S01 dan S06. Samakan eksposur tiap kelompok dengan waveform. Gunakan RGB parade pada bidang netral dan vectorscope pada jas. Hindari menetralkan semua pantulan hangat.",
+        "Sambung ambience melintasi pintu dan tempatkan bunyi kertas tepat di kontak tangan. Ekspor H.264 dengan audio AAC, resolusi sumber dan 24 fps. Tonton di HP serta monitor, satu kali tanpa audio."
+      ],
+      "prompt": "Tinjau lembar sambungan {{TOKOH}} dan durasi ekspor. Kelompokkan temuan menjadi masalah identitas, pencahayaan atau timing. Hitung biaya take yang dibuang dari catatan aktual dan tunjukkan shot yang aman dipertahankan.",
+      "output": "kiriman-pagi.mp4 dan log final",
+      "check": "60 detik utuh. Kertas berada di meja sebelum mesin bergerak.",
+      "fix": "Jika kurang beberapa frame, ambil dari handle yang stabil atau panjangkan still detail meja, lalu periksa kembali audio."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–6 dtk",
+      "visual": "Gang selesai diguyur hujan",
+      "camera": "Wide statis 28 mm",
+      "motion": "Rani masuk dari kiri",
+      "audio": "Tetes dari atap",
+      "prompt": "{{TOKOH}} masuk dari kiri dan berjalan ke kanan menyusuri gang basah. Cahaya fajar lembut. Letakkan pintu biru di kanan layar. Pertahankan kecepatan langkah."
+    },
+    {
+      "time": "6–12 dtk",
+      "visual": "Tiang biru di belakang bahu",
+      "camera": "Tracking medium 50 mm",
+      "motion": "Kaki kanan menapak",
+      "audio": "Dua langkah",
+      "prompt": "Tracking samping mengikuti langkah yang sama ke kanan layar. Tas tetap di pinggul kiri. Pagar bergeser ke kiri, satu tiang biru melintas di belakang bahu."
+    },
+    {
+      "time": "12–18 dtk",
+      "visual": "Tatapan ke pintu",
+      "camera": "Profil kanan 70 mm",
+      "motion": "Mata naik, lalu berhenti",
+      "audio": "Langkah melambat",
+      "prompt": "{{TOKOH}} melambat di pintu, melihat ke kanan atas. Pertahankan celah alis kanan dan poni pendek. Horizon tetap rata."
+    },
+    {
+      "time": "18–24 dtk",
+      "visual": "Amplop muncul",
+      "camera": "Insert, kamera tetap",
+      "motion": "Tangan kanan menarik amplop",
+      "audio": "Gesek kertas",
+      "prompt": "Tangan kanan berlengan kuning mengambil {{BENDA}} dari tas biru. Segel menghadap kamera sepanjang gerakan."
+    },
+    {
+      "time": "24–30 dtk",
+      "visual": "Melewati kusen",
+      "camera": "Medium, kamera sejajar gang",
+      "motion": "Kusen menghalangi badan",
+      "audio": "Lonceng mulai",
+      "prompt": "Berjalan ke kanan membawa amplop merah. Biarkan kusen gelap menutupi layar menjelang akhir. Jangan putar kamera."
+    },
+    {
+      "time": "30–36 dtk",
+      "visual": "Masuk studio cetak",
+      "camera": "Wide interior dari sisi yang sama",
+      "motion": "Muncul dari kiri",
+      "audio": "Lonceng berlanjut",
+      "prompt": "Interior studio cetak, cahaya fajar melalui pintu kiri, lampu hangat di kanan. {{TOKOH}} masuk dari kiri sambil memegang amplop di tangan kanan. Terus berjalan ke kanan."
+    },
+    {
+      "time": "36–42 dtk",
+      "visual": "Di samping meja",
+      "camera": "Medium dari kiri meja",
+      "motion": "Rani mengangkat tangan",
+      "audio": "Kayu berderit",
+      "prompt": "Kamera tetap setinggi dada. Angkat amplop bersegel sedikit di atas meja. Lampu tetap di kanan layar dan posisi kancing tidak berubah."
+    },
+    {
+      "time": "42–48 dtk",
+      "visual": "Menyerahkan kiriman",
+      "camera": "Insert dari sisi kurir",
+      "motion": "Amplop menyentuh meja",
+      "audio": "Ketukan pendek",
+      "prompt": "Pertahankan posisi pergelangan. Letakkan amplop di bawah lampu meja dengan segel ke atas. Jari tangan kanan melepas amplop kemudian bergerak ke kiri layar."
+    },
+    {
+      "time": "48–54 dtk",
+      "visual": "Menunggu tanda terima",
+      "camera": "Close-up tiga perempat",
+      "motion": "Anggukan kecil",
+      "audio": "Mesin mulai bergerak",
+      "prompt": "{{TOKOH}} mengangguk sekali ke kanan layar. Cahaya tepi hangat dan bayangan dingin. Pertahankan poni pendek dan celah alis kanan."
+    },
+    {
+      "time": "54–60 dtk",
+      "visual": "Kiriman tiba",
+      "camera": "Wide, mundur perlahan",
+      "motion": "Rani diam, mesin bergerak",
+      "audio": "Mesin berhenti",
+      "prompt": "Kamera mundur perlahan di studio. Amplop merah tetap di meja, kurir di kiri layar, rol mesin berputar sekali di belakang. Tahan gambar."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Wajah berubah di tengah klip",
+      "cause": "Terjadi putaran besar dengan satu referensi depan.",
+      "fix": "Pilih master tiga perempat, pangkas sudut putar dan buat ulang hanya shot itu.",
+      "fallback": "Potong antara dua sudut yang sudah lolos uji."
+    },
+    {
+      "symptom": "Warna jaket makin kusam",
+      "cause": "Frame hasil kompresi dipakai sebagai acuan berkali-kali.",
+      "fix": "Kembali ke PNG master dan plate asli. Samakan pencahayaan di tahap grading.",
+      "fallback": "Simpan satu still acuan warna per lokasi."
+    },
+    {
+      "symptom": "Aksesori berpindah sisi",
+      "cause": "Arah kanan layar tertukar dengan kanan anatomi.",
+      "fix": "Beri sketsa posisi terpisah lalu uji satu gambar netral.",
+      "fallback": "Tutup bagian yang memang berada di belakang kepala."
+    }
+  ]
+}

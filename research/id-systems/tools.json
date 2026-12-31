@@ -142,5 +142,62 @@
     ],
     "regions": "Ketersediaan mengikuti toko aplikasi perangkat.",
     "checked": "2026-12-31"
+  },
+  {
+    "name": "X API",
+    "url": "https://docs.x.com/x-api/posts/search/introduction",
+    "version": "API v2 · recent search dan lookup satu post",
+    "capabilities": "Mencari post publik tujuh hari terakhir atau membuka satu ID. Paket membatasi pencarian ke halaman pertama.",
+    "pricing": "Daftar tarif mencantumkan US$0,005 per post yang dibaca. Sepuluh post baru tanpa ekspansi sekitar US$0,05. Periksa kredit dan tarif saat menjalankan.",
+    "api": "Kredit prabayar di Developer Console, terpisah dari akun X biasa. Token baca Bearer diperlukan. Periksa batas dan jangan menaruh token di sumber.",
+    "export": "Simpan rujukan ID dan waktu untuk verifikasi. Tinjau kebijakan X sebelum menyimpan atau meneruskan isi.",
+    "commercial": "Penggunaan dan distribusi mengikuti Developer Agreement dan kebijakan X. Akses baca tidak memberikan hak menerbitkan ulang.",
+    "regions": "Akses bergantung lokasi, aplikasi pengembang dan status akun.",
+    "hardware": "Komputer dengan jaringan HTTPS dan klien HTTP seperti Node.js.",
+    "sources": [
+      "https://docs.x.com/x-api/getting-started/pricing",
+      "https://docs.x.com/x-api/posts/search-recent-posts",
+      "https://docs.x.com/x-api/posts/search/introduction",
+      "https://docs.x.com/x-api/posts/search/integrate/build-a-query",
+      "https://docs.x.com/developer-terms/policy"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "faster-whisper",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "version": "1.2.1 pada komputer uji · Whisper small multilingual",
+    "capabilities": "Transkripsi lokal memakai CTranslate2 dan waktu per kata untuk menyusun subtitle.",
+    "pricing": "Pustaka terbuka dan inferensi lokal tanpa kredit API. Anggarkan penyimpanan, jaringan awal dan daya.",
+    "api": "Python WhisperModel.transcribe. Model diunduh saat pertama dipakai atau dibaca dari cache.",
+    "export": "Objek segmen dan kata dapat diolah menjadi JSON dan SRT. Periksa teks hasil transkripsi sebelum publikasi.",
+    "commercial": "Periksa lisensi MIT proyek, lisensi bobot model dan izin rekaman narasumber.",
+    "regions": "Eksekusi lokal. Ketersediaan awal repositori dan model bergantung jaringan.",
+    "hardware": "Python 3.11 untuk contoh. CPU int8 didukung, GPU tidak wajib. Bobot small pada mesin uji sekitar 484 MB.",
+    "sources": [
+      "https://github.com/SYSTRAN/faster-whisper",
+      "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE",
+      "https://github.com/openai/whisper"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "MediaPipe Face Landmarker",
+    "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js",
+    "version": "Paket web @mediapipe/tasks-vision 0.10.22-rc.20250304 dan model float16 versi 1 pada contoh",
+    "capabilities": "Menghitung titik wajah dan bobot ekspresi dari gambar atau video untuk mengendalikan avatar.",
+    "pricing": "Inferensi di browser perangkat sendiri tanpa tagihan per frame. Kode dan model perlu diunduh.",
+    "api": "WebAssembly dan JavaScript. detectForVideo menghasilkan landmark dan blendshape bila diaktifkan.",
+    "export": "Koordinat dan bobot perlu dipetakan ke avatar. Contoh menyimpan pose robot sebagai SVG.",
+    "commercial": "Tinjau lisensi pustaka, model, aset dan persetujuan subjek sebelum memakai wajah untuk tujuan komersial.",
+    "regions": "Dukungan tergantung browser serta akses ke sumber pustaka dan model.",
+    "hardware": "Browser dengan WebAssembly, WebGL dan webcam. Contoh meminta izin hanya di alamat lokal saat tombol ditekan.",
+    "sources": [
+      "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js",
+      "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia",
+      "https://github.com/google-ai-edge/mediapipe",
+      "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE"
+    ],
+    "checked": "2026-12-31"
   }
 ]

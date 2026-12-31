@@ -1,7 +1,7 @@
 {
   "id": 21,
   "slug": "ikon-transit-kota",
-  "title": "Paket Ikon dengan Gaya yang Konsisten",
+  "title": "Cara Bikin 24 Ikon SVG yang Konsisten",
   "description": "Buat paket 24 ikon aplikasi. Sesuaikan nama, jalur, tebal serta warna, lalu unduh SVG tunggal atau pustaka simbol.",
   "category": "design",
   "tags": [
@@ -16,19 +16,20 @@
   ],
   "optionalTools": [
     "ChatGPT",
-    "Codex"
+    "Figma"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 90,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Papan lokal tidak berlangganan. Figma Starter cukup untuk uji komponen, bantuan ChatGPT mengikuti batas akun.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
     "aturan.txt dan daftar fungsi aplikasi",
-    "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah."
+    "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah.",
+    "contoh-pasang.html"
   ],
   "outputs": [
     "SVG",
@@ -39,12 +40,11 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, ikon pertama diganti Rumah dan ID baru muncul di ekspor. Jumlah 24 simbol dan lebar 16 pada SVG tunggal juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP lalu baca aturan.txt. Buka index.html di satu tab dan contoh-pasang.html di tab lain. Siapkan daftar fungsi sebelum mengganti bentuk.",
+    "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah."
   ],
   "paths": [
-    "Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik. Pilih Lihat hasil lalu Unduh hasil. Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
+    "Pakai grid 24 × 24 di Figma untuk merancang satu keluarga ikon, atau mulai dari 24 jalur di editor lokal. Uji arti simbol bersama label teks.",
     "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
   ],
   "variables": {
@@ -95,10 +95,25 @@
       "fix": "Hapus detail sekunder di salinan kecil bila garis berimpit. Hindari mengecilkan area tombol bersama ikonnya."
     },
     {
+      "title": "Uji ikon di dalam tombol sungguhan",
+      "tool": "Figma",
+      "purpose": "Ikon yang rapi di artboard bisa sulit dibaca ketika bertemu teks dan kontrol lain.",
+      "actions": [
+        "Buat frame 24 × 24 dengan area aman dua unit di Figma. Gunakan satu stroke membulat. Tempatkan ikon di tombol berlabel dan duplikasi di ukuran 16, 24 serta 48. Untuk ikon garis yang rumit, simpan versi detail lebih sederhana khusus 16.",
+        "Buka contoh-pasang.html. Perhatikan definisi symbol yang tersembunyi dan elemen use yang memanggil ID. Tempel satu simbol hasil ekspor menggantikan definisi contoh. Sesuaikan href dengan nama yang sama, termasuk kapitalisasi.",
+        "Minta ChatGPT mengelompokkan label ambigu. Periksa kembali dengan pengguna. Nama tombol harus menjelaskan aksi tanpa mengharuskan orang menebak ikon."
+      ],
+      "prompt": "Audit daftar fungsi {{APLIKASI}}. Untuk pasangan {{PASANGAN}}, sebutkan petunjuk arah, teks tombol dan bentuk minimum di ukuran 16 px. Tawarkan satu revisi nilai d pada grid 24 × 24. Gunakan stroke dengan ujung bulat, tanpa mengubah nama fitur lain.",
+      "output": "Contoh komponen tombol berlabel",
+      "check": "Halaman contoh bisa menampilkan satu simbol di tiga ukuran dengan satu definisi.",
+      "fix": "Periksa kecocokan ID dan href. Tempel symbol secara inline untuk menghindari pembatasan file lokal.",
+      "input": "Bukti tiga ukuran"
+    },
+    {
       "title": "Serahkan file yang tepat",
       "purpose": "Ikon tunggal dan kumpulan simbol dipakai dengan cara berbeda.",
       "tool": "Browser",
-      "input": "Bukti tiga ukuran",
+      "input": "Contoh komponen tombol berlabel",
       "actions": [
         "Klik ikon untuk SVG tunggal. Tekan Unduh semua simbol untuk simbol.svg. Buka berkas gabungan sebagai teks dan cari 24 elemen symbol. Saat dibuka langsung tampilan bisa kosong karena belum ada pemanggil.",
         "Untuk uji lokal, ambil simbol Bus ke dalam elemen SVG halaman uji, lalu buat elemen use dengan href bernilai #Bus. Tetapkan lebar dan tinggi pada elemen pembungkus dan beri label teks pada tombol."
@@ -110,7 +125,7 @@
     },
     {
       "title": "Ubah satu ikon lalu terapkan sistem garis",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Ganti nama dan bentuk yang diperlukan. Setiap baris mengisi satu simbol di bidang 24 × 24. Awali nama dengan huruf, tanpa spasi. Hindari karakter non-ASCII agar ID mudah dipakai di HTML.",
+      "purpose": "Ganti nama dan bentuk yang diperlukan. Setiap baris mengisi satu simbol di bidang 24 × 24. Awali nama dengan huruf, tanpa spasi. Hindari karakter non-ASCII agar ID mudah dipakai di HTML.",
       "tool": "Browser",
       "input": "Paket 24 ikon",
       "actions": [
@@ -126,20 +141,19 @@
       "fix": "Periksa nomor baris pada pesan galat. Hapus spasi dalam nama, bandingkan ID tanpa membedakan huruf besar dan kecil, lalu cek pemisah |."
     },
     {
-      "title": "Ekspor dan buka paket-ikon.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Periksa pustaka dan file tunggal",
+      "purpose": "File simbol dan SVG mandiri memiliki cara pemakaian yang berbeda.",
       "tool": "Browser",
       "input": "Pratinjau paket-ikon.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk paket-ikon-proyek.html. Tekan Unduh hasil untuk paket-ikon.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin paket-ikon.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Unduh paket-ikon.html, buka kembali dan uji satu ikon pada ukuran 16. Simpan semua simbol, lalu gunakan satu ID di contoh-pasang.html.",
         "Untuk contoh Rumah, pilih ukuran 16 lalu klik Rumah. Buka Rumah.svg. Dalam simbol.svg gunakan editor teks untuk mencari id=\"Rumah\".",
         "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk paket-ikon.html milik {{APLIKASI}}. Fokus pada {{PASANGAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Nama baru muncul sebagai tombol ikon. Setiap simbol tetap bisa diekspor sendiri maupun dalam satu pustaka.",
+      "prompt": "Tinjau contoh pemanggilan {{PASANGAN}} untuk {{APLIKASI}}. Periksa huruf besar ID, viewBox, stroke, teks tombol dan duplikasi ID di halaman yang sama. Berikan tes 16 px yang bisa diulang.",
       "output": "paket-ikon.html dan simbol.svg",
-      "check": "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
-      "fix": "Buka paket-ikon-proyek.html lalu klik Ubah contoh. Periksa nomor baris pada pesan galat. Hapus spasi dalam nama, bandingkan ID tanpa membedakan huruf besar dan kecil, lalu cek pemisah |. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan simbol.svg dan satu contoh pemasangan dengan ID yang tersedia. Simpan SVG satuan untuk produk yang belum mendukung pustaka symbol.",
+      "fix": "Pilih simbol yang benar-benar ada di file ekspor. Untuk gambar tunggal gunakan hasil unduhan tombol ikon."
     }
   ],
   "troubleshooting": [
@@ -163,14 +177,16 @@
     }
   ],
   "delivery": [
-    "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
-    "Simpan paket-ikon-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
+    "Serahkan simbol.svg dan satu contoh pemasangan dengan ID yang tersedia. Simpan SVG satuan untuk produk yang belum mendukung pustaka symbol."
   ],
   "advanced": [
     "Gunakan currentColor pada SVG inline untuk mengikuti warna tombol. Pastikan status aktif juga dibedakan lewat teks atau bentuk, lalu uji fokus setiap kontrol."
   ],
   "sources": [
+    {
+      "title": "Figma · ekspor aset",
+      "url": "https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma-Design"
+    },
     {
       "title": "Simbol SVG",
       "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol"

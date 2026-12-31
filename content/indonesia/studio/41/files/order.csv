@@ -1,0 +1,6 @@
+id,tahap,peninjau,jam,rupiah_latihan,bukti,status
+S01,brief,Nara,1,0,brief.txt,contoh
+S01,produksi,pemilik,5,160000,aset berizin,contoh
+S01,revisi,Nara,1,0,catatan-v1,menunggu
+S01,ekspor,pemilik,1,0,master-v2,menunggu
+S01,penerimaan,pemilik,0,1200000,belum ada,belum dicocokkan

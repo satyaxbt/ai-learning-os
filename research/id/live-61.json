@@ -1,0 +1,726 @@
+[
+  {
+    "id": 1,
+    "title": "Film Pendek Anime dengan Karakter yang Konsisten",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/anime-krl-terakhir",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Konsistensi Wajah Karakter dari Lima Sudut Kamera",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/uji-lima-sudut-wajah",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Lembar Referensi Karakter untuk Video AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/lembar-tokoh-produksi",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Perbaikan Satu Adegan Tanpa Mengulang Seluruh Video AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/tambal-dua-detik-video",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Dari Video Referensi ke Rencana Produksi",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/bedah-ritme-video",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Animasi Logo Tanpa Mengubah Bentuk Asli",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/logo-simpul-tanpa-distorsi",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Gerakan Kamera Sinematik untuk Video AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/kamera-pasar-malam",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Portofolio Interaktif dengan AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/portofolio-meja-karya",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/cerita-gulir-bawah-laut",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Dari Tangkapan Layar ke Website Katalog Kelas",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/screenshot-jadi-situs",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Website 3D Interaktif dengan Three.js",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/kamera-analog-threejs",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Three.js"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Simulasi Desktop Retro di Browser",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/desktop-warnet-retro",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Landing Page SaaS dengan Animasi Interaktif",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/landing-page-saas-interaktif",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Dari Poster Statis ke Jadwal Festival Interaktif",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/poster-jadi-jadwal-festival",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Game Browser untuk Dua Pemain Bergiliran",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/game-kurir-satu-tombol",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Desa 3D Interaktif dengan Three.js",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/desa-pohon-threejs",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Three.js"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Dari Sketsa 2D ke Karakter 3D yang Bisa Dimainkan",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/karakter-2d-ke-3d",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Three.js"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Satu Set Aset 3D yang Konsisten untuk Game",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/sepuluh-aset-warung",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Three.js"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Pengembangan Gaya Visual dari Beberapa Referensi",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/racik-gaya-visual",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Eksplorasi Satu Logo dalam 20 Gaya Visual",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/dua-puluh-gaya-logo",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Paket Ikon dengan Gaya yang Konsisten",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/ikon-transit-kota",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Kolaborasi Claude Code dan Codex dalam Satu Proyek",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/claude-code-dan-codex",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Menyusun Skill AI untuk Pekerjaan Berulang",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/skill-poster-kedai",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Agen Riset untuk Memantau X dan Web",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/agen-riset-x-dan-web",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/panduan-gaya-dari-postingan",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Video Afiliasi Shopee dari Foto Produk Tanpa Membeli Barang",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/video-afiliasi-shopee-foto",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Dokumenter Pendek Sejarah Indonesia dengan AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/dokumenter-kota-lama-semarang",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Video Undangan Pernikahan Sinematik",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/undangan-pernikahan-vertikal",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Aplikasi Patungan dari Foto Struk",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/patungan-foto-struk",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Klon Suara Sendiri dengan ElevenLabs",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/uji-klon-suara-sendiri",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "ElevenLabs"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/uji-ai-lokal-laptop",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Ollama"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Mengendalikan Blender dengan Agen AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/studio-blender-lewat-agen",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Blender"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Carousel Instagram dengan Claude Code atau Codex",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/carousel-tujuh-slide",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Pemotongan Klip Video dengan Agen AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/pemotong-klip-wawancara",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Animasi Komponen Produk dalam Tampilan Terurai",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/animasi-produk-terurai",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Dari Website ke Video Peluncuran 15 Detik",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/rekam-prompt-lab-peluncuran",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Tiga Versi Motion Graphics dari Satu Naskah",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/roket-tiga-gaya",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Dari Spreadsheet ke Video Peringkat dengan Grafik Batang",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/balapan-grafik-penjualan",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Desain Suara untuk Membangun Ketegangan dalam Satu Adegan",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/tegang-dari-desain-suara",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Video Lirik dengan Animasi Huruf yang Mengikuti Vokal",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/lirik-ikuti-vokal",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js",
+      "Playwright",
+      "FFmpeg"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/bisnis-satu-orang",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Mencari Klien Pertama dengan Contoh Karya",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/mencari-klien-pertama",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Tim Konten dengan Enam Bot untuk Satu Kreator",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/enam-bot-satu-kreator",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Dari Pesan Suara Klien ke Proposal dan Rincian Harga",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/voice-note-jadi-proposal",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Dari Sketsa ke Concept Art dengan Live Painting",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/coretan-jadi-concept-art",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/avatar-vtuber-webcam",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/asisten-telegram-bisnis",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Tur 3D Warung Kopi di Browser",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/tur-warkop-3d",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Mengemas Workflow Carousel sebagai Produk Digital",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/jual-produk-digital",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/micro-saas-solo",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "Mengelola Tiga Klien Agensi Kreatif secara Mandiri",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/agensi-kreatif-solo",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Mengelola Media Teknologi dengan Bantuan AI",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/media-ai-mandiri",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "Validasi Ide Startup Sebelum Menulis Kode",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/validasi-sebelum-coding",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/kursus-interaktif-sendiri",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Membangun Personal Brand dari Eksperimen Sendiri",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/personal-brand-dari-nol",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Dashboard Pesanan, Revisi, dan Bukti Pembayaran",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/sistem-operasional-bisnis",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Perancangan Merek Produk Fisik hingga Uji Sampel",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/brand-produk-fisik",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Subtitle Indonesia dan Inggris untuk Satu Video YouTube",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/youtube-multibahasa",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/agen-kerja-malam",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/repositori-menjadi-saas",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Node.js"
+    ]
+  },
+  {
+    "id": 61,
+    "title": "Presentasi Profesional untuk Bisnis dan Tugas Kelas dengan Codex",
+    "url": "https://www.nurailabs.xyz/pustaka/workflow/2027/presentasi-profesional-codex",
+    "status": 200,
+    "matched": true,
+    "linked": true,
+    "required": [
+      "Browser",
+      "Codex"
+    ]
+  }
+]

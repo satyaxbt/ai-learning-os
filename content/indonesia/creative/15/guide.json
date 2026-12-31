@@ -1,7 +1,7 @@
 {
   "id": 15,
   "slug": "game-kurir-satu-tombol",
-  "title": "Game Browser untuk Dua Pemain Bergiliran",
+  "title": "Cara Bikin Game Browser Dua Pemain dengan Satu Tombol",
   "description": "Buat gim kurir dua pemain dengan nama, warna dan tempo pilihan. Main bergantian lewat tombol, sentuhan atau spasi.",
   "category": "creative",
   "tags": [
@@ -10,7 +10,7 @@
     "dua pemain",
     "Canvas"
   ],
-  "difficulty": "Beginner",
+  "difficulty": "Intermediate",
   "requiredTools": [
     "Browser"
   ],
@@ -18,17 +18,18 @@
     "ChatGPT",
     "Codex"
   ],
-  "setup": 3,
-  "minutes": 25,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 85,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
     "level.json dan aturan giliran",
-    "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut."
+    "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut.",
+    "uji-lompatan.html"
   ],
   "outputs": [
     "HTML"
@@ -38,12 +39,11 @@
   "lastVerified": "2026-12-31",
   "tested": "Di Chrome, nama pemain baru muncul di HTML mandiri. Lima lompatan dengan tombol layar menghasilkan status Terkirim. Tabrakan, pergantian giliran dan spasi juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP dan buka index.html. Periksa level.json untuk lima posisi rintangan dan nilai gravitasi. Angka JSON adalah acuan desain, tidak diimpor secara otomatis.",
+    "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut."
   ],
   "paths": [
-    "Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan. Pilih Lihat hasil lalu Unduh hasil. Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
+    "Mainkan satu putaran di posisi bawaan sebelum mengubah kecepatan. Gunakan uji-lompatan.html untuk memeriksa jarak minimum sebelum menambah rintangan.",
     "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
   ],
   "variables": {
@@ -80,10 +80,25 @@
       "fix": "Jika lompat terlalu awal, tunggu sampai kerucut lebih dekat. Jangan menambah tenaga lompat sebelum memeriksa waktu."
     },
     {
+      "title": "Hitung apakah level mungkin dimenangkan",
+      "tool": "Codex",
+      "purpose": "Laju permainan mengubah jarak horizontal yang ditempuh selama satu lompatan.",
+      "actions": [
+        "Buka uji-lompatan.html. Masukkan kecepatan 230, lalu 285. Waktu teoretis dari tanah sampai mendarat adalah 2 × 562 / 1180 atau sekitar 0,95 detik. Pada 285 piksel per detik, jarak terbang sekitar 271 piksel.",
+        "Bandingkan dengan jarak terkecil antarujung awal kerucut, yaitu 330 piksel. Irisan horizontal kurir dan kerucut juga memerlukan waktu. Pastikan ketinggian melebihi 48 piksel sepanjang irisan.",
+        "Uji pada game sebenarnya setelah perhitungan. Langkah simulasi dan waktu reaksi orang membuat hasilnya berbeda dari perhitungan kontinu. Catat titik tekan yang paling sering gagal."
+      ],
+      "prompt": "Baca level.json untuk {{GAME}} dan periksa apakah urutan {{TARGET}} bisa dilewati saat laju 190, 230 dan 285. Gunakan lebar kerucut 33, rentang badan x 120–199 dan batas tinggi 48. Hitung batas teoritis titik tekan. Bedakan analisis kinematika dan uji pemain yang benar-benar dilakukan.",
+      "output": "Rentang waktu dan jarak antarlompatan",
+      "check": "Rentang tekan positif dan rintangan berikutnya cukup jauh untuk mendarat.",
+      "fix": "Perlebar jarak dua rintangan jika jendela aman hilang. Pertahankan satu parameter lain tetap.",
+      "input": "Lompatan tunggal"
+    },
+    {
       "title": "Uji benturan dan skor",
       "purpose": "Pemain dapat poin hanya jika benar-benar lewat.",
       "tool": "Browser",
-      "input": "Lompatan tunggal",
+      "input": "Rentang waktu dan jarak antarlompatan",
       "actions": [
         "Benturan diperiksa pada rentang badan x 120 sampai 199 ketika tinggi kurang dari 48. Skor bertambah setelah sisi belakang rintangan melewati 120.",
         "Lompat satu kali, lalu biarkan kerucut kedua mengenai kurir. Giliran baru harus kembali ke nol dan menyimpan rekor pemain sebelumnya."
@@ -109,7 +124,7 @@
     },
     {
       "title": "Buat pertandingan dua pemain",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Isi nama panggilan dan warna helm untuk membedakan pemain saat bergantian di satu perangkat. Rentang 190–285 piksel per detik menjaga jarak antarhalangan tetap masuk akal.",
+      "purpose": "Isi nama panggilan dan warna helm untuk membedakan pemain saat bergantian di satu perangkat. Rentang 190–285 piksel per detik menjaga jarak antarhalangan tetap masuk akal.",
       "tool": "Browser",
       "input": "Game dua pemain lokal",
       "actions": [
@@ -124,19 +139,18 @@
       "fix": "Jika kerucut terasa datang terlalu cepat, turunkan kecepatan satu langkah dan tes lagi dari awal."
     },
     {
-      "title": "Ekspor dan buka kurir.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Uji pergantian pemain sampai menang",
+      "purpose": "Putaran kedua perlu memulai skor baru tanpa menghapus rekor pemain pertama.",
       "tool": "Browser",
       "input": "Pratinjau kurir.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk kurir-proyek.html. Tekan Unduh hasil untuk kurir.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin kurir.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Unduh kurir.html. Mainkan satu putaran kalah dan satu putaran sampai lima rintangan selesai. Tukarkan orang yang memegang perangkat sesudah tombol giliran muncul.",
         "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk kurir.html milik {{GAME}}. Fokus pada {{TARGET}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Nama di layar berganti ketika putaran berikutnya dimulai. Skor aktif kembali nol, rekor pemain pertama tetap terlihat.",
+      "prompt": "Susun catatan playtest {{GAME}} dari log yang saya lampirkan. Bedakan kegagalan memahami tombol dan kegagalan timing {{TARGET}}. Periksa rekor kedua pemain setelah menang, kalah, perpindahan tab dan reload.",
       "output": "kurir.html",
-      "check": "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
-      "fix": "Buka kurir-proyek.html lalu klik Ubah contoh. Jika kerucut terasa datang terlalu cepat, turunkan kecepatan satu langkah dan tes lagi dari awal. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan kurir.html setelah dua pemain mencoba satu perangkat. Catat kecepatan yang mereka pakai, tabrakan pertama dan apakah keduanya memahami pergantian giliran.",
+      "fix": "Jika pemain kedua tidak sadar gilirannya, tampilkan nama pada awal putaran dan perjelas perbedaan warna helm. Periksa ulang dengan orang yang baru bermain."
     }
   ],
   "troubleshooting": [
@@ -160,9 +174,7 @@
     }
   ],
   "delivery": [
-    "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
-    "Simpan kurir-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
+    "Serahkan kurir.html setelah dua pemain mencoba satu perangkat. Catat kecepatan yang mereka pakai, tabrakan pertama dan apakah keduanya memahami pergantian giliran."
   ],
   "advanced": [
     "Ubah hanya satu jarak antar kerucut per iterasi. Catat titik gagal dua pemain. Pertahankan jeda lebih panjang dari jarak yang ditempuh selama satu lompatan penuh."

@@ -1,9 +1,9 @@
 {
   "id": 47,
   "slug": "asisten-telegram-bisnis",
-  "title": "Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja",
+  "title": "Cara Bikin Bot Telegram untuk Cek Jadwal dan Kapasitas Kerja",
   "description": "Cek sisa waktu setelah ada tawaran mendadak. Uji penghitungan di laptop, lalu hubungkan bot pribadi agar perintah /pagi bisa membaca jadwal terbaru.",
-  "minutes": 85,
+  "minutes": 95,
   "category": "business",
   "related": [
     44,
@@ -18,12 +18,12 @@
   ],
   "difficulty": "Advanced",
   "requiredTools": [
-    "Browser",
-    "Node.js"
+    "Node.js",
+    "Telegram"
   ],
   "optionalTools": [
-    "Codex",
-    "Telegram"
+    "Browser",
+    "Codex"
   ],
   "setup": 20,
   "processing": "Skrip lokal berjalan dalam hitungan detik pada contoh kecil. Waktu menunggu layanan, model atau jadwal terpisah.",
@@ -67,7 +67,7 @@
         "Buka index.html dan isi tanggal. Gunakan satu proyek per baris dengan format nama | jam | kurang atau lengkap. Biarkan 7 jam tersedia dan 4 jam order baru.",
         "Unduh agenda.txt untuk pembanding dan jadwal.json untuk bot. Taruh hasil JSON tepat di samping bot.mjs dengan nama jadwal.json."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Bandingkan fungsi agenda dalam bot.mjs dengan jadwal.json. Buat tabel uji jam pecahan, nilai negatif, tanggal kosong dan status bahan yang salah. Gunakan data sintetis tanpa token.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Bandingkan fungsi agenda dalam bot.mjs dengan jadwal.json. Buat tabel uji jam pecahan, nilai negatif, tanggal kosong dan status bahan yang salah. Gunakan data sintetis tanpa token.",
       "output": "jadwal.json untuk satu hari",
       "check": "Tiga jam Rintik ditambah dua jam Sela tetap terpesan meski bahan Rintik belum lengkap.",
       "fix": "Periksa ekstensi tersembunyi atau akhiran (1) pada unduhan."
@@ -82,7 +82,7 @@
         "Ganti 7 ke 9 pada Jam tersedia, simpan ulang jadwal.json pada salinan kerja lalu jalankan lagi perintah kedua."
       ],
       "command": "node bot.mjs --test\nnode bot.mjs",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa perhitungan 7 dikurangi 5 dan 4. Usulkan slot alternatif tanpa mengubah janji atau menganggap tagihan sudah dibayar. Ulangi untuk 9 jam.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Periksa perhitungan 7 dikurangi 5 dan 4. Usulkan slot alternatif tanpa mengubah janji atau menganggap tagihan sudah dibayar. Ulangi untuk 9 jam.",
       "output": "Ringkasan terminal dan enam uji lokal",
       "check": "Bentrok 2 jam berubah menjadi Sisa 0 jam dan invoice S-08 masih tercantum.",
       "fix": "Jika berkas tidak terbaca, kembalikan jadwal contoh dan pastikan terminal berada di folder yang benar."
@@ -97,7 +97,7 @@
         "Di chat pribadi bot baru, kirim /start diikuti spasi dan enam digit pilihan sendiri. Ganti 123456 pada baris kedua dengan kode tadi. Salin ID yang muncul ke baris ketiga menggantikan 123456789."
       ],
       "command": "$env:TELEGRAM_BOT_TOKEN = Read-Host \"Token bot\" -MaskInput\nnode bot.mjs --kenali 123456\n$env:ALLOWED_CHAT_ID = \"123456789\"",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Baca cabang --kenali dan --live pada bot.mjs tanpa menjalankan jaringan. Buat uji lokal untuk pesan pribadi, grup, kode yang ambigu dan perintah dari ID yang tidak terdaftar.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Baca cabang --kenali dan --live pada bot.mjs tanpa menjalankan jaringan. Buat uji lokal untuk pesan pribadi, grup, kode yang ambigu dan perintah dari ID yang tidak terdaftar.",
       "output": "ID pribadi dan token di lingkungan proses",
       "check": "Hanya satu percakapan yang cocok dengan kode yang baru dikirim.",
       "fix": "Gunakan kode baru dan satu pembaca untuk bot khusus uji. Jika token bocor, cabut di BotFather."
@@ -112,10 +112,24 @@
         "Tekan Ctrl+C untuk berhenti. Tutup terminal untuk melepas variabel sesi. Simpan offset.txt hanya di folder bot itu agar pembaruan lama tidak diproses ulang."
       ],
       "command": "node bot.mjs --live",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa kapan offset disimpan. Uraikan risiko jika proses mati setelah mengirim pesan tetapi sebelum mencatat offset. Uji dengan respons buatan dan jangan mengirim pesan.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Periksa kapan offset disimpan. Uraikan risiko jika proses mati setelah mengirim pesan tetapi sebelum mencatat offset. Uji dengan respons buatan dan jangan mengirim pesan.",
       "output": "Agenda lokal atau balasan pribadi /pagi",
       "check": "Pesan biasa diabaikan. Menjalankan ulang tidak menghapus proyek.",
       "fix": "Jika tidak dibalas, periksa koneksi, ID, dan apakah bot sudah memakai webhook. Gunakan bot baru untuk mode polling."
+    },
+    {
+      "title": "Uji perubahan jadwal sebelum mengandalkan bot",
+      "tool": "Terminal dan Telegram",
+      "purpose": "Bandingkan data sebelum dan sesudah jadwal berubah.",
+      "actions": [
+        "Buat salinan jadwal. Ubah jam kerja dari tujuh menjadi enam dan jalankan node bot.mjs. Simpan hasil pembanding. Hentikan mode polling lama, mulai lagi dan minta /pagi dari akun sendiri.",
+        "Isi uji-bot.csv. Kembalikan jadwal, hentikan bot saat tidak digunakan dan jangan sertakan token atau ID privat dalam laporan."
+      ],
+      "prompt": "Dari dua keluaran agenda {{PROYEK}} yang disamarkan, hitung selisih kapasitas dan tandai jika jawaban Telegram masih memakai jadwal lama.",
+      "input": "Agenda lokal atau balasan pribadi /pagi",
+      "output": "Log uji agenda",
+      "check": "Perubahan satu jam terlihat tepat sekali setelah restart.",
+      "fix": "Cek folder aktif dan hentikan proses duplikat sebelum mengulang."
     }
   ],
   "troubleshooting": [

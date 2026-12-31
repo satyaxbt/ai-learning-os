@@ -1,0 +1,233 @@
+{
+  "id": 66,
+  "slug": "animasi-edukasi-manim",
+  "title": "Cara Bikin Animasi Edukasi Matematika dengan Manim",
+  "description": "Jelaskan asal rumus luas lingkaran dengan memindahkan 20 juring satu per satu. Warna, busur dan garis tinggi membantu penonton mengikuti perubahan bentuk.",
+  "category": "video",
+  "tags": [
+    "Manim",
+    "Python",
+    "Edukasi",
+    "Matematika"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Python",
+    "Manim Community",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "Claude Code",
+    "Node.js"
+  ],
+  "setup": 25,
+  "minutes": 120,
+  "processing": "Render Cairo menghasilkan 450 frame pada 30 fps. Pemasangan paket pertama bergantung jaringan dan ketersediaan dependensi sistem.",
+  "cost": "Manim Community, Python dan latihan lokal gratis. Claude Code opsional mengikuti akses paket atau biaya API.",
+  "paid": false,
+  "subscriptions": "Render contoh bisa dijalankan tanpa layanan cloud. Sesi Claude Code opsional memerlukan akses paket atau biaya API tersendiri.",
+  "hardware": "Komputer dengan Python 3.11, pip, Cairo/Pango sesuai OS dan FFmpeg. Contoh tanpa LaTeX serta tanpa kebutuhan GPU khusus.",
+  "coding": true,
+  "inputs": [
+    "Pertanyaan belajar dan dugaan kesalahan umum",
+    "juring.py dengan jumlah sektor genap",
+    "Rasio 16:9 dan daftar cue"
+  ],
+  "outputs": [
+    "MP4",
+    "Python",
+    "Peta bukti visual",
+    "Timeline CSV"
+  ],
+  "preview": "Scene Manim 15 detik yang benar-benar dirender dengan Cairo. Juring mempertahankan bentuknya selama perpindahan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Manim Community 0.22.1 di Python 3.11.9 merender 450 frame. Urutan pemetaan juring dibalik setelah uji pertama memperlihatkan banyak lintasan silang. Susunan berhingga merupakan pendekatan ke persegi panjang. Video mengajarkan intuisi geometri. Bukti limit ringkas tersedia di paket.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder kosong dan buka terminal dari sana. Perintah contoh untuk PowerShell di Windows dengan Python 3.11. Cek python --version dan ffmpeg -version.",
+    "Di macOS atau Linux gunakan python3 -m venv .venv lalu ganti .venv\\Scripts\\python.exe di setiap perintah menjadi .venv/bin/python. Ikuti panduan instalasi Manim bila sistem memerlukan Cairo atau Pango."
+  ],
+  "paths": [
+    "Untuk versi pelajaran biasa, edit JUMLAH di juring.py lalu bandingkan dua render berlabel 12 dan 40. Pastikan jumlahnya genap.",
+    "Untuk review bersama Claude Code, buka agen di folder ini dan arahkan ke skills/animasi-edukasi-manim/SKILL.md. Minta verifikasi argumen sebelum mengubah tampilan."
+  ],
+  "variables": {
+    "PROYEK": "Kenapa luas lingkaran πr²?",
+    "DETAIL": "20 juring sama besar, dua warna dan luas yang dipertahankan selama perpindahan"
+  },
+  "steps": [
+    {
+      "title": "Tentukan kesimpulan dan batas ilustrasinya",
+      "purpose": "Susun satu pertanyaan yang jawabannya bisa ditemukan lewat perubahan bentuk.",
+      "tool": "Python dan Manim Community",
+      "input": "Pertanyaan belajar dan dugaan kesalahan umum",
+      "actions": [
+        "Baca BUKTI.md. Tentukan apa yang harus tetap sama, yakni luas sektor dan panjang busur. Potongan berhingga memiliki tepi bergelombang. Tingginya tidak persis r bila diukur antarpusat juring.",
+        "Jalankan perintah dari folder proyek. Pastikan versi Manim tercetak. Script memakai Text dan glyph Unicode, jadi tidak memerlukan instalasi LaTeX."
+      ],
+      "output": "Lingkungan Python dan klaim yang terukur",
+      "prompt": "Telaah pertanyaan {{PROYEK}}. Bedakan pernyataan eksak dari pendekatan visual menggunakan {{DETAIL}}. Tuliskan satu jawaban siswa yang keliru dan cara membetulkannya dengan gambar.",
+      "check": "Terminal mencetak Manim Community v0.22.1.",
+      "fix": "Jika pip gagal membangun paket sistem, ikuti panduan OS resmi dan gunakan Python 3.11 di lingkungan baru.",
+      "command": "python -m venv .venv\n.venv\\Scripts\\python.exe -m pip install -r requirements.txt\n.venv\\Scripts\\python.exe -m manim --version"
+    },
+    {
+      "title": "Bangun bentuk sebelum membuat transisi",
+      "purpose": "Tunjukkan hubungan jari-jari dan dua warna sejak awal.",
+      "tool": "Manim",
+      "input": "Lingkungan Python dan klaim yang terukur",
+      "actions": [
+        "Di juring.py gunakan JUMLAH=20 dan R=1.83. Sudut tiap juring TAU/n berarti 18°. Buat salinan script sebelum menguji jumlah lain. Paruh atas merah dan bawah hijau. Kamera sengaja diam agar objek tidak tampak menyusut.",
+        "Render cepat dengan kualitas rendah. Tinjau detik kedua dan keempat. Pastikan garis r berakhir di tepi, lalu kedua warna menutup seluruh lingkaran. Periksa karakter π dan ² di sistemmu."
+      ],
+      "output": "Lingkaran dan dua kelompok warna",
+      "prompt": "Audit cara Sector dibuat di {{PROYEK}}. Hitung total sudut untuk {{DETAIL}}. Jika ada cela grafis, bedakan ketebalan garis dari sektor yang hilang.",
+      "check": "Setiap kelompok mengandung sepuluh juring untuk contoh awal.",
+      "fix": "Jika teks terpotong, sesuaikan font_size melalui fungsi teks dan gunakan font yang memuat simbol π.",
+      "command": ".venv\\Scripts\\python.exe -m manim -ql juring.py Juring"
+    },
+    {
+      "title": "Gerakkan sektor tanpa mengubah luas",
+      "purpose": "Gerak terpisah memungkinkan mata mengikuti setiap potongan.",
+      "tool": "Manim dan Claude Code opsional",
+      "input": "Lingkaran dan dua kelompok warna",
+      "actions": [
+        "Lihat fungsi pindah. Posisi selalu dihitung dari salinan asli, lalu diputar dan digeser. Awalan 10 persen memberi ancang-ancang menjauhi pusat. Stagger sekitar 20 persen membuat penyusunan tidak serentak.",
+        "Urutan j dibalik untuk kelompok atas agar juring tidak saling menyilang di tengah. Gunakan kurva 3t²−2t³. Hindari spring pada bentuk bukti karena pemantulan akan membuat luas tampak berubah. Tambahkan aksen hanya pada teks setelah bentuk diam."
+      ],
+      "output": "Susunan dua baris yang bisa ditelusuri",
+      "prompt": "Periksa fungsi pindah pada {{PROYEK}}. Cari operasi yang mengubah skala sektor dan periksa indeks j di dua setengah lingkaran. Rancang uji untuk 12 serta 40 juring.",
+      "check": "Bentuk tidak mengecil. Kelompok merah berada di atas dan hijau mengisi sela dari bawah.",
+      "fix": "Jika potongan menumpuk di tengah, periksa arah indeks atas dan tanda vektor lift."
+    },
+    {
+      "title": "Buka rumus ketika bentuknya siap",
+      "purpose": "Biarkan mata menemukan lebar dan tinggi sebelum jawaban muncul.",
+      "tool": "Manim Cairo",
+      "input": "Susunan dua baris yang bisa ditelusuri",
+      "actions": [
+        "Urutkan label. Sorot busur atas pada detik 8,5, lalu garis tinggi pada detik 10,5. Setengah keliling persis πr. Lebar horizontal gabungan tali busur mendekati πr saat jumlah sektor bertambah.",
+        "Jalankan render akhir 30 fps. Uji tanpa suara. Minta penonton menerangkan apa yang mendekati r dan mana yang sama dengan πr. Bila terbalik, sisipkan perbandingan 12 dan 40 juring serta geser waktu suara mengikuti durasi baru."
+      ],
+      "output": "juring.mp4 15 detik",
+      "prompt": "Baca susunan akhir {{PROYEK}} dan BUKTI.md. Jelaskan mengapa rumus ditahan sampai sesudah panah tinggi. Tunjukkan bagian ilustrasi yang rawan dianggap persamaan tepat saat n berhingga.",
+      "check": "450 frame di media/videos/juring/720p30/juring.mp4. Tidak ada LaTeX yang diperlukan.",
+      "fix": "Jika durasi berbeda, cek --fps 30. Jangan memakai file dari render berkualitas rendah.",
+      "command": ".venv\\Scripts\\python.exe -m manim -qm --fps 30 --format mp4 -o juring.mp4 juring.py Juring"
+    },
+    {
+      "title": "Tempatkan efek sebagai isyarat belajar",
+      "purpose": "Hindari suara baru saat siswa membaca persamaan.",
+      "tool": "FFmpeg",
+      "input": "juring.mp4 15 detik",
+      "actions": [
+        "Pasang efek.wav jika dibutuhkan. Suara sapuan mulai f150 ketika juring berpindah. Efek ketuk mengantar perubahan fokus. Sisakan waktu tenang setelah rumus lengkap terlihat.",
+        "Bila merekam penjelasan sendiri, ganti efek.wav dengan rekaman 15 detik yang sesuai timing. Dengarkan sambil melihat dua baris, bukan hanya persamaan akhir."
+      ],
+      "output": "luas.mp4 dengan audio",
+      "prompt": "Tinjau hubungan suara dan bukti visual pada {{PROYEK}}. Beri urutan baca tanpa menambahkan fakta. Tandai cue yang bisa mengalihkan perhatian ketika siswa membaca πr².",
+      "check": "Audio dan gambar berjalan 15 detik. Pertanyaan dapat dijawab saat suara dimatikan.",
+      "fix": "Bila menambah durasi, perbarui daftar cue dan durasi WAV. Simpan render bisu sebelum menggabungkan audio.",
+      "command": "ffmpeg -n -i media/videos/juring/720p30/juring.mp4 -i efek.wav -map 0:v -map 1:a -c:v copy -c:a aac luas.mp4"
+    }
+  ],
+  "shots": [
+    {
+      "time": "f0–59",
+      "visual": "Lingkaran dan jari-jari",
+      "camera": "Tahan skala tetap",
+      "motion": "Tulis pertanyaan, munculkan radius",
+      "audio": "Ketuk f23",
+      "prompt": "Kenalkan radius lingkaran {{PROYEK}} dalam dua detik."
+    },
+    {
+      "time": "f60–149",
+      "visual": "Dua kelompok warna",
+      "camera": "Bidang pandang tetap",
+      "motion": "Ganti radius dengan 20 juring",
+      "audio": "Aksen f73",
+      "prompt": "Tunjukkan mana yang harus tetap sama pada {{PROYEK}}."
+    },
+    {
+      "time": "f150–254",
+      "visual": "Juring tersusun bergantian",
+      "camera": "Pusat bergeser melalui objek",
+      "motion": "Stagger 20 persen dan kurva kubik",
+      "audio": "Sapuan f150",
+      "prompt": "Uji bahwa semua juring {{PROYEK}} tetap berukuran sama."
+    },
+    {
+      "time": "f255–359",
+      "visual": "Busur dan tinggi",
+      "camera": "Garis ukur di kanan",
+      "motion": "Sorotan muncul sesudah bentuk diam",
+      "audio": "Aksen f253 lalu sapu f305",
+      "prompt": "Bandingkan panjang busur dengan lebar tali busur pada {{PROYEK}}."
+    },
+    {
+      "time": "f360–449",
+      "visual": "Persamaan akhir",
+      "camera": "Tidak ada zoom",
+      "motion": "Tulisan terakhir masuk selama 1,2 detik",
+      "audio": "Ketuk f394 lalu jeda",
+      "prompt": "Jelaskan batas argumen visual {{PROYEK}} tanpa memakai angka pengukuran palsu."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Kelompok tidak seimbang",
+      "cause": "n ganjil",
+      "fix": "Gunakan bilangan genap 8–64.",
+      "fallback": "Mulai lagi dari 20."
+    },
+    {
+      "symptom": "Glyph berupa kotak",
+      "cause": "Font tidak mendukung simbol",
+      "fix": "Ganti Arial dengan font Unicode terpasang.",
+      "fallback": "Periksa still sebelum merender ulang."
+    },
+    {
+      "symptom": "Tepi tampak rata terlalu cepat",
+      "cause": "Terlalu banyak sektor di layar kecil",
+      "fix": "Bandingkan 12 dan 40 dahulu.",
+      "fallback": "Tampilkan BUKTI.md saat diskusi."
+    }
+  ],
+  "delivery": [
+    "Sertakan luas.mp4, source Python serta BUKTI.md. Bila siswa perlu jeda, sediakan frame akhir PNG atau putar ulang bagian penyusunan."
+  ],
+  "advanced": [
+    "Buat render kedua dengan JUMLAH=40. Bandingkan luas sektor dan panjang total busur kuning. Gunakan angka pada BUKTI.md untuk memeriksa pendekatan."
+  ],
+  "sources": [
+    {
+      "title": "Manim Community · Instalasi",
+      "url": "https://docs.manim.community/en/stable/installation.html"
+    },
+    {
+      "title": "Manim Community · Juring",
+      "url": "https://docs.manim.community/en/stable/reference/manim.mobject.geometry.arc.Sector.html"
+    },
+    {
+      "title": "Manim Community · Kualitas render",
+      "url": "https://docs.manim.community/en/stable/guides/configuration.html"
+    },
+    {
+      "title": "Python · Lingkungan virtual",
+      "url": "https://docs.python.org/3/library/venv.html"
+    },
+    {
+      "title": "FFmpeg · Pemilihan stream dan codec",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "Claude Code · Memulai sesi",
+      "url": "https://code.claude.com/docs/en/setup"
+    }
+  ],
+  "related": [
+    65,
+    38,
+    37
+  ]
+}

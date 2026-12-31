@@ -11,6 +11,8 @@ import {
   verification,
 } from "../../src/workflows/types";
 import { master, prompts, fill } from "../../src/workflows/instructions";
+import illustrations from "../../research/id/illustrations.json";
+import type { Production } from "../../src/workflows/types";
 import tools from "../../research/id/tools.json";
 
 // ZIP32, UTF-8 names, fixed review date. No shell, system archive tools or runtime dependencies.
@@ -61,22 +63,72 @@ const review = z.object({
   proof: note,
   limit: note,
 });
-const reviews = ["motion", "systems", "creative", "studio"].flatMap(
-  (section) => {
-    const file = "research/id-" + section + "/audit.json";
-    if (
-      !fs.existsSync(file) &&
-      process.argv.some((x) => x === "--partial" || x === "--pilot")
-    )
-      return [];
-    return z
-      .array(review)
-      .parse(JSON.parse(fs.readFileSync(file, "utf8").replace(/^﻿/, "")));
-  },
-);
+const groups = ["motion", "systems", "creative", "studio", "motion-design"];
+const field = z.string().trim().min(1);
+const production = z
+  .object({
+    id: z.number().int().positive(),
+    kind: field,
+    heading: field,
+    label: field,
+    columns: z.array(field).min(2).max(4),
+    rows: z.array(z.array(field)).min(3),
+    resources: z.array(field).min(2).max(6),
+    models: z.array(
+      z.enum([
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Higgsfield",
+        "Kling",
+        "Meshy",
+        "ElevenLabs",
+        "Runway",
+      ]),
+    ),
+    access: z
+      .array(
+        z.enum([
+          "free",
+          "freemium",
+          "subscription",
+          "credits",
+          "api",
+          "phone",
+          "noGPU",
+          "service",
+          "source",
+          "skill",
+        ]),
+      )
+      .min(1),
+  })
+  .strict();
+const productionNotes = groups.flatMap((section) => {
+  const f = "research/id-" + section + "/production.json";
+  if (
+    !fs.existsSync(f) &&
+    process.argv.some((x) => x === "--partial" || x === "--pilot")
+  )
+    return [];
+  return z
+    .array(production)
+    .parse(JSON.parse(fs.readFileSync(f, "utf8").replace(/^\uFEFF/, "")));
+});
+const reviews = groups.flatMap((section) => {
+  const file = "research/id-" + section + "/audit.json";
+  if (
+    !fs.existsSync(file) &&
+    process.argv.some((x) => x === "--partial" || x === "--pilot")
+  )
+    return [];
+  return z
+    .array(review)
+    .parse(JSON.parse(fs.readFileSync(file, "utf8").replace(/^﻿/, "")));
+});
 const results: Record<
   string,
-  Omit<z.infer<typeof review>, "id" | "before">
+  Omit<z.infer<typeof review>, "id" | "before"> & { production: Production }
 > = {};
 function introduction(g: Guide) {
   const r = results[g.slug];
@@ -119,12 +171,34 @@ function markdown(g: Guide) {
       ]),
     ),
   );
+  const board = results[g.slug].production;
+  const formatRow = (r: string[]) =>
+    "| " +
+    r.map((v) => v.replaceAll("|", "\\|").replaceAll("\n", " ")).join(" | ") +
+    " |";
   const doc = join([
     "# " + g.title,
     g.description,
     "![Contoh](preview.webp)",
     g.preview,
     introduction(g),
+    ...(board.comparison
+      ? [
+          "## " + board.comparison.title,
+          ...board.comparison.stills.map(
+            (x) => "![" + x.caption + "](" + x.file + ")",
+          ),
+          board.comparison.note,
+        ]
+      : []),
+    "## " + board.heading,
+    [board.columns, board.columns.map(() => "---"), ...board.rows]
+      .map(formatRow)
+      .join("\n"),
+    "## File utama",
+    board.resources
+      .map((f) => "- [" + f + "](" + encodeURI(f) + ")")
+      .join("\n"),
     "## Ringkasan",
     [
       categories[g.category],
@@ -229,7 +303,7 @@ const rows = fs
 if (!partial)
   assert.deepEqual(
     rows.map(({ g }) => g.id),
-    Array.from({ length: 61 }, (_, i) => i + 1),
+    Array.from({ length: 68 }, (_, i) => i + 1),
   );
 for (const key of ["slug", "title", "id"] as const)
   assert.equal(new Set(rows.map(({ g }) => g[key])).size, rows.length);
@@ -239,12 +313,18 @@ if (!partial)
     rows.map((r) => r.g.id),
     "Perlu persis satu audit untuk setiap panduan",
   );
+if (!partial)
+  assert.deepEqual(
+    productionNotes.map((p) => p.id).sort((a, b) => a - b),
+    rows.map((r) => r.g.id),
+    "Periksa materi produksi per ID",
+  );
 const all: File[] = [],
   catalog = [],
   audit = [];
 const promptSet = new Set<string>();
 const report = [
-  "# Audit praktik 61 workflow NuraiLabs",
+  "# Audit produksi NuraiLabs · 61 revisi dan 7 panduan baru",
   "Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang sudah diekstrak, hasil yang dapat diperiksa dan bagian yang masih membutuhkan akses terpisah.",
 ];
 fs.mkdirSync(out, { recursive: true });
@@ -253,7 +333,16 @@ for (const { dir, g } of rows) {
   const result = reviews.find((r) => r.id === g.id);
   assert(result, g.slug + " audit");
   const { start, finish, proof, limit } = result;
-  results[g.slug] = { start, finish, proof, limit };
+  const board = productionNotes.find((r) => r.id === g.id);
+  assert(board, g.slug + " production.json");
+  assert(
+    board.rows.every((row) => row.length === board.columns.length),
+    g.slug + " columns",
+  );
+  assert.equal(new Set(board.resources).size, board.resources.length, g.slug);
+  for (const list of [board.models, board.access])
+    assert.equal(new Set(list).size, list.length, g.slug);
+  results[g.slug] = { start, finish, proof, limit, production: board };
   g.steps
     .slice(1)
     .forEach((s, i) =>
@@ -308,7 +397,14 @@ for (const { dir, g } of rows) {
     const full = path.join(root, f);
     if (!fs.statSync(full).isFile()) continue;
     assert(!/(node_modules|\.env|__pycache__|\.zip$|\.exe$)/.test(f), f);
-    files.push([f.replaceAll("\\", "/"), fs.readFileSync(full)]);
+    const raw = fs.readFileSync(full);
+    const bytes =
+      /\.(txt|md|json|csv|html|mjs|js|jsx|ts|tsx|py|vtt|srt|css|svg|cmd|obj|mtl|yml|toml|xml|sh)$/i.test(
+        f,
+      )
+        ? Buffer.from(raw.toString("utf8").replaceAll("\r\n", "\n"))
+        : raw;
+    files.push([f.replaceAll("\\", "/"), bytes]);
   }
   assert(files.length > (video ? 2 : 1), g.slug);
   if (g.slug === "presentasi-profesional-codex") {
@@ -318,7 +414,44 @@ for (const { dir, g } of rows) {
       fs.writeFileSync(out + "/" + g.slug + "-" + name, resource[1]);
     }
   }
-  const info = card(g, video);
+  files.sort(([a], [b]) => (a === b ? 0 : a < b ? -1 : 1));
+  for (const [i, name] of board.resources.entries()) {
+    const file = files.find(([p]) => p === name);
+    assert(file, g.slug + " file " + name);
+    // Preserve the original path inside one safe, same-origin download.
+    fs.writeFileSync(
+      out + "/" + g.slug + "-file-" + i + ".zip",
+      archive([file]),
+    );
+  }
+  const artwork = (illustrations as Record<string, string[]>)[g.id];
+  if (artwork) {
+    const [title, ...pairs] = artwork;
+    assert.equal(pairs.length % 2, 0);
+    const stills = [];
+    for (let i = 0; i < pairs.length; i += 2) {
+      const file = pairs[i],
+        caption = pairs[i + 1];
+      const item = files.find(([n]) => n === file);
+      assert(item && /\.(webp|jpg|png)$/.test(file), g.slug + " " + file);
+      const src =
+        "/workflow-kits/" + g.slug + "-view-" + i / 2 + path.extname(file);
+      fs.writeFileSync("public" + src, item[1]);
+      stills.push({ file, caption, src });
+    }
+    const notes = files.find(([p]) => p === "breakdown/CATATAN.md");
+    const note =
+      notes?.[1]
+        .toString("utf8")
+        .replaceAll("\r", "")
+        .split("\n\n")[2]
+        ?.trim() || "";
+    results[g.slug].production = {
+      ...board,
+      comparison: { title, stills, note },
+    };
+  }
+  const info = card(g, video, board);
   const example = files.find(
     ([f]) => f === "index.html" || f === "sample/index.html",
   );
@@ -327,7 +460,19 @@ for (const { dir, g } of rows) {
   const { doc, p: promptText } = markdown(g);
   report.push(
     "## " + g.id + ". " + g.title,
-    "**Sebelum audit** " + result.before,
+    "[" +
+      verification[g.status] +
+      "](https://www.nurailabs.xyz/pustaka/workflow/2027/" +
+      g.slug +
+      ") · " +
+      board.label,
+    "**Temuan** " + result.before,
+    "**Revisi** " +
+      g.description +
+      " " +
+      board.heading +
+      " · " +
+      board.resources.join(", "),
     "**Langkah awal** " + start,
     "**Hasil** " + finish,
     "**Pengujian** " + proof,
@@ -392,6 +537,10 @@ for (const { dir, g } of rows) {
       "Ekstrak seluruh folder. Mulai dari [WORKFLOW.md](WORKFLOW.md). PROMPTS.md berisi templat dan contoh. Isi variabel bertanda kurung kurawal ganda di SKILL.md sebelum digunakan. Periksa kode dan data dahulu. Cek biaya dan izin sebelum memakai layanan eksternal.",
       introduction(g),
       g.tested,
+      "## File utama",
+      board.resources
+        .map((f) => "- [" + f + "](" + encodeURI(f) + ")")
+        .join("\n"),
       "## Isi paket",
       entries.map((n) => "- " + n).join("\n"),
     ]),
@@ -450,17 +599,19 @@ fs.writeFileSync(
       title: g.title,
       category: g.category,
       origin:
-        g.id <= 35
-          ? "Usulan pengguna"
-          : g.id === 61
-            ? "Presentasi untuk bisnis dan pelajar"
-            : g.id > 50
-              ? "Tambahan bisnis solo"
-              : [45, 46, 48].includes(g.id)
-                ? "Teknik publik"
-                : [41, 42, 44, 47, 49, 50].includes(g.id)
-                  ? "Revisi bisnis solo"
-                  : "Eksperimen kreator",
+        g.id >= 62
+          ? "Revisi produksi"
+          : g.id <= 35
+            ? "Usulan pengguna"
+            : g.id === 61
+              ? "Presentasi untuk bisnis dan pelajar"
+              : g.id > 50
+                ? "Tambahan bisnis solo"
+                : [45, 46, 48].includes(g.id)
+                  ? "Teknik publik"
+                  : [41, 42, 44, 47, 49, 50].includes(g.id)
+                    ? "Revisi bisnis solo"
+                    : "Eksperimen kreator",
       sources: g.sources,
     })),
     null,

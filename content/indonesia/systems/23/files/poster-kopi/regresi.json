@@ -1,0 +1,30 @@
+[
+  {
+    "masuk": "Teh melati seharga Rp12.500. Minggu pukul 09.30",
+    "hasil": [
+      "Teh melati",
+      "Rp12.500",
+      "Minggu pukul 09.30"
+    ]
+  },
+  {
+    "masuk": "Susu kurma tersedia Senin sore",
+    "tanya": "harga"
+  },
+  {
+    "masuk": "Es kopi, Rp15.000 atau Rp18.000. Sabtu siang",
+    "tanya": "harga mana"
+  },
+  {
+    "masuk": "Kopi gula aren Rp18.000 Sabtu mulai pukul 08.00",
+    "hasil": [
+      "Kopi gula aren",
+      "Rp18.000",
+      "Sabtu mulai pukul 08.00"
+    ]
+  },
+  {
+    "masuk": "Tolong riset harga teh di dekat saya.",
+    "lewati": true
+  }
+]

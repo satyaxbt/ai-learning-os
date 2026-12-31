@@ -1,0 +1,10 @@
+cut,frame_keluar_eksklusif,cek,arah,pose_masuk,pose_keluar,laju_6_frame,perbaikan,status
+S1 ke S2,144,langkah kanan,kanan,,,,,belum
+S2 ke S3,288,tinggi mata,kanan,,,,,belum
+S3 ke S4,432,turun ke tas,kanan,,,,,belum
+S4 ke S5,576,segel putih,kanan,,,,,belum
+S5 ke S6,720,kusen dan cahaya,kanan,,,,,belum
+S6 ke S7,864,kancing,kanan,,,,,belum
+S7 ke S8,1008,tangan kanan,kanan,,,,,belum
+S8 ke S9,1152,amplop di meja,kanan,,,,,belum
+S9 ke S10,1296,posisi lampu,kanan,,,,,belum

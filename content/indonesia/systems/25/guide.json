@@ -1,10 +1,10 @@
 {
   "id": 25,
   "slug": "panduan-gaya-dari-postingan",
-  "title": "Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya",
-  "description": "Gunakan tiga unggahanmu untuk menyusun panduan gaya tulisan. Tulis draf baru, lalu bandingkan dengan unggahan keempat yang kamu sisihkan untuk pengujian.",
+  "title": "Cara Bikin AI Menulis dengan Gaya Kamu Sendiri",
+  "description": "Ambil pola dari tiga tulisan, simpan satu tulisan untuk uji buta, lalu sunting dua draf ChatGPT tanpa menyalin kalimat atau pengalaman lama.",
   "category": "content",
-  "minutes": 30,
+  "minutes": 50,
   "related": [
     24,
     33,
@@ -17,37 +17,39 @@
   ],
   "difficulty": "Intermediate",
   "requiredTools": [
-    "Browser"
-  ],
-  "optionalTools": [
     "ChatGPT"
   ],
-  "setup": 5,
+  "optionalTools": [
+    "Browser"
+  ],
+  "setup": 10,
   "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
-  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "cost": "Bisa dimulai di ChatGPT Free dengan batas pemakaian yang berlaku. Paket berbayar opsional untuk kebutuhan tambahan.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
-  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "subscriptions": "Gunakan sesi teks yang tersedia dan masukkan cuplikan seperlunya. Tidak memerlukan API atau unggahan seluruh arsip.",
+  "hardware": "Ponsel atau laptop dengan peramban dan editor teks. Akses internet diperlukan untuk percakapan ChatGPT.",
   "coding": false,
   "inputs": [
-    "Empat tulisan milik sendiri dan satu topik baru"
+    "Tiga tulisan milik sendiri untuk analisis dan satu tulisan uji yang disisihkan",
+    "Fakta untuk topik baru dan tujuan pembaca"
   ],
   "outputs": [
+    "MD",
     "TXT",
-    "HTML"
+    "CSV"
   ],
-  "preview": "Perbandingan dua teks rekaan di editor lokal. Jumlah kata dan pertanyaan dipakai buat bahan diskusi.",
+  "preview": "Pembanding tulisan manual menampilkan dua teks latihan. Kelancaran dan kedekatan gaya memerlukan penilaian manusia.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan. Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis.",
+  "tested": "Contoh sebelum dan sesudah ditulis manual. Pemeriksa lokal menguji teks yang diubah dan tiga unduhan TXT. Draf model dan kesesuaian suara penulis asli belum dinilai. Hindari membagikan arsip mentah.",
   "prerequisites": [
     "Pilih empat unggahan yang kamu tulis sendiri di kanal yang sama. Hapus identitas orang lain dan bagian kutipan. Paket berisi arsip.txt untuk latihan tanpa akun sosial.",
-    "Ekstrak ZIP dan buka index.html. Siapkan satu fakta topik baru dan simpan post D di luar percakapan asisten.",
-    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Ekstrak ZIP. Buka kartu-gaya.md untuk melihat contoh suntingan manual. Simpan bagian D dari arsip.txt di luar percakapan analisis.",
+    "Pastikan kutipan, peristiwa pribadi atau informasi pelanggan tidak masuk ke sesi model tanpa izin. Pilih kanal dan panjang unggahan yang sebanding."
   ],
   "paths": [
-    "Gunakan editor lokal untuk membuat pedoman dari tiga contoh dan mengunduh draf pilihan.",
-    "Untuk bantuan AI, kirim isi pedoman.txt saja. Simpan tulisan D terpisah hingga draf selesai."
+    "Jalur utama memakai dua percakapan ChatGPT. Percakapan pertama mencari pola, percakapan kedua menerima hanya kartu gaya dan fakta baru.",
+    "Pemeriksa di index.html membantu menghitung kata serta tanda tanya. Penilaian suara penulis tetap dilakukan dengan membaca teks dan meminta masukan."
   ],
   "variables": {
     "TOPIK": "jumlah klik dan pesanan",
@@ -55,60 +57,60 @@
   },
   "steps": [
     {
-      "title": "Pisahkan tulisan uji",
-      "purpose": "Kalau model sudah melihat post pembanding, tesnya jadi terlalu mudah.",
-      "tool": "Editor teks",
-      "input": "Empat tulisan milik sendiri dan satu topik baru",
+      "title": "Kumpulkan bukti gaya",
+      "purpose": "Topik dan gaya perlu dipisahkan agar model tidak mengulang cerita lama.",
+      "tool": "ChatGPT",
+      "input": "Tiga tulisan milik sendiri untuk analisis dan satu tulisan uji yang disisihkan",
       "actions": [
-        "Buka arsip.txt dan sisihkan D. Di bagian bawah index.html tempel tulisan A, B dan C tanpa label, masing-masing satu baris. Ganti seluruh isinya dengan tiga tulisanmu sendiri kalau sudah siap.",
-        "Isi Fakta topik baru. Hindari memasukkan angka, nama atau pengalaman yang belum terkonfirmasi."
+        "Buka arsip.txt. Masukkan A, B dan C saja ke percakapan pertama. Minta bukti pendek untuk cara membuka paragraf, penggunaan sapaan dan kalimat penutup.",
+        "Tandai ciri yang muncul setidaknya dua kali. Tulis kebiasaan yang hanya satu kali sebagai dugaan. Dalam contoh, tiap unggahan dimulai dari objek visual yang konkret."
       ],
       "prompt": "Baca tiga tulisan saya untuk {{PEMBACA}}. Tunjukkan pola pembuka, sapaan, panjang kalimat dan penutup beserta bukti pendek dari A, B atau C. Tandai pola yang hanya muncul sekali.",
-      "output": "Catatan gaya berbukti",
-      "check": "Setiap kebiasaan merujuk teks tertentu.",
-      "fix": "Buang aturan yang hanya berdasarkan tebakan tentang kepribadian."
+      "output": "Pola berulang dengan kode sumber",
+      "check": "Setiap pola merujuk minimal dua contoh atau diberi label dugaan.",
+      "fix": "Bila hanya ada label seperti santai, minta potongan kata dan pengaruhnya pada ritme."
     },
     {
-      "title": "Rumuskan aturan pendek",
-      "purpose": "Contoh konkret lebih mudah diterapkan daripada label seperti santai.",
-      "tool": "Browser",
-      "input": "Catatan gaya berbukti",
+      "title": "Ubah pengamatan menjadi kartu gaya",
+      "purpose": "Kartu singkat bisa digunakan di sesi lain tanpa membagikan ulang arsip.",
+      "tool": "ChatGPT dan editor",
+      "input": "Pola berulang dengan kode sumber",
       "actions": [
-        "Baca rentang kata, jumlah akhir berupa pertanyaan dan kata ganti yang berulang. Cek pola ini terhadap A sampai C.",
-        "Klik Unduh pedoman. Buka pedoman.txt dan tambahkan satu contoh struktur kalimat khas jika perlu. Hindari menyertakan kutipan asli."
+        "Buka kartu-gaya.md. Ganti pola, batas dan contoh dengan pengamatanmu. Tambahkan larangan mengaku sebagai pelanggan dan membuat angka dampak.",
+        "Baca hasil tanpa membuka sumber. Coba terapkan pada topik kartu klik dan pesanan. Singkirkan aturan yang hanya cocok dengan satu poster."
       ],
       "prompt": "Buat panduan lima baris untuk menulis soal {{TOPIK}}. Pakai tiga aturan yang punya bukti, satu larangan dan satu tes baca keras. Jangan mengambil kejadian atau angka dari post lama.",
-      "output": "pedoman.txt dan fakta untuk topik baru",
-      "check": "Aturan bisa dipakai tanpa kutipan panjang.",
-      "fix": "Kalau panduannya hanya berisi kata sifat, minta satu contoh perubahan kalimat."
+      "output": "Kartu gaya satu kanal",
+      "check": "Pembaca bisa menyebutkan bagaimana kalimat pertama dibentuk tanpa menyalin teks lama.",
+      "fix": "Ubah aturan abstrak menjadi langkah seperti tunjuk benda dahulu, lalu jelaskan akibat yang terlihat."
     },
     {
-      "title": "Tulis draf dengan fakta terbatas",
-      "purpose": "Gaya bahasa tidak memberi izin membuat kisah pribadi.",
-      "tool": "ChatGPT atau editor",
-      "input": "pedoman.txt dan fakta untuk topik baru",
+      "title": "Buat dua draf pada topik baru",
+      "purpose": "Sesi bersih mengurangi peluang model mengutip kembali arsip.",
+      "tool": "ChatGPT",
+      "input": "Kartu gaya satu kanal",
       "actions": [
-        "Tempel isi pedoman.txt di sesi baru atau tulis dua draf sendiri. Mulai versi pertama dari kartu klik dan versi kedua dari pertanyaan pemilik toko.",
-        "Pastikan setiap versi hanya membahas kartu klik yang tampil lebih besar dari pesanan. Coret angka konversi atau peningkatan penjualan yang tidak ada di bahan."
+        "Pada percakapan kedua, berikan kartu gaya dan fakta baru saja. Untuk latihan, kartu klik tampak lebih besar dan pembaca sedang mencari pesanan.",
+        "Minta versi observasi dan versi pertanyaan. Tolak janji kenaikan penjualan atau pengalaman pribadi yang tidak tercatat. Bandingkan dengan contoh sebelum dan sesudah di kartu-gaya.md."
       ],
       "prompt": "Tulis dua draf untuk {{PEMBACA}} tentang {{TOPIK}}. Satu-satunya fakta adalah kartu klik lebih menonjol daripada pesanan. Maksimal tiga kalimat per draf. Jangan mengaku menguji, menjual atau melihat hasil pribadi.",
-      "output": "Dua draf baru",
-      "check": "Setiap fakta berasal dari brief baru.",
-      "fix": "Jika muncul cerita klien atau persentase, hapus dan tulis ulang kalimatnya."
+      "output": "Dua draf dengan fakta identik",
+      "check": "Perbedaan hanya pada pembuka, penekanan dan ritme.",
+      "fix": "Jika model mengimpor angka atau kisah lama, hapus contoh lama dari kartu dan kirim ulang batas fakta."
     },
     {
-      "title": "Bandingkan tanpa menyalin",
-      "purpose": "Penilaian terakhir perlu pembanding yang belum dipakai.",
-      "tool": "Browser",
-      "input": "Dua draf baru",
+      "title": "Uji suara tanpa label",
+      "purpose": "Hitungan kata tidak menjamin tulisan terasa alami.",
+      "tool": "Editor dan pembaca",
+      "input": "Dua draf dengan fakta identik",
       "actions": [
-        "Ganti Tulisan pembanding di kiri dengan D dan Draf baru di kanan dengan pilihanmu. Tidak perlu membuka kode.",
-        "Bandingkan jumlah kata, jeda kalimat dan pertanyaan. Baca keras, revisi satu kalimat lalu pilih Unduh perbandingan dan Unduh draf."
+        "Baca A, B dan tulisan uji D tanpa menyebutkan asal draf. Isi penilaian.csv. Minta satu alasan konkret untuk setiap pilihan. Tunjukkan D ke model hanya setelah draf pertama selesai dan jika boleh diproses.",
+        "Tempel D dan draf pilihan di index.html. Bandingkan panjang, jeda dan pertanyaan. Edit pembuka atau penutup yang terlalu mirip, lalu Unduh draf."
       ],
       "prompt": "Bandingkan draf {{TOPIK}} dengan tulisan uji yang baru dibuka. Tandai satu frasa kaku, satu potensi salinan dan satu fakta yang perlu dibuktikan. Usulkan edit minimal tanpa menjadikan dua teks identik.",
-      "output": "banding.txt serta draf.txt",
-      "check": "Topik berubah, tetapi ritme masih masuk akal saat dibaca keras.",
-      "fix": "Kalau hasil terasa meniru, ubah contoh dan urutan gagasan. Pertahankan hanya aturan yang berguna."
+      "output": "draf.txt dan penilaian.csv",
+      "check": "Semua fakta dapat dilacak ke bahan baru dan tidak ada pengalaman yang dikarang.",
+      "fix": "Minta pemilik gaya menulis sendiri satu kalimat yang terdengar janggal, lalu perbarui kartu dengan alasan revisinya."
     }
   ],
   "troubleshooting": [
@@ -132,12 +134,16 @@
     }
   ],
   "delivery": [
-    "Simpan banding.txt, panduan gaya dan draf pilihan. Jangan sertakan arsip pribadi ke paket yang dibagikan."
+    "Simpan kartu-gaya.md versi yang disetujui, draf.txt dan penilaian.csv. Arsip tulisan asli tetap privat. Catat satu pola yang ingin dipakai kembali dan satu larangan faktual."
   ],
   "advanced": [
     "Minta pembaca tepercaya menilai dua versi tanpa tahu mana yang dibuat dengan AI. Catat alasannya per kalimat, bukan hanya pilihan akhir."
   ],
   "sources": [
+    {
+      "title": "Paket dan kuota ChatGPT",
+      "url": "https://openai.com/chatgpt/pricing/"
+    },
     {
       "title": "Arsip milik sendiri di X",
       "url": "https://help.x.com/en/managing-your-account/how-to-download-your-x-archive"

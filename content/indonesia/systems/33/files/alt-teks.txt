@@ -1,0 +1,9 @@
+01 · Pertanyaan tentang teks poster yang terpotong di HP.
+02 · Mulai memeriksa desain dari layar paling sempit.
+03 · Pasang judul terpanjang untuk menguji batas.
+04 · Hitung jumlah baris yang dipakai judul.
+05 · Periksa sisa ruang untuk harga dan informasi bawah.
+06 · Persingkat satu frasa dahulu.
+07 · Uji kembali hasil revisi sebelum membagikan.
+
+Ganti deskripsi ini sesuai kartu final. Periksa teks, angka dan urutan pada hasil ekspor.

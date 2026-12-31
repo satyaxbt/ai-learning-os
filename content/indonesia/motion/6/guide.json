@@ -1,7 +1,7 @@
 {
   "id": 6,
   "slug": "logo-simpul-tanpa-distorsi",
-  "title": "Animasi Logo Tanpa Mengubah Bentuk Asli",
+  "title": "Cara Bikin Animasi Logo Tanpa Mengubah Bentuk Asli",
   "description": "Buka logo lewat tujuh potongan cahaya. Bandingkan siluet terakhir dengan jalur SVG asli sebelum menyetujui ekspor.",
   "category": "video",
   "tags": [
@@ -130,6 +130,20 @@
       "output": "hasil.mp4",
       "check": "Video berdurasi 5 detik. Pastikan logo utuh di frame 119.",
       "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    },
+    {
+      "title": "Uji pemakaian di layar kecil",
+      "tool": "Browser",
+      "purpose": "Periksa keterbacaan setelah kompresi.",
+      "actions": [
+        "Buka hasil MP4 dan atur lebar player sekitar 320 piksel. Bandingkan dengan SVG pada ukuran sama. Lihat perbedaan saat kilau lewat dan sesudah berhenti.",
+        "Isi serah-terima.csv. Jika butuh transparansi, kirim sumber vektor dan minta spesifikasi alpha terpisah. MP4 H.264 contoh memakai latar."
+      ],
+      "prompt": "Bandingkan dua ukuran {{PROYEK}} dan tandai frame ketika {{DETAIL}} tertutup oleh kilau. Usulkan pengurangan lebar mask tanpa mengganti path.",
+      "input": "hasil.mp4",
+      "output": "MP4 dan hasil pemeriksaan dua ukuran",
+      "check": "Lubang tetap terbaca di frame diam.",
+      "fix": "Kurangi ketebalan sorotan atau kontras latar."
     }
   ],
   "shots": [

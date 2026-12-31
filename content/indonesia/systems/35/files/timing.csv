@@ -1,0 +1,5 @@
+bagian,z_awal,z_terbuka,buka_mulai,buka_akhir,tutup_mulai,tutup_akhir,putar_z_derajat
+01 Wadah,0,0,1,1,150,150,0
+02 Saringan,2.21,3.17,26,61,90,125,0
+03 Perapat,2.335,4.195,19,54,97,132,0
+04 Tutup,2.45,5.26,12,47,104,139,58

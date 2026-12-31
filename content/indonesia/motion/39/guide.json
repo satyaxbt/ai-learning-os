@@ -1,7 +1,7 @@
 {
   "id": 39,
   "slug": "tegang-dari-desain-suara",
-  "title": "Desain Suara untuk Membangun Ketegangan dalam Satu Adegan",
+  "title": "Cara Bikin Sound Design yang Menegangkan untuk Video",
   "description": "Dengar satu adegan radar dalam beberapa campuran. Matikan suara ruang, sonar atau alarm, lalu uji apakah jeda sebelum balasan mengubah rasa tegang.",
   "category": "video",
   "tags": [
@@ -18,12 +18,14 @@
     "FFmpeg"
   ],
   "optionalTools": [
-    "ChatGPT"
+    "ChatGPT",
+    "DaVinci Resolve",
+    "ElevenLabs"
   ],
   "setup": 20,
   "minutes": 50,
   "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
-  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "cost": "Efek sintetis dan rekaman sendiri bisa dikerjakan gratis. Efek AI dan musik orisinal opsional memiliki kuota dan biaya tersendiri.",
   "paid": false,
   "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
   "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
@@ -130,6 +132,21 @@
       "output": "sektor.mp4 dengan audio dan mix.wav terpisah",
       "check": "Gambar dan audio sama-sama 20 detik. Dua bunyi balasan terdengar di 16 dan 16,5 detik jika Sonar aktif.",
       "fix": "Jika panjang suara ditolak, cek kembali mix.wav. Gunakan file WAV langsung dari tombol Simpan WAV tanpa memotong awalnya."
+    },
+    {
+      "title": "Ganti satu lapisan dengan rekaman atau efek AI",
+      "tool": "Fairlight di Resolve dan ElevenLabs opsional",
+      "purpose": "Pisahkan efek keras dari ambience agar jeda mudah dikontrol.",
+      "actions": [
+        "Impor sektor.mp4. Posisikan suara ruang di A2 dan efek pendek di A3. Coba rekam klik mekanis sendiri atau tempel satu prompt foley.txt di Sound Effects ElevenLabs. Cek kuota sebelum membuat dan mengunduh satu efek.",
+        "Potong hening awal efek. Tempatkan transien di detik 4,4. Turunkan suara ruang hingga hening pada 12,61. Jangan isi jeda dengan musik. Bila membuat musik orisinal untuk scene lain, tandai titik masuk dan keluar per bagian sebelum menggunakan composition plan berbayar.",
+        "Bandingkan dua mix pada volume setara. Jika meter master menyentuh batas, turunkan gain sebelum ekspor H.264 AAC."
+      ],
+      "prompt": "Gunakan cue.csv untuk {{PROYEK}}. Buat spotting list untuk lapisan ambience, sonar, klik dan alarm. Pertahankan hening 12,61–16. Tandai benturan transien secara terpisah.",
+      "input": "sektor.mp4 dengan audio dan mix.wav terpisah",
+      "output": "Mix pembanding dan log cue",
+      "check": "Kedua ping bisa dihitung di speaker kecil.",
+      "fix": "Turunkan ambience di sekitar ping dengan keyframe gain."
     }
   ],
   "shots": [
@@ -218,6 +235,22 @@
     {
       "title": "FFmpeg · Opsi video dan audio",
       "url": "https://ffmpeg.org/ffmpeg.html"
+    },
+    {
+      "title": "ElevenLabs · Sound Effects",
+      "url": "https://elevenlabs.io/docs/eleven-creative/playground/sound-effects"
+    },
+    {
+      "title": "ElevenLabs · Rencana musik orisinal per bagian",
+      "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans"
+    },
+    {
+      "title": "Blackmagic Design · Pelatihan penyuntingan, Fusion, Color dan Fairlight",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    },
+    {
+      "title": "ElevenLabs · Paket dan hak penggunaan",
+      "url": "https://elevenlabs.io/pricing"
     }
   ],
   "related": [

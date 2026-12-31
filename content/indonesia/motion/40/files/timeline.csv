@@ -1,0 +1,6 @@
+"masuk","keluar_eksklusif","fps","detik_masuk","detik_keluar","visual","kamera","gerak","audio"
+"0","60","30","0.000","2.000","Pulang","Masuk dari baseline","Tunggu f15 lalu huruf memantul","Ketuk f15"
+"60","102","30","2.000","3.400","Lewat","Miring ke kanan","Rotasi mendekati nol","Sapu f60"
+"102","204","30","3.400","6.800","Jembatan","Bentuk lengkung di tengah","Stagger per huruf lalu tahan","Hantam f102"
+"204","309","30","6.800","10.300","Kecil lalu saat","Perkecil pusat kata","Skala turun lalu wipe singkat","Ketuk f204 dan sapu f252"
+"309","450","30","10.300","15.000","Senja","Pertahankan posisi baca","Matahari turun setelah judul masuk","Aksen f309 lalu sapuan akhir"

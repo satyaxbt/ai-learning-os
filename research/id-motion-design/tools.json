@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Python",
+    "url": "https://www.python.org/downloads/",
+    "version": "Proyek diuji dengan CPython 3.11.9. Gunakan lingkungan virtual untuk setiap proyek.",
+    "capabilities": "Menjalankan scene Manim atau mengolah frame dengan NumPy dan Pillow.",
+    "pricing": "Gratis. Biaya komputasi mengikuti perangkat atau layanan yang kamu pilih.",
+    "api": "Interpreter lokal. Tidak perlu akun maupun token.",
+    "export": "Format keluaran bergantung pada paket, termasuk CSV, PNG dan MP4.",
+    "commercial": "Python memakai PSF License. Periksa lisensi tiap pustaka tambahan, data, font dan materi pelanggan.",
+    "hardware": "Komputer Windows, macOS atau Linux dengan Python 3 dan pip. Render ini dapat memakai CPU.",
+    "sources": [
+      "https://www.python.org/downloads/",
+      "https://docs.python.org/3/library/venv.html",
+      "https://docs.python.org/3/license.html"
+    ],
+    "regions": "Instalasi lokal dari distribusi yang mendukung perangkatmu.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Manim Community",
+    "url": "https://docs.manim.community/en/stable/",
+    "version": "0.22.1, versi yang diuji dengan Python 3.11.9",
+    "capabilities": "Menganimasikan objek matematika dengan Python dan menyusun video berdasarkan durasi play serta wait.",
+    "pricing": "Gratis untuk render di perangkat sendiri.",
+    "api": "Modul Python dan CLI lokal. Tidak ada kredit render.",
+    "export": "MP4 dan gambar diam. Contoh memakai Cairo, 720p dan 30 fps.",
+    "commercial": "Kode Manim Community berlisensi MIT. Pastikan font dan bahan belajar yang disertakan bisa digunakan.",
+    "hardware": "Komputer dengan Python dan dependensi Manim. Contoh memakai Text tanpa LaTeX. Instalasi di OS lain bisa memerlukan paket sistem Cairo atau Pango.",
+    "sources": [
+      "https://docs.manim.community/en/stable/installation.html",
+      "https://docs.manim.community/en/stable/tutorials/quickstart.html",
+      "https://github.com/ManimCommunity/manim/blob/main/LICENSE"
+    ],
+    "regions": "CLI lokal dan paket Python, tanpa akun layanan cloud.",
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Remotion",
+    "url": "https://www.remotion.dev/",
+    "version": "4.0.553 untuk seluruh paket Remotion yang digunakan di proyek",
+    "capabilities": "Menyusun video per frame dengan React, melihat timeline di Studio, merender MP4 dan mengatur media dari data.",
+    "pricing": "Lisensi gratis untuk individu atau organisasi hingga tiga orang. Organisasi lebih besar perlu memeriksa lisensi perusahaan. Pemakaian agen AI dihitung terpisah.",
+    "api": "CLI lokal dan pustaka React. Render lokal tidak perlu kredit cloud. Ketersediaan fitur mengikuti lisensi.",
+    "export": "MP4 H.264 dan still PNG lewat CLI. Proyek menyertakan source yang bisa diedit.",
+    "commercial": "Periksa jumlah personel organisasi dan ketentuan lisensi sebelum menerima pekerjaan. Periksa hak aset dan font terpisah.",
+    "hardware": "Komputer dengan Node.js, npm dan browser kompatibel Chromium. Komposisi contoh dapat dirender tanpa GPU diskret.",
+    "sources": [
+      "https://www.remotion.dev/docs/cli/render",
+      "https://www.remotion.dev/docs/license/faq",
+      "https://www.remotion.dev/docs/agents/skills",
+      "https://www.remotion.dev/docs/interpolate"
+    ],
+    "regions": "Produksi lokal. Pengunduhan paket, Chromium, dan layanan agen memerlukan akses jaringan masing-masing.",
+    "checked": "2026-12-31"
+  }
+]

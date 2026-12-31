@@ -1,9 +1,9 @@
 {
   "id": 57,
   "slug": "brand-produk-fisik",
-  "title": "Perancangan Merek Produk Fisik hingga Uji Sampel",
-  "description": "Bangun merek tote bag lokal dari brief, spesifikasi bahan dan jumlah pesanan. Cek berapa tas yang belum punya pembeli saat vendor menetapkan minimum produksi.",
-  "minutes": 65,
+  "title": "Cara Bikin Brief Sampel dan Hitung Biaya Produksi Tote Bag",
+  "description": "Tentukan ukuran tas dan area cetak, susun permintaan sampel, lalu hitung dampak minimum produksi pada stok serta dana.",
+  "minutes": 75,
   "category": "business",
   "related": [
     19,
@@ -26,7 +26,7 @@
   ],
   "setup": 5,
   "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
-  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Biaya sampel, pengiriman dan produksi bergantung penawaran vendor.",
+  "cost": "Penyusunan brief dan perhitungan gratis. Sampel, stok, ongkir dan revisi fisik terpisah sesuai penawaran vendor.",
   "paid": false,
   "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
   "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
@@ -111,6 +111,20 @@
       "output": "Keputusan menahan, merevisi atau meninjau batch",
       "check": "Sampel belum ada atau biaya melebihi batas tetap menahan keputusan.",
       "fix": "Jika sampel meleset, kirim ukuran target dan hasil ukur berdampingan sebelum meminta revisi."
+    },
+    {
+      "title": "Uji batas dana dan kualitas fisik",
+      "tool": "Meteran dan catatan vendor",
+      "purpose": "Satu sampel cukup untuk menemukan kesalahan ukuran sebelum produksi besar.",
+      "actions": [
+        "Pada contoh, masukkan ongkir Rp30.000. Total menjadi Rp1.158.000. Tunda keputusan karena melewati batas Rp8.000. Jangan mentransfer dana untuk latihan.",
+        "Untuk sampel nyata, ukur tas dalam keadaan rata, catat lebar dan tinggi jadi serta posisi cetak. Minta toleransi tertulis sebelum memberi keputusan di cek-sampel.csv."
+      ],
+      "prompt": "Buat ringkasan untuk vendor {{PROYEK}} dari cek-sampel.csv. Bedakan selisih ukuran dan toleransi yang belum disepakati. Jangan menyetujui cetak massal atau membagikan batas dana internal.",
+      "input": "Keputusan menahan, merevisi atau meninjau batch",
+      "output": "Spesifikasi yang bisa dicek dan keputusan biaya",
+      "check": "Sampel belum dinyatakan lolos jika toleransi belum diketahui.",
+      "fix": "Minta koreksi contoh atau penawaran baru sebelum memesan."
     }
   ],
   "troubleshooting": [

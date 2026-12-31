@@ -23,7 +23,44 @@ export const verification = {
   "Documentation verified": "Dokumentasi dicek",
 };
 export type Category = keyof typeof categories;
-export function card(g: Guide, video: boolean) {
+export type Production = {
+  comparison?: {
+    title: string;
+    note: string;
+    stills: { file: string; caption: string; src: string }[];
+  };
+  kind: string;
+  label: string;
+  columns: string[];
+  rows: string[][];
+  heading: string;
+  resources: string[];
+  access: string[];
+  models: string[];
+};
+export function duration(minutes: number) {
+  const h = Math.floor(minutes / 60),
+    m = minutes % 60;
+  return h ? h + " jam" + (m ? " " + m + " menit" : "") : m + " menit";
+}
+export function costName(tags: string[]) {
+  return tags.includes("free")
+    ? "Gratis"
+    : tags.includes("freemium")
+      ? "Freemium"
+      : tags.includes("credits")
+        ? "Kredit"
+        : tags.includes("subscription")
+          ? "Langganan"
+          : tags.includes("api")
+            ? "Biaya API"
+            : "Cek biaya";
+}
+export function card(
+  g: Guide,
+  video: boolean,
+  { access, models, label }: Production,
+) {
   const {
     id,
     slug,
@@ -57,6 +94,9 @@ export function card(g: Guide, video: boolean) {
     inputs,
     outputs,
     status,
+    access,
+    models,
+    label,
     lastVerified: g.lastVerified,
     video,
   };

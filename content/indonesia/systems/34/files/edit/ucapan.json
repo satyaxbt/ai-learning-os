@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "awal": 0,
+    "akhir": 3,
+    "teks": "Kenapa posternya perlu direvisi?"
+  },
+  {
+    "id": 2,
+    "awal": 3,
+    "akhir": 6,
+    "teks": "Judul menutupi harga di layar HP."
+  },
+  {
+    "id": 3,
+    "awal": 6,
+    "akhir": 9,
+    "teks": "Apa yang kamu ubah?"
+  },
+  {
+    "id": 4,
+    "awal": 9,
+    "akhir": 12,
+    "teks": "Saya menghapus dua kata dari judul."
+  }
+]

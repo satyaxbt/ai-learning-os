@@ -1,4 +1,4 @@
-// Run from the site directory. Copies only the 14 starter kits to a new working directory.
+// Run from the site directory. Copies only the 13 starter kits to a new working directory.
 import {chromium} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +12,7 @@ console.log(folder);
 const browser=await chromium.launch({channel:'chrome'});
 const list=process.argv.slice(2).map(Number);
 try{
-for(const id of list.length?list:[22,23,24,25,31,32,33,34,35,38,43,45,46,48]){
+for(const id of list.length?list:[22,23,24,25,31,32,33,34,35,43,45,46,48]){
  const copy=folder+'/'+id;
  fs.cpSync(base+id+'/files',copy,{recursive:true});
  const p=await browser.newPage(),L=s=>p.locator(s),err=[];
@@ -87,13 +87,8 @@ for(const id of list.length?list:[22,23,24,25,31,32,33,34,35,38,43,45,46,48]){
  await L('#nama').fill('Botol,Ring,Karet,Tutup');await save('#rekam');
  const meta=probe('lapisan.webm');assert.equal(meta.height,840);assert.equal(meta.width,720);
  }
- if(id===38){
- await L('#judul').fill('Toko Utara 2027');await L('#unit').fill('Porsi tiap bulan');assert.match(read(await save('#tabel')),/Mei,92,92/);
- await save('#video');assert.equal(probe('menu.webm').width,1080);
- await L('textarea').fill('Bulan,rusak');assert(await L('#go').isDisabled());
- }
  if(id===43){
- node('tim.mjs');assert.equal(fs.readdirSync(copy+'/'+fs.readdirSync(copy).find(x=>x.startsWith('redaksi-'))).length,6);
+ node('tim.mjs','ide-carousel.json');assert.equal(fs.readdirSync(copy+'/'+fs.readdirSync(copy).find(x=>x.startsWith('redaksi-'))).length,6);
  await L('#ide').fill('Apakah contoh laptop hilang?');await save('#unduh');
  node('tim.mjs','ide-baru.json');
  await L('#nama').fill('Peninjau lokal');await L('#salah').uncheck();assert(await L('#acc').isDisabled());
@@ -107,6 +102,7 @@ for(const id of list.length?list:[22,23,24,25,31,32,33,34,35,38,43,45,46,48]){
  await save(btn);await png('#png',1520,1300);await L('#undo').click();assert.equal(await L('#gores path').count(),0);
  }
  if(id===46){
+ await p.getByText('Mode panggung',{exact:true}).click();assert(await L('section').isHidden());await p.keyboard.press('Escape');assert(await L('section').isVisible());
  await L('#reset').click();assert.match(await L('#baca').innerText(),/0°/);await save('#catat');await save('#pose');
  }
  if(id===48){

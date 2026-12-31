@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Rana Kusuma, desainer visual Bandung. Tiga studi konsep tentang kemasan, identitas acara, dan buku."
+    />
+    <title>Rana Kusuma · Desainer visual</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="gaya.css" />
+  </head>
+  <body id="awal">
+    <a class="skip" href="#isi">Lewati navigasi</a>
+    <div class="progress" aria-hidden="true"></div>
+    <header>
+      <a href="#awal" class="mark" aria-label="Rana Kusuma, kembali ke awal">
+        <svg
+          width="44"
+          height="36"
+          viewBox="0 0 44 36"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M1 34V2H19C31 2 32 18 23 21L31 34H20L13 22H11V34ZM11 10V16H17C22 16 22 10 17 10Z"
+            fill-rule="evenodd"
+          />
+          <path d="M40 0L27 14L32 20L44 6Z" />
+        </svg>
+        <span>Rana Kusuma</span>
+      </a>
+      <nav aria-label="Menu utama">
+        <a href="#karya">Karya<sup>03</sup></a
+        ><a href="#profil">Profil</a
+        ><a href="#kontak" class="outline">Kontak ↗</a>
+      </nav>
+    </header>
+    <main id="isi">
+      <section class="hero" aria-labelledby="nama">
+        <div class="bio">
+          <div class="eyebrow"><i></i> DESAINER VISUAL · BANDUNG</div>
+          <h1 id="nama">
+            Rana<span class="bintang" aria-hidden="true">✳</span
+            ><br />Kusuma<span class="dot">.</span>
+          </h1>
+          <p>
+            Saya merancang identitas, kemasan, dan buku untuk ide yang berawal
+            dari keseharian.
+          </p>
+          <a class="black" href="#karya"
+            >Jelajahi karya <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="feature">
+          <button
+            class="showcase"
+            data-open="0"
+            aria-label="Buka studi kasus Luma"
+          >
+            <picture
+              ><source
+                type="image/webp"
+                srcset="aset/luma-680.webp 680w, aset/luma.webp 1250w"
+                sizes="(max-width:740px) 92vw, 46vw" />
+              <img
+                src="aset/luma.webp"
+                alt="Kemasan soda hijau limau dan ungu di atas bidang jingga"
+                fetchpriority="high"
+                width="1250"
+                height="1250" /></picture
+            ><span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <div class="caption">
+            <span id="caption" aria-live="polite"
+              >01 / 03 &nbsp; Luma — Kemasan</span
+            >
+            <div>
+              <button id="prev" aria-label="Karya sebelumnya">←</button
+              ><button id="next" aria-label="Karya berikutnya">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="karya" aria-labelledby="terpilih">
+        <div class="section-head">
+          <h2 id="terpilih">Karya pilihan<span>.</span></h2>
+          <p>Studi konsep mandiri · 2026</p>
+        </div>
+        <div class="grid">
+          <article>
+            <button data-open="0">
+              <img
+                loading="lazy"
+                width="680"
+                height="680"
+                alt="Dua varian kaleng buah Luma"
+                src="aset/luma-680.webp"
+              /><span>Luma <em>↗</em></span>
+            </button>
+            <p>Kemasan &amp; ilustrasi</p>
+          </article>
+          <article>
+            <button data-open="1">
+              <img
+                loading="lazy"
+                width="1000"
+                height="1000"
+                alt="Poster biru elektrik dengan gelombang merah muda"
+                src="aset/riuh.svg"
+              /><span>Riuh Sore <em>↗</em></span>
+            </button>
+            <p>Identitas festival</p>
+          </article>
+          <article>
+            <button data-open="2">
+              <img
+                loading="lazy"
+                width="1000"
+                height="1000"
+                alt="Buku burung pesisir di atas latar biru muda"
+                src="aset/muara.svg"
+              /><span>Muara <em>↗</em></span>
+            </button>
+            <p>Desain editorial</p>
+          </article>
+        </div>
+      </section>
+      <section id="profil" aria-labelledby="tentang">
+        <h2 id="tentang">Profil<span>.</span></h2>
+        <div>
+          <p>
+            Saya Rana, desainer visual dari Bandung. Saya suka memulai dengan
+            benda yang bisa dipegang, dari kaleng di rak warung sampai tiket
+            pertunjukan.
+          </p>
+          <p class="fine">
+            Untuk tiap proyek saya menguji bentuk, menyusun sistem warna, lalu
+            mengecek cara desain terbaca di ukuran aslinya.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer id="kontak">
+      <h2>Ada cerita untuk saya?</h2>
+      <a href="mailto:rana@example.com">rana@example.com ↗</a>
+      <div>
+        <small>Rana Kusuma · Portofolio fiktif untuk latihan</small
+        ><a href="#awal">Ke atas ↑</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="judul">
+      <div class="strip">
+        <small>STUDI KASUS / <span id="nomor"></span></small
+        ><button id="tutup">Tutup ×</button>
+      </div>
+      <div class="detail">
+        <img alt="" id="gambar" width="920" height="920" />
+        <div>
+          <h2 id="judul"></h2>
+          <p id="peran"></p>
+          <h3>Tantangan</h3>
+          <p id="masalah"></p>
+          <h3>Keputusan desain</h3>
+          <p id="proses"></p>
+          <h3>Hasil &amp; batas uji</h3>
+          <p id="hasil"></p>
+          <button class="black" id="lanjut">Proyek berikutnya →</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="karya.js"></script>
+  </body>
+</html>

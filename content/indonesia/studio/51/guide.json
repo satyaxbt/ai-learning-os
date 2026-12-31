@@ -1,9 +1,9 @@
 {
   "id": 51,
   "slug": "agensi-kreatif-solo",
-  "title": "Mengelola Tiga Klien Agensi Kreatif secara Mandiri",
+  "title": "Cara Mengelola Tiga Klien Kreatif Sendirian",
   "description": "Saat dua revisi menyela hari produksi, hitung klien mana yang masih bisa dilayani. Pisahkan berkas dan standar persetujuan tiap merek.",
-  "minutes": 55,
+  "minutes": 65,
   "category": "business",
   "related": [
     41,
@@ -110,6 +110,20 @@
       "output": "Jadwal, lembar review dan arsip isian",
       "check": "Jumlah jam yang sudah dijanjikan tidak melampaui waktu bersih.",
       "fix": "Jika revisi bertambah, naikkan cadangannya dan konfirmasikan ulang order terdampak."
+    },
+    {
+      "title": "Lakukan pemeriksaan silang sebelum kirim",
+      "tool": "Folder proyek",
+      "purpose": "Uji pemisahan data tiga klien.",
+      "actions": [
+        "Buat folder S1, S2 dan S3. Cocokkan isi review-N.txt dengan kode dan peninjau di handoff.csv. Cari nama dua klien lainnya di setiap file.",
+        "Jika ada revisi baru, tambahkan durasinya ke jatah revisi. Buat ulang jadwal dan konfirmasi perubahan waktu hanya dengan pihak terkait."
+      ],
+      "prompt": "Periksa jadwal {{PROYEK}} setelah S1 meminta tambahan 45 menit. Kembalikan sisa waktu, pesanan yang perlu dijadwal ulang dan satu pesan privat tanpa nama klien lain.",
+      "input": "Jadwal, lembar review dan arsip isian",
+      "output": "Tiga folder review dan daftar penerima",
+      "check": "Setiap folder hanya memuat pekerjaan satu merek.",
+      "fix": "Karantina file campuran dan ekspor ulang dari filter satu proyek."
     }
   ],
   "troubleshooting": [

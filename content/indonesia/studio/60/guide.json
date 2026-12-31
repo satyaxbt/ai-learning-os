@@ -1,9 +1,9 @@
 {
   "id": 60,
   "slug": "repositori-menjadi-saas",
-  "title": "Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal",
+  "title": "Cara Menguji Kuota Dua Tim di Prototipe SaaS Lokal",
   "description": "Coba konversi CSV untuk dua tim yang punya daftar hasil dan kuota masing-masing. Gunakan temuan uji untuk menilai apakah fitur tim layak ditawarkan.",
-  "minutes": 100,
+  "minutes": 110,
   "category": "business",
   "related": [
     50,
@@ -65,7 +65,7 @@
         "Mulai dari konverter bawaan. Untuk proyek sendiri, catat repositori, versi, berkas lisensi, dependensi dan bagian yang diubah. Isi kolom asal kode dan catatan izin di index.html.",
         "Biarkan status Uji internal selama ada kewajiban yang belum dipahami. Unduh tinjauan-rilis.md sebagai daftar pekerjaan."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Petakan komponen proyek ke asal, versi dan teks izin yang tersedia. Tandai kewajiban distribusi yang perlu ditinjau pemilik sebelum membuka akses. Jangan menyimpulkan izin jika berkasnya tidak tersedia.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Petakan komponen proyek ke asal, versi dan teks izin yang tersedia. Tandai kewajiban distribusi yang perlu ditinjau pemilik sebelum membuka akses. Jangan menyimpulkan izin jika berkasnya tidak tersedia.",
       "output": "Catatan asal dan izin komponen",
       "check": "Setiap dependensi yang ingin didistribusikan punya rujukan sumber.",
       "fix": "Jika izin belum jelas, sisihkan komponen dan lanjutkan hanya dengan contoh lokal."
@@ -79,7 +79,7 @@
         "Buat barang.csv di editor teks. Ketik barang,jumlah di baris pertama, Tas,17 di baris kedua dan Pensil,4 di baris ketiga. Simpan UTF-8 dan muat di halaman.",
         "Unduh hasil.json, cek dua objek. Catat nilai tambahan yang mau diuji, yaitu mengirim beberapa berkas dan mengambil hasil tiap tim secara terpisah."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Bandingkan konversi satu file dengan kebutuhan tim. Tulis tiga pertanyaan wawancara yang menguji nilai daftar hasil dan kuota, tanpa menyodorkan harga.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Bandingkan konversi satu file dengan kebutuhan tim. Tulis tiga pertanyaan wawancara yang menguji nilai daftar hasil dan kuota, tanpa menyodorkan harga.",
       "output": "Konversi acuan dan satu fitur yang akan diuji",
       "check": "Tas memiliki jumlah berupa teks 17. Baris dengan terlalu banyak kolom memblokir unduhan.",
       "fix": "CSV latihan tidak menerima kutip atau koma di dalam nilai. Pakai input sederhana atau parser khusus untuk data kompleks."
@@ -94,7 +94,7 @@
         "Pilih barang.csv lalu Konversi dan unduh tautan JSON. Di tab lain masukkan kunci Tim 2. Klik Lihat hasil saya sebelum mengunggah apa pun."
       ],
       "command": "node layanan.mjs --test\nnode layanan.mjs",
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Baca pengujian layanan.mjs --test. Buat tabel masukan dan status HTTP yang diharapkan untuk dua tim dan dokumen salah format. Gunakan server loopback pada port sementara.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Baca pengujian layanan.mjs --test. Buat tabel masukan dan status HTTP yang diharapkan untuk dua tim dan dokumen salah format. Gunakan server loopback pada port sementara.",
       "output": "Dua sesi dengan daftar pekerjaan terpisah",
       "check": "Tim 1 bisa membuka JSON, sementara daftar Tim 2 kosong.",
       "fix": "Jika port 4179 dipakai, tutup salinan layanan sendiri yang lama. Gunakan kunci dari proses saat ini."
@@ -108,10 +108,24 @@
         "Konversi berkas yang sama sampai Tim 1 punya tiga hasil. Percobaan keempat harus ditolak. Coba sekali pada Tim 2. Catat batas ukuran 512 KiB dan kuota per sesi di tinjauan-rilis.md.",
         "Unduh semua hasil sebelum Ctrl+C. Lengkapi rencana penyimpanan, pemulihan, persetujuan harga, pembayaran uji dan pembatalan sebelum membuka pesanan."
       ],
-      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Susun laporan uji penerimaan dari hasil yang saya berikan. Tandai data yang hilang saat restart dan pekerjaan sebelum menawarkan pembayaran, termasuk pemulihan dan pembatalan.",
+      "prompt": "{{PROYEK}} · {{TARGET}}. Susun laporan uji penerimaan dari hasil yang saya berikan. Tandai data yang hilang saat restart dan pekerjaan sebelum menawarkan pembayaran, termasuk pemulihan dan pembatalan.",
       "output": "Layanan uji lokal dengan laporan kelayakan",
       "check": "Habisnya kuota satu tim tidak menghalangi tim lain. Kunci dan daftar lama berakhir saat server dimatikan.",
       "fix": "Jika uji pemisahan gagal, hentikan server dan gunakan data fiktif sampai semua pengujian kembali lulus."
+    },
+    {
+      "title": "Putuskan kesiapan layanan",
+      "tool": "Node.js dan catatan rilis",
+      "purpose": "Kuota per sesi perlu dibedakan dari kuota pelanggan.",
+      "actions": [
+        "Isi skenario.csv dari server lokal dengan data latihan. Unduh hasil, matikan proses lalu buka ulang. Catat apakah kuota kembali dan daftar kosong.",
+        "Tuliskan kebutuhan akun tetap, masa simpan, penghapusan dan dukungan pelanggan. Tahan pembayaran sebelum kebutuhan itu dibangun dan diuji."
+      ],
+      "prompt": "Audit hasil skenario.csv {{PROYEK}}. Bedakan kuota sesi, kuota bulanan dan pembatasan berkas. Tulis kasus uji pemulihan data yang belum bisa dilakukan pada versi ini.",
+      "input": "Layanan uji lokal dengan laporan kelayakan",
+      "output": "Keputusan kelayakan dan bukti uji",
+      "check": "Tidak ada klaim layanan siap jual hanya karena tes lokal berhasil.",
+      "fix": "Pertahankan mode lokal untuk demo sampai penyimpanan dan pemulihan teruji."
     }
   ],
   "troubleshooting": [

@@ -1,0 +1,4 @@
+# Tinjau sebelum menggabungkan dengan .codex/config.toml proyek tepercaya.
+# Pilihan untuk sesi pemeriksaan. Jangan ditumpuk dengan kunci duplikat.
+sandbox_mode = "read-only"
+approval_policy = "on-request"

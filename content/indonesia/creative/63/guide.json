@@ -1,0 +1,281 @@
+{
+  "id": 63,
+  "slug": "game-open-world-3d-dengan-ai",
+  "title": "Cara Bikin Game Open World 3D dengan AI dari Nol",
+  "description": "Rancang pulau mungil, buat karakter yang bisa bergerak bebas, lalu sambungkan kamera, tabrakan, interior dan misi. Coba langsung Pulau Lintang sebelum membangun versimu.",
+  "category": "creative",
+  "tags": [
+    "game",
+    "open world",
+    "Three.js",
+    "Meshy",
+    "Blender",
+    "Rapier",
+    "kamera third-person"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Three.js"
+  ],
+  "optionalTools": [
+    "Codex",
+    "Claude Code",
+    "Meshy",
+    "Blender",
+    "Rapier",
+    "React Three Fiber",
+    "Cloudflare Pages"
+  ],
+  "setup": 25,
+  "minutes": 540,
+  "processing": "Starter bisa langsung dimainkan. Perkiraan satu sampai dua hari untuk satu area baru. Retopologi, rig dan optimasi HP bisa memerlukan iterasi tambahan.",
+  "cost": "Starter, Three.js, Blender dan Rapier bisa dipakai tanpa biaya lisensi tambahan. Meshy Free mencantumkan 100 kredit bulanan dengan batas model dan unduhan. Periksa biaya generasi, tekstur dan rig secara terpisah sebelum mengirim job.",
+  "paid": false,
+  "subscriptions": "Pilih Codex melalui akses ChatGPT atau Claude Code sesuai kuota akun. Tagihan API agen dan Meshy dapat terpisah dari langganan web. Starter tidak memakai API. Simpan bukti lisensi dan atribusi untuk aset Free Meshy.",
+  "hardware": "Browser WebGL 2 dengan akselerasi grafis. Laptop atau desktop untuk pengembangan. Uji di HP sasaran sejak tahap awal. Mesh besar dan baking di Blender membutuhkan RAM dan GPU yang sesuai.",
+  "coding": true,
+  "inputs": [
+    "DESAIN-GAME.md, peta.csv dan folder pulau/",
+    "Konsep karakter orisinal, palet, skala dan anggaran performa"
+  ],
+  "outputs": [
+    "Game HTML",
+    "JavaScript",
+    "Peta CSV",
+    "Rencana aset dan checklist rilis"
+  ],
+  "preview": "Pulau Lintang bisa dimainkan dengan keyboard atau kontrol sentuh. Semua model di starter dibangun dari geometri Three.js. uji-pondok.webp menunjukkan interior saat dimainkan.",
+  "tested": "Chrome melewati dua kebun, menyelesaikan misi dan keluar dari pondok. Uji rotasi 35 sampel memeriksa garis pandang ke dinding. Stik dan kamera diuji dalam emulasi sentuh 390 px. Ini satu pulau kecil yang bisa dijelajahi bebas. Starter memakai mesh buatan sendiri dan tabrakan pada bidang datar. Belum diuji di HP fisik, layanan Meshy atau hosting publik.",
+  "prerequisites": [
+    "Ekstrak ZIP. Buka pulau/index.html dengan browser modern. Jika WebGL 2 tidak aktif, periksa akselerasi grafis sebelum memperbaiki kode. HTML utama di luar folder hanya salinan demo mandiri.",
+    "Jalankan misi sekali. Gunakan M untuk peta, WASD untuk berjalan, Shift untuk lari dan E untuk berinteraksi. Seret kamera atau pakai Q dan R. Buat salinan pulau/ sebelum mengubah apa pun.",
+    "Kalau kamu baru belajar scene, kamera dan pencahayaan, mulai dari latihan desa lima posisi di panduan 16."
+  ],
+  "paths": [
+    "Starter memakai Three.js 0.188.0 lokal, karakter dengan sendi kaku dan tabrakan pada bidang XZ. Itu cukup untuk menguji satu misi penuh di dunia datar.",
+    "Untuk aset AI, pakai Meshy untuk mengeksplorasi siluet lalu rapikan di Blender. Untuk lereng dan objek dinamis gunakan Rapier. React Three Fiber cocok jika proyek antarmuka sudah memakai React. Jangan menumpuk dua loop fisika atau dua renderer."
+  ],
+  "variables": {
+    "PULAU": "Pulau Lintang",
+    "MISI": "petik dua bunga bintang lalu nyalakan lentera di pondok",
+    "TOKOH": "penjaga pulau dengan topi kuning dan syal merah",
+    "TARGET": "30 fps pada ponsel sasaran"
+  },
+  "delivery": [
+    "Paketkan isi pulau/ bersama THREE-LICENSE.txt. Tambahkan daftar sumber, lisensi, atribusi, petunjuk kontrol dan log performa perangkat yang benar-benar diuji.",
+    "Pisahkan versi eksperimen berisi sumber Blender dan bahan mentah dari rilis statis. Simpan satu build yang sudah menyelesaikan misi untuk pemulihan."
+  ],
+  "advanced": [
+    "Tambahkan sektor dermaga secara bertahap. Pertahankan collider dan menu misi saat visual sektor dipindahkan. Aktifkan aset detail setelah model siap dan lepaskan referensi geometri ketika benar-benar tidak lagi dipakai.",
+    "Untuk React 19 gunakan Fiber 9, untuk React 18 gunakan Fiber 8. Simpan transformasi di ref dan pakai useFrame. Gunakan state React hanya ketika progres atau menu berubah."
+  ],
+  "related": [
+    16,
+    17,
+    18,
+    15
+  ],
+  "lastVerified": "2026-12-31",
+  "status": "Partially tested",
+  "steps": [
+    {
+      "title": "Tetapkan konsep dan batas dunia",
+      "tool": "Codex",
+      "purpose": "Buat satu kegiatan yang tetap menarik saat pemain memilih jalur berbeda.",
+      "input": "DESAIN-GAME.md, peta.csv dan folder pulau/",
+      "actions": [
+        "Buka DESAIN-GAME.md bersama agen di salinan proyek. Ambil keputusan dasar tentang siapa pemainnya, tugasnya, dan apa yang terjadi sesudah tujuan selesai. Gunakan prosedur yang sama di Claude Code jika itu agen pilihanmu.",
+        "Contoh ini punya satu pulau kecil, dua kebun dan satu interior. Pemain boleh mengunjungi pondok sebelum mengambil bunga. Perahu dan gunung jauh berfungsi sebagai latar. Catat area yang belum bisa dicapai agar pemain tidak diberi janji palsu."
+      ],
+      "prompt": "Baca DESAIN-GAME.md, peta.csv dan pulau/ sebagai konteks. Susun rencana untuk {{PULAU}} dengan misi {{MISI}}. Pisahkan gerak, kamera, collision, visual, tujuan dan HUD. Berikan tiga perubahan kecil berurutan serta uji penerimaan untuk setiap perubahan. Jangan mengubah semua sistem sekaligus, memasang paket atau memakai kredit.",
+      "output": "Dokumen konsep dan rute alternatif",
+      "check": "Misi bisa selesai tanpa memaksa urutan dua kebun.",
+      "fix": "Kurangi jumlah bangunan sebelum menghapus kemampuan menjelajah."
+    },
+    {
+      "title": "Bangun graybox dari peta",
+      "tool": "Three.js",
+      "purpose": "Buktikan ukuran dan jalur tanpa tergantung model akhir.",
+      "input": "Dokumen konsep dan rute alternatif",
+      "actions": [
+        "Salin peta.csv. Anggap satu unit satu meter dan utara −Z. Mulai dengan lantai, kotak dinding dan silinder pemain. Di pulau/dunia.js lihat dinding, solid dan dua kebun. Untuk versi uji, hilangkan hiasan pada salinan saja.",
+        "Pakai radius pemain 0,30 m dan pintu selebar 1,84 m. Ruang pusat pemain tersisa 1,24 m. Gunakan dua potongan dinding depan dengan celah nyata. Jangan memakai satu collider penuh di balik gambar pintu.",
+        "Jalani spawn → barat → timur → pondok → pantai. Uji lagi dari arah sebaliknya. Geser satu kebun dan perbarui peta agar titik interaksi mengikuti posisi baru."
+      ],
+      "prompt": "Audit peta {{PULAU}}. Hitung ruang pintu untuk badan diameter 0,60. Cari jalur buntu, posisi bunga terlalu dekat pagar dan jalan balik tanpa teleportasi. Balas dengan patch angka dan alasan.",
+      "output": "Graybox dengan pintu dan rute yang bisa dilalui",
+      "check": "Pemain bebas melewati dua kebun dan berhenti di pantai.",
+      "fix": "Tambahkan penanda ukuran collider pada salinan debug. Cocokkan pusat dan setengah lebar dengan mesh visual."
+    },
+    {
+      "title": "Kunci arah visual dan produksi satu aset AI",
+      "tool": "Meshy",
+      "purpose": "Uji satu prop sebelum membelanjakan kredit untuk seluruh pulau.",
+      "input": "Graybox dengan pintu dan rute yang bisa dilalui",
+      "actions": [
+        "Tentukan bentuk sederhana, atap koral, rumput terang, bayangan sejuk dan siluet karakter bertopi lebar. Buka PROMPT-ASET.md. Mulai dari lentera agar kamu bisa mengecek skala dan celah bahan tanpa rig.",
+        "Di Text to 3D pilih opsi yang diizinkan paketmu. Periksa biaya dan izin unduh sebelum mulai. Buat geometri dahulu bila mode itu tersedia. Tinjau depan, belakang dan bawah. Tambahkan tekstur hanya pada model yang lolos. Simpan GLB, prompt, versi, lisensi dan ID tugas.",
+        "Tanpa kredit, gunakan komponen kerucut dan silinder pada grup lentera di dunia.js. Geometri ini adalah aset orisinal starter. Generasi Meshy merupakan jalur penggantian terpisah."
+      ],
+      "prompt": "Create one low-poly lantern for {{PULAU}}. Squat brass frame, teal conical cap, separate amber chamber, stable flat base, broad planar facets. No base platform, floor, environment, writing, characters or baked glow. Readable beside {{TOKOH}} at third-person camera distance.",
+      "output": "Satu prop terpilih dan catatan hak pakai",
+      "check": "Bagian dasar rata, kaca dapat dipisahkan, objek terbaca di kamera permainan.",
+      "fix": "Jika terlalu rumit, hilangkan detail ukiran dari prompt. Jangan membuat tekstur baru untuk memperbaiki topologi."
+    },
+    {
+      "title": "Rapikan mesh, tekstur dan pivot",
+      "tool": "Blender",
+      "purpose": "Aset harus ringan, bisa diubah dan masuk ke skala dunia.",
+      "input": "Satu prop terpilih dan catatan hak pakai",
+      "actions": [
+        "Impor GLB ke Blender. Simpan salinan detail tinggi. Periksa normal dengan Face Orientation, hapus bagian lepas, benahi titik yang semestinya menyatu, lalu pasang origin di dasar. Jadikan tinggi lampu sekitar 0,8 m.",
+        "Bandingkan siluet hasil retopologi atau Decimate pada jarak kamera sebenarnya. Gunakan UV yang tidak tumpang tindih bila melakukan bake. Coba tekstur 512 untuk prop kecil sebelum menaikkan resolusi. Base Color dibaca sebagai sRGB, data normal dan roughness sebagai Non-Color.",
+        "Ekspor glTF Binary dari objek terpilih. Impor ulang ke adegan kosong untuk memeriksa ukuran dan material. Untuk memasangnya, buat proyek modul terpisah dengan GLTFLoader dari three/addons/loaders/GLTFLoader.js. Bundle mini starter tidak menyertakan loader."
+      ],
+      "prompt": "Periksa aset {{PULAU}} dari laporan Blender yang saya lampirkan. Buat tabel dimensi, pivot, jumlah segitiga, material dan ukuran tekstur sebelum dan sesudah. Bedakan audit data dari pemeriksaan visual yang masih harus saya lakukan.",
+      "output": "GLB bersih atau mesh prosedural setara",
+      "check": "Dasar objek bertemu meja. Warna dan skala benar setelah impor ulang.",
+      "fix": "Jika warna kusam, cek ruang warna dan lampu sebelum melukis ulang tekstur."
+    },
+    {
+      "title": "Bangun rig dan transisi gerak",
+      "tool": "Blender",
+      "purpose": "Pisahkan pose lokal dari perpindahan karakter di dunia.",
+      "input": "GLB bersih atau mesh prosedural setara",
+      "actions": [
+        "Di starter, cari tubuh, lengan dan kaki. Sendi berada di bahu dan panggul. Saat berjalan, lengan kanan berayun berlawanan dengan kaki kanan. Amplitudo mengikuti kecepatan, lalu kembali ke nol saat berhenti.",
+        "Untuk karakter berkulit lentur, siapkan A-pose dengan jarak antarlengan dan torso. Jalankan pemeriksaan rig Meshy bila sesuai, atau pasang armature di Blender. Koreksi weight di siku dan lutut. Buat Action Idle, Walk dan Run di tempat. Uji looping di pertemuan frame awal dan akhir.",
+        "Pada versi GLB, hubungkan klip dengan AnimationMixer dan lakukan crossfade sekitar 0,15 detik sebagai titik awal. Controller memindahkan pusat di dunia. Matikan root motion bila sudah memakai kecepatan dari controller."
+      ],
+      "prompt": "Uraikan {{TOKOH}} menjadi hierarki pelvis, torso, kepala, lengan dan kaki. Beri urutan pemeriksaan rig untuk idle, jalan dan lari, termasuk cara mengenali kaki meluncur atau perpindahan ganda.",
+      "output": "Karakter dengan tiga keadaan gerak",
+      "check": "Badan berhenti mengikuti input dan tangan tidak menembus pinggang.",
+      "fix": "Sesuaikan frekuensi langkah terhadap meter per detik. Perbaiki weight sebelum mempercepat animasi."
+    },
+    {
+      "title": "Tulis controller dan respons fisika",
+      "tool": "Three.js",
+      "purpose": "Jaga gerakan konsisten saat frame rate berubah.",
+      "input": "Karakter dengan tiga keadaan gerak",
+      "actions": [
+        "Baca simulasi di kendali.js. Gabungkan input keyboard dan stik, normalkan diagonal, putar berdasarkan yaw kamera dan haluskan perubahan kecepatan. Contoh memakai 3,6 m/detik untuk jalan dan 5,8 untuk lari.",
+        "Gunakan langkah tetap 1/60 detik. Coba gerak X dan Z terpisah agar pemain dapat bergeser sejajar dinding. Lingkaran tubuh diuji terhadap kotak pada tanah datar. Sistem ini tidak menghitung gravitasi atau lereng.",
+        "Jika butuh tanjakan dan benda dinamis, pindahkan physics ke modul Rapier di luar demo. Tunggu init, buat dunia gravitasi negatif Y dan karakter kinematik berkapsul. Kirim perpindahan yang diminta ke computeColliderMovement, pakai hasil computedMovement untuk setNextKinematicTranslation lalu panggil world.step. Baca status grounded sebelum lompatan. Nonaktifkan koreksi XZ lama."
+      ],
+      "prompt": "Tinjau kendali.js untuk {{PULAU}}. Tunjukkan cara mempertahankan kecepatan diagonal, menghindari tunneling saat frame lambat dan mencegah input tersangkut. Tulis uji lari ke dinding dari empat sisi. Pisahkan saran Rapier dari contoh datar.",
+      "output": "Controller bebas dengan collision",
+      "check": "Diagonal tidak lebih cepat. Pemain tidak melewati pagar atau dinding ketika berlari.",
+      "fix": "Periksa delta detik, amplop collider dan gerak per langkah sebelum memperbesar seluruh penghalang."
+    },
+    {
+      "title": "Jaga kamera tetap melihat pemain",
+      "tool": "Three.js",
+      "purpose": "Bangunan harus bisa dimasuki tanpa menghilangkan karakter.",
+      "input": "Controller bebas dengan collision",
+      "actions": [
+        "Cari ikuti di dunia.js. Tentukan titik bidik di atas kaki dan orbitkan posisi kamera berdasarkan sudut seret. Faktor 1 − exp(−8 × dt) menghaluskan gerak. Dekat pintu, naikkan sudut dan pendekkan jarak kamera.",
+        "Fungsi cruza menguji garis dari sasaran ke kamera terhadap kotak dinding. Atap serta dinding penghalang disembunyikan sementara. Bagian dasar dan collision tetap ada. Untuk bangunan produksi, pisahkan mesh atap, fasad dan interior agar teknik yang sama bisa diterapkan.",
+        "Masuk di tengah pintu, putar kamera penuh lalu keluar sambil bergerak diagonal. Jika kamera menembus prop baru, tambahkan pengujian ruas terhadap prop itu atau pendekkan jarak sampai sebelum titik kontak."
+      ],
+      "prompt": "Audit ikuti dan cruza pada {{PULAU}}. Tentukan uji di depan pintu, ambang, tengah pondok dan tepat di depan meja. Perbaiki satu kasus ketika tubuh tertutup tanpa menonaktifkan collider.",
+      "output": "Kamera third-person dan interior",
+      "check": "Siluet pemain selalu terlihat saat melewati pintu. Meja dan lampu terlihat saat berinteraksi.",
+      "fix": "Naikkan pitch interior atau geser titik bidik. Jika satu sisi rumah menutup karakter, cek koordinat kotak pemotong."
+    },
+    {
+      "title": "Sambungkan misi, cahaya dan kontrol HP",
+      "tool": "Three.js",
+      "purpose": "Tindakan harus punya umpan balik yang terlihat dan tidak bisa dihitung dua kali.",
+      "input": "Kamera third-person dan interior",
+      "actions": [
+        "Fungsi dekat memberi aksi Petik pada jarak kurang dari 1,9 m. Sesudah satu bunga diambil, sembunyikan penanda dan ubah statusnya. Lampu baru menyala di dalam rumah pada jarak kurang dari 2,27 m setelah dua bunga terkumpul.",
+        "Gunakan HemisphereLight sebagai cahaya dasar dan satu DirectionalLight untuk bayangan. Ubah emisi bahan kaca saat berhasil. Tampilkan juga teks sukses agar hasil tidak bergantung pada warna.",
+        "Di pasang, bedakan pointerId stik dan kamera. Lepas input pada lostpointercapture, kehilangan fokus dan saat membuka peta. Uji dua jari pada HP, rotasi layar dan tombol Aksi. Jangan mengganti uji HP fisik dengan simulasi desktop."
+      ],
+      "prompt": "Buat matriks uji untuk {{MISI}}. Sertakan urutan terbalik, petik ganda, datang tanpa bunga, dua jari bersamaan, membuka peta saat lari dan reset setelah menang.",
+      "output": "Satu misi utuh dengan umpan balik dan reset",
+      "check": "Misi bisa diselesaikan dari dua rute. Tombol dan kamera tidak bergerak sendiri setelah jari diangkat.",
+      "fix": "Periksa reset tombol dan flag tiap objek. Jangan mengandalkan keberadaan mesh sebagai satu-satunya data misi."
+    },
+    {
+      "title": "Ukur beban lalu rilis build statis",
+      "tool": "Browser",
+      "purpose": "Cari hambatan nyata pada perangkat sasaran.",
+      "input": "Satu misi utuh dengan umpan balik dan reset",
+      "actions": [
+        "Gunakan UJI-PERFORMA.md. Rekam rute 30 detik dan periksa frame time, jumlah draw call dan segitiga. Uji batas piksel render, jumlah bayangan dan pengelompokan instans secara terpisah.",
+        "Satu pulau ini sudah dimuat di awal. Saat menambah wilayah, pisahkan sektor, tampilkan pengganti sederhana, muat sektor berikutnya sebelum batas dan buang tekstur yang tidak lagi direferensikan. Collider harus tetap aktif selama proses itu.",
+        "Setelah diizinkan, unggah isi pulau/ sebagai direktori statis melalui Pages Direct Upload. Pastikan index.html ada di root dan lisensi ikut. Coba HTTPS di perangkat baru, cache kosong, lalu selesaikan misi lagi. Simpan versi stabil untuk pemulihan."
+      ],
+      "prompt": "Baca log pengukuran {{PULAU}}. Dengan target {{TARGET}}, urutkan penyebab frame lambat berdasarkan bukti. Minta satu eksperimen per dugaan dan ulangi rute yang sama. Jangan mengklaim lulus dari angka perkiraan atau mengunggah build.",
+      "output": "Build game, bukti pengujian dan checklist rilis",
+      "check": "Pemain bisa memuat area, menyelesaikan misi dan kembali ke pantai setelah mulai ulang.",
+      "fix": "Jika layar kosong saat hosting, periksa panel Network, huruf besar nama file, WebGL 2 dan cara server menyajikan modul."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Karakter berhenti di tengah pintu",
+      "cause": "Collider melintasi bukaan atau badan terlalu lebar",
+      "fix": "Gambar batas collision dan ukur ruang pusat yang tersisa.",
+      "fallback": "Kembalikan lebar pintu 1,84 m pada graybox."
+    },
+    {
+      "symptom": "Kamera menunjukkan atap saat masuk",
+      "cause": "Volume pemotong meleset atau fasad satu mesh dengan seluruh rumah",
+      "fix": "Pisahkan atap dan uji ruas pandang dari target ke kamera.",
+      "fallback": "Gunakan sudut interior lebih tinggi sambil menyesuaikan collider kamera."
+    },
+    {
+      "symptom": "Stik tetap aktif setelah membuka peta",
+      "cause": "Pointer terputus tanpa reset",
+      "fix": "Kosongkan input saat dialog muncul dan saat pointer capture hilang.",
+      "fallback": "Mulai ulang melalui bantuan."
+    },
+    {
+      "symptom": "Waktu frame meningkat di kebun",
+      "cause": "Terlalu banyak objek kecil atau bayangan",
+      "fix": "Kelompokkan geometri sama dengan InstancedMesh dan ukur ulang.",
+      "fallback": "Turunkan resolusi shadow map satu tingkat dan bandingkan gambar."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Three.js · pengelompokan mesh",
+      "url": "https://threejs.org/docs/pages/InstancedMesh.html"
+    },
+    {
+      "title": "Three.js · pemutar animasi",
+      "url": "https://threejs.org/docs/pages/AnimationMixer.html"
+    },
+    {
+      "title": "Three.js · GLTFLoader",
+      "url": "https://threejs.org/docs/pages/GLTFLoader.html"
+    },
+    {
+      "title": "Blender · ekspor glTF",
+      "url": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    },
+    {
+      "title": "Meshy · harga dan lisensi",
+      "url": "https://www.meshy.ai/pricing"
+    },
+    {
+      "title": "Meshy · rigging",
+      "url": "https://docs.meshy.ai/en/api/rigging-and-animation"
+    },
+    {
+      "title": "Rapier · controller karakter",
+      "url": "https://rapier.rs/docs/user_guides/javascript/character_controller/"
+    },
+    {
+      "title": "React Three Fiber · versi React",
+      "url": "https://r3f.docs.pmnd.rs/getting-started/installation"
+    },
+    {
+      "title": "Cloudflare Pages · Direct Upload",
+      "url": "https://developers.cloudflare.com/pages/get-started/direct-upload/"
+    }
+  ]
+}

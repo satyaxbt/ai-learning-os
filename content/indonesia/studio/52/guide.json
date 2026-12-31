@@ -1,9 +1,9 @@
 {
   "id": 52,
   "slug": "media-ai-mandiri",
-  "title": "Mengelola Media Teknologi dengan Bantuan AI",
+  "title": "Cara Menulis Newsletter Teknologi dari Hasil Uji Sendiri",
   "description": "Ubah pengumuman produk menjadi berita pendek yang bisa dipertanggungjawabkan. Pisahkan hasil pengujianmu dari klaim pembuat produk.",
-  "minutes": 45,
+  "minutes": 55,
   "category": "business",
   "related": [
     24,
@@ -39,7 +39,7 @@
     "JSON"
   ],
   "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
-  "status": "End-to-end tested",
+  "status": "Partially tested",
   "lastVerified": "2026-12-31",
   "tested": "Waktu 60 ke 48 detik menghasilkan penurunan durasi 20%. Status Belum dibaca menonaktifkan ekspor.",
   "prerequisites": [
@@ -110,6 +110,20 @@
       "output": "Dua versi edisi dan catatan koreksi",
       "check": "Edisi terbaru menunjukkan penurunan 10% dan menjelaskan apa yang diganti.",
       "fix": "Jika judul masih memuat 20%, sesuaikan manual sebelum membagikan."
+    },
+    {
+      "title": "Ulangi pengujian dengan file yang sama",
+      "tool": "Stopwatch dan spreadsheet",
+      "purpose": "Bedakan variasi waktu dari perubahan versi.",
+      "actions": [
+        "Ganti data contoh di pengujian.csv. Samakan durasi, resolusi, preset dan kondisi cache. Lakukan tiga ekspor per versi, urutkan tiap kelompok, ambil nilai tengah.",
+        "Gunakan selisih median dibagi median lama. Jika kondisi pengujian berbeda, tampilkan hasil terpisah tanpa persentase. Sertakan data mentah dan tanggal pengujian pada edisi."
+      ],
+      "prompt": "Periksa median sebelum dan sesudah pada pengujian.csv untuk {{PROYEK}}. Usulkan judul yang membatasi temuan pada perangkat ini. Bedakan pengurangan waktu dari kenaikan throughput.",
+      "input": "Dua versi edisi dan catatan koreksi",
+      "output": "Tabel pengujian dan judul terbatas",
+      "check": "59, 60 dan 63 menghasilkan median 60. Hasil baru 48 berarti durasi turun 20%.",
+      "fix": "Jika satu run gagal, laporkan kegagalan dan ulangi dengan kondisi semula."
     }
   ],
   "troubleshooting": [

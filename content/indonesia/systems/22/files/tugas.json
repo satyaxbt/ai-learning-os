@@ -1,0 +1,51 @@
+{
+  "id": "menu-17",
+  "repo": "proyek",
+  "tujuan": "Cari nama menu tanpa membedakan kapital dan spasi tepi.",
+  "risiko": "rendah",
+  "anggaran": {
+    "batasUSD": 2,
+    "sudahUSD": 0,
+    "cadanganUSD": 1.5,
+    "maksSesi": 2,
+    "sesiTerpakai": 0
+  },
+  "agen": [
+    {
+      "nama": "Claude Code",
+      "aktif": true,
+      "peran": [
+        "fitur",
+        "tes"
+      ]
+    },
+    {
+      "nama": "Codex",
+      "aktif": true,
+      "peran": [
+        "tes",
+        "fitur"
+      ]
+    }
+  ],
+  "kriteria": [
+    "Ekspor cari(items,q) dari cari.mjs tanpa mengubah array masukan. Pertahankan urutan awal.",
+    "Daftar Es kopi, Teh panas, Es jeruk. Kueri \"  ES  \" memberi dua Es dalam urutan awal, soda memberi array kosong, string kosong memberi seluruh daftar."
+  ],
+  "tugas": [
+    {
+      "peran": "fitur",
+      "berkas": [
+        "cari.mjs"
+      ],
+      "instruksi": "Tulis fungsi murni. Tanpa I/O, paket atau perubahan pada tes."
+    },
+    {
+      "peran": "tes",
+      "berkas": [
+        "cari.test.mjs"
+      ],
+      "instruksi": "Gunakan node:test dan node:assert/strict. Impor {cari} dari ./cari.mjs. Tulis ekspektasi harfiah. Implementasi baru tersedia di worktree review."
+    }
+  ]
+}

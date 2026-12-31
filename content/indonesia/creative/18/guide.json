@@ -1,7 +1,7 @@
 {
   "id": 18,
   "slug": "sepuluh-aset-warung",
-  "title": "Satu Set Aset 3D yang Konsisten untuk Game",
+  "title": "Cara Bikin Satu Set Aset 3D untuk Game di Three.js",
   "description": "Buat satu set 10 model warung. Gunakan bangku nyata sebagai patokan skala dan ekspor grup Three.js JSON dengan warna pilihan.",
   "category": "creative",
   "tags": [
@@ -17,19 +17,21 @@
   ],
   "optionalTools": [
     "ChatGPT",
-    "Codex"
+    "Codex",
+    "Blender"
   ],
-  "setup": 3,
-  "minutes": 35,
-  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
-  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "setup": 8,
+  "minutes": 120,
+  "processing": "Perubahan yang disimpan ke HTML bisa langsung dibuka ulang. Waktu di atas mencakup pemeriksaan dan revisi pertama.",
+  "cost": "Rp0 untuk bahan milik sendiri dan starter yang disertakan. Pemakaian agen di luar kuota akun dapat berbayar.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
+  "subscriptions": "Jalur lokal tidak memerlukan langganan. Untuk bantuan AI, gunakan jatah ChatGPT atau akses Codex yang tersedia. Periksa sumber tagihan karena API memiliki biaya terpisah.",
   "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
   "coding": false,
   "inputs": [
     "acuan.txt dan ukuran acuan",
-    "Ukur bangku dari lantai ke permukaan duduk. Siapkan empat warna dan periksa konvensi meter di acuan.txt."
+    "Ukur bangku dari lantai ke permukaan duduk. Siapkan empat warna dan periksa konvensi meter di acuan.txt.",
+    "inventaris.csv"
   ],
   "outputs": [
     "HTML",
@@ -38,16 +40,14 @@
   "preview": "Sepuluh model benda warung dengan lima bahan. Alas pameran membantu membaca skala dan tidak masuk file ekspor.",
   "status": "Partially tested",
   "lastVerified": "2026-12-31",
-  "tested": "Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "tested": "Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji. Pemeriksaan struktur JSON tidak mencakup impor ke aplikasi lain.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
-    "Ukur bangku dari lantai ke permukaan duduk. Siapkan empat warna dan periksa konvensi meter di acuan.txt.",
-    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+    "Ekstrak ZIP, baca acuan.txt dan buka index.html. Pilih satu objek nyata sebagai patokan. Salin daftar inventaris supaya transformasi setiap grup bisa diaudit.",
+    "Ukur bangku dari lantai ke permukaan duduk. Siapkan empat warna dan periksa konvensi meter di acuan.txt."
   ],
   "paths": [
-    "Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set. Pilih Lihat hasil lalu Unduh hasil. Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
-    "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.",
-    "Three.js 0.188.0 sudah tertanam di HTML. Untuk mengubah geometri lewat kode, cari const T = THREE di salinan file. Pertahankan pemberitahuan lisensi dan THREE-LICENSE.txt."
+    "Pakai set warung untuk melatih sistem skala. Jika proyek memakai Blender, cocokkan dimension, origin dan sumbu kemudian ekspor glTF secara terpisah. warung.json adalah format objek Three.js.",
+    "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain."
   ],
   "variables": {
     "DUNIA": "Warung Bu Ida",
@@ -97,10 +97,25 @@
       "fix": "Periksa rumus pusat geometri. Untuk tinggi h pada dasar nol, posisi pusat Y harus h dibagi dua."
     },
     {
+      "title": "Periksa skala setelah impor ke scene lain",
+      "tool": "Codex",
+      "purpose": "Skala pintu, bangku dan gelas harus tetap masuk akal setelah setiap grup dipisahkan dari pajangan.",
+      "actions": [
+        "Isi inventaris.csv untuk sepuluh grup. Hitung faktor skala dari tinggi bangku dibagi 45. Untuk patokan 50 cm, tinggi galon seharusnya sekitar 61,1 cm. Jangan mengalikan faktor lagi pada induk.",
+        "Pada proyek Three.js yang memuat ObjectLoader, gunakan new THREE.ObjectLoader().parse(data) pada JSON yang sudah dibaca. Ambil nama grup satu per satu, ubah posisi sesuai scene, perbarui matriks dunia dan periksa Box3.",
+        "Minta agen menolak aset tanpa nama, dengan dasar menggantung atau dengan skala ganda. Untuk Blender simpan dokumen sumber dan glTF terpisah. Uji satu model sebelum mengubah seluruh set."
+      ],
+      "prompt": "Buat skrip validasi Three.js untuk warung.json dari {{DUNIA}} dengan {{PATOKAN}}. Baca object.children dan periksa sepuluh nama unik, skala positif, pivot lantai, tinggi galon relatif terhadap bangku serta tidak adanya alas sorot. Catat angka aktual dan gagal jika ukuran menyimpang lebih dari 1 mm dari rumus.",
+      "output": "Inventaris nama, pivot dan skala",
+      "check": "Set lengkap memiliki sepuluh nama berbeda. Skala anak diterapkan sekali dan posisi Y induk nol.",
+      "fix": "Periksa transform parent serta child sebelum mengubah vertex. Pulihkan skala satu pada parent saja.",
+      "input": "Titik dasar tervalidasi"
+    },
+    {
       "title": "Kirim hanya modelnya",
       "purpose": "Panggung dan kamera tidak perlu terbawa saat benda dipakai di tempat lain.",
       "tool": "Three.js",
-      "input": "Titik dasar tervalidasi",
+      "input": "Inventaris nama, pivot dan skala",
       "actions": [
         "Klik Unduh set 3D. Buka warung.json sebagai teks dan cari object lalu children. Periksa ada sepuluh grup bernama. File membawa salinan grup dengan pergeseran Y panggung dikembalikan ke nol.",
         "Jika proyek tujuan memakai Three.js, baca hasil sebagai JSON dan berikan ke new THREE.ObjectLoader().parse(data). Temukan objek dengan grup.getObjectByName('Bangku'). Pertahankan skala anak dan atur hanya posisinya bila dipindahkan."
@@ -112,7 +127,7 @@
     },
     {
       "title": "Tetapkan satu ukuran untuk semua aset",
-      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Ukur tinggi bangku nyata dari lantai ke permukaan duduk. Satu angka mengatur kesepuluh model. Warna baru diterapkan ke kelompok bahan yang sama.",
+      "purpose": "Ukur tinggi bangku nyata dari lantai ke permukaan duduk. Satu angka mengatur kesepuluh model. Warna baru diterapkan ke kelompok bahan yang sama.",
       "tool": "Browser",
       "input": "Set JSON Three.js",
       "actions": [
@@ -128,20 +143,19 @@
       "fix": "Masukkan tinggi dalam cm, bukan meter. Kembali ke 45 untuk membandingkan dengan acuan asli."
     },
     {
-      "title": "Ekspor dan buka aset-warung.html",
-      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "title": "Serahkan aset dan satuan dengan jelas",
+      "purpose": "Penerima perlu tahu berkas mana yang merupakan model dan mana yang berisi penampil.",
       "tool": "Browser",
       "input": "Pratinjau aset-warung.html",
       "actions": [
-        "Di bagian bawah editor, tekan Simpan proyek untuk aset-warung-proyek.html. Tekan Unduh hasil untuk aset-warung.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin aset-warung.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
+        "Unduh aset-warung.html. Dari sana tekan Unduh set 3D untuk mengambil JSON terbaru. Periksa nama grup dan salin hasil pemeriksaan ke inventaris.csv.",
         "Tekan Unduh set 3D pada halaman hasil. Gunakan file JSON terbaru. Cari nama Bangku dan Nampan untuk memeriksa dua ujung urutan aset.",
         "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk aset-warung.html milik {{DUNIA}}. Fokus pada {{PATOKAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Label Bangku cocok dengan ukuran masukan. Posisi pijak setiap benda menyentuh bagian atas alasnya.",
+      "prompt": "Audit inventaris {{DUNIA}} dan warung.json. Tandai inkonsistensi satuan terhadap {{PATOKAN}}, nama ganda, transformasi dekorasi dan risiko perubahan material bersama. Bedakan pemeriksaan struktur dari uji impor yang belum berjalan.",
       "output": "aset-warung.html dan warung.json",
-      "check": "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
-      "fix": "Buka aset-warung-proyek.html lalu klik Ubah contoh. Masukkan tinggi dalam cm, bukan meter. Kembali ke 45 untuk membandingkan dengan acuan asli. Ulangi Unduh hasil dan buka salinan terbaru."
+      "check": "Serahkan aset-warung.html, warung.json dan inventaris terisi. Cantumkan satuan meter dan status uji impor. Sertakan THREE-LICENSE.txt untuk kode Three.js.",
+      "fix": "Periksa apakah berkas berasal dari set yang sudah diubah. Hapus transformasi pajangan dari salinan grup sebelum ekspor."
     }
   ],
   "troubleshooting": [
@@ -165,15 +179,17 @@
     }
   ],
   "delivery": [
-    "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
-    "Simpan aset-warung-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
-    "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.",
+    "Serahkan aset-warung.html, warung.json dan inventaris terisi. Cantumkan satuan meter dan status uji impor. Sertakan THREE-LICENSE.txt untuk kode Three.js.",
     "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
   ],
   "advanced": [
     "Buat kotak benturan sederhana terpisah untuk meja, rak dan bangku. Untuk puluhan benda sejenis, bandingkan penggunaan geometri bersama dengan salinan mandiri."
   ],
   "sources": [
+    {
+      "title": "Blender · berkas glTF",
+      "url": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"
+    },
     {
       "title": "Three.js · ObjectLoader",
       "url": "https://threejs.org/docs/pages/ObjectLoader.html"
@@ -196,8 +212,8 @@
     }
   ],
   "related": [
+    63,
     16,
-    17,
-    48
+    17
   ]
 }

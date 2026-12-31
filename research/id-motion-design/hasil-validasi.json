@@ -1,0 +1,188 @@
+{
+  "proof": [
+    {
+      "id": 36,
+      "slug": "rekam-prompt-lab-peluncuran",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "15.000000",
+        "nb_frames": "450",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "15.018000",
+        "nb_frames": "705"
+      },
+      "steps": 5,
+      "shots": 5,
+      "resources": 6
+    },
+    {
+      "id": 38,
+      "slug": "balapan-grafik-penjualan",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "14.000000",
+        "nb_frames": "420",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "14.016000",
+        "nb_frames": "658"
+      },
+      "steps": 5,
+      "shots": 5,
+      "resources": 6
+    },
+    {
+      "id": 40,
+      "slug": "lirik-ikuti-vokal",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "15.000000",
+        "nb_frames": "450",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "15.018000",
+        "nb_frames": "705"
+      },
+      "steps": 5,
+      "shots": 5,
+      "resources": 6
+    },
+    {
+      "id": 64,
+      "slug": "motion-graphics-claude-remotion",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "10.000000",
+        "nb_frames": "300",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "10.005000",
+        "nb_frames": "470"
+      },
+      "steps": 6,
+      "shots": 5,
+      "resources": 6
+    },
+    {
+      "id": 65,
+      "slug": "explainer-3d-threejs",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "10.000000",
+        "nb_frames": "240",
+        "side_data_list": [
+          {}
+        ]
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "10.000000",
+        "nb_frames": "470"
+      },
+      "steps": 5,
+      "shots": 4,
+      "resources": 6
+    },
+    {
+      "id": 66,
+      "slug": "animasi-edukasi-manim",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "30/1",
+        "duration": "15.000000",
+        "nb_frames": "450"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "15.000000",
+        "nb_frames": "705"
+      },
+      "steps": 5,
+      "shots": 5,
+      "resources": 6
+    },
+    {
+      "id": 67,
+      "slug": "iklan-produk-cinematic-blender",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "9.000000",
+        "nb_frames": "216"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "9.000000",
+        "nb_frames": "423"
+      },
+      "steps": 5,
+      "shots": 5,
+      "resources": 6
+    },
+    {
+      "id": 68,
+      "slug": "bedah-kurva-motion-design",
+      "video": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_frames": "283"
+      },
+      "steps": 5,
+      "shots": 4,
+      "resources": 6
+    }
+  ],
+  "totalPrompts": 79
+}

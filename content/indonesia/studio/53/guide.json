@@ -1,9 +1,9 @@
 {
   "id": 53,
   "slug": "validasi-sebelum-coding",
-  "title": "Validasi Ide Startup Sebelum Menulis Kode",
+  "title": "Cara Validasi Ide Startup Sebelum Mulai Coding",
   "description": "Cari tahu apakah calon pengguna mau membawa masalah nyata ke sesi uji. Bandingkan jumlah orang yang bilang tertarik dengan yang benar-benar hadir.",
-  "minutes": 35,
+  "minutes": 45,
   "category": "business",
   "related": [
     42,
@@ -110,6 +110,20 @@
       "output": "Memo keputusan dan daftar tindak lanjut",
       "check": "Hasil awal Tunda coding berubah menjadi Lanjut ke prototipe terbatas jika tiga peserta hadir.",
       "fix": "Jangan geser target setelah melihat hasil. Tentukan uji pembayaran terpisah bila diperlukan."
+    },
+    {
+      "title": "Ukur apakah layanan benar-benar dipakai",
+      "tool": "Wawancara dan sesi manual",
+      "purpose": "Kehadiran saja belum menunjukkan ada manfaat.",
+      "actions": [
+        "Minta peserta berizin membawa satu revisi yang boleh dibahas. Ukur berapa lama editor menemukan bagian yang dimaksud dengan cara lama, lalu coba catatan bertanda waktu pada masalah setara.",
+        "Catat apakah ia menerima hasil dan mau mencoba lagi dengan bahan lain. Pisahkan penolakan, tidak hadir dan hasil yang gagal di sesi-uji.csv."
+      ],
+      "prompt": "Baca sesi-uji.csv untuk {{PROYEK}}. Bandingkan waktu berpasangan saja, daftar data hilang dan sebutkan satu alasan menghentikan eksperimen. Jangan menebak kesediaan membayar.",
+      "input": "Memo keputusan dan daftar tindak lanjut",
+      "output": "Bukti penggunaan dan keputusan iterasi",
+      "check": "Setiap hitungan mengacu ke peserta unik yang benar-benar hadir.",
+      "fix": "Jika file tidak boleh dibagikan, uji di perangkat peserta dengan catatan anonim."
     }
   ],
   "troubleshooting": [

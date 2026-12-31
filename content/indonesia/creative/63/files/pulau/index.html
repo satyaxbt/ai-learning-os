@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pulau Lintang · Petualangan 3D</title>
+    <link rel="stylesheet" href="gaya.css" />
+  </head>
+  <body>
+    <canvas
+      id="dunia"
+      tabindex="0"
+      role="application"
+      aria-label="Pulau Lintang. Pakai WASD atau panah untuk jalan. Seret layar untuk melihat sekitar. E untuk aksi."
+    ></canvas>
+    <div id="tugas">
+      <div id="ikon" aria-hidden="true">✦</div>
+      <div>
+        <b>Pulau Lintang</b
+        ><span id="tujuan">Cari dua bunga bintang · 0/2</span>
+      </div>
+    </div>
+    <div id="menu">
+      <button id="petunjuk" title="Petunjuk" aria-label="Petunjuk">?</button
+      ><button id="peta" aria-label="Lihat peta">Peta</button>
+    </div>
+    <div id="info" aria-live="polite"></div>
+    <div id="tongkat" aria-label="Seret untuk berjalan"><i></i></div>
+    <div id="panel">
+      <span><kbd>WASD</kbd> Jalan</span><span><kbd>Shift</kbd> Lari</span
+      ><span>Seret untuk melihat</span><span><kbd>E</kbd> Aksi</span>
+    </div>
+    <button id="aksi" aria-label="Aksi">Aksi</button>
+    <dialog id="jeda">
+      <div class="bar">
+        <h1>Pulau Lintang</h1>
+        <button id="tutup">Kembali</button>
+      </div>
+      <div id="petunjukIsi">
+        <p>
+          Petik dua bunga bertanda bintang di sebelah barat dan timur jalan.
+          Masuk lewat pintu pondok beratap merah. Nyalakan lentera di atas meja.
+        </p>
+        <p>
+          <b>Keyboard</b> · WASD atau panah untuk jalan. Tahan Shift untuk lari.
+          Seret layar atau gunakan Q dan R untuk memutar kamera. Dekati objek
+          lalu tekan E. M membuka peta.
+        </p>
+        <p>
+          <b>Layar sentuh</b> · Geser stik kiri. Seret bagian lain layar untuk
+          melihat sekitar. Ketuk tombol Aksi saat dekat bunga atau lentera.
+        </p>
+        <p>Semua kemajuan hanya tersimpan selama sesi ini.</p>
+      </div>
+      <div id="petaIsi" hidden>
+        <canvas
+          id="denah"
+          width="480"
+          height="480"
+          aria-label="Peta, utara di atas"
+        ></canvas>
+        <p>
+          Segitiga menunjukkan posisi dan arah kamera. Bintang menandai bunga.
+          Pintu pondok ada di sisi selatan.
+        </p>
+      </div>
+      <button id="ulang">Mulai lagi dari pantai</button>
+    </dialog>
+    <script src="three.min.js"></script>
+    <script src="kendali.js"></script>
+    <script src="dunia.js"></script>
+  </body>
+</html>

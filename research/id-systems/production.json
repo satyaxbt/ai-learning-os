@@ -1,0 +1,648 @@
+[
+  {
+    "id": 22,
+    "kind": "agent",
+    "heading": "Siapa yang mengerjakan tiket ini?",
+    "columns": [
+      "Keadaan",
+      "Keputusan",
+      "Bukti sebelum lanjut"
+    ],
+    "rows": [
+      [
+        "Dua agen siap",
+        "Claude Code menulis fitur, Codex menulis tes",
+        "Berkas berbeda dan satu SHA dasar"
+      ],
+      [
+        "Satu agen tersedia",
+        "Satu peran beralih ke manual",
+        "Rute baru dibaca operator"
+      ],
+      [
+        "Berkas bertabrakan",
+        "Pisahkan atau urutkan pekerjaan",
+        "Satu pemilik per berkas"
+      ],
+      [
+        "Jatah atau risiko terlampaui",
+        "Tahan sebelum sesi dibuka",
+        "Persetujuan dan jatah diperbarui"
+      ],
+      [
+        "Patch terkumpul",
+        "Peninjau independen memeriksa",
+        "Diff, log TAP dan keputusan"
+      ]
+    ],
+    "resources": [
+      "operasi.md",
+      "ruang.mjs",
+      "tugas.json",
+      "aturan/KONTRAK.md",
+      "aturan/peninjau.md",
+      "bukti.json"
+    ],
+    "models": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "access": [
+      "subscription",
+      "api",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Uji Git dan Node.js"
+  },
+  {
+    "id": 23,
+    "kind": "agent",
+    "heading": "Kapan skill boleh melanjutkan?",
+    "columns": [
+      "Masukan",
+      "Jawaban yang diterima",
+      "Pemeriksaan"
+    ],
+    "rows": [
+      [
+        "Teh melati lengkap",
+        "Tiga baris tanpa label",
+        "Rp12.500 dan 09.30 utuh"
+      ],
+      [
+        "Susu kurma tanpa harga",
+        "Satu pertanyaan",
+        "Tidak ada PNG"
+      ],
+      [
+        "Dua harga Es kopi",
+        "Konfirmasi harga",
+        "Tidak memilih sendiri"
+      ],
+      [
+        "Riset harga",
+        "Lewati prosedur",
+        "Tidak menebak harga"
+      ]
+    ],
+    "resources": [
+      "poster-kopi/SKILL.md",
+      "poster-kopi/regresi.json",
+      "poster-kopi/cek.mjs",
+      "poster-kopi/uji.txt",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "access": [
+      "subscription",
+      "api",
+      "noGPU",
+      "service",
+      "skill",
+      "source"
+    ],
+    "label": "Hasil poster dari dua brief"
+  },
+  {
+    "id": 24,
+    "kind": "research",
+    "heading": "Kapan sebuah temuan boleh dipakai?",
+    "columns": [
+      "Sumber",
+      "Uji",
+      "Keputusan"
+    ],
+    "rows": [
+      [
+        "Dokumen resmi",
+        "Periksa tanggal berlaku dan versi",
+        "Kutip setelah dibaca"
+      ],
+      [
+        "Judul feed",
+        "Bandingkan waktu terbit dan waktu indeks",
+        "Buat pertanyaan"
+      ],
+      [
+        "Post X",
+        "Cek penulis dan dokumen yang dirujuk",
+        "Catat sebagai petunjuk"
+      ],
+      [
+        "Dua sumber bertentangan",
+        "Bandingkan cakupan dan tanggal",
+        "Tahan kesimpulan"
+      ]
+    ],
+    "resources": [
+      "riset.mjs",
+      "riset.json",
+      "contoh-temuan.json",
+      "verifikasi.csv",
+      "jadwal.md"
+    ],
+    "models": [],
+    "access": [
+      "api",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Feed publik · X belum diuji"
+  },
+  {
+    "id": 25,
+    "kind": "research",
+    "heading": "Dari bukti tulisan ke aturan penyuntingan",
+    "columns": [
+      "Bukti A–C",
+      "Aturan",
+      "Kapan dilonggarkan"
+    ],
+    "rows": [
+      [
+        "Judul, ikon dan poster",
+        "Buka dari benda konkret",
+        "Topik abstrak butuh contoh baru"
+      ],
+      [
+        "Akibat visual terlihat",
+        "Jelaskan perubahan sebelum opini",
+        "Tidak ada bukti dampak"
+      ],
+      [
+        "Tiga penutup bertanya",
+        "Tawarkan satu pilihan",
+        "Hindari pertanyaan yang dipaksakan"
+      ],
+      [
+        "Kata kamu berulang",
+        "Pertahankan sapaan",
+        "Pindah kanal atau pembaca"
+      ]
+    ],
+    "resources": [
+      "arsip.txt",
+      "kartu-gaya.md",
+      "penilaian.csv",
+      "index.html"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "freemium",
+      "phone",
+      "noGPU",
+      "service"
+    ],
+    "label": "Contoh penyuntingan manual"
+  },
+  {
+    "id": 31,
+    "kind": "data",
+    "heading": "Empat angka untuk membandingkan model",
+    "columns": [
+      "Ukuran",
+      "Sumber",
+      "Batas interpretasi"
+    ],
+    "rows": [
+      [
+        "Waktu total",
+        "detik di JSON",
+        "Termasuk muat dan proses lokal"
+      ],
+      [
+        "Muat model",
+        "muat_ms",
+        "Catat kosong bila nilai tidak ada"
+      ],
+      [
+        "Token per detik",
+        "eval_count dan eval_duration",
+        "Tidak mengukur akurasi"
+      ],
+      [
+        "Fakta dan RAM",
+        "lembar-uji.csv",
+        "Kesalahan tambahan diperiksa manual"
+      ]
+    ],
+    "resources": [
+      "tugas.txt",
+      "ukur.mjs",
+      "lembar-uji.csv",
+      "uji-lanjutan.txt",
+      "index.html"
+    ],
+    "models": [],
+    "access": [
+      "free",
+      "noGPU",
+      "source"
+    ],
+    "label": "Lembar uji · tanpa angka rekaan"
+  },
+  {
+    "id": 32,
+    "kind": "design",
+    "heading": "Apa saja yang boleh diubah agen?",
+    "columns": [
+      "Elemen",
+      "Target",
+      "Pemeriksaan"
+    ],
+    "rows": [
+      [
+        "Warna Badan",
+        "Boleh berubah",
+        "Diff kamus warna"
+      ],
+      [
+        "Kamera",
+        "57 mm, lokasi sama",
+        "cek-studio.py"
+      ],
+      [
+        "Dua lampu",
+        "250 dan 580",
+        "Baca scene tersimpan"
+      ],
+      [
+        "Render",
+        "1080 × 1080, 32 sampel",
+        "Periksa PNG dan BLEND"
+      ]
+    ],
+    "resources": [
+      "studio.py",
+      "cek-studio.py",
+      "arahan-agen.md",
+      "laut.webp",
+      "bata.webp"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "subscription",
+      "api",
+      "service",
+      "source"
+    ],
+    "label": "Dua render Cycles teruji"
+  },
+  {
+    "id": 33,
+    "kind": "design",
+    "heading": "Susunan satu seri tujuh kartu",
+    "columns": [
+      "Kartu",
+      "Fungsi",
+      "Cek sebelum ekspor"
+    ],
+    "rows": [
+      [
+        "01",
+        "Pertanyaan pembuka",
+        "Masalah terbaca tanpa caption"
+      ],
+      [
+        "02",
+        "Akibat",
+        "Satu konsekuensi konkret"
+      ],
+      [
+        "03–05",
+        "Langkah uji",
+        "Satu tindakan per kartu"
+      ],
+      [
+        "06–07",
+        "Revisi dan penutup",
+        "Ada pengujian ulang"
+      ]
+    ],
+    "resources": [
+      "brief-seri.md",
+      "naskah.txt",
+      "alt-teks.txt",
+      "index.html"
+    ],
+    "models": [
+      "Claude",
+      "ChatGPT"
+    ],
+    "access": [
+      "subscription",
+      "api",
+      "service",
+      "source",
+      "noGPU"
+    ],
+    "label": "Tujuh kartu dari templat"
+  },
+  {
+    "id": 34,
+    "kind": "motion",
+    "heading": "Pilih potongan tanpa mengubah maksud",
+    "columns": [
+      "Tahap",
+      "Contoh latihan",
+      "Periksa"
+    ],
+    "rows": [
+      [
+        "Sumber",
+        "12 detik, dua pasangan kalimat",
+        "Batas jawaban"
+      ],
+      [
+        "Kutipan",
+        "ID 3–4, detik 6–12",
+        "Pertanyaan tetap utuh"
+      ],
+      [
+        "Subtitle",
+        "Detik 0–3 dan 3–6",
+        "Awal dihitung ulang"
+      ],
+      [
+        "Ekspor",
+        "1080 × 1920, 30 fps",
+        "Area aman dan audio sumber"
+      ]
+    ],
+    "resources": [
+      "klip.py",
+      "edit/brief-editor.md",
+      "edit/ucapan.json",
+      "edit/pilihan.json",
+      "edit/asr-uji-en.json",
+      "sumber.mp4"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "noGPU",
+      "service",
+      "source"
+    ],
+    "label": "Latihan klip · ASR diuji terpisah"
+  },
+  {
+    "id": 35,
+    "kind": "motion",
+    "heading": "Kapan setiap komponen bergerak?",
+    "columns": [
+      "Parent",
+      "Buka",
+      "Perubahan pada puncak",
+      "Rakit"
+    ],
+    "rows": [
+      [
+        "01 Wadah",
+        "Diam",
+        "Tetap di lantai",
+        "Diam"
+      ],
+      [
+        "02 Saringan",
+        "26–61",
+        "Z +0,96",
+        "90–125"
+      ],
+      [
+        "03 Perapat",
+        "19–54",
+        "Z +1,86",
+        "97–132"
+      ],
+      [
+        "04 Tutup",
+        "12–47",
+        "Z +2,81 dan rotasi 58°",
+        "104–139"
+      ]
+    ],
+    "resources": [
+      "kira.blend",
+      "studio-3d.md",
+      "kira.py",
+      "timing.csv"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "service",
+      "source"
+    ],
+    "label": "Render 3D · 6 detik"
+  },
+  {
+    "id": 43,
+    "kind": "agent",
+    "heading": "Ke mana bukti R1 diteruskan?",
+    "columns": [
+      "Peran",
+      "Hasil",
+      "Batas"
+    ],
+    "rows": [
+      [
+        "Koordinator",
+        "Pertanyaan dan audiens",
+        "Satu ide"
+      ],
+      [
+        "Riset",
+        "Fakta dan dugaan",
+        "Wajib merujuk R1"
+      ],
+      [
+        "Penulis",
+        "Dua pembuka dan draf",
+        "Maksimal 60 kata"
+      ],
+      [
+        "Desain dan Motion",
+        "Arah visual dan durasi",
+        "Hanya aset berizin"
+      ],
+      [
+        "Deal desk",
+        "Status kerja sama",
+        "Tanpa pengiriman"
+      ],
+      [
+        "Kreator",
+        "Persetujuan manual",
+        "Tinjau ulang bila berubah"
+      ]
+    ],
+    "resources": [
+      "ide-carousel.json",
+      "tim.mjs",
+      "catatan-editor.md",
+      "peran.md",
+      "index.html"
+    ],
+    "models": [],
+    "access": [
+      "free",
+      "source",
+      "noGPU",
+      "service"
+    ],
+    "label": "Papan persetujuan · contoh editorial"
+  },
+  {
+    "id": 45,
+    "kind": "design",
+    "heading": "Apa yang berubah ketika Strength dinaikkan?",
+    "columns": [
+      "Uji",
+      "Kontrol tetap",
+      "Periksa"
+    ],
+    "rows": [
+      [
+        "35%",
+        "Sketsa dan seed",
+        "Kontur roda serta horizon"
+      ],
+      [
+        "50%",
+        "Model dan komposisi",
+        "Pertemuan tepi dan pantulan"
+      ],
+      [
+        "65%",
+        "Prompt dan sumber",
+        "Detail tambahan yang menggeser bentuk"
+      ],
+      [
+        "Paint-over",
+        "Versi pilihan",
+        "Hapus artefak pada skala 100%"
+      ]
+    ],
+    "resources": [
+      "garis-gang.png",
+      "warna-gang.png",
+      "arahan-seni.md",
+      "versi.csv"
+    ],
+    "models": [],
+    "access": [
+      "free",
+      "credits",
+      "service"
+    ],
+    "label": "Input sketsa · acuan warna manual"
+  },
+  {
+    "id": 46,
+    "kind": "design",
+    "heading": "Apa yang menggerakkan robot?",
+    "columns": [
+      "Bagian",
+      "Masukan",
+      "Cek visual"
+    ],
+    "rows": [
+      [
+        "Kepala",
+        "Sudut titik 33 dan 263",
+        "Miring mengikuti arah yang dipilih"
+      ],
+      [
+        "Mata",
+        "Rata-rata dua bobot kedip",
+        "Dua kedipan terlihat terpisah"
+      ],
+      [
+        "Rahang",
+        "jawOpen × 160",
+        "Mulut kembali menutup"
+      ],
+      [
+        "Panggung",
+        "Latar #19ee61",
+        "Panel tersembunyi sampai Esc"
+      ]
+    ],
+    "resources": [
+      "kamera.mjs",
+      "index.html",
+      "panggung.md",
+      "tes-kamera.csv"
+    ],
+    "models": [],
+    "access": [
+      "free",
+      "noGPU",
+      "source"
+    ],
+    "label": "Pose manual · rig 2D"
+  },
+  {
+    "id": 48,
+    "kind": "web",
+    "heading": "Dari pemindaian ke tur yang bisa ditinjau",
+    "columns": [
+      "Tahap",
+      "File kerja",
+      "Uji penerimaan"
+    ],
+    "rows": [
+      [
+        "Lokasi",
+        "Daftar area dan izin",
+        "Tidak ada informasi privat"
+      ],
+      [
+        "Pindai",
+        "GLB mentah",
+        "Dimensi meja dapat diperiksa"
+      ],
+      [
+        "Optimasi",
+        "GLB versi web",
+        "Tekstur tetap terbaca"
+      ],
+      [
+        "Tur",
+        "sudut.json",
+        "Tiga posisi dan orbit bebas"
+      ]
+    ],
+    "resources": [
+      "daftar-lokasi.md",
+      "warkop.glb",
+      "tur-glb.html",
+      "sudut.json",
+      "tur.mjs"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access": [
+      "free",
+      "service",
+      "source"
+    ],
+    "label": "Tur GLB · diorama latihan"
+  }
+]

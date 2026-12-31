@@ -1,0 +1,66 @@
+[
+  {
+    "id": 36,
+    "before": "Latihan awal menggeser tampilan situs tanpa mengajarkan cara menyusun trailer dari bukti produk.",
+    "start": "Buka tiga PNG di folder proyek, isi layar.json lalu jalankan npm install, node siapkan.mjs dan npm run studio.",
+    "finish": "npm run render menghasilkan film.mp4, 450 frame. Klik memicu perubahan formulir dan kamera mengantar penonton ke hasil.",
+    "proof": "Tiga tangkapan asli dirender melalui Remotion. Ukuran judul dan sudut panel hasil direvisi setelah pemeriksaan still. MP4 dan AAC valid.",
+    "limit": "Kursor merupakan ilustrasi interaksi. Aplikasi menyiapkan prompt, sehingga video tidak menjanjikan file presentasi."
+  },
+  {
+    "id": 38,
+    "before": "Contoh lama merender grafik di browser tanpa pemeriksaan model peringkat dan penanda nilai interpolasi.",
+    "start": "Buka menu.csv, ganti nilai dengan angka bulat lalu jalankan npm install dan node siapkan.mjs. Periksa peringkat.csv sebelum animasi.",
+    "finish": "npm run render menghasilkan film.mp4 14 detik. Contoh berakhir dengan Kopi 139, Roti 118 dan Teh 116.",
+    "proof": "60 nilai dibaca, tabel peringkat dihitung, hasil seri Mei dan urutan Desember diperiksa. Remotion merender 420 frame dengan audio.",
+    "limit": "Lima menu, dua belas bulan, CSV sederhana tanpa koma dalam nama. Perubahan di antara dua bulan merupakan interpolasi, bukan data transaksi harian."
+  },
+  {
+    "id": 40,
+    "before": "Latihan lama mewarnai kata secara bergantian tanpa menjelaskan bentuk huruf, jarak antarkarakter atau hubungan dengan makna.",
+    "start": "Mulai di waktu.csv. Pertahankan enam kata. Jalankan npm install lalu node siapkan.mjs untuk memeriksa frame sebelum membuka Studio.",
+    "finish": "npm run render membuat film.mp4 15 detik. Jika tersedia rekaman sendiri, gabungkan lewat node suara.mjs film.mp4 vokal.wav vokal-final.mp4.",
+    "proof": "450 frame dengan enam cue dirender dan diperiksa. Script memetakan jembatan ke f102–192 serta senja ke f309–429. Jalur penggantian audio diuji dengan efek lokal.",
+    "limit": "Contoh berisi efek nonmusik. Rekaman manusia dan pemeriksaan pengucapan perlu dilakukan dengan suara kamu sendiri."
+  },
+  {
+    "id": 64,
+    "before": "Belum ada produksi identitas visual lengkap yang mengajarkan perubahan kode lewat Claude Code.",
+    "start": "Ekstrak proyek, buka terminal di folder package.json, jalankan npm install lalu npm run studio. Periksa komposisi Arus sebelum meminta Claude mengubahnya.",
+    "finish": "npm run render menghasilkan film.mp4 berdurasi 10 detik. Titik akhir, judul dan pusaran harus terbaca bersamaan.",
+    "proof": "Remotion 4.0.553 merender 300 frame 1280 × 720. Video H.264 dan efek AAC diperiksa. Jarak antarhuruf dikoreksi sesudah melihat versi pertama.",
+    "limit": "Render proyek diuji langsung. Sesi Claude Code memakai akun pengguna dan belum dijalankan di sini."
+  },
+  {
+    "id": 65,
+    "before": "Contoh exploded view belum menjelaskan hubungan antara bagian bergerak dan arah aliran dalam satu shot.",
+    "start": "Buka terminal di folder proyek. Jalankan npm install lalu npm run studio. Buka http://127.0.0.1:4338 dan geser ke f139.",
+    "finish": "Jalankan npm run render untuk menghasilkan kipas.mp4. Gabungkan efek.wav menjadi aliran.mp4, 10 detik.",
+    "proof": "Scene 3D dirender dari Chrome melalui Playwright pada 240 frame. Jarak kamera dan garis penunjuk diubah agar label Pelindung bebas dari model.",
+    "limit": "Ilustrasi edukasi dengan bentuk sederhana. Panah tidak mengukur debit udara dan bukan hasil simulasi fluida."
+  },
+  {
+    "id": 66,
+    "before": "Belum ada proyek Manim yang menghasilkan animasi matematika dari geometri yang bisa diperiksa.",
+    "start": "Siapkan lingkungan Python terpisah, instal requirements.txt lalu render kelas Juring dari juring.py. Baca BUKTI.md untuk memeriksa penjelasan.",
+    "finish": "Keluaran utama berupa media/videos/juring/720p30/juring.mp4, 15 detik. Gabungkan efek.wav bila memerlukan versi bersuara.",
+    "proof": "Manim Community 0.22.1 di Python 3.11.9 merender 450 frame. Urutan pemetaan juring dibalik setelah uji pertama memperlihatkan banyak lintasan silang.",
+    "limit": "Susunan berhingga merupakan pendekatan ke persegi panjang. Video mengajarkan intuisi geometri. Bukti limit ringkas tersedia di paket."
+  },
+  {
+    "id": 67,
+    "before": "Belum ada iklan produk lengkap yang mengajarkan desain kemasan, pengambilan gambar, material dan finishing.",
+    "start": "Ekstrak ZIP lalu buka kala.blend di Blender 5.2. Tekan Numpad 0 dan lihat frame 29, 96 dan 193. Untuk membuat scene ulang, gunakan iklan.py di folder terpisah.",
+    "finish": "Setelah 216 PNG selesai, gabungkan dengan efek.wav menjadi kala.mp4. Nama dan varian produk harus terbaca pada packshot akhir.",
+    "proof": "Tiga kamera dan material dibuat lewat Python Blender. EEVEE merender 216 frame 1280 × 720. Jarak huruf, arah strip light dan tekstur jeruk diperbaiki setelah uji still.",
+    "limit": "Model dan merek fiktif. Contoh tidak mewakili formula, dimensi pabrik, simulasi cairan atau persetujuan iklan komersial."
+  },
+  {
+    "id": 68,
+    "before": "Analisis ritme potongan belum menjawab bagaimana mengukur easing dalam satu shot dan menerapkannya pada objek berbeda.",
+    "start": "Instal requirements.txt di lingkungan Python. Jalankan bedah.py pada acuan.mp4 lalu banding.py untuk melihat grafik dan hasil.",
+    "finish": "Buka kurva.csv, kurva.png, arah-baru.mp4 dan perbandingan.mp4. Periksa ancang-ancang pada f20, titik tengah f42 serta puncak f67.",
+    "proof": "Klip latihan dibuat lokal lalu 144 frame hasil encoding dibaca kembali. Data menunjukkan overshoot 7,16 persen. Kurva dipakai untuk render grafis kedua dan perbandingan.",
+    "limit": "Mengukur pusat piksel berdasarkan warna. Benda harus terisolasi dan bergerak mendatar. Pan kamera, perubahan skala atau occlusion dapat mengacaukan hasil. Tidak mengidentifikasi preset asli."
+  }
+]

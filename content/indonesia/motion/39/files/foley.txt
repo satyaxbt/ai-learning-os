@@ -1,0 +1,4 @@
+SFX A · Short dry metallic switch click inside a quiet control room, no echo, no voices, no music.
+SFX B · Steady low ventilation through a steel duct, subtle mechanical rattle, no speech or melody. Seamless loop.
+
+Potong bunyi pada awal transien. Tempatkan klik di awal alarm. Hentikan ventilasi sebelum 12,61 detik. Jangan normalisasi tiap stem secara terpisah.

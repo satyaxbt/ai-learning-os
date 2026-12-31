@@ -4,7 +4,7 @@ Situs belajar AI berbahasa Indonesia. Aplikasi memakai Next.js App Router, TypeS
 
 ## Workflow 2027
 
-Koleksi Indonesia berisi 61 panduan. Buka /pustaka/workflow/2027 dari halaman /pustaka/workflow. Lihat [panduan pemeliharaan](WORKFLOWS.md), [status proyek](PROJECT_STATUS.md), [laporan QA](research/id/QA.md) dan [audit per panduan](research/id/AUDIT.md). Perintah `npm run workflows` membuat ulang indeks, pratinjau dan unduhan dari sumber lokal.
+Koleksi Indonesia berisi 68 panduan. Buka /pustaka/workflow/2027 dari halaman /pustaka/workflow. Lihat [panduan pemeliharaan](WORKFLOWS.md), [status proyek](PROJECT_STATUS.md), [laporan QA](research/id/QA.md) dan [audit per panduan](research/id/AUDIT.md). Perintah `npm run workflows` membuat ulang indeks, pratinjau dan unduhan dari sumber lokal.
 
 ## Navigasi
 

@@ -1,368 +1,3842 @@
 {
   "anime-krl-terakhir": {
-    "start": "Putar contoh/versi-0.mp4, baca dialog.srt lalu ubah DATA.dialog dan warna dua jaket di index.html. Setelah instalasi tahap pertama, jalankan node render.mjs 0 hasil.mp4.",
-    "finish": "hasil.mp4 memuat 1.080 frame. Karcis berbalik di detik 22–23 dan dua penumpang masuk gerbong di detik 25.",
-    "proof": "Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video.",
-    "limit": "Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu."
+    "start": "Baca dialog.srt, lalu siapkan master Lara dan Bima. Uji tempo dengan sembilan still, tes bibir pada “Balik karcisnya, Bim” dan periksa S02, S06 serta S07 sebelum membeli putaran penuh.",
+    "finish": "Sembilan shot tersambung selama 45 detik, kartu terbaca dan tujuh dialog sesuai timecode.",
+    "proof": "Animatik lokal 1.080 frame, dialog dan daftar shot dapat diperiksa. Mode generasi dan persyaratan akun dicocokkan dengan dokumentasi.",
+    "limit": "Belum ada render AI atau suara sintetis untuk film ini. Uji identitas, lip sync, hak suara dan biaya aktual memerlukan akun produksi.",
+    "production": {
+      "id": 1,
+      "kind": "film",
+      "heading": "Character bible · Kereta Terakhir",
+      "label": "Ilustrasi & animatik",
+      "columns": [
+        "Acuan",
+        "Identitas tetap",
+        "Perubahan yang diizinkan"
+      ],
+      "rows": [
+        [
+          "Lara · L0",
+          "Bob gelap, dua jepit emas dan titik di pipi kanan",
+          "Alis cemas berubah menjadi senyum. Syal merah terangkat saat kereta datang."
+        ],
+        [
+          "Bima · B0",
+          "Jaket teal, syal oranye, tinggi 1,12 kali Lara",
+          "Bahu turun saat kartu ditemukan. Karcis tetap di tangan kiri."
+        ],
+        [
+          "Peron · P0",
+          "Lara di kiri, pilar biru di kanan",
+          "Cahaya senja dari belakang kanan, kereta masuk ke kanan."
+        ],
+        [
+          "Gerbong · G0",
+          "Posisi tokoh tetap, kartu hijau terlihat",
+          "Lampu atas lebih dingin. Gedung bergerak ke kiri."
+        ]
+      ],
+      "resources": [
+        "character-bible.md",
+        "prompt-produksi.md",
+        "environment.txt",
+        "storyboard.csv",
+        "shot-list.csv",
+        "continuity.csv"
+      ],
+      "models": [
+        "ChatGPT",
+        "Kling",
+        "Higgsfield",
+        "Gemini",
+        "Runway",
+        "ElevenLabs"
+      ],
+      "access": [
+        "credits",
+        "subscription",
+        "service"
+      ]
+    }
   },
   "uji-lima-sudut-wajah": {
-    "start": "Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milikmu.",
-    "finish": "Simpan versi Lima sudut dan Garis ukur sebagai bersih.png dan ukur.png. Lima wajah harus terlihat tanpa tulisan Belum diisi.",
-    "proof": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome.",
-    "limit": "Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis."
+    "start": "Uji profil dari M0 sebelum membuat tiga sudut perantara.",
+    "finish": "Lima PNG lolos inspeksi identitas dan sisi penanda.",
+    "proof": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome. Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.",
+    "limit": "Gambar latihan hanya memperlihatkan geometri. Generasi sudut perlu diuji pada akun sendiri.",
+    "production": {
+      "id": 2,
+      "kind": "design",
+      "heading": "Bagian wajah yang perlu dibandingkan",
+      "label": "Studi sudut",
+      "columns": [
+        "Angle target",
+        "Yang boleh berubah",
+        "Tanda perlu revisi"
+      ],
+      "rows": [
+        [
+          "0–20°",
+          "Lebar pipi kanan dan kiri mulai berbeda",
+          "Titik bertukar sisi"
+        ],
+        [
+          "40–65°",
+          "Hidung menutup sebagian mata jauh",
+          "Poni atau bentuk dagu ikut berganti"
+        ],
+        [
+          "90°",
+          "Satu mata benar-benar hilang",
+          "Model menambah mata kedua atau menghapus jepit di sisi dekat"
+        ]
+      ],
+      "resources": [
+        "sudut.txt",
+        "cek-angle.csv",
+        "contoh/ukur.png",
+        "contoh/bersih.png"
+      ],
+      "models": [
+        "ChatGPT",
+        "Runway"
+      ],
+      "access": [
+        "freemium",
+        "phone",
+        "noGPU",
+        "service"
+      ],
+      "comparison": {
+        "title": "Acuan sudut ilustratif",
+        "stills": [
+          {
+            "file": "contoh/bersih.png",
+            "caption": "Lima sudut",
+            "src": "/workflow-kits/uji-lima-sudut-wajah-view-0.png"
+          },
+          {
+            "file": "contoh/ukur.png",
+            "caption": "Garis pembanding",
+            "src": "/workflow-kits/uji-lima-sudut-wajah-view-1.png"
+          }
+        ],
+        "note": ""
+      }
+    }
   },
   "lembar-tokoh-produksi": {
-    "start": "Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambarmu. Isi nama, palet dan catatan.",
-    "finish": "Unduh acuan.png dan tes-halte.png. Cocokkan tinggi tas, syal dan jepit di kedua hasil.",
-    "proof": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah.",
-    "limit": "Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto."
+    "start": "Bandingkan contoh/acuan.png dan tes halte, lalu buat MASTER milikmu.",
+    "finish": "Empat tampak badan dan tiga ekspresi bisa dipakai terpisah dan sudah dicoba di lokasi baru.",
+    "proof": "Enam PNG transparan dimuat. Lembar dua badan, tiga kepala dan satu adegan halte tersimpan sebagai dua PNG terpisah. Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto.",
+    "limit": "Uji lokal mencakup penyusunan lembar. Kestabilan hasil generasi bergantung pada model.",
+    "production": {
+      "id": 3,
+      "kind": "design",
+      "heading": "Isi folder referensi Lara",
+      "label": "Lembar acuan",
+      "columns": [
+        "Folder",
+        "Isi",
+        "Dipakai saat"
+      ],
+      "rows": [
+        [
+          "01_identity",
+          "Crop netral dan wajah 45°",
+          "Close-up dan dialog"
+        ],
+        [
+          "02_body",
+          "Depan, serong, profil, belakang",
+          "Shot berjalan dan berbalik"
+        ],
+        [
+          "03_action",
+          "Khawatir, lega dan tes halte",
+          "Menyetujui ekspresi dan cahaya"
+        ]
+      ],
+      "resources": [
+        "inventaris.csv",
+        "log-halte.csv",
+        "contoh/acuan.png",
+        "contoh/tes-halte.png"
+      ],
+      "models": [
+        "ChatGPT",
+        "Runway"
+      ],
+      "access": [
+        "freemium",
+        "noGPU",
+        "service"
+      ],
+      "comparison": {
+        "title": "Dari lembar acuan ke lokasi latihan",
+        "stills": [
+          {
+            "file": "contoh/acuan.png",
+            "caption": "Model ilustrasi",
+            "src": "/workflow-kits/lembar-tokoh-produksi-view-0.png"
+          },
+          {
+            "file": "contoh/tes-halte.png",
+            "caption": "Tes penempatan di halte",
+            "src": "/workflow-kits/lembar-tokoh-produksi-view-1.png"
+          }
+        ],
+        "note": ""
+      }
+    }
   },
   "tambal-dua-detik-video": {
-    "start": "Pakai Node.js, FFmpeg dan ffprobe. Jalankan node tambal.mjs contoh/versi-0.mp4 contoh/isi.mp4 72 120 sambungan.mp4.",
-    "finish": "sambungan.mp4 tetap 192 frame. Gagang gelas stabil di batas 71/72 dan 119/120.",
-    "proof": "Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak.",
-    "limit": "Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan."
+    "start": "Tandai dua batas di video latihan. Buat konteks empat detik untuk Edit Studio.",
+    "finish": "Dua detik tengah diperbaiki dan audio tidak ikut berubah.",
+    "proof": "Tambalan 48 frame berhasil pada MP4 bisu dan MP4 dengan audio. Salah panjang 49 frame ditolak. Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan.",
+    "limit": "Contoh lokal menguji pemasangan. Edit Studio belum dijalankan.",
+    "production": {
+      "id": 4,
+      "kind": "film",
+      "heading": "Batas potongan · 24 fps",
+      "label": "Latihan tambalan",
+      "columns": [
+        "Frame asal",
+        "Fungsi",
+        "Tindakan"
+      ],
+      "rows": [
+        [
+          "48–71",
+          "Konteks sebelum",
+          "Simpan gambar asli"
+        ],
+        [
+          "72–119",
+          "Kerusakan",
+          "Pakai mask pada V2"
+        ],
+        [
+          "120–143",
+          "Konteks sesudah",
+          "Kembalikan V1"
+        ]
+      ],
+      "resources": [
+        "rentang.csv",
+        "contoh/isi.mp4",
+        "contoh/sambungan.mp4",
+        "tambal.mjs"
+      ],
+      "models": [
+        "Runway",
+        "Higgsfield",
+        "Kling"
+      ],
+      "access": [
+        "credits",
+        "service"
+      ]
+    }
   },
   "bedah-ritme-video": {
-    "start": "Dengan Node.js, FFmpeg dan ffprobe, jalankan node bedah.mjs contoh/versi-0.mp4 shot.csv bedah. Cocokkan batas potongan dengan delapan PNG.",
-    "finish": "bedah/durasi.csv berisi empat durasi 3, 5, 4 dan 3 detik. Bandingkan rencana jam di shot.csv dengan contoh/versi-1.mp4.",
-    "proof": "Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV.",
-    "limit": "Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting."
+    "start": "Gunakan contoh/bedah dan ambil satu still tambahan di titik tengah.",
+    "finish": "Empat shot punya fungsi, posisi kamera, durasi cadangan dan urutan rekam.",
+    "proof": "Dua video 360 frame dirender. Delapan gambar tepi diambil dari MP4 kincir memakai indeks CSV. Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting.",
+    "limit": "Ekstraksi frame dan animatik tersedia. Pengambilan gambar jam nyata dilakukan pembaca.",
+    "production": {
+      "id": 5,
+      "kind": "research",
+      "heading": "Dari bukti visual ke keputusan syuting",
+      "label": "Animatik perbandingan",
+      "columns": [
+        "Yang terlihat",
+        "Dugaan",
+        "Cara menguji"
+      ],
+      "rows": [
+        [
+          "Ukuran subjek bertambah",
+          "Kamera mendekat",
+          "Bandingkan paralaks latar"
+        ],
+        [
+          "Pusat tetap, bilah berubah",
+          "Subjek berputar",
+          "Tandai poros di lima frame"
+        ],
+        [
+          "Akhir ditahan",
+          "Ruang untuk membaca",
+          "Uji penutup tiga detik tanpa suara"
+        ]
+      ],
+      "resources": [
+        "take-plan.csv",
+        "shot.csv",
+        "bedah.mjs",
+        "contoh/versi-1.mp4"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "service"
+      ],
+      "comparison": {
+        "title": "Kincir · Dua frame sumber",
+        "stills": [
+          {
+            "file": "contoh/bedah/2-awal-f72.png",
+            "caption": "Awal shot kedua",
+            "src": "/workflow-kits/bedah-ritme-video-view-0.png"
+          },
+          {
+            "file": "contoh/bedah/2-akhir-f191.png",
+            "caption": "Akhir shot kedua",
+            "src": "/workflow-kits/bedah-ritme-video-view-1.png"
+          }
+        ],
+        "note": ""
+      }
+    }
   },
   "logo-simpul-tanpa-distorsi": {
-    "start": "Buka index.html dan muat simpul.svg. Periksa Uji selisih di f119. Setelah instalasi, jalankan node render.mjs 0 hasil.mp4.",
-    "finish": "hasil.mp4 memuat tujuh bukaan selama 5 detik. Dua lubang pada simbol tetap terbuka.",
-    "proof": "SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame.",
-    "limit": "Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML."
+    "start": "Muat simpul.svg dan periksa jalur tertutup sebelum membuat variasi timing.",
+    "finish": "Gambar akhir cocok dengan sumber dan lubang tetap terbaca pada ukuran kecil.",
+    "proof": "SVG benar-benar diimpor. Uji f119 mendapati nol piksel merah di atas 180 pada gambar selisih. Render menghasilkan 120 frame. Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML.",
+    "limit": "Input contoh satu path tertutup. Logo bertumpuk butuh pemisahan layer.",
+    "production": {
+      "id": 6,
+      "kind": "motion",
+      "heading": "Timing logo Simpul",
+      "label": "Render SVG",
+      "columns": [
+        "Waktu",
+        "Gerak",
+        "Kontrol bentuk"
+      ],
+      "rows": [
+        [
+          "0–1,8 dtk",
+          "Tujuh mask terbuka bergiliran",
+          "Kontur SVG menjadi batas tetap"
+        ],
+        [
+          "1,8–3,2 dtk",
+          "Kilau bergerak melintasi isi",
+          "Jangan mengubah lubang tengah"
+        ],
+        [
+          "3,2–5 dtk",
+          "Diam untuk pengenalan merek",
+          "Bandingkan siluet pada frame 119"
+        ]
+      ],
+      "resources": [
+        "serah-terima.csv",
+        "simpul.svg",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "source",
+        "service"
+      ]
+    }
   },
   "kamera-pasar-malam": {
-    "start": "Bandingkan tiga MP4 di contoh. Pilih mode di index.html. Setelah instalasi, gunakan node render.mjs 2 ikuti.mp4 untuk gerak mengikuti.",
-    "finish": "ikuti.mp4 berdurasi 6 detik. Gerobak tetap di sekitar pusat gambar saat kios bergeser.",
-    "proof": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe.",
-    "limit": "Ilustrasi lokal memakai proyeksi berlapis. Opsi Runway Gen-4.5 perlu paket dan kredit. Generasi AI belum dijalankan."
+    "start": "Buka gambar awal dan tandai roda serta garis horizon. Uji satu lintasan dulu.",
+    "finish": "Tracking stabil dan bisa dibedakan dari zoom pada tiga still.",
+    "proof": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihanmu.",
+    "limit": "Simulasi proyeksi tersedia. Hasil generator belum diuji dengan kredit.",
+    "production": {
+      "id": 7,
+      "kind": "film",
+      "heading": "Tiga lintasan untuk satu gerobak",
+      "label": "Simulasi lintasan",
+      "columns": [
+        "Gerak",
+        "Motivasi",
+        "Bukti di layar"
+      ],
+      "rows": [
+        [
+          "Dolly in",
+          "Mendekat ke detail",
+          "Jarak relatif lampion berubah"
+        ],
+        [
+          "Orbit kecil",
+          "Mengungkap sisi",
+          "Sisi gerobak yang semula tertutup terlihat"
+        ],
+        [
+          "Tracking",
+          "Mengikuti perjalanan",
+          "Gerobak stabil, kios bergeser"
+        ]
+      ],
+      "resources": [
+        "gerak.txt",
+        "kamera.csv",
+        "contoh/awal.png"
+      ],
+      "models": [
+        "Runway",
+        "ChatGPT",
+        "Kling",
+        "Higgsfield"
+      ],
+      "access": [
+        "credits",
+        "subscription",
+        "service"
+      ]
+    }
   },
   "portofolio-meja-karya": {
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.",
-    "finish": "Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.",
-    "proof": "Di Chrome, satu MP4 uji dan satu gambar lokal ditanam di HTML. Video diputar, dilepas saat dialog ditutup dan gambar dibuka lewat buku.",
-    "limit": "Gunakan satu klip MP4 atau WebM hingga 10 MB dan satu gambar hingga 4 MB. Kodek perlu didukung perangkat penerima."
+    "start": "Setelah mengekstrak ZIP, bandingkan latihan/awal.html dan studio/index.html. Isi BRIEF-DESAIN.md. Pakai PROMPT-UTAMA.md di agen pilihan untuk mengubah salinan studio/.",
+    "finish": "Buka hasil di HP. Karya terkuat harus bisa dibuka dan alamat kontak ditemukan tanpa bantuan. Setelah data asli dan izin lengkap, unggah isi folder situs dan cek HTTPS.",
+    "proof": "Chrome membuka versi portabel dan starter pada lebar 320–1440 px. Rute otomatis Luma → Tutup → Kontak menampilkan email dalam kurang dari satu detik. Tiga dialog dan mode minim gerak diuji.",
+    "limit": "Proyek Rana bersifat fiktif. Belum ada uji pengunjung baru, publikasi, pengubahan DNS, atau pengukuran data pengguna sebenarnya.",
+    "production": {
+      "id": 8,
+      "kind": "web",
+      "heading": "Dari draft pertama ke situs yang siap diuji",
+      "label": "Portofolio responsif",
+      "columns": [
+        "Bagian",
+        "Masalah di draft",
+        "Perubahan pada Rana Kusuma"
+      ],
+      "rows": [
+        [
+          "Hero",
+          "Sapaan generik menghabiskan satu layar",
+          "Nama, peran, dan mockup Luma terlihat saat halaman dibuka."
+        ],
+        [
+          "Bukti kerja",
+          "Tiga thumbnail bertuliskan Proyek 1–3",
+          "Setiap gambar membuka masalah, keputusan dan batas hasil."
+        ],
+        [
+          "Gerakan",
+          "Semua komponen berebut perhatian",
+          "Satu transisi gambar 400 ms. Pengunjung sendiri yang mengganti proyek."
+        ],
+        [
+          "Kontak",
+          "Pembaca harus menebak langkah berikutnya",
+          "Kontak di navigasi menuju email yang dapat dibaca dan disalin."
+        ],
+        [
+          "Versi HP",
+          "Kartu tidak punya prioritas",
+          "Susunan satu kolom dengan akses langsung ke studi utama."
+        ]
+      ],
+      "resources": [
+        "BRIEF-DESAIN.md",
+        "REFERENSI.md",
+        "sistem-desain.csv",
+        "PROMPT-UTAMA.md",
+        "perbandingan.webp",
+        "RILIS.md"
+      ],
+      "models": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "access": [
+        "freemium",
+        "subscription",
+        "noGPU",
+        "service",
+        "source"
+      ],
+      "comparison": {
+        "title": "Portofolio Rana di dua ukuran layar",
+        "stills": [
+          {
+            "file": "layar-1440.webp",
+            "caption": "Desktop · 1440 px",
+            "src": "/workflow-kits/portofolio-meja-karya-view-0.webp"
+          },
+          {
+            "file": "layar-390.webp",
+            "caption": "HP · 390 px",
+            "src": "/workflow-kits/portofolio-meja-karya-view-1.webp"
+          },
+          {
+            "file": "perbandingan.webp",
+            "caption": "Perbandingan desain",
+            "src": "/workflow-kits/portofolio-meja-karya-view-2.webp"
+          }
+        ],
+        "note": ""
+      }
+    }
   },
   "cerita-gulir-bawah-laut": {
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
-    "finish": "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
-    "proof": "Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh.",
-    "limit": "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
+    "start": "Setelah ekstraksi, buka produksi/index.html dan bandingkan tiga posisi dengan bab-1.webp sampai bab-3.webp. Buat salinan produksi/ sebelum mengubah timeline.js.",
+    "finish": "Serahkan folder produksi/ dengan narasi sendiri. Uji gulir maju dan balik, tombol bab, mode ringan dan navigasi saat CDN diblokir.",
+    "proof": "Chrome mencapai tiga bab melalui timeline GSAP, kembali dari akhir dan mengaktifkan mode ringan. Versi tanpa GSAP juga diuji.",
+    "limit": "Produksi memuat GSAP dan ScrollTrigger dari CDN. Jika tidak tersedia, skrip memakai pengendali native. Demo utama memakai jalur native dan editor terpisah.",
+    "production": {
+      "id": 9,
+      "kind": "web",
+      "heading": "Urutan gerak Selat Sunyi",
+      "label": "Cerita interaktif",
+      "columns": [
+        "Progres",
+        "Pari",
+        "Kota di belakang",
+        "Fokus pembaca"
+      ],
+      "rows": [
+        [
+          "0%",
+          "x 861, skala 1",
+          "Turun 465 unit",
+          "Ombak dan judul pembuka"
+        ],
+        [
+          "50%",
+          "x 668,5, skala 0,715",
+          "Turun 232,5 unit",
+          "Ikuti pari ke arah kiri"
+        ],
+        [
+          "100%",
+          "x 476, skala 0,43",
+          "Kembali ke posisi desain",
+          "Lihat menara Nusa Kaca"
+        ]
+      ],
+      "resources": [
+        "produksi/index.html",
+        "produksi/timeline.js",
+        "alur.txt",
+        "bab-1.webp",
+        "bab-2.webp",
+        "bab-3.webp"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "screenshot-jadi-situs": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara.",
     "finish": "Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt.",
     "proof": "Dari salinan baru di Chrome, satu gambar acuan dimuat lokal dan nama kelas diubah. Permintaan baru tersimpan di TXT. Filter hari dan kondisi kosong juga diuji.",
-    "limit": "Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server."
+    "limit": "Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server.",
+    "production": {
+      "id": 10,
+      "kind": "web",
+      "heading": "Dari screenshot ke tindakan",
+      "label": "Katalog + unduhan TXT",
+      "columns": [
+        "Terlihat",
+        "Aturan tambahan",
+        "Bukti"
+      ],
+      "rows": [
+        [
+          "Tiga kartu",
+          "Cari sebagian kata di semua nama",
+          "daun menghasilkan satu kartu pada Minggu"
+        ],
+        [
+          "Pilihan hari",
+          "Hapus pilihan lama saat hari berubah",
+          "Unduh TXT terkunci kembali"
+        ],
+        [
+          "Kolom nama",
+          "Tolak spasi kosong",
+          "TXT terisi hanya sesudah nama dan kelas dipilih"
+        ]
+      ],
+      "resources": [
+        "ANALISIS-LAYAR.md",
+        "acuan.png",
+        "perilaku.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "kamera-analog-threejs": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.",
     "finish": "Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.",
     "proof": "Dari salinan baru di Chrome, tiga gambar uji berbeda dimasukkan dan dilihat ulang di HTML mandiri. Setiap tombol menampilkan gambar dan label yang tepat. Klik lensa pada kanvas juga diuji.",
-    "limit": "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2."
+    "limit": "Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2.",
+    "production": {
+      "id": 11,
+      "kind": "web",
+      "heading": "Peta klik kamera",
+      "label": "Tur produk 3D",
+      "columns": [
+        "Node",
+        "ID",
+        "Uji"
+      ],
+      "rows": [
+        [
+          "Lensa",
+          "0",
+          "Klik kaca dan cincin menghasilkan keterangan yang sama"
+        ],
+        [
+          "Rana",
+          "1",
+          "Tombol fisik dan tombol layar membuka foto gerak"
+        ],
+        [
+          "Lampu",
+          "2",
+          "Pilih saat model membelakangi layar lewat keyboard"
+        ]
+      ],
+      "resources": [
+        "HOTSPOT.md",
+        "komponen.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source",
+        "service"
+      ]
+    }
   },
   "desktop-warnet-retro": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.",
     "finish": "Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.",
     "proof": "Dari salinan baru di Chrome, catatan awal diubah dan WAV uji tanpa suara berdurasi satu detik terbaca di HTML baru. Simpan lokal, muat ulang dan unduhan TXT diuji terpisah.",
-    "limit": "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser."
+    "limit": "Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser.",
+    "production": {
+      "id": 12,
+      "kind": "web",
+      "heading": "Tiga jenis penyimpanan",
+      "label": "Desktop web",
+      "columns": [
+        "Data",
+        "Masa berlaku",
+        "Cara memindahkan"
+      ],
+      "rows": [
+        [
+          "Isian editor",
+          "Tertanam di hasil",
+          "Unduh warnet.html"
+        ],
+        [
+          "Catatan saat mengetik",
+          "Bergantung pada browser",
+          "Unduh TXT setelah menyunting"
+        ],
+        [
+          "Audio dari Pemutar",
+          "Hanya sesi aktif",
+          "Masukkan ke editor bila perlu ikut terkirim"
+        ]
+      ],
+      "resources": [
+        "sesi-uji.csv",
+        "latihan.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source",
+        "noGPU"
+      ]
+    }
   },
   "landing-page-saas-interaktif": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.",
     "finish": "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
     "proof": "Dari salinan baru di Chrome, kapasitas diubah ke dua jam sehari. Beban 15 jam menghasilkan kelebihan lima jam di TXT. Contoh bawaan juga dicek pada batas persis.",
-    "limit": "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
+    "limit": "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja.",
+    "production": {
+      "id": 13,
+      "kind": "web",
+      "heading": "Keadaan kalkulator BagiHari",
+      "label": "Kalkulator langsung",
+      "columns": [
+        "Masukan",
+        "Status",
+        "Grafik dan TXT"
+      ],
+      "rows": [
+        [
+          "5 × 3 jam",
+          "Sisa 5",
+          "4, 4, 4, 3, 0"
+        ],
+        [
+          "5 × 4 jam",
+          "Sisa 0",
+          "4, 4, 4, 4, 4"
+        ],
+        [
+          "5 × 5 jam",
+          "Lewat 5",
+          "Lima hari penuh, kelebihan disebut terpisah"
+        ]
+      ],
+      "resources": [
+        "spesifikasi-interaksi.md",
+        "uji.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "poster-jadi-jadwal-festival": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.",
     "finish": "Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.",
     "proof": "Dari salinan baru di Chrome, jam terbalik ditolak. Dua sesi buatan yang bertumpang tindih mengunci tombol simpan. Setelah salah satunya dilepas, rute TXT berhasil diunduh.",
-    "limit": "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket."
+    "limit": "Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket.",
+    "production": {
+      "id": 14,
+      "kind": "web",
+      "heading": "Kapan sesi boleh dipilih bersama?",
+      "label": "Jadwal dan rute",
+      "columns": [
+        "Pasangan",
+        "Selisih waktu",
+        "Keputusan"
+      ],
+      "rows": [
+        [
+          "Pijar dan Rimbun",
+          "Bertabrakan 15 menit",
+          "Lepas satu sesi"
+        ],
+        [
+          "Pijar dan Nada",
+          "Bersambung 15.45",
+          "Boleh di panggung yang sama"
+        ],
+        [
+          "Nada dan Alun",
+          "Bersambung 16.30",
+          "Periksa waktu jalan menuju Bukit"
+        ]
+      ],
+      "resources": [
+        "pemeriksaan-sesi.csv",
+        "jadwal.csv",
+        "poster.svg",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "game-kurir-satu-tombol": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.",
     "finish": "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
     "proof": "Di Chrome, nama pemain baru muncul di HTML mandiri. Lima lompatan dengan tombol layar menghasilkan status Terkirim. Tabrakan, pergantian giliran dan spasi juga diuji.",
-    "limit": "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
+    "limit": "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring.",
+    "production": {
+      "id": 15,
+      "kind": "game",
+      "heading": "Mengatur tempo lima rintangan",
+      "label": "Game bergiliran",
+      "columns": [
+        "Kecepatan",
+        "Jarak teoretis",
+        "Sisa sebelum kerucut berikutnya"
+      ],
+      "rows": [
+        [
+          "190",
+          "181 px",
+          "149 px"
+        ],
+        [
+          "230",
+          "219 px",
+          "111 px"
+        ],
+        [
+          "285",
+          "271 px",
+          "59 px"
+        ]
+      ],
+      "resources": [
+        "uji-lompatan.html",
+        "level.json",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source",
+        "noGPU"
+      ]
+    }
   },
   "desa-pohon-threejs": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.",
     "finish": "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
     "proof": "Dari salinan baru di Chrome, tugas tengah diubah dan terlihat di HTML baru. Mulai ulang mengembalikan progres ke nol. Rute tiga rumah dan cahaya malam juga diuji.",
-    "limit": "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi."
+    "limit": "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi.",
+    "production": {
+      "id": 16,
+      "kind": "game",
+      "heading": "Membaca status lima titik",
+      "label": "Latihan 3D pemula",
+      "columns": [
+        "Indeks",
+        "Lokasi",
+        "Aksi"
+      ],
+      "rows": [
+        [
+          "0 dan 4",
+          "Dua rumah ujung",
+          "Satu tugas per rumah"
+        ],
+        [
+          "1 dan 3",
+          "Jembatan",
+          "Berjalan saja"
+        ],
+        [
+          "2",
+          "Rumah tengah",
+          "Awal permainan dan tujuan setelah reset"
+        ]
+      ],
+      "resources": [
+        "jalur-uji.csv",
+        "peta.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source"
+      ]
+    }
   },
   "karakter-2d-ke-3d": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.",
     "finish": "Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah.",
     "proof": "Dari salinan baru di Chrome, lebar dada diubah menjadi 150. Badan hasil ekspor memuat geometri ekstrusi. Tombol Lari serta perpindahan dengan Shift dan panah diuji.",
-    "limit": "Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB."
+    "limit": "Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB.",
+    "production": {
+      "id": 17,
+      "kind": "game",
+      "heading": "Kapan perlu skinning?",
+      "label": "Robot 3D yang bisa dimainkan",
+      "columns": [
+        "Bagian",
+        "Robot kaku",
+        "Mesh berkulit"
+      ],
+      "rows": [
+        [
+          "Kepala",
+          "Satu grup mengikuti Bone",
+          "Periksa bobot leher"
+        ],
+        [
+          "Tangan",
+          "Sepasang segmen terpisah",
+          "Perbaiki deformasi siku"
+        ],
+        [
+          "Sepatu",
+          "Ikut rotasi tulang kaki",
+          "Uji kaki menapak tanpa meluncur"
+        ]
+      ],
+      "resources": [
+        "rig-karakter.md",
+        "sketsa.svg",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT",
+        "Meshy"
+      ],
+      "access": [
+        "free",
+        "credits",
+        "source"
+      ]
+    }
   },
   "sepuluh-aset-warung": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.",
     "finish": "Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.",
     "proof": "Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol.",
-    "limit": "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain."
+    "limit": "Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.",
+    "production": {
+      "id": 18,
+      "kind": "game",
+      "heading": "Skala dari satu patokan",
+      "label": "10 model 3D",
+      "columns": [
+        "Model",
+        "Bangku 45 cm",
+        "Bangku 50 cm"
+      ],
+      "rows": [
+        [
+          "Bangku",
+          "45 cm",
+          "50 cm"
+        ],
+        [
+          "Galon",
+          "55 cm",
+          "61,1 cm"
+        ],
+        [
+          "Rak",
+          "78 cm",
+          "86,7 cm"
+        ]
+      ],
+      "resources": [
+        "inventaris.csv",
+        "acuan.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source",
+        "service"
+      ]
+    }
   },
   "racik-gaya-visual": {
-    "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.",
-    "finish": "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
-    "proof": "Dari salinan baru di Chrome, satu nama objek berisi tanda & berhasil diekspor sebagai teks SVG. Palet alternatif dan ukuran 1080 piksel diperiksa.",
-    "limit": "Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar."
+    "start": "Ekstrak ZIP, buka A-palet.png, B-cahaya.png dan C-tekstur.png. Lampirkan ketiga acuan berizin ke ChatGPT Images dan gunakan prompt kontrol untuk satu gambar.",
+    "finish": "Unduh gambar pilihan, revisi dan uji subjek baru. Di bandingkan.html pilih tiga hasil lalu simpan papan-seleksi.png. Simpan file resolusi asli secara terpisah.",
+    "proof": "Ketiga acuan dibuat dari ilustrasi orisinal. Pembanding lokal diuji dengan PNG acuan untuk memeriksa tata letak dan ekspor. Generasi gambar di akun eksternal belum dijalankan.",
+    "limit": "Pratinjau merupakan studi manual SVG. Hasil AI bisa bergeser antargenerasi. Akses, model dan batas pembuatan gambar mengikuti akun.",
+    "production": {
+      "id": 19,
+      "kind": "design",
+      "heading": "Resep visual Jam Pulang",
+      "label": "Studi referensi manual",
+      "columns": [
+        "Bahan",
+        "Ambil",
+        "Biarkan berbeda"
+      ],
+      "rows": [
+        [
+          "A-palet.png",
+          "Jingga hangat, merah tanah dan krem",
+          "Jangan bawa lingkaran sumber sebagai matahari di semua hasil."
+        ],
+        [
+          "B-cahaya.png",
+          "Bayangan elips ke kanan bawah",
+          "Ganti bentuk objek dan arah hadapnya."
+        ],
+        [
+          "C-tekstur.png",
+          "Arsiran naik ke kanan dengan jarak seragam",
+          "Jangan mengunci ukurannya sebelum uji gambar kecil."
+        ],
+        [
+          "Aturan baru",
+          "Horizon di sekitar 62% tinggi bidang",
+          "Sisakan ruang untuk siluet tiap subjek."
+        ]
+      ],
+      "resources": [
+        "A-palet.png",
+        "B-cahaya.png",
+        "C-tekstur.png",
+        "log-generasi.csv",
+        "bandingkan.html",
+        "acuan.svg"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "freemium",
+        "subscription",
+        "phone",
+        "noGPU",
+        "service"
+      ],
+      "comparison": {
+        "title": "Pisahkan fungsi setiap referensi",
+        "stills": [
+          {
+            "file": "A-palet.png",
+            "caption": "A · Warna",
+            "src": "/workflow-kits/racik-gaya-visual-view-0.png"
+          },
+          {
+            "file": "B-cahaya.png",
+            "caption": "B · Cahaya",
+            "src": "/workflow-kits/racik-gaya-visual-view-1.png"
+          },
+          {
+            "file": "C-tekstur.png",
+            "caption": "C · Tekstur",
+            "src": "/workflow-kits/racik-gaya-visual-view-2.png"
+          }
+        ],
+        "note": ""
+      }
+    }
   },
   "dua-puluh-gaya-logo": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.",
     "finish": "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
     "proof": "Dari salinan baru di Chrome, tag SVG mentah ditolak. Logo wajik baru muncul pada 20 petak ekspor dengan bayangannya. Lebar papan SVG 1000 piksel.",
-    "limit": "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik."
+    "limit": "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik.",
+    "production": {
+      "id": 20,
+      "kind": "design",
+      "heading": "Tiga keputusan sebelum produksi",
+      "label": "Papan SVG",
+      "columns": [
+        "Gaya",
+        "Risiko",
+        "Uji nyata"
+      ],
+      "rows": [
+        [
+          "Enamel",
+          "Kontur tebal menyempitkan celah",
+          "Bandingkan bentuk polos dan versi 125 px"
+        ],
+        [
+          "Kaca",
+          "Kontras hilang di area terang",
+          "Periksa di dua latar"
+        ],
+        [
+          "Bordir",
+          "Garis putus tampak menyatu",
+          "Minta contoh jahit berukuran sebenarnya"
+        ]
+      ],
+      "resources": [
+        "matriks-logo.csv",
+        "pijar.svg",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "ikon-transit-kota": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.",
     "finish": "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
     "proof": "Dari salinan baru di Chrome, ikon pertama diganti Rumah dan ID baru muncul di ekspor. Jumlah 24 simbol dan lebar 16 pada SVG tunggal juga diuji.",
-    "limit": "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
+    "limit": "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung.",
+    "production": {
+      "id": 21,
+      "kind": "design",
+      "heading": "Tiga ukuran yang perlu diperiksa",
+      "label": "Paket ikon SVG",
+      "columns": [
+        "Ukuran",
+        "Ketebalan dari stroke 1,8",
+        "Uji"
+      ],
+      "rows": [
+        [
+          "48 px",
+          "3,6 px",
+          "Periksa sudut dan proporsi"
+        ],
+        [
+          "24 px",
+          "1,8 px",
+          "Bandingkan berat visual keluarga ikon"
+        ],
+        [
+          "16 px",
+          "1,2 px",
+          "Singkirkan detail yang menyatu"
+        ]
+      ],
+      "resources": [
+        "contoh-pasang.html",
+        "aturan.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "claude-code-dan-codex": {
-    "start": "Pasang Node.js 24. Di terminal folder ekstraksi, baca fitur/cari.mjs dan uji/cari.test.mjs lalu jalankan node gabung.mjs.",
-    "finish": "Buka hasil/tes.txt dan cari tiga tes lulus. Jalankan node hasil/menu.mjs \" ES \" untuk melihat Es kopi dan Es jeruk.",
-    "proof": "Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu.",
-    "limit": "Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna."
+    "start": "Dari folder ekstraksi baca operasi.md, siapkan repo proyek dan jalankan node ruang.mjs rute. Periksa jatah sebelum membuka CLI.",
+    "finish": "run-menu-17 berisi rute.json, usulan.patch, tes.tap dan serah-terima.md. Pemilik meninjau perubahan sebelum integrasi.",
+    "proof": "Git membuat dua worktree penulis dan satu review terpisah pada clone lokal. Patch lolos git apply --check dan tiga tes Node lulus. Jalur manual, konflik dan batas anggaran diuji.",
+    "limit": "Berkas penulis saat uji berasal dari paket. Versi dan opsi CLI diperiksa tanpa panggilan model. Tagihan aktual dan persetujuan manusia belum diuji.",
+    "production": {
+      "id": 22,
+      "kind": "agent",
+      "heading": "Siapa yang mengerjakan tiket ini?",
+      "label": "Uji Git dan Node.js",
+      "columns": [
+        "Keadaan",
+        "Keputusan",
+        "Bukti sebelum lanjut"
+      ],
+      "rows": [
+        [
+          "Dua agen siap",
+          "Claude Code menulis fitur, Codex menulis tes",
+          "Berkas berbeda dan satu SHA dasar"
+        ],
+        [
+          "Satu agen tersedia",
+          "Satu peran beralih ke manual",
+          "Rute baru dibaca operator"
+        ],
+        [
+          "Berkas bertabrakan",
+          "Pisahkan atau urutkan pekerjaan",
+          "Satu pemilik per berkas"
+        ],
+        [
+          "Jatah atau risiko terlampaui",
+          "Tahan sebelum sesi dibuka",
+          "Persetujuan dan jatah diperbarui"
+        ],
+        [
+          "Patch terkumpul",
+          "Peninjau independen memeriksa",
+          "Diff, log TAP dan keputusan"
+        ]
+      ],
+      "resources": [
+        "operasi.md",
+        "ruang.mjs",
+        "tugas.json",
+        "aturan/KONTRAK.md",
+        "aturan/peninjau.md",
+        "bukti.json"
+      ],
+      "models": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "access": [
+        "subscription",
+        "api",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "skill-poster-kedai": {
-    "start": "Buka index.html dari hasil ekstraksi. Klik Pakai brief untuk memuat tiga baris Teh melati, lalu klik Simpan poster.",
-    "finish": "Buka poster.png 1080 × 1350 dan cek Rp12.500 serta 09.30. Simpan folder poster-kopi untuk dipakai lagi.",
-    "proof": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan.",
-    "limit": "Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief."
+    "start": "Dari folder ekstraksi baca poster-kopi/SKILL.md dan regresi.json. Pasang folder ke .agents/skills proyek Codex atau .claude/skills proyek Claude Code.",
+    "finish": "Panggil skill dan uji lima kasus. Untuk jawaban positif buka index.html dan ekspor poster.png 1080 × 1350.",
+    "proof": "Pemeriksa tiga baris lulus untuk brief B. Dua poster dibuat. Brief tanpa harga menahan unduhan.",
+    "limit": "Pemicu otomatis dan lima respons model belum dijalankan. Operator perlu memastikan harga dan jadwal.",
+    "production": {
+      "id": 23,
+      "kind": "agent",
+      "heading": "Kapan skill boleh melanjutkan?",
+      "label": "Hasil poster dari dua brief",
+      "columns": [
+        "Masukan",
+        "Jawaban yang diterima",
+        "Pemeriksaan"
+      ],
+      "rows": [
+        [
+          "Teh melati lengkap",
+          "Tiga baris tanpa label",
+          "Rp12.500 dan 09.30 utuh"
+        ],
+        [
+          "Susu kurma tanpa harga",
+          "Satu pertanyaan",
+          "Tidak ada PNG"
+        ],
+        [
+          "Dua harga Es kopi",
+          "Konfirmasi harga",
+          "Tidak memilih sendiri"
+        ],
+        [
+          "Riset harga",
+          "Lewati prosedur",
+          "Tidak menebak harga"
+        ]
+      ],
+      "resources": [
+        "poster-kopi/SKILL.md",
+        "poster-kopi/regresi.json",
+        "poster-kopi/cek.mjs",
+        "poster-kopi/uji.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "access": [
+        "subscription",
+        "api",
+        "noGPU",
+        "service",
+        "skill",
+        "source"
+      ]
+    }
   },
   "agen-riset-x-dan-web": {
-    "start": "Pasang Node.js 24. Dari folder ekstraksi jalankan node pantau.mjs dua kali. Saat siap membaca feed publik, gunakan node pantau.mjs --web.",
-    "finish": "Buka laporan bertanggal. Dua contoh berubah dari Baru ke Sama. Tempel riwayat.txt hasil mode web di index.html lalu simpan kabar.txt.",
-    "proof": "Dua entri JSON Feed publik terbaca. Mode lokal membedakan Baru, Sama dan Berubah. Laporan TXT berhasil diunduh.",
-    "limit": "Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji."
+    "start": "Dari folder ekstraksi periksa riset.json, lalu jalankan node riset.mjs web dua kali. Tinjau biaya sebelum mengaktifkan mode x.",
+    "finish": "Baca indeks.jsonl, jalankan node riset.mjs olah dan isi verifikasi.csv dari artikel primer. Catat cakupan X dan waktu pengamatan.",
+    "proof": "Feed publik mencatat dua URL pada uji pertama dan nol tambahan pada uji kedua. Mode x berhenti sebelum jaringan saat bacaX nonaktif.",
+    "limit": "X berbayar, jadwal sistem dan inferensi Ollama belum dijalankan. Hasil X dibatasi sepuluh post dari satu halaman.",
+    "production": {
+      "id": 24,
+      "kind": "research",
+      "heading": "Kapan sebuah temuan boleh dipakai?",
+      "label": "Feed publik · X belum diuji",
+      "columns": [
+        "Sumber",
+        "Uji",
+        "Keputusan"
+      ],
+      "rows": [
+        [
+          "Dokumen resmi",
+          "Periksa tanggal berlaku dan versi",
+          "Kutip setelah dibaca"
+        ],
+        [
+          "Judul feed",
+          "Bandingkan waktu terbit dan waktu indeks",
+          "Buat pertanyaan"
+        ],
+        [
+          "Post X",
+          "Cek penulis dan dokumen yang dirujuk",
+          "Catat sebagai petunjuk"
+        ],
+        [
+          "Dua sumber bertentangan",
+          "Bandingkan cakupan dan tanggal",
+          "Tahan kesimpulan"
+        ]
+      ],
+      "resources": [
+        "riset.mjs",
+        "riset.json",
+        "contoh-temuan.json",
+        "verifikasi.csv",
+        "jadwal.md"
+      ],
+      "models": [],
+      "access": [
+        "api",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "panduan-gaya-dari-postingan": {
-    "start": "Buka index.html dari hasil ekstraksi. Isi tiga tulisan di kotak arsip dan satu fakta baru. Klik Unduh pedoman.",
-    "finish": "Pakai pedoman.txt untuk menulis dua versi. Tempel pilihan dan tulisan uji, lalu simpan draf.txt serta banding.txt.",
-    "proof": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan.",
-    "limit": "Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis."
+    "start": "Buka arsip.txt dari hasil ekstraksi. Pisahkan D. Berikan A–C ke sesi analisis ChatGPT dan isi kartu-gaya.md.",
+    "finish": "Buat dua versi di sesi baru. Nilai tanpa label di penilaian.csv dan simpan draf.txt yang disetujui.",
+    "proof": "Contoh sebelum dan sesudah ditulis manual. Pemeriksa lokal menguji teks yang diubah dan tiga unduhan TXT.",
+    "limit": "Draf model dan kesesuaian suara penulis asli belum dinilai. Hindari membagikan arsip mentah.",
+    "production": {
+      "id": 25,
+      "kind": "research",
+      "heading": "Dari bukti tulisan ke aturan penyuntingan",
+      "label": "Contoh penyuntingan manual",
+      "columns": [
+        "Bukti A–C",
+        "Aturan",
+        "Kapan dilonggarkan"
+      ],
+      "rows": [
+        [
+          "Judul, ikon dan poster",
+          "Buka dari benda konkret",
+          "Topik abstrak butuh contoh baru"
+        ],
+        [
+          "Akibat visual terlihat",
+          "Jelaskan perubahan sebelum opini",
+          "Tidak ada bukti dampak"
+        ],
+        [
+          "Tiga penutup bertanya",
+          "Tawarkan satu pilihan",
+          "Hindari pertanyaan yang dipaksakan"
+        ],
+        [
+          "Kata kamu berulang",
+          "Pertahankan sapaan",
+          "Pindah kanal atau pembaca"
+        ]
+      ],
+      "resources": [
+        "arsip.txt",
+        "kartu-gaya.md",
+        "penilaian.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "freemium",
+        "phone",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "video-afiliasi-shopee-foto": {
-    "start": "Buka produk.jpg, naskah.txt dan potongan.csv. Ganti foto dengan satu produk.jpg atau produk.png berizin. Edit iklan.json lalu jalankan node render.mjs 0 hasil.mp4 setelah instalasi.",
-    "finish": "hasil.mp4 menampilkan foto asli, satu detail dan ajakan mengecek etalase pada tiga bagian. Periksa label afiliasi sepanjang 20 detik.",
-    "proof": "Foto CC0 Douglas Perkins diuji di browser dan lewat berkas lokal. Render 480 frame berhasil dengan latar diam dan MP4 gradasi buatan lokal.",
-    "limit": "Belum ada generasi Kling AI, listing atau unggahan. Perlu foto varian yang benar, izin dan akses program untuk publikasi."
+    "start": "Buka bukti.csv dan naskah.txt. Coba tata letak dengan foto CC0 sebelum membeli klip.",
+    "finish": "Draf 20 detik dengan produk yang tetap asli dan klaim yang dapat diperiksa.",
+    "proof": "Foto cangkir CC0 dipasang di browser dan dirender ke MP4 20 detik. Jalur latar bergerak diuji dengan MP4 gradasi lokal. Kling AI, pembuatan gambar eksternal dan pengiriman afiliasi belum dilakukan.",
+    "limit": "Host generatif, konversi penjualan dan unggahan Shopee belum diuji.",
+    "production": {
+      "id": 26,
+      "kind": "film",
+      "heading": "Rencana iklan · 20 detik",
+      "label": "Iklan latihan",
+      "columns": [
+        "Durasi",
+        "Lapisan yang dibuat AI",
+        "Bukti asli"
+      ],
+      "rows": [
+        [
+          "0–5 detik",
+          "Host tanpa barang",
+          "Foto terpisah dan label afiliasi"
+        ],
+        [
+          "5–13 detik",
+          "Bayangan jendela",
+          "Gagang dari crop foto asli"
+        ],
+        [
+          "13–20 detik",
+          "Tanpa generasi tambahan",
+          "Foto utuh dan ajakan memeriksa varian"
+        ]
+      ],
+      "resources": [
+        "bukti.csv",
+        "produk.jpg",
+        "naskah.txt",
+        "prompt-scene.txt",
+        "potongan.csv"
+      ],
+      "models": [
+        "ChatGPT",
+        "Higgsfield",
+        "Kling",
+        "ElevenLabs"
+      ],
+      "access": [
+        "credits",
+        "service"
+      ],
+      "comparison": {
+        "title": "Bahan latihan berlisensi CC0",
+        "stills": [
+          {
+            "file": "produk.jpg",
+            "caption": "Foto Douglas Perkins · cek sisi gagang",
+            "src": "/workflow-kits/video-afiliasi-shopee-foto-view-0.jpg"
+          }
+        ],
+        "note": ""
+      }
+    }
   },
   "dokumenter-kota-lama-semarang": {
-    "start": "Baca dua sumber di naskah.txt. Putar contoh/versi-0.mp4 lalu ubah DATA.teks di index.html bila perlu. Setelah instalasi jalankan node render.mjs 0 hasil.mp4.",
-    "finish": "hasil.mp4 berdurasi satu menit. Tahun awal 1753 dan pemugaran 1894–1895 terbaca tanpa narasi.",
-    "proof": "Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil.",
-    "limit": "Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi."
+    "start": "Baca dua rujukan sebelum merekam naskah satu menit.",
+    "finish": "Narasi, kredit dan bukti per klaim dapat diperiksa terpisah.",
+    "proof": "Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil. Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi.",
+    "limit": "Aset lokal tidak memuat rekaman suara dan arsip berlisensi.",
+    "production": {
+      "id": 27,
+      "kind": "research",
+      "heading": "Peta bukti Gereja Blenduk",
+      "label": "Ilustrasi sejarah",
+      "columns": [
+        "Klaim",
+        "Rujukan",
+        "Batas visual"
+      ],
+      "rows": [
+        [
+          "Bangunan awal 1753",
+          "Catatan Pemkot dan kajian Marzuki",
+          "Jangan memberi label 1753 pada foto masa kini"
+        ],
+        [
+          "Pemugaran 1894–1895",
+          "Bandingkan kedua bagian sejarah",
+          "Tandai sebagai rentang, bukan satu tanggal"
+        ],
+        [
+          "Tampilan bangunan",
+          "Foto dengan asal dan tanggal jelas",
+          "Sketsa tidak membuktikan detail fasad"
+        ]
+      ],
+      "resources": [
+        "klaim.csv",
+        "naskah.txt",
+        "contoh/versi-0.mp4"
+      ],
+      "models": [
+        "ChatGPT",
+        "ElevenLabs"
+      ],
+      "access": [
+        "free",
+        "service"
+      ]
+    }
   },
   "undangan-pernikahan-vertikal": {
-    "start": "Salin rincian dari konfirmasi.txt ke acara.json. Buka index.html, muat JSON dan simpan PNG pada frame 300. Setelah persetujuan jalankan node render.mjs 0 undangan.mp4.",
-    "finish": "undangan.mp4 vertikal 18 detik dan PNG memuat nama, jadwal, tempat dan alamat yang disetujui.",
-    "proof": "JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai.",
-    "limit": "Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis."
+    "start": "Buka acara.json versi fiktif dan susun satu motif cahaya.",
+    "finish": "Tiga tahap informasi terbaca di HP dari video 18 detik.",
+    "proof": "JSON dimuat di Chrome, perubahan nama dan status persetujuan diuji. Render contoh 432 frame selesai. Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis.",
+    "limit": "Template lokal berisi data contoh. Pengiriman, persetujuan dan latar AI belum dilakukan.",
+    "production": {
+      "id": 28,
+      "kind": "film",
+      "heading": "Undangan Naya dan Dipa",
+      "label": "Undangan contoh",
+      "columns": [
+        "Waktu",
+        "Pusat perhatian",
+        "Keputusan edit"
+      ],
+      "rows": [
+        [
+          "0–3 detik",
+          "Nama pasangan",
+          "Cahaya bergerak hanya di pinggir"
+        ],
+        [
+          "3–8 detik",
+          "Hari, jam dan zona waktu",
+          "Satu peralihan lembut ke still"
+        ],
+        [
+          "8–18 detik",
+          "Gedung dan alamat lengkap",
+          "Kunci gambar selama sepuluh detik"
+        ]
+      ],
+      "resources": [
+        "acara.json",
+        "konfirmasi.txt",
+        "latar.txt"
+      ],
+      "models": [
+        "ChatGPT",
+        "Kling",
+        "Higgsfield"
+      ],
+      "access": [
+        "free",
+        "service"
+      ]
+    }
   },
   "patungan-foto-struk": {
     "start": "Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama panggilan empat orang. Unduh hasil lalu buka patungan.html. Pilih foto struk dan isi menu melalui Masukkan menu tanpa JSON.",
     "finish": "Tekan Gunakan dan hitung. Setelah muncul Cocok, simpan tagihan.txt dan patungan.json. Pastikan empat nilai bayar berjumlah sama dengan total struk.",
     "proof": "Dari salinan baru di Chrome, nama pertama diganti, foto lokal dimuat dan dua menu dimasukkan tanpa JSON. Total 12000 ditolak, 12001 diterima. Porsi pertama Rp5.501 tersimpan di TXT.",
-    "limit": "Foto adalah acuan baca manual. Empat pemesan, maksimal 60 baris dan Rp10 juta per nilai termasuk total. Tidak ada OCR lokal, transfer atau pengiriman otomatis."
+    "limit": "Foto adalah acuan baca manual. Empat pemesan, maksimal 60 baris dan Rp10 juta per nilai termasuk total. Tidak ada OCR lokal, transfer atau pengiriman otomatis.",
+    "production": {
+      "id": 29,
+      "kind": "data",
+      "heading": "Tiga pemeriksaan struk contoh",
+      "label": "Kalkulator lokal",
+      "columns": [
+        "Pembanding",
+        "Nilai",
+        "Jika berbeda"
+      ],
+      "rows": [
+        [
+          "Lima baris menu",
+          "Rp101.501",
+          "Periksa jumlah porsi dan harga baris"
+        ],
+        [
+          "Tambahan",
+          "Rp10.150 + Rp5.075",
+          "Baca pajak dan layanan terpisah"
+        ],
+        [
+          "Jumlah empat tagihan",
+          "Rp116.726",
+          "Kunci ekspor sampai selisih nol"
+        ]
+      ],
+      "resources": [
+        "kontrak-struk.md",
+        "struk.png",
+        "contoh.json",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "freemium",
+        "phone",
+        "source",
+        "noGPU"
+      ]
+    }
   },
   "uji-klon-suara-sendiri": {
-    "start": "Rekam suaramu sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.",
-    "finish": "Setelah membuat klon privat sendiri di ElevenLabs, unduh klon-a.mp3. Bandingkan dengan asli.mp3 di index.html lalu simpan catatan-ucapan.txt.",
-    "proof": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal.",
-    "limit": "Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon."
+    "start": "Dengarkan sampel 10 detik di headphone. Pisahkan kalimat uji dari rekaman 60–120 detik milik sendiri.",
+    "finish": "Tersedia rekaman pembanding dan klip sintetis dengan kota, singkatan dan jam yang tepat.",
+    "proof": "Potongan MP3 75 detik dan ekspor catatan perbandingan diuji dengan efek nonvokal lokal. Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon.",
+    "limit": "Tidak ada proses cloning. Pembaca perlu akses IVC dan menguji suara sendiri.",
+    "production": {
+      "id": 30,
+      "kind": "design",
+      "heading": "Uji pelafalan dengan kalimat cadangan",
+      "label": "Alat uji A/B",
+      "columns": [
+        "Bagian",
+        "Versi pembanding",
+        "Yang diperiksa"
+      ],
+      "rows": [
+        [
+          "Yogyakarta",
+          "Rekaman asli",
+          "Jumlah suku kata dan tekanan"
+        ],
+        [
+          "KRL",
+          "ka er el",
+          "Tiga huruf terdengar terpisah"
+        ],
+        [
+          "07.15",
+          "tujuh lewat lima belas menit",
+          "Makna waktu tetap sama"
+        ]
+      ],
+      "resources": [
+        "uji-suara.csv",
+        "siapkan.mjs",
+        "skrip.txt",
+        "index.html"
+      ],
+      "models": [
+        "ElevenLabs"
+      ],
+      "access": [
+        "subscription",
+        "credits",
+        "noGPU"
+      ]
+    }
   },
   "uji-ai-lokal-laptop": {
-    "start": "Pasang Node.js 24 dan Ollama. Di folder ekstraksi, buka tugas.txt, jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.",
-    "finish": "Cari tiga respons dan median di uji-0.5b-*.json. Bila RAM cukup, ulangi untuk 1.5b dan ekspor uji-model.csv dari index.html.",
-    "proof": "Respons tiruan menguji enam permintaan, dua JSON dan median. Formulir CSV menolak kolom kosong.",
-    "limit": "Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur."
+    "start": "Buka tugas.txt dan lembar-uji.csv dari folder ekstraksi. Jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.",
+    "finish": "Simpan JSON tiga respons per ukuran. Periksa tiga fakta lalu ekspor uji-model.csv bila kedua model selesai.",
+    "proof": "Respons tiruan menguji permintaan loopback, dua JSON dan median. Formulir CSV menolak isian kosong.",
+    "limit": "Belum menjalankan model pada Ollama asli. Tidak ada angka kinerja yang diklaim. Puncak RAM diukur manual.",
+    "production": {
+      "id": 31,
+      "kind": "data",
+      "heading": "Empat angka untuk membandingkan model",
+      "label": "Lembar uji · tanpa angka rekaan",
+      "columns": [
+        "Ukuran",
+        "Sumber",
+        "Batas interpretasi"
+      ],
+      "rows": [
+        [
+          "Waktu total",
+          "detik di JSON",
+          "Termasuk muat dan proses lokal"
+        ],
+        [
+          "Muat model",
+          "muat_ms",
+          "Catat kosong bila nilai tidak ada"
+        ],
+        [
+          "Token per detik",
+          "eval_count dan eval_duration",
+          "Tidak mengukur akurasi"
+        ],
+        [
+          "Fakta dan RAM",
+          "lembar-uji.csv",
+          "Kesalahan tambahan diperiksa manual"
+        ]
+      ],
+      "resources": [
+        "tugas.txt",
+        "ukur.mjs",
+        "lembar-uji.csv",
+        "uji-lanjutan.txt",
+        "index.html"
+      ],
+      "models": [],
+      "access": [
+        "free",
+        "noGPU",
+        "source"
+      ]
+    }
   },
   "studio-blender-lewat-agen": {
-    "start": "Pasang Blender 5.2, buka terminal di folder ekstraksi dan jalankan blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut.",
-    "finish": "Buka studio-laut/hasil.png dan studio-laut/studio.blend. Ganti argumen laut dengan bata untuk folder kedua.",
-    "proof": "Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung.",
-    "limit": "Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan."
+    "start": "Dari folder ekstraksi buka arahan-agen.md. Salin studio.py dan cek-studio.py ke folder kerja baru lalu render dua kontrol.",
+    "finish": "Setujui diff warna ketiga, render dan jalankan cek-studio.py pada studio.blend tiap varian. Bandingkan PNG pada skala 100%.",
+    "proof": "Blender 5.2.3 merender laut dan bata 1080 × 1080. Kedua file BLEND dibuka ulang dan lulus pemeriksaan kamera, daya lampu, resolusi dan sampel.",
+    "limit": "Sesi Codex dan warna ketiga belum dijalankan. Pemeriksa tidak menilai kualitas visual.",
+    "production": {
+      "id": 32,
+      "kind": "design",
+      "heading": "Apa saja yang boleh diubah agen?",
+      "label": "Dua render Cycles teruji",
+      "columns": [
+        "Elemen",
+        "Target",
+        "Pemeriksaan"
+      ],
+      "rows": [
+        [
+          "Warna Badan",
+          "Boleh berubah",
+          "Diff kamus warna"
+        ],
+        [
+          "Kamera",
+          "57 mm, lokasi sama",
+          "cek-studio.py"
+        ],
+        [
+          "Dua lampu",
+          "250 dan 580",
+          "Baca scene tersimpan"
+        ],
+        [
+          "Render",
+          "1080 × 1080, 32 sampel",
+          "Periksa PNG dan BLEND"
+        ]
+      ],
+      "resources": [
+        "studio.py",
+        "cek-studio.py",
+        "arahan-agen.md",
+        "laut.webp",
+        "bata.webp"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "subscription",
+        "api",
+        "service",
+        "source"
+      ]
+    }
   },
   "carousel-tujuh-slide": {
-    "start": "Buka index.html dari hasil ekstraksi. Tempel tujuh baris naskah.txt, ganti judul lalu klik Unduh 7 PNG + naskah.",
-    "finish": "Ekstrak carousel.zip. Cek slide-01.png sampai slide-07.png, judul.txt dan naskah.txt.",
-    "proof": "Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor.",
-    "limit": "Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP."
+    "start": "Dari folder ekstraksi buka brief-seri.md dan naskah.txt. Jalankan claude atau codex pada salinan folder dan pilih arah layout.",
+    "finish": "Ekspor carousel.zip dengan tujuh gambar 1080 × 1350, naskah.txt dan judul.txt. Periksa urutan di HP.",
+    "proof": "Sembilan berkas ZIP lulus uji integritas dan dimensi. Judul berlebih memblokir ekspor.",
+    "limit": "Revisi agen dan unggahan Instagram belum dijalankan. Tujuh kartu merupakan contoh dari templat paket.",
+    "production": {
+      "id": 33,
+      "kind": "design",
+      "heading": "Susunan satu seri tujuh kartu",
+      "label": "Tujuh kartu dari templat",
+      "columns": [
+        "Kartu",
+        "Fungsi",
+        "Cek sebelum ekspor"
+      ],
+      "rows": [
+        [
+          "01",
+          "Pertanyaan pembuka",
+          "Masalah terbaca tanpa caption"
+        ],
+        [
+          "02",
+          "Akibat",
+          "Satu konsekuensi konkret"
+        ],
+        [
+          "03–05",
+          "Langkah uji",
+          "Satu tindakan per kartu"
+        ],
+        [
+          "06–07",
+          "Revisi dan penutup",
+          "Ada pengujian ulang"
+        ]
+      ],
+      "resources": [
+        "brief-seri.md",
+        "naskah.txt",
+        "alt-teks.txt",
+        "index.html"
+      ],
+      "models": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "access": [
+        "subscription",
+        "api",
+        "service",
+        "source",
+        "noGPU"
+      ]
+    }
   },
   "pemotong-klip-wawancara": {
-    "start": "Buka index.html dari hasil ekstraksi. Pilih 02 dan Simpan subtitle. Taruh pilihan.srt di samping sumber.mp4 lalu jalankan perintah FFmpeg yang tampil.",
-    "finish": "Putar hasil-2.mp4 selama enam detik. Untuk potongan lain, masukkan tiga waktu beserta dua kalimat lalu ekspor hasil-sendiri.mp4.",
-    "proof": "Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25.",
-    "limit": "Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin."
+    "start": "Dari folder ekstraksi baca edit/brief-editor.md. Salin klip.py dan MP4 bersuara ke folder baru. Pasang faster-whisper sesuai tahap pertama.",
+    "finish": "Setelah memeriksa ucapan.json dan pilihan.json jalankan python klip.py potong. Bandingkan klip.mp4 dan klip.srt dengan sumber.",
+    "proof": "Whisper small lokal membaca suara sintetis Inggris menjadi enam cue. Empat cue pilihan menghasilkan MP4 H.264 dengan AAC selama delapan detik. Demo tanpa suara menghasilkan enam detik.",
+    "limit": "Uji suara menggunakan bahan sintetis internal. Akurasi percakapan Indonesia, framing wajah asli dan sesi Codex belum diuji.",
+    "production": {
+      "id": 34,
+      "kind": "motion",
+      "heading": "Pilih potongan tanpa mengubah maksud",
+      "label": "Latihan klip · ASR diuji terpisah",
+      "columns": [
+        "Tahap",
+        "Contoh latihan",
+        "Periksa"
+      ],
+      "rows": [
+        [
+          "Sumber",
+          "12 detik, dua pasangan kalimat",
+          "Batas jawaban"
+        ],
+        [
+          "Kutipan",
+          "ID 3–4, detik 6–12",
+          "Pertanyaan tetap utuh"
+        ],
+        [
+          "Subtitle",
+          "Detik 0–3 dan 3–6",
+          "Awal dihitung ulang"
+        ],
+        [
+          "Ekspor",
+          "1080 × 1920, 30 fps",
+          "Area aman dan audio sumber"
+        ]
+      ],
+      "resources": [
+        "klip.py",
+        "edit/brief-editor.md",
+        "edit/ucapan.json",
+        "edit/pilihan.json",
+        "edit/asr-uji-en.json",
+        "sumber.mp4"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source"
+      ]
+    }
   },
   "animasi-produk-terurai": {
-    "start": "Buka index.html dari hasil ekstraksi. Isi empat nama dari bawah ke atas, misalnya Botol,Ring,Karet,Tutup. Klik Rekam WebM.",
-    "finish": "Buka lapisan.webm. Pastikan tutup mencapai posisi atas di tengah video lalu seluruh bagian kembali rapat.",
-    "proof": "Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai.",
-    "limit": "Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM."
+    "start": "Buka salinan kira.blend di Blender 5.2. Lihat frame 1 dan 75 dari kamera lalu baca timing.csv dan studio-3d.md.",
+    "finish": "Render 150 PNG dan susun menjadi kira.mp4. Periksa empat label, 37 lubang saringan dan sambungan awal serta akhir.",
+    "proof": "Blender 5.2.3 EEVEE merender 150 frame 3D. FFprobe memastikan H.264 1280 × 720, 25 fps dan enam detik.",
+    "limit": "Produk dirancang untuk demonstrasi visual. Geometri tidak diuji sebagai desain pabrik. Video tanpa audio.",
+    "production": {
+      "id": 35,
+      "kind": "motion",
+      "heading": "Kapan setiap komponen bergerak?",
+      "label": "Render 3D · 6 detik",
+      "columns": [
+        "Parent",
+        "Buka",
+        "Perubahan pada puncak",
+        "Rakit"
+      ],
+      "rows": [
+        [
+          "01 Wadah",
+          "Diam",
+          "Tetap di lantai",
+          "Diam"
+        ],
+        [
+          "02 Saringan",
+          "26–61",
+          "Z +0,96",
+          "90–125"
+        ],
+        [
+          "03 Perapat",
+          "19–54",
+          "Z +1,86",
+          "97–132"
+        ],
+        [
+          "04 Tutup",
+          "12–47",
+          "Z +2,81 dan rotasi 58°",
+          "104–139"
+        ]
+      ],
+      "resources": [
+        "kira.blend",
+        "studio-3d.md",
+        "kira.py",
+        "timing.csv"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "service",
+        "source"
+      ]
+    }
   },
   "rekam-prompt-lab-peluncuran": {
-    "start": "Simpan tiga PNG dari situsmu sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.",
-    "finish": "hasil.mp4 1280 × 720 dan vertikal.mp4 720 × 1280 masing-masing menunjukkan satu klik dan hasilnya selama 15 detik.",
-    "proof": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame.",
-    "limit": "Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri."
+    "start": "Buka tiga PNG di folder proyek, isi layar.json lalu jalankan npm install, node siapkan.mjs dan npm run studio.",
+    "finish": "npm run render menghasilkan film.mp4, 450 frame. Klik memicu perubahan formulir dan kamera mengantar penonton ke hasil.",
+    "proof": "Tiga tangkapan asli dirender melalui Remotion. Ukuran judul dan sudut panel hasil direvisi setelah pemeriksaan still. MP4 dan AAC valid.",
+    "limit": "Kursor merupakan ilustrasi interaksi. Aplikasi menyiapkan prompt, sehingga video tidak menjanjikan file presentasi.",
+    "production": {
+      "id": 36,
+      "kind": "motion",
+      "heading": "Gerak kamera dan klik dalam 15 detik",
+      "label": "Trailer SaaS",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–55",
+          "Masalah dan formulir",
+          "Judul masuk 12 frame setelah panel",
+          "Sapuan f16"
+        ],
+        [
+          "f56–109",
+          "Tombol contoh",
+          "Kursor melambat, tekan f99",
+          "Ketuk f99"
+        ],
+        [
+          "f110–221",
+          "Catatan terisi",
+          "Sorotan memanjang f157–206",
+          "Aksen f160"
+        ],
+        [
+          "f222–339",
+          "Kriteria prompt",
+          "Wipe f222–269 diikuti judul",
+          "Sapu f237, aksen f266"
+        ],
+        [
+          "f340–449",
+          "Janji penutup",
+          "Nama muncul dulu, baris kedua menyusul",
+          "Ketuk f383"
+        ]
+      ],
+      "resources": [
+        "src/index.jsx",
+        "layar.json",
+        "siapkan.mjs",
+        "ARAH-GERAK.md",
+        "timeline.csv",
+        "skills/rekam-prompt-lab-peluncuran/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/rekam-prompt-lab-peluncuran-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/rekam-prompt-lab-peluncuran-view-1.webp"
+          }
+        ],
+        "note": "Pada f320 panel lama memotong ujung kata hasil. Ukuran judul kini 70 px. Label kiri masuk lagi sesudah panel selesai menyapu layar. Angka 70 perlu diuji ulang bila panjang kata berubah."
+      }
+    }
   },
   "roket-tiga-gaya": {
-    "start": "Ubah empat teks pendek di pesan.json. Muat di index.html lalu jalankan tiga perintah render di tahap terakhir setelah memasang Playwright.",
-    "finish": "hasil.mp4, diagram.mp4 dan kertas.mp4 memiliki narasi layar yang sama, dengan bola di kanan dan kursi di kiri pada frame 120.",
-    "proof": "Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil.",
-    "limit": "Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi."
+    "start": "Putar tiga versi di detik kelima untuk membandingkan arah.",
+    "finish": "Gaya terpilih menjelaskan hubungan aksi dan reaksi setelah sekali tonton.",
+    "proof": "Tiga MP4 vertikal masing-masing 288 frame berhasil dirender dari satu JSON. Pemasangan audio uji 12 detik berhasil. Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi.",
+    "limit": "Sumber diprogram untuk analogi ini. Mengganti JSON tidak menghasilkan animasi objek baru.",
+    "production": {
+      "id": 37,
+      "kind": "motion",
+      "heading": "Timing aksi dan reaksi",
+      "label": "Tiga render",
+      "columns": [
+        "Detik",
+        "Aksi utama",
+        "Risiko"
+      ],
+      "rows": [
+        [
+          "0–3",
+          "Perkenalkan bola dan kursi",
+          "Teks menutupi roda"
+        ],
+        [
+          "3–6",
+          "Bola dan kursi berpisah",
+          "Dekorasi ikut bergerak dan mengaburkan arah"
+        ],
+        [
+          "6–9",
+          "Pindah ke roket",
+          "Sumbu bergerak sebelum objek terbaca"
+        ],
+        [
+          "9–12",
+          "Gas turun, roket naik",
+          "Panah terlalu cepat menghilang"
+        ]
+      ],
+      "resources": [
+        "uji-gaya.csv",
+        "naskah.txt",
+        "pesan.json",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "balapan-grafik-penjualan": {
-    "start": "Buka index.html dari hasil ekstraksi dan tempel menu.csv. Isi judul, tahun, unit dan sumber. Klik Simpan CSV lalu Rekam WebM.",
-    "finish": "Periksa menu-final.csv dan menu.webm. Pada data contoh, Mei menampilkan dua angka 92 dan Kopi mencapai 139 pada Desember.",
-    "proof": "Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran.",
-    "limit": "Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik."
+    "start": "Buka menu.csv, ganti nilai dengan angka bulat lalu jalankan npm install dan node siapkan.mjs. Periksa peringkat.csv sebelum animasi.",
+    "finish": "npm run render menghasilkan film.mp4 14 detik. Contoh berakhir dengan Kopi 139, Roti 118 dan Teh 116.",
+    "proof": "60 nilai dibaca, tabel peringkat dihitung, hasil seri Mei dan urutan Desember diperiksa. Remotion merender 420 frame dengan audio.",
+    "limit": "Lima menu, dua belas bulan, CSV sederhana tanpa koma dalam nama. Perubahan di antara dua bulan merupakan interpolasi, bukan data transaksi harian.",
+    "production": {
+      "id": 38,
+      "kind": "motion",
+      "heading": "Peringkat bulanan dan waktu baca",
+      "label": "Grafik dari CSV",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–29",
+          "Lima menu dan skala",
+          "Stagger tiga frame per baris",
+          "Sapuan f12"
+        ],
+        [
+          "f30–149",
+          "Kopi dan Teh berganti posisi",
+          "Hold empat frame, lalu Bézier simetris",
+          "Ketukan saat Maret"
+        ],
+        [
+          "f150–239",
+          "Nilai seri lalu Jus naik",
+          "Baris meredup ketika berpotongan",
+          "Penanda Mei dan Agustus"
+        ],
+        [
+          "f240–359",
+          "Akhir tahun",
+          "Gerak lanjut tiap 30 frame",
+          "Aksen sebelum Oktober"
+        ],
+        [
+          "f360–419",
+          "Simpulan Desember",
+          "Spring hanya pada kartu hasil",
+          "Hantam ringan f362"
+        ]
+      ],
+      "resources": [
+        "menu.csv",
+        "siapkan.mjs",
+        "peringkat.csv",
+        "src/index.jsx",
+        "timeline.csv",
+        "skills/balapan-grafik-penjualan/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/balapan-grafik-penjualan-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/balapan-grafik-penjualan-view-1.webp"
+          }
+        ],
+        "note": "Pada f163 dan f320 nama menu yang berpapasan sulit dipisahkan. Versi kedua meredupkan label ketika jarak kurang dari 0,56 slot. Cek angka persis pada f150 dan f360, bukan dari interpolasi di antara dua bulan."
+      }
+    }
   },
   "tegang-dari-desain-suara": {
-    "start": "Dengar contoh/jeda.mp4 dan contoh/utuh.mp4. Buka index.html, atur lapisan dan simpan mix.wav. Dengan Node.js dan FFmpeg jalankan node suara.mjs contoh/versi-0.mp4 mix.wav sektor.mp4.",
-    "finish": "sektor.mp4 memuat gambar dan suara 20 detik. Pada versi jeda, bunyi ruang mereda lalu sonar membalas di detik 16.",
-    "proof": "Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC.",
-    "limit": "Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio."
+    "start": "Dengarkan contoh/utuh.wav dan contoh/jeda.wav dengan volume sama.",
+    "finish": "Jeda bernilai emosional dan balasan tetap terdengar pada speaker HP.",
+    "proof": "Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC. Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio.",
+    "limit": "Ekspor sintetis sudah diuji. Efek AI dan hak pakai harus diperiksa di akun.",
+    "production": {
+      "id": 39,
+      "kind": "motion",
+      "heading": "Cue sheet · Sektor 07",
+      "label": "Audio A/B",
+      "columns": [
+        "Detik",
+        "Lapisan",
+        "Tujuan"
+      ],
+      "rows": [
+        [
+          "0,35–1,85",
+          "Dua ping dekat",
+          "Kenalkan bunyi yang nanti akan kembali"
+        ],
+        [
+          "4,4–6,5",
+          "Alarm",
+          "Tumpuk sebentar dengan sonar kedua"
+        ],
+        [
+          "12,61–16",
+          "Ruang menghilang",
+          "Berikan jeda sebelum balasan"
+        ],
+        [
+          "16–17,5",
+          "Balasan jauh",
+          "Kembalikan perhatian ke layar"
+        ]
+      ],
+      "resources": [
+        "foley.txt",
+        "cue.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT",
+        "ElevenLabs"
+      ],
+      "access": [
+        "free",
+        "source",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "lirik-ikuti-vokal": {
-    "start": "Isi waktu.csv untuk rekaman vokal.wav milikmu sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.",
-    "finish": "vokal-final.mp4 berisi 360 frame dan suara 15 detik. Cek awal kata pertama, tengah dan terakhir dengan rekaman asli.",
-    "proof": "Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal.",
-    "limit": "Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu."
+    "start": "Mulai di waktu.csv. Pertahankan enam kata. Jalankan npm install lalu node siapkan.mjs untuk memeriksa frame sebelum membuka Studio.",
+    "finish": "npm run render membuat film.mp4 15 detik. Jika tersedia rekaman sendiri, gabungkan lewat node suara.mjs film.mp4 vokal.wav vokal-final.mp4.",
+    "proof": "450 frame dengan enam cue dirender dan diperiksa. Script memetakan jembatan ke f102–192 serta senja ke f309–429. Jalur penggantian audio diuji dengan efek lokal.",
+    "limit": "Contoh berisi efek nonmusik. Rekaman manusia dan pemeriksaan pengucapan perlu dilakukan dengan suara kamu sendiri.",
+    "production": {
+      "id": 40,
+      "kind": "motion",
+      "heading": "Enam kata dan arah geraknya",
+      "label": "Kinetic typography",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–59",
+          "Pulang",
+          "Tunggu f15 lalu huruf memantul",
+          "Ketuk f15"
+        ],
+        [
+          "f60–101",
+          "Lewat",
+          "Rotasi mendekati nol",
+          "Sapu f60"
+        ],
+        [
+          "f102–203",
+          "Jembatan",
+          "Stagger per huruf lalu tahan",
+          "Hantam f102"
+        ],
+        [
+          "f204–308",
+          "Kecil lalu saat",
+          "Skala turun lalu wipe singkat",
+          "Ketuk f204 dan sapu f252"
+        ],
+        [
+          "f309–449",
+          "Senja",
+          "Matahari turun setelah judul masuk",
+          "Aksen f309 lalu sapuan akhir"
+        ]
+      ],
+      "resources": [
+        "waktu.csv",
+        "src/index.jsx",
+        "siapkan.mjs",
+        "suara.mjs",
+        "timeline.csv",
+        "skills/lirik-ikuti-vokal/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/lirik-ikuti-vokal-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/lirik-ikuti-vokal-view-1.webp"
+          }
+        ],
+        "note": "Pada f403 lingkaran terang mengganggu kata senja. Pusat matahari dipindah ke kanan. Pantulan air ikut dipindah sehingga penonton tidak memerlukan bayangan teks yang berat."
+      }
+    }
   },
   "bisnis-satu-orang": {
     "start": "Buka index.html. Coba jual satu video 15 detik dengan 24 jam kerja bersih, delapan jam per video, dan empat permintaan.",
-    "finish": "Pelanggan dapat mengisi penawaran.html dan mengunduh brief.txt. Kapasitas internal tetap di kapasitas.txt.",
+    "finish": "Penawaran bisa diisi pelanggan, biaya dan revisi tercatat, lalu master yang disetujui bisa diperiksa penerimanya.",
     "proof": "Tiga slot tersedia untuk empat pesanan. Formulir hasil ekspor dibuka ulang, tujuh kolom diisi dan isi brief diperiksa.",
-    "limit": "Klien perlu mengirim brief sendiri. Halaman tidak mengunci jadwal, memproses pembayaran atau mendirikan badan usaha."
+    "limit": "Alur pesanan memakai data latihan. Formulir tidak mengirim pesan, memproses pembayaran atau mendirikan badan usaha.",
+    "production": {
+      "id": 41,
+      "kind": "business",
+      "heading": "Studio Sela · Cukup untuk berapa order?",
+      "label": "Contoh terisi",
+      "columns": [
+        "Perhitungan",
+        "Contoh",
+        "Keputusan"
+      ],
+      "rows": [
+        [
+          "Kapasitas",
+          "24 jam bersih ÷ 8 jam",
+          "Tiga video. Order keempat masuk daftar tunggu."
+        ],
+        [
+          "Biaya langsung",
+          "8 jam × Rp80.000 ditambah Rp160.000 aset",
+          "Biaya internal Rp800.000 per video."
+        ],
+        [
+          "Sisa per order",
+          "Rp1.200.000 dikurangi Rp800.000",
+          "Rp400.000 sebelum biaya tetap dan pajak."
+        ],
+        [
+          "Revisi tambahan",
+          "2 jam × Rp80.000",
+          "Sisa turun ke Rp240.000 dan pekerjaan lain bisa tertunda."
+        ]
+      ],
+      "resources": [
+        "order.csv",
+        "pesanan.md",
+        "contoh-isian.json",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "mencari-klien-pertama": {
     "start": "Buka index.html. Pisahkan lima bagian dengan tanda | seperti tiga baris contoh. Tulis uji hanya untuk fitur yang pernah dicoba.",
     "finish": "Dua draf personal dan satu calon yang ditahan muncul di draf-pesan.txt. Bukti dan urutan gambar ada di bukti-dan-sketsa.md.",
     "proof": "Nama pengirim baru masuk ke berkas. Baris duplikat ditolak dan status tunggu menahan draf.",
-    "limit": "Riset, izin menghubungi dan reaksi calon klien perlu diperiksa sendiri. Aplikasi tidak mencari atau mengirim pesan."
+    "limit": "Tidak ada pengiriman otomatis. Pembuatan rekaman nyata, izin kontak dan respons calon klien perlu diuji sendiri.",
+    "production": {
+      "id": 42,
+      "kind": "business",
+      "heading": "Apakah contohnya cukup spesifik?",
+      "label": "Contoh terisi",
+      "columns": [
+        "Calon klien",
+        "Bukti minimum",
+        "Tindakan"
+      ],
+      "rows": [
+        [
+          "Rintik",
+          "Satu fitur dicoba dengan data latihan",
+          "Rekam keadaan awal dan hasil klik"
+        ],
+        [
+          "Laci",
+          "Ada pengamatan berbeda dari Rintik",
+          "Pilih satu adegan yang menjelaskan perbedaan"
+        ],
+        [
+          "Sore",
+          "Fitur belum dicoba",
+          "Tahan pesan hingga ada bukti"
+        ]
+      ],
+      "resources": [
+        "demo-15-detik.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "enam-bot-satu-kreator": {
-    "start": "Pasang Node.js 24. Dari folder ekstraksi jalankan node tim.mjs ide.json dan buka folder redaksi yang tercetak.",
-    "finish": "Gunakan enam brief untuk menyusun konten. Tempel draf bertanda [R1] di index.html, isi peninjau dan periksa bukti sebelum menyimpan persetujuan.txt.",
-    "proof": "Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran.",
-    "limit": "Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten."
+    "start": "Dari folder ekstraksi baca ide-carousel.json lalu jalankan node tim.mjs ide-carousel.json. Periksa enam brief sebelum menambahkan --model qwen2.5:1.5b.",
+    "finish": "Periksa enam jawaban terhadap R1 dan serahkan draf di index.html. Simpan persetujuan.txt berisi sumber, waktu dan nama peninjau.",
+    "proof": "Enam brief dibuat, operan model diuji dengan respons tiruan dan perubahan draf membatalkan centang pemeriksaan.",
+    "limit": "Belum ada inferensi Ollama nyata. Satu model menjalankan beberapa peran. Papan tidak menilai kebenaran otomatis dan tidak menerbitkan konten.",
+    "production": {
+      "id": 43,
+      "kind": "agent",
+      "heading": "Ke mana bukti R1 diteruskan?",
+      "label": "Papan persetujuan · contoh editorial",
+      "columns": [
+        "Peran",
+        "Hasil",
+        "Batas"
+      ],
+      "rows": [
+        [
+          "Koordinator",
+          "Pertanyaan dan audiens",
+          "Satu ide"
+        ],
+        [
+          "Riset",
+          "Fakta dan dugaan",
+          "Wajib merujuk R1"
+        ],
+        [
+          "Penulis",
+          "Dua pembuka dan draf",
+          "Maksimal 60 kata"
+        ],
+        [
+          "Desain dan Motion",
+          "Arah visual dan durasi",
+          "Hanya aset berizin"
+        ],
+        [
+          "Deal desk",
+          "Status kerja sama",
+          "Tanpa pengiriman"
+        ],
+        [
+          "Kreator",
+          "Persetujuan manual",
+          "Tinjau ulang bila berubah"
+        ]
+      ],
+      "resources": [
+        "ide-carousel.json",
+        "tim.mjs",
+        "catatan-editor.md",
+        "peran.md",
+        "index.html"
+      ],
+      "models": [],
+      "access": [
+        "free",
+        "source",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "voice-note-jadi-proposal": {
     "start": "Buka index.html. Tempel transkrip atau muat TXT. Coba ganti Bahasa dari Belum jelas ke Indonesia dan Inggris.",
     "finish": "proposal.html memuat empat keluaran MP4 dan rincian Rp1.800.000 pada contoh dua bahasa. catatan-brief.txt menyimpan bahan internal.",
     "proof": "Pilihan dua bahasa menggandakan baris keluaran menjadi empat dan menambah biaya adaptasi satu kali.",
-    "limit": "Transkripsi dan keputusan lingkup dilakukan manusia. Tanggal, tarif dan asumsi hari kerja harus disetujui sendiri."
+    "limit": "Transkripsi dan keputusan lingkup dilakukan manusia. Tanggal, tarif dan asumsi hari kerja harus disetujui sendiri.",
+    "production": {
+      "id": 44,
+      "kind": "business",
+      "heading": "Biaya ketika brief berubah",
+      "label": "Contoh terisi",
+      "columns": [
+        "Permintaan",
+        "File",
+        "Tarif latihan"
+      ],
+      "rows": [
+        [
+          "Indonesia vertikal",
+          "1 MP4",
+          "Rp1.200.000"
+        ],
+        [
+          "Tambah horizontal",
+          "2 MP4",
+          "Tambah Rp250.000 untuk format"
+        ],
+        [
+          "Tambah bahasa Inggris",
+          "4 MP4",
+          "Tambah Rp350.000 untuk bahasa. Total Rp1.800.000."
+        ]
+      ],
+      "resources": [
+        "perubahan.csv",
+        "proposal.md",
+        "contoh-isian.json",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "coretan-jadi-concept-art": {
-    "start": "Buka index.html dari hasil ekstraksi. Atur gerobak, pilih kuas Cahaya, lalu tarik garis pantulan di permukaan jalan.",
-    "finish": "Matikan Garis perspektif, klik Simpan SVG dan Simpan PNG. Buka gang.svg serta gang.png 1520 × 1300.",
-    "proof": "Goresan baru masuk ke ilustrasi. Ekspor SVG dan PNG serta pembatalan goresan berhasil diuji.",
-    "limit": "Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji."
+    "start": "Di folder ekstraksi buka arahan-seni.md dan dua PNG. Di Krita cek versi, impor plugin dan pilih server serta model yang kompatibel.",
+    "finish": "Bandingkan tiga nilai Strength pada input yang sama. Pilih hasil Live, rapikan di layer terpisah dan simpan KRA serta PNG.",
+    "proof": "Dua input 760 × 650 dibuat dari ilustrasi asli. Prosedur instalasi, Live dan Strength diperiksa di dokumentasi pengembang.",
+    "limit": "Tidak ada inferensi Krita atau layanan cloud yang dijalankan. Pratinjau hanya menampilkan bahan awal.",
+    "production": {
+      "id": 45,
+      "kind": "design",
+      "heading": "Apa yang berubah ketika Strength dinaikkan?",
+      "label": "Input sketsa · acuan warna manual",
+      "columns": [
+        "Uji",
+        "Kontrol tetap",
+        "Periksa"
+      ],
+      "rows": [
+        [
+          "35%",
+          "Sketsa dan seed",
+          "Kontur roda serta horizon"
+        ],
+        [
+          "50%",
+          "Model dan komposisi",
+          "Pertemuan tepi dan pantulan"
+        ],
+        [
+          "65%",
+          "Prompt dan sumber",
+          "Detail tambahan yang menggeser bentuk"
+        ],
+        [
+          "Paint-over",
+          "Versi pilihan",
+          "Hapus artefak pada skala 100%"
+        ]
+      ],
+      "resources": [
+        "garis-gang.png",
+        "warna-gang.png",
+        "arahan-seni.md",
+        "versi.csv"
+      ],
+      "models": [],
+      "access": [
+        "free",
+        "credits",
+        "service"
+      ]
+    }
   },
   "avatar-vtuber-webcam": {
-    "start": "Pasang Node.js 24. Di folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak, lalu Aktifkan kamera saat siap.",
-    "finish": "Miringkan kepala, kedip dan buka mulut. Klik Hentikan lalu Unduh pose SVG. Buka robot.svg dan bandingkan dengan pose terakhir.",
-    "proof": "MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil.",
-    "limit": "Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio."
+    "start": "Dari folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak lalu Aktifkan kamera hanya saat siap.",
+    "finish": "Uji tiga ekspresi dan Mode panggung. Kembali dengan Esc, hentikan kamera dan simpan robot.svg serta target.txt.",
+    "proof": "MediaPipe berhasil dimuat dan memproses video virtual. Data uji mengubah pose dan SVG berhasil diunduh.",
+    "limit": "Tidak ada wajah atau kamera fisik yang direkam. Pelacakan pengguna nyata, chroma key dan siaran langsung belum diuji.",
+    "production": {
+      "id": 46,
+      "kind": "design",
+      "heading": "Apa yang menggerakkan robot?",
+      "label": "Pose manual · rig 2D",
+      "columns": [
+        "Bagian",
+        "Masukan",
+        "Cek visual"
+      ],
+      "rows": [
+        [
+          "Kepala",
+          "Sudut titik 33 dan 263",
+          "Miring mengikuti arah yang dipilih"
+        ],
+        [
+          "Mata",
+          "Rata-rata dua bobot kedip",
+          "Dua kedipan terlihat terpisah"
+        ],
+        [
+          "Rahang",
+          "jawOpen × 160",
+          "Mulut kembali menutup"
+        ],
+        [
+          "Panggung",
+          "Latar #19ee61",
+          "Panel tersembunyi sampai Esc"
+        ]
+      ],
+      "resources": [
+        "kamera.mjs",
+        "index.html",
+        "panggung.md",
+        "tes-kamera.csv"
+      ],
+      "models": [],
+      "access": [
+        "free",
+        "noGPU",
+        "source"
+      ]
+    }
   },
   "asisten-telegram-bisnis": {
     "start": "Buka index.html lalu unduh jadwal.json. Letakkan di samping bot.mjs dalam salinan folder dan jalankan node bot.mjs.",
     "finish": "Terminal membaca jadwal pilihan. Setelah koneksi diaktifkan sendiri, /pagi ditujukan hanya untuk chat pribadi yang terdaftar.",
     "proof": "Enam pemeriksaan lokal lulus. Uji jam tersedia dari tujuh ke sembilan mengubah bentrok dua jam menjadi sisa nol.",
-    "limit": "Bot API langsung dan token pengguna belum dicoba. Kalender dan pembayaran tidak diubah."
+    "limit": "Bot API langsung dan akun pengguna belum diuji. Pemicu aktif selama proses polling berjalan.",
+    "production": {
+      "id": 47,
+      "kind": "agent",
+      "heading": "Alur perintah /pagi",
+      "label": "Bot pribadi",
+      "columns": [
+        "Pemicu",
+        "Proses",
+        "Bukti"
+      ],
+      "rows": [
+        [
+          "Pesan privat",
+          "Cek ID dan perintah",
+          "Pesan biasa diabaikan"
+        ],
+        [
+          "Baca jadwal.json",
+          "Jumlahkan jam dan tandai bahan kurang",
+          "Periksa Rintik dan Sela secara terpisah"
+        ],
+        [
+          "Balas dan simpan offset",
+          "Satu proses polling",
+          "Periksa agenda dan hentikan proses saat selesai"
+        ]
+      ],
+      "resources": [
+        "uji-bot.csv",
+        "bot.mjs",
+        "jadwal.json",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "source"
+      ]
+    }
   },
   "tur-warkop-3d": {
-    "start": "Buka index.html dari hasil ekstraksi. Pilih warkop.obj atau hasil pindai berizin. Atur sudut Pintu, Kasir dan Meja lalu klik Simpan tur HTML.",
-    "finish": "Buka tur.html di folder lain. Ketiga sudut tersimpan dan model langsung tampil tanpa memilih berkas ulang.",
-    "proof": "OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan.",
-    "limit": "Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang."
+    "start": "Dari folder ekstraksi jalankan node tur.mjs dan buka http://127.0.0.1:4188/?edit=1. Uji model latihan sebelum menggantinya dengan GLB berizin.",
+    "finish": "Simpan tiga posisi dan unduh sudut.json. Buka tur tanpa parameter edit. Coba ketiga tombol dan orbit bebas.",
+    "proof": "GLB 888 segitiga dimuat di Chrome. Transisi, unduhan tiga posisi dan lebar 360 piksel diuji.",
+    "limit": "Diorama latihan bukan hasil scan. Pemindaian lokasi nyata, ponsel fisik dan hosting belum diuji.",
+    "production": {
+      "id": 48,
+      "kind": "web",
+      "heading": "Dari pemindaian ke tur yang bisa ditinjau",
+      "label": "Tur GLB · diorama latihan",
+      "columns": [
+        "Tahap",
+        "File kerja",
+        "Uji penerimaan"
+      ],
+      "rows": [
+        [
+          "Lokasi",
+          "Daftar area dan izin",
+          "Tidak ada informasi privat"
+        ],
+        [
+          "Pindai",
+          "GLB mentah",
+          "Dimensi meja dapat diperiksa"
+        ],
+        [
+          "Optimasi",
+          "GLB versi web",
+          "Tekstur tetap terbaca"
+        ],
+        [
+          "Tur",
+          "sudut.json",
+          "Tiga posisi dan orbit bebas"
+        ]
+      ],
+      "resources": [
+        "daftar-lokasi.md",
+        "warkop.glb",
+        "tur-glb.html",
+        "sudut.json",
+        "tur.mjs"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "service",
+        "source"
+      ]
+    }
   },
   "jual-produk-digital": {
     "start": "Buka index.html, ganti Nama merek, pilih warna dan tulis tujuh baris judul | isi. Cek tombol angka satu sampai tujuh.",
     "finish": "tujuh-slide.zip berisi tujuh PNG 1080 × 1350. paket-carousel.zip berisi editor yang bisa dipakai pembeli beserta dua contoh JSON dan panduan.",
     "proof": "Kedua ZIP diekstrak. Dimensi tujuh PNG, nama merek saat dibuka ulang dan pemuatan contoh kedua diperiksa.",
-    "limit": "Distribusi, harga jual dan uji oleh pembeli sungguhan belum dilakukan."
+    "limit": "Distribusi, harga jual dan uji oleh pembeli sungguhan belum dilakukan.",
+    "production": {
+      "id": 49,
+      "kind": "business",
+      "heading": "Tes sebelum paket dijual",
+      "label": "Editor carousel",
+      "columns": [
+        "Pemeriksaan",
+        "Tindakan pembeli",
+        "Bukti"
+      ],
+      "rows": [
+        [
+          "Ekstrak ZIP",
+          "Cari petunjuk tanpa bertanya",
+          "Bisa menyebut file pertama"
+        ],
+        [
+          "Ubah contoh",
+          "Ganti merek dan isi slide 7",
+          "Pratinjau berubah"
+        ],
+        [
+          "Ekspor",
+          "Buka tujuh PNG",
+          "Tidak ada isi merek lama"
+        ]
+      ],
+      "resources": [
+        "catatan-rilis.txt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "source",
+        "service"
+      ]
+    }
   },
   "micro-saas-solo": {
     "start": "Buka index.html, pilih Versi 1 dan muat v1.mp4. Putar sampai detik kedua, lalu klik Jeda dan catat.",
     "finish": "Klik catatan untuk kembali ke adegan. catatan-v1.json bisa diimpor pada video yang cocok, sedangkan v2 menyimpan daftar terpisah.",
     "proof": "Pemutar melompat ke detik 2 setelah impor ulang. v2 menolak JSON v1 dan daftar tetap kosong.",
-    "limit": "Prototipe berjalan lokal. Belum ada penyimpanan daring, akun, penagihan atau tautan bersama."
+    "limit": "Prototipe berjalan lokal. Belum ada penyimpanan daring, akun, penagihan atau tautan bersama.",
+    "production": {
+      "id": 50,
+      "kind": "web",
+      "heading": "Dari komentar ke keputusan editor",
+      "label": "Prototipe lokal",
+      "columns": [
+        "Masalah",
+        "Versi awal",
+        "Koreksi"
+      ],
+      "rows": [
+        [
+          "Waktu ambigu",
+          "“Bagian tadi terlalu cepat”",
+          "Catat playhead saat video dijeda"
+        ],
+        [
+          "Catatan tertukar",
+          "Semua versi satu daftar",
+          "Pisahkan komentar v1 dan v2"
+        ],
+        [
+          "Tab ditutup",
+          "Revisi hilang",
+          "Ekspor JSON lalu impor ulang di video yang cocok"
+        ]
+      ],
+      "resources": [
+        "uji-revisi.csv",
+        "index.html",
+        "v1.mp4",
+        "v2.mp4"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "source"
+      ]
+    }
   },
   "agensi-kreatif-solo": {
     "start": "Buka index.html. Coba tujuh jam tersedia, dua jam revisi dan daftar tiga order sesuai urutan masuk.",
     "finish": "jadwal-studio.html berisi antrean internal. Tiap review-N.txt hanya memuat satu klien.",
     "proof": "Jam kerja diubah menjadi sepuluh dan tiga file tinjauan diekspor. Nama klien ketiga tidak muncul di file pertama.",
-    "limit": "Alat menghitung jatah jam secara berurutan tanpa menghubungkan kalender, mengirim berkas atau mengonfirmasi persetujuan."
+    "limit": "Alat menghitung jatah jam secara berurutan tanpa menghubungkan kalender, mengirim berkas atau mengonfirmasi persetujuan.",
+    "production": {
+      "id": 51,
+      "kind": "business",
+      "heading": "Rencana hari ini · 7 jam",
+      "label": "Contoh terisi",
+      "columns": [
+        "Pesanan",
+        "Kebutuhan",
+        "Keputusan contoh"
+      ],
+      "rows": [
+        [
+          "Revisi lama",
+          "2 jam",
+          "Sisihkan di awal. Tersisa 5 jam."
+        ],
+        [
+          "Rintik",
+          "3 jam",
+          "Sisakan 2 jam setelah pengerjaan."
+        ],
+        [
+          "Kopi Sore dan Roda Dua",
+          "2,5 dan 1 jam",
+          "Keduanya tidak muat sekaligus. Tawarkan waktu baru untuk pekerjaan yang tertunda."
+        ]
+      ],
+      "resources": [
+        "handoff.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "media-ai-mandiri": {
     "start": "Buka index.html. Pertahankan hasil 48 detik. Bandingkan tampilan saat kolom waktu lama berisi tanda - dan saat berisi 60.",
     "finish": "edisi.html membedakan klaim penerbit dari hasil uji. log-koreksi.txt menyimpan revisi untuk arsip.",
     "proof": "Waktu 60 ke 48 detik menghasilkan penurunan durasi 20%. Status Belum dibaca menonaktifkan ekspor.",
-    "limit": "Status bukti diisi penulis. Alat tidak memverifikasi situs sumber atau mengirim buletin."
+    "limit": "Status bukti diisi penulis. Alat tidak memverifikasi situs sumber atau mengirim buletin.",
+    "production": {
+      "id": 52,
+      "kind": "research",
+      "heading": "Bolehkah angka ini masuk judul?",
+      "label": "Contoh terisi",
+      "columns": [
+        "Bukti tersedia",
+        "Hitungan",
+        "Keputusan"
+      ],
+      "rows": [
+        [
+          "Hanya hasil 48 detik",
+          "Tidak ada baseline",
+          "Tulis durasi, jangan tulis persentase"
+        ],
+        [
+          "60 menjadi 48 detik",
+          "12 ÷ 60 = 20%",
+          "Waktu ekspor turun 20% pada perangkat uji"
+        ],
+        [
+          "Koreksi hasil dari 48 ke 54 detik dengan baseline 60",
+          "6 ÷ 60 = 10%",
+          "Terbitkan catatan koreksi dan perbarui judul"
+        ]
+      ],
+      "resources": [
+        "pengujian.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "validasi-sebelum-coding": {
     "start": "Buka index.html dan pilih wawancara.csv lewat Muat berkas teks. Tetapkan target tiga kehadiran sebelum melihat keputusan.",
     "finish": "memo-validasi.html menampilkan hasil dari delapan responden. tindak-lanjut.txt hanya mencantumkan pemberi contoh yang belum hadir.",
     "proof": "Uji perubahan ambang dan penolakan ID ganda lulus. Data awal berisi lima masalah, tiga contoh dan satu kehadiran.",
-    "limit": "Respons contoh fiktif. Kesediaan datang perlu dibuktikan di lapangan dan belum menunjukkan kesediaan membayar."
+    "limit": "Respons contoh fiktif. Kesediaan datang perlu dibuktikan di lapangan dan belum menunjukkan kesediaan membayar.",
+    "production": {
+      "id": 53,
+      "kind": "research",
+      "heading": "Bukti minat layanan revisi",
+      "label": "Contoh terisi",
+      "columns": [
+        "Sinyal",
+        "Yang bisa disimpulkan",
+        "Keputusan"
+      ],
+      "rows": [
+        [
+          "Menyatakan tertarik",
+          "Masalah terdengar relevan",
+          "Tanyakan kejadian terakhir"
+        ],
+        [
+          "Memberi contoh",
+          "Bersedia menunjukkan masalah",
+          "Jadwalkan uji manual"
+        ],
+        [
+          "Hadir dengan bahan",
+          "Bersedia meluangkan waktu",
+          "Bandingkan jumlah hadir dengan target tiga orang"
+        ]
+      ],
+      "resources": [
+        "sesi-uji.csv",
+        "wawancara.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU"
+      ]
+    }
   },
   "kursus-interaktif-sendiri": {
     "start": "Buka index.html dan coba materi foto produk. Ubah judul, satu kondisi pemotretan serta penjelasan untuk pilihan yang tepat.",
     "finish": "kelas.html dapat dibuka sendiri di HP. Tugas akhir baru muncul setelah seluruh soal benar. kunci.txt disimpan pengajar.",
     "proof": "Kelas hasil ekspor dibuka ulang di Chrome. Jawaban salah menahan tugas dan tiga jawaban benar membukanya.",
-    "limit": "Kuis lokal untuk latihan mandiri. Jawaban ada di dalam HTML dan nilai siswa tidak dikirim ke pengajar."
+    "limit": "Kuis lokal untuk latihan mandiri. Jawaban ada di dalam HTML dan nilai siswa tidak dikirim ke pengajar.",
+    "production": {
+      "id": 54,
+      "kind": "design",
+      "heading": "Latihan foto produk · Dari kuis ke praktik",
+      "label": "Kelas interaktif",
+      "columns": [
+        "Kondisi",
+        "Percobaan",
+        "Bukti belajar"
+      ],
+      "rows": [
+        [
+          "Label silau",
+          "Geser sumber cahaya ke samping",
+          "Tulisan kembali terbaca"
+        ],
+        [
+          "Bentuk botol miring",
+          "Samakan tinggi kamera dengan label",
+          "Garis tepi tegak"
+        ],
+        [
+          "Latar menarik perhatian",
+          "Kurangi objek di belakang",
+          "Produk terlihat lebih dulu"
+        ]
+      ],
+      "resources": [
+        "rubrik-foto.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "phone",
+        "noGPU",
+        "source",
+        "service"
+      ]
+    }
   },
   "personal-brand-dari-nol": {
     "start": "Buka index.html. Masukkan satu proses, satu kegagalan dan satu perbaikan. Pisahkan pengamatan dari nama rekaman dan detiknya dengan tanda |.",
     "finish": "seri-konten.md memuat tiga tulisan. bukti-editor.txt menghubungkan setiap tulisan dengan potongan sumber.",
     "proof": "Percobaan baru tampil dalam ekspor Markdown. Berkas penelusuran bukti diunduh terpisah.",
-    "limit": "Kerangka teks lokal perlu disunting dengan gaya sendiri. Respons pembaca dan performa unggahan belum diukur."
+    "limit": "Kerangka teks lokal perlu disunting dengan gaya sendiri. Respons pembaca dan performa unggahan belum diukur.",
+    "production": {
+      "id": 55,
+      "kind": "research",
+      "heading": "Tiga tulisan dari satu proses",
+      "label": "Contoh terisi",
+      "columns": [
+        "Post",
+        "Bukti yang perlu dilihat",
+        "Yang perlu dihindari"
+      ],
+      "rows": [
+        [
+          "Proses",
+          "Timeline sebelum dipotong",
+          "Tips tanpa contoh"
+        ],
+        [
+          "Kesalahan",
+          "Detik ketika intro menutupi produk",
+          "Menyalahkan algoritma"
+        ],
+        [
+          "Perbaikan",
+          "Dua versi di detik yang sama",
+          "Klaim performa tanpa data"
+        ]
+      ],
+      "resources": [
+        "bukti-post.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU"
+      ]
+    }
   },
   "sistem-operasional-bisnis": {
     "start": "Buka index.html. Cari S-08 pada tiga kotak pertama, lalu ganti filter * menjadi S-08.",
     "finish": "panel.html hanya menampilkan hasil pencarian. semua-proyek.json menyimpan seluruh proyek untuk pemeriksaan pemilik.",
     "proof": "Filter satu ID diuji. Dua proyek lain hilang dari tampilan HTML tetapi ketiga proyek tetap ada di ekspor JSON.",
-    "limit": "Status berasal dari isian pemilik. Referensi pembayaran perlu dicocokkan sendiri dengan transaksi asli."
+    "limit": "Status berasal dari isian pemilik. Referensi pembayaran perlu dicocokkan sendiri dengan transaksi asli.",
+    "production": {
+      "id": 56,
+      "kind": "data",
+      "heading": "Tiga proyek, tiga keputusan",
+      "label": "Dashboard",
+      "columns": [
+        "ID",
+        "Catatan",
+        "Tindakan"
+      ],
+      "rows": [
+        [
+          "S-08",
+          "v2 disetujui, bukti kosong",
+          "Cocokkan penerimaan sebelum arsip"
+        ],
+        [
+          "S-09",
+          "Bahan kurang dan v1 revisi",
+          "Tanyakan file yang hilang"
+        ],
+        [
+          "S-10",
+          "v4 disetujui, ada BK37",
+          "Periksa kecocokan referensi secara privat"
+        ]
+      ],
+      "resources": [
+        "rekonsiliasi.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "source"
+      ]
+    }
   },
   "brand-produk-fisik": {
     "start": "Buka index.html. Pakai 17 pesanan dan minimum vendor 24 unit. Masukkan ongkir sebelum memutuskan berapa yang bisa dicetak.",
     "finish": "permintaan-vendor.html berisi permintaan sampel dan spesifikasi. biaya-internal.txt menyimpan kebutuhan dana serta sisa stok.",
     "proof": "Angka pesanan diubah dari 17 ke 30. Dokumen vendor diekspor terpisah dan diperiksa agar batas biaya internal tidak muncul.",
-    "limit": "Harga contoh fiktif. Produksi fisik, permintaan ke vendor dan pemeriksaan sampel perlu dilakukan sendiri."
+    "limit": "Harga contoh fiktif. Produksi fisik, permintaan ke vendor dan pemeriksaan sampel perlu dilakukan sendiri.",
+    "production": {
+      "id": 57,
+      "kind": "business",
+      "heading": "Tote Kopi Jalan · Keputusan cetak",
+      "label": "Contoh terisi",
+      "columns": [
+        "Komponen",
+        "Hitungan latihan",
+        "Risiko"
+      ],
+      "rows": [
+        [
+          "Minimum pesanan",
+          "24 unit untuk 17 pembeli",
+          "7 unit belum memiliki pembeli"
+        ],
+        [
+          "Produksi dan sampel",
+          "24 × Rp42.000 + Rp120.000",
+          "Rp1.128.000 sebelum kirim"
+        ],
+        [
+          "Batas dana",
+          "Rp1.150.000",
+          "Tersisa Rp22.000 sebelum ongkir dan biaya lain"
+        ]
+      ],
+      "resources": [
+        "cek-sampel.csv",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU"
+      ]
+    }
   },
   "youtube-multibahasa": {
     "start": "Buka index.html. Mulai dari tiga baris contoh delapan detik. Ganti terjemahan pada satu baris dan cek laju bacanya.",
     "finish": "id.vtt dan en.vtt memiliki batas waktu yang sama. metadata.txt berisi dua judul dan catatan kepadatan tiap cue.",
     "proof": "Dua cue baru diekspor dan terjemahan dibaca ulang. Waktu tumpang tindih ditolak sebelum unduh.",
-    "limit": "Terjemahan ditulis atau diperiksa pengguna. Pengunggahan ke YouTube serta publikasi belum dilakukan."
+    "limit": "Terjemahan ditulis atau diperiksa pengguna. Pengunggahan ke YouTube serta publikasi belum dilakukan.",
+    "production": {
+      "id": 58,
+      "kind": "research",
+      "heading": "Subtitle tutorial kasir · 8 detik",
+      "label": "Editor subtitle",
+      "columns": [
+        "Cue",
+        "Periksa",
+        "Keputusan"
+      ],
+      "rows": [
+        [
+          "0–3 detik",
+          "Nama laporan",
+          "Sesuaikan terjemahan dengan fungsi"
+        ],
+        [
+          "3–5 detik",
+          "Waktu baca terpendek",
+          "Utamakan makna omzet hari ini"
+        ],
+        [
+          "5–8 detik",
+          "Teks tombol Kopi Susu",
+          "Pertahankan ejaan yang terlihat di layar"
+        ]
+      ],
+      "resources": [
+        "cek-cue.csv",
+        "id.vtt",
+        "en.vtt",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service"
+      ]
+    }
   },
   "agen-kerja-malam": {
-    "start": "Buka terminal di folder hasil ekstraksi. Jalankan node malam.mjs tiga kali dengan tugas.json bawaan. Lihat folder draf dan riwayat.txt setelah setiap putaran.",
-    "finish": "Dua catatan menghasilkan post-A12.md dan post-C30.md. Putaran berikutnya melewati keduanya tanpa menimpa hasil editor.",
+    "start": "Jalankan mode aturan tiga kali untuk memeriksa antrean, lalu gunakan ID baru saat beralih ke Ollama dan pemicu Windows.",
+    "finish": "File baru berlabel Draf model lokal dan satu entri log terlihat setelah waktu uji.",
     "proof": "Skrip dijalankan ulang dengan data ekspor. Berkas yang sudah ada dilewati dan log menyatakan tidak ada bahan baru.",
-    "limit": "Jalur bawaan mengekstrak kalimat dengan aturan lokal. Ollama dan pemicu terjadwal Windows perlu diuji di perangkat pengguna."
+    "limit": "Uji lokal mencakup antrean dan penanganan kegagalan. Model asli dan pemicu Windows memerlukan pengaturan di perangkat pembaca.",
+    "production": {
+      "id": 59,
+      "kind": "agent",
+      "heading": "Dari pemicu Windows ke meja editor",
+      "label": "Antrean lokal",
+      "columns": [
+        "Tahap",
+        "Tindakan",
+        "Jika terhenti"
+      ],
+      "rows": [
+        [
+          "Task Scheduler",
+          "Jalankan jadwal.cmd pada jam uji",
+          "Periksa lokasi kerja dan status komputer"
+        ],
+        [
+          "malam.mjs",
+          "Ambil ID baru hingga batas max",
+          "Lewati file yang sudah ada"
+        ],
+        [
+          "Ollama lokal",
+          "Kirim catatan per ID ke model terpasang",
+          "Periksa riwayat dan ulangi ID yang gagal"
+        ],
+        [
+          "Folder draf",
+          "Editor membandingkan fakta dengan sumber",
+          "Tidak ada publikasi otomatis"
+        ]
+      ],
+      "resources": [
+        "jadwal.cmd",
+        "malam.mjs",
+        "tugas.json"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "source"
+      ]
+    }
   },
   "repositori-menjadi-saas": {
     "start": "Buka index.html untuk mencoba konversi satu berkas. Jalankan node layanan.mjs --test di folder yang sama untuk memeriksa layanan dua tim.",
     "finish": "Dua kunci sesi membuka daftar hasil berbeda di http://127.0.0.1:4179. Setiap tim bisa mengunduh hingga tiga hasil konversi per sesi.",
     "proof": "Sembilan pemeriksaan HTTP lulus, termasuk kunci salah, data rusak, akses antar-tim dan batas tiga pekerjaan.",
-    "limit": "Prototipe internal menyimpan data di memori. Belum ada transaksi, akun permanen, sertifikasi lisensi atau layanan publik."
+    "limit": "Prototipe internal menyimpan data di memori. Belum ada transaksi, akun permanen, sertifikasi lisensi atau layanan publik.",
+    "production": {
+      "id": 60,
+      "kind": "agent",
+      "heading": "Konversi CSV · Pisahkan dua sesi",
+      "label": "Server lokal",
+      "columns": [
+        "Sumber",
+        "Tindakan",
+        "Hasil yang benar"
+      ],
+      "rows": [
+        [
+          "Tim 1",
+          "Konversi tiga kali",
+          "Daftar hanya berisi hasil tim ini"
+        ],
+        [
+          "Percobaan keempat",
+          "Kuota terpakai",
+          "Ditolak sampai sesi baru"
+        ],
+        [
+          "Tim 2",
+          "Konversi sekali",
+          "Tetap berhasil"
+        ],
+        [
+          "Server berhenti",
+          "Proses ditutup",
+          "Data sementara hilang"
+        ]
+      ],
+      "resources": [
+        "skenario.csv",
+        "layanan.mjs",
+        "index.html"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "source"
+      ]
+    }
   },
   "presentasi-profesional-codex": {
     "start": "Buka index.html. Pilih Bisnis atau Pelajar sebelum membuka Edit slide ini. Bandingkan angka dengan bahan.csv dan minta Codex menyusun enam slide mengikuti JSON jalur pilihan.",
     "finish": "JSON bisa dimuat ulang ke editor. HTML tersimpan hanya memuat jalur pilihan. PDF berisi enam halaman tanpa catatan pembicara.",
     "proof": "Dua PDF enam halaman dibuat di Chrome. Judul tersimpan saat dibuka ulang. Impor JSON valid, penolakan data rusak dan perubahan grafik diuji untuk kedua jalur.",
-    "limit": "Contoh memakai data latihan. CSV tidak tertaut otomatis. Hitung ulang grafik, judul dan catatan saat bahan berubah. HTML menyimpan catatan pembicara."
+    "limit": "Contoh memakai data latihan. CSV tidak tertaut otomatis. Hitung ulang grafik, judul dan catatan saat bahan berubah. HTML menyimpan catatan pembicara.",
+    "production": {
+      "id": 61,
+      "kind": "design",
+      "heading": "Satu durasi, dua tujuan presentasi",
+      "label": "Slide & PDF",
+      "columns": [
+        "Bagian",
+        "Proposal bisnis",
+        "Tugas statistika"
+      ],
+      "rows": [
+        [
+          "Pembuka",
+          "Tunjukkan masalah demo produk",
+          "Tanyakan durasi belajar yang paling mewakili"
+        ],
+        [
+          "Slide bukti",
+          "Rp200 ribu + Rp800 ribu + Rp200 ribu",
+          "10, 10, 10, 15, 80 menghasilkan rata-rata 25 dan median 10"
+        ],
+        [
+          "Penutup",
+          "Minta persetujuan satu video",
+          "Minta siswa menjelaskan pengaruh nilai 80"
+        ]
+      ],
+      "resources": [
+        "latihan-5-menit.csv",
+        "bahan.csv",
+        "bisnis.json",
+        "pelajar.json",
+        "bisnis.pdf",
+        "pelajar.pdf"
+      ],
+      "models": [
+        "ChatGPT"
+      ],
+      "access": [
+        "freemium",
+        "noGPU",
+        "source",
+        "service"
+      ]
+    }
+  },
+  "video-ai-panjang-konsisten": {
+    "start": "Uji sepuluh still tanpa suara. Pilih S01, S06 dan S10 untuk uji identitas sebelum memproses semua klip.",
+    "finish": "Sepuluh potongan berdurasi enam detik tersambung menjadi satu menit yang bisa diputar ulang.",
+    "proof": "Rencana 1.440 frame, sembilan sambungan dan biaya per putaran diperiksa terhadap mode input yang didokumentasikan.",
+    "limit": "Panel merupakan ilustrasi. Belum ada generasi berbayar atau uji warna dari footage model.",
+    "production": {
+      "id": 62,
+      "kind": "film",
+      "heading": "Kiriman Pagi · Pilih acuan untuk tiap cut",
+      "label": "Storyboard",
+      "columns": [
+        "Situasi",
+        "Pilihan",
+        "Batasnya"
+      ],
+      "rows": [
+        [
+          "Sudut baru",
+          "References dengan M0 dan plate sesuai lokasi",
+          "Model bebas mengubah komposisi. Periksa arah tatapan."
+        ],
+        [
+          "Posisi tangan penting",
+          "Image-to-video dengan still awal S07",
+          "Bentuk bisa melenceng setelah awal yang tepat."
+        ],
+        [
+          "Amplop menyentuh meja",
+          "First dan last frame S08",
+          "Periksa frame tengah. Dua pose jauh bisa melebur."
+        ],
+        [
+          "Kamera tetap bergerak",
+          "PNG terakhir yang tajam dari take yang sama",
+          "Jangan lanjutkan jika alis, tas atau cahaya sudah berubah."
+        ],
+        [
+          "Pindah ruangan",
+          "Kembali ke master dan plate B",
+          "Potong saat kusen menutupi layar untuk menyamarkan perubahan."
+        ]
+      ],
+      "resources": [
+        "storyboard.svg",
+        "shot-list.csv",
+        "sambungan.csv",
+        "biaya.csv",
+        "prompt-video.txt",
+        "prompt-produksi.md"
+      ],
+      "models": [
+        "ChatGPT",
+        "Kling",
+        "Higgsfield",
+        "Runway",
+        "Gemini"
+      ],
+      "access": [
+        "credits",
+        "subscription",
+        "service"
+      ]
+    }
+  },
+  "game-open-world-3d-dengan-ai": {
+    "start": "Di folder hasil ekstraksi buka pulau/index.html. Gunakan WASD atau stik, seret untuk melihat, lalu tekan E atau Aksi dekat bunga.",
+    "finish": "Petik dua bunga, masuk ke pondok merah dan nyalakan lentera. Keluar lagi, uji rute terbalik lalu terapkan perubahan kamu di pulau/kendali.js dan pulau/dunia.js.",
+    "proof": "Chrome melewati dua kebun, menyelesaikan misi dan keluar dari pondok. Uji rotasi 35 sampel memeriksa garis pandang ke dinding. Stik dan kamera diuji dalam emulasi sentuh 390 px.",
+    "limit": "Ini satu pulau kecil yang bisa dijelajahi bebas. Starter memakai mesh buatan sendiri dan tabrakan pada bidang datar. Belum diuji di HP fisik, layanan Meshy atau hosting publik.",
+    "production": {
+      "id": 63,
+      "kind": "game",
+      "heading": "Peta kerja Pulau Lintang",
+      "label": "Game 3D yang bisa dimainkan",
+      "columns": [
+        "Sistem",
+        "Lokasi kode",
+        "Kapan bisa lanjut"
+      ],
+      "rows": [
+        [
+          "Peta & skala",
+          "dunia.js · dinding dan tumbuh",
+          "Jalur dua kebun terbuka. Bukaan pintu lebih lebar dari badan pemain."
+        ],
+        [
+          "Gerak",
+          "kendali.js · simulasi dan boleh",
+          "Kecepatan diagonal setara gerak lurus. Lari tidak menembus dinding."
+        ],
+        [
+          "Kamera",
+          "dunia.js · ikuti dan cruza",
+          "Atap terbuka saat masuk. Putaran penuh tidak terhalang dinding."
+        ],
+        [
+          "Tujuan",
+          "dunia.js · dekat dan aksi",
+          "Kedua bunga bisa diambil dalam urutan apa pun. Lampu baru menyala sesudahnya."
+        ],
+        [
+          "Versi HP",
+          "kendali.js · pasang",
+          "Gerak dan putaran kamera tidak saling merebut sentuhan. Peta bisa ditutup."
+        ]
+      ],
+      "resources": [
+        "DESAIN-GAME.md",
+        "peta.csv",
+        "PROMPT-ASET.md",
+        "pulau/kendali.js",
+        "pulau/dunia.js",
+        "UJI-PERFORMA.md"
+      ],
+      "models": [
+        "ChatGPT",
+        "Claude",
+        "Meshy"
+      ],
+      "access": [
+        "free",
+        "freemium",
+        "credits",
+        "source",
+        "service"
+      ],
+      "comparison": {
+        "title": "Uji kamera di Pulau Lintang",
+        "stills": [
+          {
+            "file": "uji-pondok.webp",
+            "caption": "Uji pondok · periksa jarak kamera dan dinding",
+            "src": "/workflow-kits/game-open-world-3d-dengan-ai-view-0.webp"
+          }
+        ],
+        "note": ""
+      }
+    }
+  },
+  "motion-graphics-claude-remotion": {
+    "start": "Ekstrak proyek, buka terminal di folder package.json, jalankan npm install lalu npm run studio. Periksa komposisi Arus sebelum meminta Claude mengubahnya.",
+    "finish": "npm run render menghasilkan film.mp4 berdurasi 10 detik. Titik akhir, judul dan pusaran harus terbaca bersamaan.",
+    "proof": "Remotion 4.0.553 merender 300 frame 1280 × 720. Video H.264 dan efek AAC diperiksa. Jarak antarhuruf dikoreksi sesudah melihat versi pertama.",
+    "limit": "Render proyek diuji langsung. Sesi Claude Code memakai akun pengguna dan belum dijalankan di sini.",
+    "production": {
+      "id": 64,
+      "kind": "motion",
+      "heading": "Dari titik ke identitas ARUS",
+      "label": "Hasil Remotion",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–25",
+          "Delapan titik merapat",
+          "Antisipasi f4–16, lepas ke luar",
+          "Ketuk f17"
+        ],
+        [
+          "f26–74",
+          "Pita tumbuh melingkar",
+          "Stagger 0,68 frame per keping",
+          "Sapu f33 lalu hantam f53"
+        ],
+        [
+          "f75–137",
+          "Pusaran membelok",
+          "Rotasi bertahap menuju kurva balik",
+          "Sapu f76 dan ketuk f102"
+        ],
+        [
+          "f138–178",
+          "Bidang warna menyapu",
+          "Bézier simetris, wipe miring",
+          "Sapu f145"
+        ],
+        [
+          "f179–299",
+          "ARUS dan titik hijau",
+          "Huruf berjarak 5 frame, damping titik 14",
+          "Aksen f179 lalu ketukan bertahap"
+        ]
+      ],
+      "resources": [
+        "src/index.jsx",
+        "bunyi.mjs",
+        "package.json",
+        "ARAH-GERAK.md",
+        "timeline.csv",
+        "skills/motion-graphics-claude-remotion/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "subscription",
+        "api",
+        "noGPU",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/motion-graphics-claude-remotion-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/motion-graphics-claude-remotion-view-1.webp"
+          }
+        ],
+        "note": "Bandingkan f262. Tracking awal −14 px membuat beberapa huruf menyatu. Versi uji kedua memakai −8 px, ukuran nama 169 px, dan menggeser pusat Cangkang sembilan piksel ke kanan di posisi akhir. Jangan memindahkan titik hijau sebelum memastikan kerning terbaca."
+      }
+    }
+  },
+  "explainer-3d-threejs": {
+    "start": "Buka terminal di folder proyek. Jalankan npm install lalu npm run studio. Buka http://127.0.0.1:4338 dan geser ke f139.",
+    "finish": "Jalankan npm run render untuk menghasilkan kipas.mp4. Gabungkan efek.wav menjadi aliran.mp4, 10 detik.",
+    "proof": "Scene 3D dirender dari Chrome melalui Playwright pada 240 frame. Jarak kamera dan garis penunjuk diubah agar label Pelindung bebas dari model.",
+    "limit": "Ilustrasi edukasi dengan bentuk sederhana. Panah tidak mengukur debit udara dan bukan hasil simulasi fluida.",
+    "production": {
+      "id": 65,
+      "kind": "motion",
+      "heading": "Satu sumbu untuk empat komponen",
+      "label": "Render Three.js",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–47",
+          "Kipas utuh",
+          "Pelindung sedikit mundur pada f39",
+          "Sapuan awal"
+        ],
+        [
+          "f48–107",
+          "Empat bagian terpisah",
+          "Motor lebih dulu, pelindung f54 dan f58",
+          "Aksen f53 dan f85"
+        ],
+        [
+          "f108–179",
+          "Bilah dan panah udara",
+          "Label bertahap dan panah bergerak ke kanan",
+          "Sapuan f101 lalu f172"
+        ],
+        [
+          "f180–239",
+          "Perakitan kembali",
+          "Smoothstep hingga f221, tanpa spring poros",
+          "Sapu f198"
+        ]
+      ],
+      "resources": [
+        "kipas.mjs",
+        "studio.mjs",
+        "render.mjs",
+        "ARAH-GERAK.md",
+        "timeline.csv",
+        "skills/explainer-3d-threejs/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/explainer-3d-threejs-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/explainer-3d-threejs-view-1.webp"
+          }
+        ],
+        "note": "Label Pelindung pada f136 semula menimpa kisi. Radius kamera horizontal diubah dari 10,2 ke 11,35 dan baseline label dari y632 ke y654. Komponen sekarang tetap terhubung ke teksnya lewat garis."
+      }
+    }
+  },
+  "animasi-edukasi-manim": {
+    "start": "Siapkan lingkungan Python terpisah, instal requirements.txt lalu render kelas Juring dari juring.py. Baca BUKTI.md untuk memeriksa penjelasan.",
+    "finish": "Keluaran utama berupa media/videos/juring/720p30/juring.mp4, 15 detik. Gabungkan efek.wav bila memerlukan versi bersuara.",
+    "proof": "Manim Community 0.22.1 di Python 3.11.9 merender 450 frame. Urutan pemetaan juring dibalik setelah uji pertama memperlihatkan banyak lintasan silang.",
+    "limit": "Susunan berhingga merupakan pendekatan ke persegi panjang. Video mengajarkan intuisi geometri. Bukti limit ringkas tersedia di paket.",
+    "production": {
+      "id": 66,
+      "kind": "motion",
+      "heading": "Bagaimana satu persamaan terungkap",
+      "label": "Hasil Manim",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–59",
+          "Lingkaran dan jari-jari",
+          "Tulis pertanyaan, munculkan radius",
+          "Ketuk f23"
+        ],
+        [
+          "f60–149",
+          "Dua kelompok warna",
+          "Ganti radius dengan 20 juring",
+          "Aksen f73"
+        ],
+        [
+          "f150–254",
+          "Juring tersusun bergantian",
+          "Stagger 20 persen dan kurva kubik",
+          "Sapuan f150"
+        ],
+        [
+          "f255–359",
+          "Busur dan tinggi",
+          "Sorotan muncul sesudah bentuk diam",
+          "Aksen f253 lalu sapu f305"
+        ],
+        [
+          "f360–449",
+          "Persamaan akhir",
+          "Tulisan terakhir masuk selama 1,2 detik",
+          "Ketuk f394 lalu jeda"
+        ]
+      ],
+      "resources": [
+        "juring.py",
+        "requirements.txt",
+        "BUKTI.md",
+        "ARAH-GERAK.md",
+        "timeline.csv",
+        "skills/animasi-edukasi-manim/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/animasi-edukasi-manim-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/animasi-edukasi-manim-view-1.webp"
+          }
+        ],
+        "note": "Di f210 semua juring semula bertumpuk karena lintasan dari dua sisi saling silang. Pemetaan j sekarang membalik urutan kelompok atas dan mengangkat dua baris ke sisi berlawanan. Luas sektor tetap sama."
+      }
+    }
+  },
+  "iklan-produk-cinematic-blender": {
+    "start": "Ekstrak ZIP lalu buka kala.blend di Blender 5.2. Tekan Numpad 0 dan lihat frame 29, 96 dan 193. Untuk membuat scene ulang, gunakan iklan.py di folder terpisah.",
+    "finish": "Setelah 216 PNG selesai, gabungkan dengan efek.wav menjadi kala.mp4. Nama dan varian produk harus terbaca pada packshot akhir.",
+    "proof": "Tiga kamera dan material dibuat lewat Python Blender. EEVEE merender 216 frame 1280 × 720. Jarak huruf, arah strip light dan tekstur jeruk diperbaiki setelah uji still.",
+    "limit": "Model dan merek fiktif. Contoh tidak mewakili formula, dimensi pabrik, simulasi cairan atau persetujuan iklan komersial.",
+    "production": {
+      "id": 67,
+      "kind": "motion",
+      "heading": "Blocking dan ritme pengambilan gambar KALA",
+      "label": "Render Blender",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f1–48",
+          "Detail embun dan nama",
+          "Putar −54° menuju −8° dengan perlambatan",
+          "Desis ringan di awal"
+        ],
+        [
+          "f49–95",
+          "Kaleng berputar di udara",
+          "Ancang-ancang f54, jeruk kedua tertinggal 5 frame",
+          "Benturan f49 dan desis"
+        ],
+        [
+          "f96–136",
+          "Jeruk turun di dua sisi",
+          "Kurva Bézier menahan akhir putaran",
+          "Sapuan menjelang cut"
+        ],
+        [
+          "f137–185",
+          "Tiba di meja",
+          "Pantulan pendek f165–172–185",
+          "Kontak pada f165 Blender"
+        ],
+        [
+          "f186–216",
+          "Packshot akhir",
+          "Tidak ada rotasi logo, tahan 31 frame",
+          "Biarkan desis mereda"
+        ]
+      ],
+      "resources": [
+        "kala.blend",
+        "iklan.py",
+        "STUDIO.md",
+        "ARAH-GERAK.md",
+        "timeline.csv",
+        "skills/iklan-produk-cinematic-blender/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/uji-awal.webp",
+            "caption": "Uji awal",
+            "src": "/workflow-kits/iklan-produk-cinematic-blender-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/iklan-produk-cinematic-blender-view-1.webp"
+          }
+        ],
+        "note": "Frame Blender dihitung mulai 1. Bandingkan f43 dan f180. Lantai licin pada uji pertama memantulkan kotak lampu dan garis logo menempel. Versi final memakai roughness Panggung 0,67 dengan coat nol serta spasi logo 1,08. Lensa B berubah dari 52 ke 45 mm untuk memberi ruang pada gerak jeruk."
+      }
+    }
+  },
+  "bedah-kurva-motion-design": {
+    "start": "Instal requirements.txt di lingkungan Python. Jalankan bedah.py pada acuan.mp4 lalu banding.py untuk melihat grafik dan hasil.",
+    "finish": "Buka kurva.csv, kurva.png, arah-baru.mp4 dan perbandingan.mp4. Periksa ancang-ancang pada f20, titik tengah f42 serta puncak f67.",
+    "proof": "Klip latihan dibuat lokal lalu 144 frame hasil encoding dibaca kembali. Data menunjukkan overshoot 7,16 persen. Kurva dipakai untuk render grafis kedua dan perbandingan.",
+    "limit": "Mengukur pusat piksel berdasarkan warna. Benda harus terisolasi dan bergerak mendatar. Pan kamera, perubahan skala atau occlusion dapat mengacaukan hasil. Tidak mengidentifikasi preset asli.",
+    "production": {
+      "id": 68,
+      "kind": "motion",
+      "heading": "Bukti waktu dari 144 frame",
+      "label": "Kurva dari video",
+      "columns": [
+        "Frame",
+        "Aksi di layar",
+        "Kurva dan ritme",
+        "Cue suara"
+      ],
+      "rows": [
+        [
+          "f0–20",
+          "Gerak mundur",
+          "Progres negatif, minimum f20",
+          "Ketuk f6"
+        ],
+        [
+          "f21–42",
+          "Laju meningkat",
+          "Progres melewati 0,5 pada f42",
+          "Sapu f22"
+        ],
+        [
+          "f43–67",
+          "Melewati target",
+          "Puncak f67 mencapai sekitar 1,0716",
+          "Aksen f51 dan f63"
+        ],
+        [
+          "f68–143",
+          "Pantulan mengecil",
+          "Panah menyusul tiap dua indeks",
+          "Ketuk f78 lalu sapu f99"
+        ]
+      ],
+      "resources": [
+        "acuan.mp4",
+        "bedah.py",
+        "banding.py",
+        "hasil/kurva.csv",
+        "timeline.csv",
+        "skills/bedah-kurva-motion-design/SKILL.md"
+      ],
+      "models": [
+        "Claude"
+      ],
+      "access": [
+        "free",
+        "noGPU",
+        "service",
+        "source",
+        "skill"
+      ],
+      "comparison": {
+        "title": "Perbandingan render",
+        "stills": [
+          {
+            "file": "breakdown/linear.webp",
+            "caption": "Kontrol linear",
+            "src": "/workflow-kits/bedah-kurva-motion-design-view-0.webp"
+          },
+          {
+            "file": "breakdown/revisi.webp",
+            "caption": "Revisi",
+            "src": "/workflow-kits/bedah-kurva-motion-design-view-1.webp"
+          }
+        ],
+        "note": "Kontrol linear dibuat oleh pembanding.py. F20–62 memakai garis lurus tanpa mundur atau melewati titik akhir. Versi terukur mengambil kurva dari kurva.csv. Bandingkan luas cincin saat f20 dan posisi panah saat f67. Semua bentuk, warna dan jumlah elemen tetap sama."
+      }
+    }
   }
 }

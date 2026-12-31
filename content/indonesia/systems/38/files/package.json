@@ -1,0 +1,18 @@
+{
+  "name": "nurailabs-peringkat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "suara": "node bunyi.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "still": "remotion still src/index.jsx Peringkat still.png --frame=315",
+    "render": "remotion render src/index.jsx Peringkat film.mp4 --concurrency=2 --codec=h264 --crf=17"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "@remotion/media": "4.0.553",
+    "remotion": "4.0.553",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  }
+}

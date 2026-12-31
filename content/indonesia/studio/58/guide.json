@@ -1,9 +1,9 @@
 {
   "id": 58,
   "slug": "youtube-multibahasa",
-  "title": "Subtitle Indonesia dan Inggris untuk Satu Video YouTube",
+  "title": "Cara Bikin Subtitle YouTube Bahasa Indonesia dan Inggris",
   "description": "Siapkan judul, deskripsi, serta subtitle dalam bahasa Indonesia dan Inggris. Uji apakah penonton sempat membaca terjemahan sebelum tampilan layar berganti.",
-  "minutes": 55,
+  "minutes": 65,
   "category": "business",
   "related": [
     30,
@@ -110,6 +110,20 @@
       "output": "Paket lokalisasi dua bahasa",
       "check": "Pilih salah satu bahasa di pemutar dan pastikan hanya trek pilihan yang muncul.",
       "fix": "Jika unggahan ditolak, cek format UTF-8, waktu akhir dan header. Pertahankan file lokal selama pemeriksaan."
+    },
+    {
+      "title": "Tes dengan penonton yang membaca bahasa kedua",
+      "tool": "Pemutar subtitle",
+      "purpose": "Uji apakah penonton bisa melakukan aksi dari subtitle.",
+      "actions": [
+        "Putar video tanpa suara menggunakan en.vtt. Minta penguji menunjuk tombol yang disebut pada detik 5. Catat keterlambatan dan kata yang dicari di cek-cue.csv.",
+        "Pendekkan frasa yang terlambat dibaca. Periksa lagi id.vtt dan en.vtt pada pergantian layar. Untuk video sendiri, cek bahasa bawaan di Studio sebelum menerbitkan."
+      ],
+      "prompt": "Periksa tiga cue {{PROYEK}}. Tulis versi Inggris ringkas dengan nama tombol tetap dalam bahasa Indonesia. Hitung panjang karakter dibagi durasi dan prioritaskan pemotongan cue terpadat.",
+      "input": "Paket lokalisasi dua bahasa",
+      "output": "Dua trek dengan catatan keterbacaan",
+      "check": "Penguji bisa menemukan Kopi Susu tanpa mendengar narasi asli.",
+      "fix": "Pertahankan nama tombol dan hapus kata pengantar."
     }
   ],
   "troubleshooting": [

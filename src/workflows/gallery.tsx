@@ -21,9 +21,17 @@ const labels: Record<string, string> = {
   Beginner: "Pemula",
   Intermediate: "Menengah",
   Advanced: "Lanjutan",
-  "$0 local": "Contoh gratis",
-  Paid: "Berbayar",
-  "No code": "Tanpa kode",
+  free: "Gratis",
+  freemium: "Freemium",
+  subscription: "Subscription",
+  credits: "Bayar per generate",
+  api: "Pemakaian API",
+  phone: "Bisa pakai HP",
+  noGPU: "Tanpa GPU khusus",
+  service: "Bisa dijual sebagai jasa",
+  source: "Download source code",
+  skill: "Download AI skill",
+  "No code": "Tanpa coding",
   "Code edits": "Edit kode",
   "Under 45 min": "Di bawah 45 menit",
   "45–90 min": "45–90 menit",
@@ -33,6 +41,10 @@ const empty = {
   q: "",
   difficulty: "",
   cost: "",
+  platform: "",
+  device: "",
+  resource: "",
+  service: "",
   tool: "",
   time: "",
   code: "",
@@ -47,7 +59,7 @@ const norm = (t: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 const unique = (values: string[]) => [...new Set(values)].sort();
-const feature = [61, 41, 26];
+const feature = [1, 64, 8, 63, 67, 22];
 export function Gallery({
   items,
   category,
@@ -78,11 +90,22 @@ export function Gallery({
     const initial = { ...empty };
     for (const k of Object.keys(initial) as (keyof typeof initial)[])
       initial[k] = query.get(k) || "";
+    if (initial.cost === "$0 local") initial.cost = "free";
+    if (initial.cost === "Paid") initial.cost = "subscription";
     set(initial);
     show(
-      ["cost", "difficulty", "tool", "time", "code", "output"].some((k) =>
-        query.has(k),
-      ),
+      [
+        "cost",
+        "difficulty",
+        "tool",
+        "time",
+        "code",
+        "output",
+        "platform",
+        "device",
+        "resource",
+        "service",
+      ].some((k) => query.has(k)),
     );
     mount(true);
     return () => window.removeEventListener("hashchange", redirect);
@@ -111,6 +134,8 @@ export function Gallery({
         w.slug,
         w.description,
         ...w.tags,
+        ...w.models,
+        ...w.access.map((k) => labels[k] || k),
         ...w.inputs,
         ...w.outputs,
         categories[w.category],
@@ -123,7 +148,10 @@ export function Gallery({
       (!f.difficulty || w.difficulty === f.difficulty) &&
       (!f.tool || [...w.requiredTools, ...w.optionalTools].includes(f.tool)) &&
       (!f.output || w.outputs.includes(f.output)) &&
-      (!f.cost || w.paid === (f.cost === "Paid")) &&
+      (!f.platform || w.models.includes(f.platform)) &&
+      [f.cost, f.device, f.resource, f.service].every(
+        (k) => !k || w.access.includes(k),
+      ) &&
       (!f.code || w.coding === (f.code === "Code edits")) &&
       (!f.time ||
         (f.time === "Under 45 min"
@@ -184,6 +212,10 @@ export function Gallery({
     f.tool,
     f.code,
     f.cost,
+    f.platform,
+    f.device,
+    f.resource,
+    f.service,
   ].filter(Boolean).length;
   return (
     <div lang="id" className={s.library}>
@@ -202,8 +234,9 @@ export function Gallery({
               untuk proyekmu.
             </h1>
             <p>
-              Coba demo, sesuaikan prompt, lalu unduh
-              <br className={s.break} /> bahan latihan untuk mencoba sendiri.
+              Dari film anime hingga game 3D. Pelajari prosesnya,{" "}
+              <br className={s.break} /> sesuaikan prompt, dan unduh file
+              proyeknya.
             </p>
             <a
               className={s.download}
@@ -275,7 +308,21 @@ export function Gallery({
             "Intermediate",
             "Advanced",
           ])}
-          {select("cost", "Biaya", ["$0 local", "Paid"])}
+          {select("cost", "Biaya", [
+            "free",
+            "freemium",
+            "subscription",
+            "credits",
+            "api",
+          ])}
+          {select(
+            "platform",
+            "Platform AI",
+            unique(items.flatMap((w) => w.models)),
+          )}
+          {select("device", "Perangkat", ["phone", "noGPU"])}
+          {select("resource", "File proyek", ["source", "skill"])}
+          {select("service", "Peluang jasa", ["service"])}
           {select(
             "tool",
             "Alat",
@@ -290,6 +337,11 @@ export function Gallery({
           ])}
           {select("code", "Coding", ["No code", "Code edits"])}
           {select("output", "Hasil", outputs)}
+          <p className={s.filterHelp}>
+            Platform mencakup jalur utama dan alternatif yang dibahas. Langganan
+            belum tentu mencakup seluruh kredit atau biaya API. Filter gratis
+            berlaku untuk pengerjaan proyek. Semua panduan bebas diunduh.
+          </p>
           <button className={s.clear} onClick={() => set(empty)}>
             Atur ulang filter
           </button>

@@ -1,5 +1,11 @@
 # Audit produksi film dan gerak, 31 Desember 2026
 
+## Revisi jalur produksi
+
+Panduan 1–5, 7 dan 26–28 memisahkan produksi nyata dari latihan. Kode lama tetap dapat dicoba lewat LATIHAN-LOKAL.md. Nomor 1 memuat ilustrasi peron, animatik lokal 45 detik dan daftar produksi sembilan shot. Nomor 62 menggunakan storyboard ilustratif, sepuluh shot dan sembilan sambungan. Tidak ada kredit generasi yang dibelanjakan. Nomor 36, 38 dan 40 sekarang diuji di [motion design](../id-motion-design/QA.md).
+
+## Catatan uji latihan sebelum revisi
+
 Lima belas panduan dengan 73 tahap dan 15 aplikasi HTML lokal diperiksa ulang. Nomor 1–6, 26–28, 36, 37 dan 39 menyelesaikan jalur lokal. Nomor 7 dan 40 melewati uji teknis sebagian. Nomor 30 tetap memerlukan akses eksternal. Tidak ada pembelian, publikasi, pembuatan klon suara, generasi musik atau pengiriman foto dan audio ke model.
 
 ## Cara mengulang
