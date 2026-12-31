@@ -1,4 +1,4 @@
-# Bikin prototipe micro-SaaS untuk revisi video bertanda waktu
+# Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu
 
 ## Bahan
 

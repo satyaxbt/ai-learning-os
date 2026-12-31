@@ -1,7 +1,7 @@
 {
   "id": 24,
   "slug": "agen-riset-x-dan-web",
-  "title": "Bikin agen riset yang memantau X dan web",
+  "title": "Agen Riset untuk Memantau X dan Web",
   "description": "Pantau JSON Feed lewat satu perintah, bandingkan perubahan dengan arsip dan tambahkan satu postingan X lewat API resmi jika punya akses.",
   "category": "research",
   "minutes": 30,
@@ -65,7 +65,7 @@
         "Buka contoh-feed.json dan cari dua URL dalam items. Jalankan perintah di bawah dua kali di folder hasil ekstraksi.",
         "Periksa latihan.txt. Setiap eksekusi menambah satu baris per URL. Perhatikan dua laporan berbeda dengan waktu di nama file."
       ],
-      "prompt": "Susun daftar pantau {{TOPIK}} untuk {{PERIODE}}. Gunakan URL yang gue berikan saja. Pisahkan sumber primer, komentar dan tautan tak terbaca. Jelaskan satu perubahan yang layak masuk laporan.",
+      "prompt": "Susun daftar pantau {{TOPIK}} untuk {{PERIODE}}. Gunakan URL yang saya berikan saja. Pisahkan sumber primer, komentar dan tautan tak terbaca. Jelaskan satu perubahan yang layak masuk laporan.",
       "output": "contoh-feed.json, latihan.txt dan dua laporan",
       "check": "Laporan pertama memuat dua tanda Baru dan laporan kedua dua tanda Sama.",
       "fix": "Kalau ada dua URL untuk sumber sama, buka dan pastikan alamat permanennya.",

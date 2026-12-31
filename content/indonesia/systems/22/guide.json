@@ -1,7 +1,7 @@
 {
   "id": 22,
   "slug": "claude-code-dan-codex",
-  "title": "Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa",
+  "title": "Kolaborasi Claude Code dan Codex dalam Satu Proyek",
   "description": "Pisahkan implementasi dan tes pencarian menu, lalu gabungkan hasil kedua agen jadi aplikasi terminal dengan laporan tes.",
   "category": "automation",
   "minutes": 40,

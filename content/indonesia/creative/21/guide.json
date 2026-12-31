@@ -1,7 +1,7 @@
 {
   "id": 21,
   "slug": "ikon-transit-kota",
-  "title": "Bikin satu paket ikon yang konsisten",
+  "title": "Paket Ikon dengan Gaya yang Konsisten",
   "description": "Buat paket 24 ikon aplikasi. Sesuaikan nama, jalur, tebal serta warna, lalu unduh SVG tunggal atau pustaka simbol.",
   "category": "design",
   "tags": [
@@ -20,10 +20,10 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
@@ -39,7 +39,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, ikon pertama diganti Rumah dan ID baru muncul di ekspor. Jumlah 24 simbol dan lebar 16 pada SVG tunggal juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -110,11 +110,11 @@
     },
     {
       "title": "Ubah satu ikon lalu terapkan sistem garis",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Ganti nama dan bentuk yang diperlukan. Setiap baris mengisi satu simbol di bidang 24 × 24. Awali nama dengan huruf, tanpa spasi. Hindari karakter non-ASCII agar ID mudah dipakai di HTML.",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Ganti nama dan bentuk yang diperlukan. Setiap baris mengisi satu simbol di bidang 24 × 24. Awali nama dengan huruf, tanpa spasi. Hindari karakter non-ASCII agar ID mudah dipakai di HTML.",
       "tool": "Browser",
       "input": "Paket 24 ikon",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.",
         "Mulai dengan mengganti seluruh baris Bus menjadi Rumah | M3 11L12 3L21 11V21H3Z. Tanda | memisahkan nama dari perintah gambar. Jangan tambahkan baris ke-25.",
         "Pilih tebal 1,8 sebagai awal. Pertahankan bentuk di dalam bidang 24 × 24. Untuk perubahan lain, kelompokkan nama menurut fungsi dan ganti baris satu per satu.",
         "Masukkan nama berbeda, maksimal 24 karakter tanpa spasi. Uji di 16 piksel. Lihat apakah sudut atap Rumah masih jelas.",
@@ -132,14 +132,14 @@
       "input": "Pratinjau paket-ikon.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk paket-ikon-proyek.html. Tekan Unduh hasil untuk paket-ikon.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin paket-ikon.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin paket-ikon.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Untuk contoh Rumah, pilih ukuran 16 lalu klik Rumah. Buka Rumah.svg. Dalam simbol.svg gunakan editor teks untuk mencari id=\"Rumah\".",
         "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk paket-ikon.html milik {{APLIKASI}}. Fokus pada {{PASANGAN}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Nama baru muncul sebagai tombol ikon. Setiap simbol tetap bisa diekspor sendiri maupun dalam satu pustaka.",
+      "prompt": "Siapkan pemeriksaan akhir untuk paket-ikon.html milik {{APLIKASI}}. Fokus pada {{PASANGAN}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Nama baru muncul sebagai tombol ikon. Setiap simbol tetap bisa diekspor sendiri maupun dalam satu pustaka.",
       "output": "paket-ikon.html dan simbol.svg",
       "check": "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
-      "fix": "Buka paket-ikon-proyek.html lalu klik Buat versi lo. Periksa nomor baris pada pesan galat. Hapus spasi dalam nama, bandingkan ID tanpa membedakan huruf besar dan kecil, lalu cek pemisah |. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka paket-ikon-proyek.html lalu klik Ubah contoh. Periksa nomor baris pada pesan galat. Hapus spasi dalam nama, bandingkan ID tanpa membedakan huruf besar dan kecil, lalu cek pemisah |. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -164,7 +164,7 @@
   ],
   "delivery": [
     "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
-    "Simpan paket-ikon-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan paket-ikon-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
   ],
   "advanced": [

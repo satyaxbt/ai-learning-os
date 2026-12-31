@@ -63,7 +63,7 @@ function draw(j=0){
  aktif=j;
  const [angle,tilt,size]=preset[j];
  $('#putar').value=Math.round(angle*100);$('#tinggi').value=Math.round(tilt*100);$('#zoom').value=size;
- $('#pilihan').textContent='Atur sudut '+['Pintu','Kasir','Meja'][j]+'. Disimpan saat lo pindah sudut.';
+ $('#pilihan').textContent='Atur sudut '+['Pintu','Kasir','Meja'][j]+'. Tersimpan saat kamu berpindah sudut.';
  const sn=Math.sin(angle),cs=Math.cos(angle),st=Math.sin(tilt),ct=Math.cos(tilt);
  const v=vertices.map(([x,y,z])=>{const a=x*cs+z*sn,d=z*cs-x*sn;return [480+size*a,423+size*(st*d-ct*y),ct*d+st*y]});
  ctx.fillStyle='#f1e8d8';ctx.fillRect(0,0,960,840);

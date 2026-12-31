@@ -1,4 +1,4 @@
-# Uji ide startup sebelum nulis kode
+# Validasi Ide Startup Sebelum Menulis Kode
 
 ## Bahan
 

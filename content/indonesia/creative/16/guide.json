@@ -1,7 +1,7 @@
 {
   "id": 16,
   "slug": "desa-pohon-threejs",
-  "title": "Bangun dunia 3D yang santai di Three.js",
+  "title": "Desa 3D Interaktif dengan Three.js",
   "description": "Bangun desa pohon 3D dengan tiga misi sendiri. Tentukan suasana awal, atur warna rumah dan tampilkan pesan penutup setelah semua lampu menyala.",
   "category": "creative",
   "tags": [
@@ -21,10 +21,10 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
   "coding": false,
   "inputs": [
@@ -39,7 +39,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, tugas tengah diubah dan terlihat di HTML baru. Mulai ulang mengembalikan progres ke nol. Rute tiga rumah dan cahaya malam juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Gunakan peta.txt untuk memberi tiga rumah fungsi berbeda. Siapkan satu kegiatan per rumah dan satu pesan penutup.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -111,11 +111,11 @@
     },
     {
       "title": "Susun rute desa sendiri",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Pilih warna atap dan tugas di setiap rumah. Tokoh mulai di tengah. Setelah tiga lampu menyala, pemain melihat pesan penutup lo.",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Pilih warna atap dan tugas di setiap rumah. Tokoh mulai di tengah. Setelah tiga lampu menyala, pemain melihat pesan penutupmu.",
       "tool": "Browser",
       "input": "Dunia interaktif siap coba",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.",
         "Isi nama desa, pilih warna baju lalu tetapkan nilai langit 0 untuk sore atau 100 untuk malam. Pilih titik di antaranya untuk senja.",
         "Gunakan kata kerja di tiap tugas. Contohnya Ambil bibit di kiri, Siram kebun di tengah dan Kembalikan alat di kanan. Beri tiap rumah warna atap berbeda. Isi pesan akhir, misalnya Kebun siap panen.",
         "Di pratinjau, selesaikan tugas tengah, mundur dua langkah, selesaikan tugas kiri, maju empat langkah dan selesaikan tugas kanan.",
@@ -123,7 +123,7 @@
       ],
       "prompt": "Susun tiga tugas desa {{DESA}} termasuk {{TUGAS}} agar bisa dikerjakan dalam urutan apa saja. Tulis teks tombol, warna atap dan pesan saat tiga lampu menyala.",
       "output": "Pratinjau desa.html",
-      "check": "Hanya rumah yang sedang didatangi yang lampunya menyala setelah tugas dilakukan. Tiga tugas selesai memunculkan pesan lo.",
+      "check": "Hanya rumah yang sedang didatangi yang lampunya menyala setelah tugas dilakukan. Tiga tugas selesai memunculkan pesanmu.",
       "fix": "Jika tombol mati, maju atau mundur sampai posisi rumah yang belum dikunjungi. Klik Mulai ulang untuk kembali ke tengah."
     },
     {
@@ -133,13 +133,13 @@
       "input": "Pratinjau desa.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk desa-proyek.html. Tekan Unduh hasil untuk desa.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin desa.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin desa.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk desa.html milik {{DESA}}. Fokus pada {{TUGAS}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Hanya rumah yang sedang didatangi yang lampunya menyala setelah tugas dilakukan. Tiga tugas selesai memunculkan pesan lo.",
+      "prompt": "Siapkan pemeriksaan akhir untuk desa.html milik {{DESA}}. Fokus pada {{TUGAS}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Hanya rumah yang sedang didatangi yang lampunya menyala setelah tugas dilakukan. Tiga tugas selesai memunculkan pesanmu.",
       "output": "desa.html",
       "check": "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
-      "fix": "Buka desa-proyek.html lalu klik Buat versi lo. Jika tombol mati, maju atau mundur sampai posisi rumah yang belum dikunjungi. Klik Mulai ulang untuk kembali ke tengah. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka desa-proyek.html lalu klik Ubah contoh. Jika tombol mati, maju atau mundur sampai posisi rumah yang belum dikunjungi. Klik Mulai ulang untuk kembali ke tengah. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -164,7 +164,7 @@
   ],
   "delivery": [
     "Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.",
-    "Simpan desa-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan desa-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi.",
     "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
   ],

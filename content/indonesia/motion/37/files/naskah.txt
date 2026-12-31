@@ -1,6 +1,6 @@
 Latihan gerak berlawanan • 12 detik
-0–3 Lo duduk di kursi beroda sambil pegang bola.
-3–6 Lempar ke kanan. Kursi lo mundur ke kiri.
+0–3 Bayangkan kamu duduk di kursi beroda sambil memegang bola.
+3–6 Lempar bola ke kanan. Kursimu bergerak ke kiri.
 6–9 Sekarang bayangkan roket.
 9–12 Gas keluar ke bawah, roket naik.
 Uji visual di frame 120 tanpa teks dan tanpa suara.

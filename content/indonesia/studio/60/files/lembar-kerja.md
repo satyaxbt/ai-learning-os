@@ -1,4 +1,4 @@
-# Uji ide layanan berbayar dari proyek open source dengan dua akun lokal
+# Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal
 
 ## Bahan
 

@@ -62,7 +62,7 @@ try {
         await p.setInputFiles(sel, pic);
         await p.waitForFunction(() =>
           document
-            .querySelector("#studio-lo")
+            .querySelector("#studio-editor")
             .shadowRoot.querySelector("#pesan")
             .textContent.includes("dibaca"),
         );
@@ -115,7 +115,7 @@ try {
                 .png()
                 .toBuffer(),
             });
-            await p.locator("#studio-lo .lampiran img").nth(i).waitFor();
+            await p.locator("#studio-editor .lampiran img").nth(i).waitFor();
             await p.fill("#teks" + i, "Label baru " + i);
           }
           break;
@@ -187,14 +187,14 @@ try {
       assert(
         await p.evaluate(() => {
           const d = document
-            .querySelector("#studio-lo")
+            .querySelector("#studio-editor")
             .shadowRoot.querySelector("dialog");
           return d.scrollWidth <= d.clientWidth + 1;
         }),
       );
       await buka(file);
       assert.equal(await p.title(), judul);
-      assert.equal(await p.locator("#studio-lo").count(), 0);
+      assert.equal(await p.locator("#studio-editor").count(), 0);
       assert(
         await p.evaluate(() => document.documentElement.scrollWidth <= 360),
       );

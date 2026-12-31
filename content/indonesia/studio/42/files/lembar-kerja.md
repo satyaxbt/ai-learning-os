@@ -1,4 +1,4 @@
-# Cari calon klien pertama meski followers masih sedikit
+# Mencari Klien Pertama dengan Contoh Karya
 
 ## Bahan
 

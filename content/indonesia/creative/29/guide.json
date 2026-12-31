@@ -1,7 +1,7 @@
 {
   "id": 29,
   "slug": "patungan-foto-struk",
-  "title": "Bikin aplikasi patungan dari foto struk",
+  "title": "Aplikasi Patungan dari Foto Struk",
   "description": "Buat kalkulator empat orang dari foto struk. Ketik baris menu tanpa JSON, cocokkan pajak dan layanan, lalu simpan rincian TXT dan JSON.",
   "category": "web",
   "tags": [
@@ -21,10 +21,10 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
@@ -41,7 +41,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, nama pertama diganti, foto lokal dimuat dan dua menu dimasukkan tanpa JSON. Total 12000 ditolak, 12001 diterima. Porsi pertama Rp5.501 tersimpan di TXT. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Siapkan foto struk PNG atau JPEG yang jelas, nama panggilan empat orang dan catatan siapa memesan apa. Untuk latihan pakai struk.png dan contoh.json.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -112,14 +112,14 @@
       "fix": "Kalau total tetap salah, periksa ulang pajak, layanan dan harga setelah potongan. Hentikan pembagian bila ada komponen di luar format."
     },
     {
-      "title": "Buat aplikasi untuk kelompok lo",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Isi empat nama panggilan. Setelah mengunduh aplikasi, buka patungan.html, pilih foto lokal dan ketik nominalnya di bagian manual. Foto dan transaksi dari sesi ini tidak ikut disimpan ke aplikasi.",
+      "title": "Buat aplikasi untuk kelompokmu",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Isi empat nama panggilan. Setelah mengunduh aplikasi, buka patungan.html, pilih foto lokal dan ketik nominalnya di bagian manual. Foto dan transaksi dari sesi ini tidak ikut disimpan ke aplikasi.",
       "tool": "Browser",
       "input": "Rincian siap dicek teman",
       "actions": [
-        "Kembali ke index.html. Tekan Buat versi lo pada bilah paling atas, lalu isi empat nama panggilan dalam urutan yang disepakati.",
+        "Kembali ke index.html. Tekan Ubah contoh pada bilah paling atas, lalu isi empat nama panggilan dalam urutan yang disepakati.",
         "Ubah nama acara dan isi empat nama panggilan berbeda. Ingat nomor 0 sampai 3 di depan tiap nama. Gunakan nomor itu saat mengisi pemesan di aplikasi hasil unduhan.",
-        "Periksa urutan nama di pratinjau. Angka awal masih memakai struk latihan. Foto dan transaksi yang lo masukkan di tampilan utama tidak disimpan ke dalam proyek HTML.",
+        "Periksa urutan nama di pratinjau. Angka awal masih memakai struk latihan. Foto dan transaksi yang kamu masukkan di tampilan utama tidak disimpan ke dalam proyek HTML.",
         "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
       ],
       "prompt": "Ubah pesanan {{ORANG}} menjadi baris Nama menu | harga total baris | ID pemesan dipisahkan koma. Terapkan {{BERSAMA}}. Jika struk tersamarkan atau belum terbaca, tandai bagian yang perlu dikonfirmasi tanpa mengisi nominal baru.",
@@ -134,16 +134,16 @@
       "input": "Pratinjau patungan.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk patungan-proyek.html. Tekan Unduh hasil untuk patungan.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin patungan.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin patungan.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Pilih foto struk sendiri di patungan.html. Angka contoh akan dibersihkan. Isikan nama, harga dan ID pemesan per baris. Contoh Nasi | 10000 | 0,1 dan di baris lain Es | 2001 | 0,1,2,3.",
         "Masukkan pajak dan layanan sesuai foto. Untuk dua baris latihan tadi, pakai 0 pada keduanya dan 12001 pada Total struk. Gunakan dan hitung harus memberi Rp5.501, Rp5.500, Rp500 dan Rp500.",
         "Untuk transaksi sendiri, cocokkan semua baris dengan bukti. Tekan Unduh tagihan TXT dan Unduh rincian JSON. Periksa setiap nama sebelum membagikan berkas.",
         "Tekan Gunakan dan hitung. Setelah muncul Cocok, simpan tagihan.txt dan patungan.json. Pastikan empat nilai bayar berjumlah sama dengan total struk."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk patungan.html milik {{ORANG}}. Fokus pada {{BERSAMA}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Nama di bagian atas dan rincian tagihan memakai urutan yang sama. Data pribadi tidak dibutuhkan selain nama panggilan.",
+      "prompt": "Siapkan pemeriksaan akhir untuk patungan.html milik {{ORANG}}. Fokus pada {{BERSAMA}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Nama di bagian atas dan rincian tagihan memakai urutan yang sama. Data pribadi tidak dibutuhkan selain nama panggilan.",
       "output": "patungan.html beserta tagihan.txt dan patungan.json",
       "check": "Tekan Gunakan dan hitung. Setelah muncul Cocok, simpan tagihan.txt dan patungan.json. Pastikan empat nilai bayar berjumlah sama dengan total struk.",
-      "fix": "Buka patungan-proyek.html lalu klik Buat versi lo. Pisahkan nama yang sama dengan inisial berbeda. Jangan kirim HTML jika nama itu perlu dirahasiakan. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka patungan-proyek.html lalu klik Ubah contoh. Pisahkan nama yang sama dengan inisial berbeda. Jangan kirim HTML jika nama itu perlu dirahasiakan. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -168,7 +168,7 @@
   ],
   "delivery": [
     "Tekan Gunakan dan hitung. Setelah muncul Cocok, simpan tagihan.txt dan patungan.json. Pastikan empat nilai bayar berjumlah sama dengan total struk.",
-    "Simpan patungan-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan patungan-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Foto adalah acuan baca manual. Empat pemesan, maksimal 60 baris dan Rp10 juta per nilai termasuk total. Tidak ada OCR lokal, transfer atau pengiriman otomatis."
   ],
   "advanced": [

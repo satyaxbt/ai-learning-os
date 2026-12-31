@@ -1,7 +1,7 @@
 {
   "id": 46,
   "slug": "avatar-vtuber-webcam",
-  "title": "Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam",
+  "title": "Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam",
   "description": "Hubungkan webcam ke robot 2D lewat MediaPipe di browser. Uji kemiringan kepala, mata dan mulut, lalu simpan pose sebagai SVG tanpa video wajah.",
   "category": "experimental",
   "minutes": 55,
@@ -29,7 +29,7 @@
   "processing": "Pelacak membutuhkan unduhan saat pertama kali dimuat. Laju respons tergantung kamera, CPU dan browser.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan WebGL, webcam dan internet untuk pengunduhan model pelacak pertama.",
   "coding": false,
   "inputs": [
@@ -84,7 +84,7 @@
       "prompt": "Periksa daftar dependensi dan alamat model {{AVATAR}}. Jelaskan apa yang diunduh dan izin yang diminta. Jangan mengirim data atau mengaktifkan layanan berbayar.",
       "output": "Aplikasi lokal",
       "check": "Tombol Aktifkan kamera siap diklik. Belum ada izin kamera yang diminta.",
-      "fix": "Jika port dipakai, tutup sesi kamera.mjs milik lo yang sebelumnya. Periksa koneksi ke jsDelivr dan Google bila model gagal dimuat.",
+      "fix": "Jika port dipakai, tutup sesi kamera.mjs yang kamu jalankan sebelumnya. Periksa koneksi ke jsDelivr dan Google bila model gagal dimuat.",
       "command": "node kamera.mjs"
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "title": "Uji kehilangan wajah",
-      "purpose": "Avatar harus bisa pulih setelah lo bergerak.",
+      "purpose": "Avatar harus bisa pulih setelah kamu bergerak.",
       "tool": "Browser",
       "input": "Hasil empat pose",
       "actions": [

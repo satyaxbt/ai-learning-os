@@ -1,7 +1,7 @@
 {
   "id": 55,
   "slug": "personal-brand-dari-nol",
-  "title": "Bangun personal brand dari eksperimen yang lo kerjakan sendiri",
+  "title": "Membangun Personal Brand dari Eksperimen Sendiri",
   "description": "Mulai dari tiga rekaman yang sudah ada di laptop. Susun seri konten dengan ciri khas yang bisa dikenal tanpa melihat nama akun.",
   "minutes": 35,
   "category": "business",
@@ -61,7 +61,7 @@
       "input": "Satu eksperimen, tiga pengamatan, penanda waktu dan batas kesimpulan",
       "actions": [
         "Tulis untuk siapa seri ini dibuat. Pilih satu pekerjaan yang punya arsip beberapa versi. Contoh awalnya menguji tiga pembuka demo kasir untuk editor pemula.",
-        "Isi Percobaan dengan frasa kerja yang bisa mengikuti kalimat “Gue coba”. Catat apa yang belum sempat diukur di kolom terakhir."
+        "Isi Percobaan dengan frasa kerja yang bisa mengikuti kalimat “Saya mencoba”. Catat apa yang belum sempat diukur di kolom terakhir."
       ],
       "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Rumuskan satu janji editorial dari arsip saya. Tunjukkan dua hal yang bisa dibuktikan dan satu hal yang belum layak saya ajarkan.",
       "output": "Fokus satu eksperimen dan batas klaim",
@@ -102,7 +102,7 @@
       "tool": "Browser dan editor teks",
       "input": "Tiga draf beserta batas kesimpulan",
       "actions": [
-        "Hilangkan nama akun sementara. Minta pembaca menandai detail yang cuma bisa ditulis orang yang melakukan percobaan itu.",
+        "Hilangkan nama akun sementara. Minta pembaca menandai detail yang hanya bisa ditulis orang yang melakukan percobaan itu.",
         "Bandingkan setiap kalimat faktual dengan bukti-editor.txt. Simpan perbaikan ke seri-final.md. Simpan arsip bukti untuk diri sendiri."
       ],
       "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Dari catatan pembaca, rangkum dua kebiasaan bahasa dan satu kebiasaan memilih contoh. Beri bukti dari dua draf berbeda untuk setiap kebiasaan.",
@@ -125,7 +125,7 @@
       "fallback": "Gabungkan dua post serupa."
     },
     {
-      "symptom": "Ciri khas cuma slang",
+      "symptom": "Gaya tulisan hanya bergantung pada bahasa gaul",
       "cause": "Kalimat meniru tren",
       "fix": "Pertahankan cara membuktikan gagasan.",
       "fallback": "Rekam penjelasan lisan sendiri dulu."
@@ -138,7 +138,7 @@
     "Arsipkan isian-55.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
   ],
   "advanced": [
-    "Tukar urutan contoh dan lihat apakah orang masih mengenali cara lo menjelaskan. Simpan pola yang efektif sebagai kartu gaya."
+    "Tukar urutan contoh dan lihat apakah orang masih mengenali gaya penjelasanmu. Simpan pola yang efektif sebagai kartu gaya."
   ],
   "sources": [
     {

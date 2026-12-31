@@ -2,7 +2,7 @@
 
 Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang sudah diekstrak, hasil yang dapat diperiksa dan bagian yang masih membutuhkan akses terpisah.
 
-## 1. Bikin film pendek anime dengan karakter yang konsisten
+## 1. Film Pendek Anime dengan Karakter yang Konsisten
 
 **Sebelum audit** Cerita berhenti pada perpindahan tempat dan cuplikan pendek.
 
@@ -14,23 +14,23 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu.
 
-## 2. Jaga wajah karakter tetap sama dari berbagai sudut kamera
+## 2. Konsistensi Wajah Karakter dari Lima Sudut Kamera
 
 **Sebelum audit** Lima wajah bawaan hanya bisa dilihat dan disimpan.
 
-**Langkah awal** Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milik lo.
+**Langkah awal** Buka index.html dan pilih PNG dari contoh/0.png sampai contoh/90.png di lima slot. Ganti satu per satu dengan potret karakter milikmu.
 
 **Hasil** Simpan versi Lima sudut dan Garis ukur sebagai bersih.png dan ukur.png. Lima wajah harus terlihat tanpa tulisan Belum diisi.
 
 **Pengujian** Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome.
 
-**Batas** Lo perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.
+**Batas** Kamu perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.
 
-## 3. Bikin lembar referensi karakter untuk produksi video AI
+## 3. Lembar Referensi Karakter untuk Video AI
 
 **Sebelum audit** Lembar Lara belum menerima aset produksi karakter lain.
 
-**Langkah awal** Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambar lo. Isi nama, palet dan catatan.
+**Langkah awal** Buka index.html. Masukkan depan.png, serong.png, tiga ekspresi dan halte.png dari contoh atau siapkan enam gambarmu. Isi nama, palet dan catatan.
 
 **Hasil** Unduh acuan.png dan tes-halte.png. Cocokkan tinggi tas, syal dan jepit di kedua hasil.
 
@@ -38,7 +38,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Gambar pose, ekspresi dan adegan uji disiapkan sendiri. Palet pada kartu mencatat warna tanpa mengecat ulang foto.
 
-## 4. Perbaiki satu adegan AI yang rusak tanpa mengulang seluruh video
+## 4. Perbaikan Satu Adegan Tanpa Mengulang Seluruh Video AI
 
 **Sebelum audit** Ekspor terakhir menggambar versi bersih dari awal. Sambungan file belum teruji.
 
@@ -50,7 +50,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Siapkan take pengganti yang cocok. Kedua video perlu ukuran dan fps tetap yang sama. Video dikodekan ulang, jalur suara pertama asal dipertahankan.
 
-## 5. Bedah video referensi jadi rencana syuting
+## 5. Dari Video Referensi ke Rencana Produksi
 
 **Sebelum audit** Catatan shot belum terhubung ke file referensi pilihan pengguna.
 
@@ -62,7 +62,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Batas shot ditandai manual. Skrip mengekstrak gambar dan durasi. Video jam adalah animatik rencana syuting.
 
-## 6. Animasikan logo tanpa merusak bentuk aslinya
+## 6. Animasi Logo Tanpa Mengubah Bentuk Asli
 
 **Sebelum audit** Logo bawaan disalin ke kode. Mengubah SVG saja belum mengubah video.
 
@@ -74,7 +74,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Menerima satu path SVG tertutup dengan aturan evenodd dalam viewBox contoh. Warna dan nama diatur di HTML.
 
-## 7. Atur gerak kamera sinematik di video AI
+## 7. Gerakan Kamera Sinematik untuk Video AI
 
 **Sebelum audit** Tiga gerak kamera tersedia di pemutar, dengan satu ekspor sebagai contoh.
 
@@ -86,11 +86,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Ilustrasi lokal memakai proyeksi berlapis. Opsi Runway Gen-4.5 perlu paket dan kredit. Generasi AI belum dijalankan.
 
-## 8. Bikin portofolio interaktif pakai AI
+## 8. Portofolio Interaktif dengan AI
 
 **Sebelum audit** Kamera dan buku membuka animasi contoh. Pemilik portofolio harus menyunting skrip untuk memasang karya.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama meja. Pilih film dan ilustrasi sendiri, lalu tulis judul serta kredit tiap karya.
 
 **Hasil** Buka meja-karya.html. Putar film sampai selesai, tutup, lalu periksa gambar dan kredit di buku.
 
@@ -98,11 +98,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Gunakan satu klip MP4 atau WebM hingga 10 MB dan satu gambar hingga 4 MB. Kodek perlu didukung perangkat penerima.
 
-## 9. Bikin website sinematik yang ceritanya bergerak saat di-scroll
+## 9. Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir
 
 **Sebelum audit** Cerita bawaan terikat ke array dan tidak ada ekspor pembaca.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.
 
 **Hasil** Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.
 
@@ -110,11 +110,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose.
 
-## 10. Ubah screenshot jadi website yang benar-benar berfungsi
+## 10. Dari Tangkapan Layar ke Website Katalog Kelas
 
 **Sebelum audit** Halaman latihan berhenti di pesan simulasi. Nama dan kelas tidak menghasilkan berkas.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Bandingkan acuan.png dengan tampilan. Masukkan jadwal tiga kelas akhir pekan, jam, warna dan cara menghubungi penyelenggara.
 
 **Hasil** Buka katalog-kelas.html. Pilih kelas, isi nama dan tekan Unduh pilihan TXT. Periksa jadwal serta kontak di pilihan-kelas.txt.
 
@@ -122,11 +122,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Acuan dibaca manual untuk templat katalog tiga kelas Sabtu atau Minggu. TXT harus diteruskan sendiri. Tidak ada pemesanan kursi atau server.
 
-## 11. Bikin website 3D interaktif dengan Three.js
+## 11. Website 3D Interaktif dengan Three.js
 
 **Sebelum audit** Tur awal cuma memperlihatkan ilustrasi. Memasukkan foto menuntut penyuntingan JavaScript dan pengiriman banyak file.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama tur, warna badan dan sudut. Pasangkan foto dan keterangan dengan Lensa, Rana dan Lampu.
 
 **Hasil** Buka tur-kamera.html. Putar model, pilih ketiga bagian dan cocokkan setiap foto dengan keterangannya.
 
@@ -134,11 +134,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Modelnya kamera saku bawaan. Foto pilihan tertanam utuh di HTML. Efek optik tidak dihitung dari adegan 3D. Browser penerima perlu WebGL 2.
 
-## 12. Bikin sistem operasi retro di dalam browser
+## 12. Simulasi Desktop Retro di Browser
 
 **Sebelum audit** Pemutar menerima audio untuk sekali pakai. Tidak ada cara membagikan desktop dengan catatan awal dan rekaman.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul dan catatan awal. Untuk menyertakan rekaman, pilih audio di editor sebelum mengunduh.
 
 **Hasil** Buka warnet.html. Putar rekaman, tulis catatan, tekan Unduh TXT dan bandingkan catatan.txt dengan isian terakhir.
 
@@ -146,11 +146,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Ini desktop dalam browser. Audio sesi tidak disimpan. File HTML berisi rekaman yang dimasukkan lewat editor. Penyimpanan lokal bisa ditolak browser.
 
-## 13. Bikin landing page SaaS dengan animasi khusus
+## 13. Landing Page SaaS dengan Animasi Interaktif
 
 **Sebelum audit** Perhitungan terpaku pada lima hari berisi empat jam. Pengunjung tidak bisa membawa jadwal keluar.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.
 
 **Hasil** Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.
 
@@ -158,11 +158,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja.
 
-## 14. Ubah desain statis jadi pengalaman interaktif
+## 14. Dari Poster Statis ke Jadwal Festival Interaktif
 
 **Sebelum audit** Poster bisa dicoba tapi daftar panggung dan jam hanya bisa diganti di dalam skrip.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi judul acara, tanggal, lokasi, zona waktu dan satu baris untuk tiap sesi. Pisahkan kolom dengan tanda |.
 
 **Hasil** Buka jadwal-acara.html. Pilih dua sesi yang tidak bentrok, tekan Simpan jadwal dan cek isi rute.txt.
 
@@ -170,11 +170,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Satu tanggal dan zona waktu per poster. Waktu berjalan antarpanggung belum diperhitungkan. Tidak ada reservasi tiket.
 
-## 15. Bikin game browser sampai bisa dimainkan bareng teman bergantian
+## 15. Game Browser untuk Dua Pemain Bergiliran
 
 **Sebelum audit** Kedua pemain hanya punya nama A dan B. Mengubah tempo memerlukan penyuntingan JavaScript.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.
 
 **Hasil** Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.
 
@@ -182,11 +182,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring.
 
-## 16. Bangun dunia 3D yang santai di Three.js
+## 16. Desa 3D Interaktif dengan Three.js
 
 **Sebelum audit** Desa hanya menjalankan tiga tugas bawaan. Membuat versi tema lain menuntut penyuntingan kode.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama desa, tiga tugas rumah dan pesan akhir. Pilih warna atap serta kondisi awal dari sore ke malam.
 
 **Hasil** Buka desa.html. Selesaikan misi di tengah, kiri lalu kanan. Baca pesan akhir dan tekan Mulai ulang untuk memadamkan ketiga lampu.
 
@@ -194,11 +194,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Dunia mengikuti jalur lima titik dengan tiga rumah. Pemain tidak bisa berjalan bebas. Kemajuan hanya berlaku untuk satu sesi.
 
-## 17. Ubah karakter 2D jadi karakter 3D yang bisa dimainkan
+## 17. Dari Sketsa 2D ke Karakter 3D yang Bisa Dimainkan
 
 **Sebelum audit** Robot bisa dimainkan tapi sketsa baru tidak mengubah geometri. Perlu cara menerjemahkan ukuran gambar menjadi volume.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.
 
 **Hasil** Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah.
 
@@ -206,23 +206,23 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB.
 
-## 18. Bikin satu set aset 3D untuk satu dunia game
+## 18. Satu Set Aset 3D yang Konsisten untuk Game
 
 **Sebelum audit** Ukuran set dan lima material terkunci. Data ekspor masih membawa pergeseran panggung.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Tetapkan tinggi bangku dalam sentimeter. Pilih warna kayu, permukaan, aksen dan keramik untuk seluruh set.
 
-**Hasil** Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set pilihan lo.
+**Hasil** Buka aset-warung.html, tekan Unduh set 3D dan buka warung.json. Periksa sepuluh grup anak serta nama set yang kamu pilih.
 
 **Pengujian** Di Chrome, tinggi bangku 50 cm cocok dengan skala grup 50/45. JSON hasil unduhan memuat nama baru, sepuluh grup anak dan pergeseran Y induk nol.
 
 **Batas** Ekspor berupa grup Three.js JSON dengan posisi antarobjek relatif. Format ini bukan GLB dan belum diuji di mesin game lain.
 
-## 19. Gabungkan beberapa referensi jadi satu gaya visual baru
+## 19. Pengembangan Gaya Visual dari Beberapa Referensi
 
 **Sebelum audit** Seri hanya bisa dicoba dengan warna dan benda bawaan. Mengganti satu bentuk berarti menyunting HTML.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.
 
 **Hasil** Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.
 
@@ -230,11 +230,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar.
 
-## 20. Eksplorasi satu logo dalam 20 gaya visual
+## 20. Eksplorasi Satu Logo dalam 20 Gaya Visual
 
 **Sebelum audit** Satu tanda Pijar tertanam di kode. Mengunduh papan penuh memerlukan penggabungan kartu satu per satu.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.
 
 **Hasil** Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.
 
@@ -242,11 +242,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik.
 
-## 21. Bikin satu paket ikon yang konsisten
+## 21. Paket Ikon dengan Gaya yang Konsisten
 
 **Sebelum audit** Papan ikon tersedia, tetapi pengguna perlu mencari dan menyunting objek JavaScript untuk mengganti simbol.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.
 
 **Hasil** Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.
 
@@ -254,7 +254,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung.
 
-## 22. Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa
+## 22. Kolaborasi Claude Code dan Codex dalam Satu Proyek
 
 **Sebelum audit** Dua berkas harus disalin manual dan hasil tes tidak tersimpan.
 
@@ -266,7 +266,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna.
 
-## 23. Ubah pekerjaan berulang jadi skill AI sendiri
+## 23. Menyusun Skill AI untuk Pekerjaan Berulang
 
 **Sebelum audit** Pengguna harus menyalin tiga bidang dan belum punya jalur memasang skill.
 
@@ -278,7 +278,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief.
 
-## 24. Bikin agen riset yang memantau X dan web
+## 24. Agen Riset untuk Memantau X dan Web
 
 **Sebelum audit** Papan hanya membandingkan catatan yang sudah diketik.
 
@@ -290,7 +290,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji.
 
-## 25. Bikin AI menulis seperti lo dari postingan lama
+## 25. Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya
 
 **Sebelum audit** Tulisan pembanding harus diganti di kode HTML dan tidak ada berkas panduan gaya.
 
@@ -302,7 +302,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis.
 
-## 26. Bikin video affiliate Shopee dari foto produk tanpa beli barangnya
+## 26. Video Afiliasi Shopee dari Foto Produk Tanpa Membeli Barang
 
 **Sebelum audit** Video latihan memakai botol ilustrasi. Foto, potongan dan ekspor iklan utuh belum tersedia bersama.
 
@@ -314,7 +314,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Belum ada generasi Kling AI, listing atau unggahan. Perlu foto varian yang benar, izin dan akses program untuk publikasi.
 
-## 27. Bikin dokumenter pendek sejarah Indonesia dengan AI
+## 27. Dokumenter Pendek Sejarah Indonesia dengan AI
 
 **Sebelum audit** Kartu tanggal belum menjelaskan alur penuh untuk penonton tanpa audio.
 
@@ -326,7 +326,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi.
 
-## 28. Bikin video undangan pernikahan sinematik
+## 28. Video Undangan Pernikahan Sinematik
 
 **Sebelum audit** Mengganti nama pasangan dan persetujuan mengharuskan penyuntingan kode.
 
@@ -338,11 +338,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Contoh memakai data fiktif. Pasangan harus meninjau teks. Tidak ada pengiriman otomatis.
 
-## 29. Bikin aplikasi patungan dari foto struk
+## 29. Aplikasi Patungan dari Foto Struk
 
 **Sebelum audit** Pengguna harus menyunting JSON dan tidak bisa mengganti empat nama. Belum ada tagihan teks yang mudah dibaca.
 
-**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Buat versi lo. Isi nama panggilan empat orang. Unduh hasil lalu buka patungan.html. Pilih foto struk dan isi menu melalui Masukkan menu tanpa JSON.
+**Langkah awal** Di folder hasil ekstrak ZIP, buka index.html di Chrome dan klik Ubah contoh. Isi nama panggilan empat orang. Unduh hasil lalu buka patungan.html. Pilih foto struk dan isi menu melalui Masukkan menu tanpa JSON.
 
 **Hasil** Tekan Gunakan dan hitung. Setelah muncul Cocok, simpan tagihan.txt dan patungan.json. Pastikan empat nilai bayar berjumlah sama dengan total struk.
 
@@ -350,11 +350,11 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Foto adalah acuan baca manual. Empat pemesan, maksimal 60 baris dan Rp10 juta per nilai termasuk total. Tidak ada OCR lokal, transfer atau pengiriman otomatis.
 
-## 30. Bikin klon suara sendiri dengan ElevenLabs
+## 30. Klon Suara Sendiri dengan ElevenLabs
 
 **Sebelum audit** Pembanding audio memerlukan dua hasil siap pakai dan belum membantu menyiapkan sampel.
 
-**Langkah awal** Rekam suara lo sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.
+**Langkah awal** Rekam suaramu sendiri mengikuti skrip.txt. Untuk rekaman minimal 75 detik, jalankan node siapkan.mjs rekaman.wav 0 75 dengan Node.js dan FFmpeg. Dengarkan sampel.mp3 sebelum mengunggah.
 
 **Hasil** Setelah membuat klon privat sendiri di ElevenLabs, unduh klon-a.mp3. Bandingkan dengan asli.mp3 di index.html lalu simpan catatan-ucapan.txt.
 
@@ -362,7 +362,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Klon dan sintesis belum dijalankan. Butuh suara sendiri, persetujuan pemilik akun, akses fitur berbayar dan kredit. Alat lokal tidak membuat klon.
 
-## 31. Jalankan AI lokal di laptop spek rendah
+## 31. Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas
 
 **Sebelum audit** Setiap percobaan harus diulang manual dan respons hanya dicetak di terminal.
 
@@ -374,7 +374,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur.
 
-## 32. Kendalikan Blender lewat agen AI
+## 32. Mengendalikan Blender dengan Agen AI
 
 **Sebelum audit** Hanya ada sketsa dan pemeriksaan sintaks Python.
 
@@ -386,7 +386,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan.
 
-## 33. Bikin carousel Instagram pakai Claude Code atau Codex
+## 33. Carousel Instagram dengan Claude Code atau Codex
 
 **Sebelum audit** Ketujuh slide harus diunduh satu per satu tanpa salinan naskah akhir.
 
@@ -398,7 +398,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP.
 
-## 34. Bikin mesin pemotong klip sendiri dengan agen AI
+## 34. Pemotongan Klip Video dengan Agen AI
 
 **Sebelum audit** Pemilih klip hanya menerima dua rentang bawaan.
 
@@ -410,7 +410,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin.
 
-## 35. Bikin animasi produk terurai lapis demi lapis
+## 35. Animasi Komponen Produk dalam Tampilan Terurai
 
 **Sebelum audit** Nama bagian ditanam dalam kode dan rekaman ulang perlu perekam layar.
 
@@ -422,19 +422,19 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM.
 
-## 36. Ubah website yang sudah jadi ke video peluncuran 15 detik
+## 36. Dari Website ke Video Peluncuran 15 Detik
 
 **Sebelum audit** Pengambilan otomatis terikat ke satu alamat Prompt Lab lokal.
 
-**Langkah awal** Taruh tiga PNG situs lo sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.
+**Langkah awal** Simpan tiga PNG dari situsmu sebagai kosong.png, terisi.png dan hasil.png. Jalankan node pasang.mjs. Sesuaikan layar.json, muat di index.html dan render dua format.
 
 **Hasil** hasil.mp4 1280 × 720 dan vertikal.mp4 720 × 1280 masing-masing menunjukkan satu klik dan hasilnya selama 15 detik.
 
 **Pengujian** Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame.
 
-**Batas** Kursor dianimasikan di atas tangkapan asli. Untuk situs lain lo perlu menentukan posisi klik dan mengambil tiga PNG sendiri.
+**Batas** Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri.
 
-## 37. Bikin tiga versi motion graphics dari satu naskah
+## 37. Tiga Versi Motion Graphics dari Satu Naskah
 
 **Sebelum audit** Panduan membandingkan tiga gaya dengan satu ekspor utama dan teks tertanam.
 
@@ -446,7 +446,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Animasi ini khusus analogi kursi dan roket. Mengganti teks tidak mengganti gambar. Gunakan suara sendiri bila ingin narasi.
 
-## 38. Ubah spreadsheet jadi video grafik balapan
+## 38. Dari Spreadsheet ke Video Peringkat dengan Grafik Batang
 
 **Sebelum audit** Video tetap menampilkan tahun dan sumber contoh ketika data diganti.
 
@@ -458,7 +458,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik.
 
-## 39. Bikin penonton tegang lewat suara dari satu adegan yang sama
+## 39. Desain Suara untuk Membangun Ketegangan dalam Satu Adegan
 
 **Sebelum audit** Keluaran utama sebelumnya MP4 bisu. Penggabungan suara dan perbandingan dua file belum diuji.
 
@@ -470,19 +470,19 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio.
 
-## 40. Bikin video lirik yang gerak hurufnya mengikuti vokal
+## 40. Video Lirik dengan Animasi Huruf yang Mengikuti Vokal
 
 **Sebelum audit** Waktu kata perlu disalin manual dari CSV. Video berbunyi belum punya jalur uji tersendiri.
 
-**Langkah awal** Isi waktu.csv untuk rekaman vokal.wav milik lo sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.
+**Langkah awal** Isi waktu.csv untuk rekaman vokal.wav milikmu sepanjang 15 detik. Muat keduanya di index.html. Setelah instalasi jalankan node render.mjs 0 hasil.mp4 lalu node suara.mjs hasil.mp4 vokal.wav vokal-final.mp4.
 
 **Hasil** vokal-final.mp4 berisi 360 frame dan suara 15 detik. Cek awal kata pertama, tengah dan terakhir dengan rekaman asli.
 
 **Pengujian** Dua pola gerak dirender dari CSV. Waktu terbalik ditolak. Pemutaran dan gabung audio diuji dengan efek nonvokal.
 
-**Batas** Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audio lo.
+**Batas** Contoh MP4 bisu dengan teks latihan. Tidak ada vokal atau musik bawaan. Sinkronisasi suku kata perlu dicek dengan audiomu.
 
-## 41. Bangun bisnis satu orang dengan AI sampai siap terima order
+## 41. Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan
 
 **Sebelum audit** Kalkulator kapasitas berhenti di ringkasan teks.
 
@@ -494,7 +494,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Klien perlu mengirim brief sendiri. Halaman tidak mengunci jadwal, memproses pembayaran atau mendirikan badan usaha.
 
-## 42. Cari calon klien pertama meski followers masih sedikit
+## 42. Mencari Klien Pertama dengan Contoh Karya
 
 **Sebelum audit** Contoh mencampur catatan pencarian dan draf yang siap dikirim.
 
@@ -506,7 +506,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Riset, izin menghubungi dan reaksi calon klien perlu diperiksa sendiri. Aplikasi tidak mencari atau mengirim pesan.
 
-## 43. Bikin tim konten enam bot buat satu kreator
+## 43. Tim Konten dengan Enam Bot untuk Satu Kreator
 
 **Sebelum audit** Persetujuan hanya menyalin satu contoh tetap tanpa menjalankan peran.
 
@@ -518,7 +518,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten.
 
-## 44. Ubah voice note klien jadi proposal dan rincian harga
+## 44. Dari Pesan Suara Klien ke Proposal dan Rincian Harga
 
 **Sebelum audit** Perubahan jumlah rasio dan bahasa belum masuk ke dokumen klien yang bisa dicetak.
 
@@ -530,7 +530,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Transkripsi dan keputusan lingkup dilakukan manusia. Tanggal, tarif dan asumsi hari kerja harus disetujui sendiri.
 
-## 45. Ubah coretan jadi concept art sambil menggambar
+## 45. Dari Sketsa ke Concept Art dengan Live Painting
 
 **Sebelum audit** Hanya posisi gerobak dan cahaya yang bisa digeser, tanpa alat menggambar.
 
@@ -542,7 +542,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji.
 
-## 46. Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam
+## 46. Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam
 
 **Sebelum audit** Penggeser manual belum terhubung ke webcam dan memerlukan proyek VRM lain.
 
@@ -554,7 +554,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio.
 
-## 47. Bikin asisten bisnis di Telegram yang tahu kapan lo penuh
+## 47. Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja
 
 **Sebelum audit** Tombol perintah memakai balasan tiruan dan belum punya koneksi Telegram.
 
@@ -566,7 +566,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Bot API langsung dan token pengguna belum dicoba. Kalender dan pembayaran tidak diubah.
 
-## 48. Ubah warkop asli jadi tur 3D di browser
+## 48. Tur 3D Warung Kopi di Browser
 
 **Sebelum audit** Penerima harus memilih berkas OBJ lagi dan mengedit kode untuk mengubah sudut.
 
@@ -578,7 +578,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang.
 
-## 49. Kemas workflow carousel jadi produk digital yang bisa dijual
+## 49. Mengemas Workflow Carousel sebagai Produk Digital
 
 **Sebelum audit** Pemeriksaan nama file belum membuktikan pembeli bisa menghasilkan gambar.
 
@@ -590,7 +590,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Distribusi, harga jual dan uji oleh pembeli sungguhan belum dilakukan.
 
-## 50. Bikin prototipe micro-SaaS untuk revisi video bertanda waktu
+## 50. Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu
 
 **Sebelum audit** Komentar ditulis di kolom angka tanpa video atau perpindahan posisi putar.
 
@@ -602,7 +602,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Prototipe berjalan lokal. Belum ada penyimpanan daring, akun, penagihan atau tautan bersama.
 
-## 51. Kelola tiga klien agensi kreatif seorang diri
+## 51. Mengelola Tiga Klien Agensi Kreatif secara Mandiri
 
 **Sebelum audit** Ringkasan gabungan sulit dibagikan tanpa membocorkan brief klien lain.
 
@@ -614,7 +614,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Alat menghitung jatah jam secara berurutan tanpa menghubungkan kalender, mengirim berkas atau mengonfirmasi persetujuan.
 
-## 52. Jalankan media teknologi sendiri dengan bantuan AI
+## 52. Mengelola Media Teknologi dengan Bantuan AI
 
 **Sebelum audit** Contoh berita bisa selesai tanpa pembanding atau bukti yang sudah dibaca.
 
@@ -626,7 +626,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Status bukti diisi penulis. Alat tidak memverifikasi situs sumber atau mengirim buletin.
 
-## 53. Uji ide startup sebelum nulis kode
+## 53. Validasi Ide Startup Sebelum Menulis Kode
 
 **Sebelum audit** Hitungan minat tidak memeriksa apakah orang yang sama dicatat dua kali.
 
@@ -638,7 +638,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Respons contoh fiktif. Kesediaan datang perlu dibuktikan di lapangan dan belum menunjukkan kesediaan membayar.
 
-## 54. Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP
+## 54. Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel
 
 **Sebelum audit** Kuis contoh belum bisa diisi materi sendiri lalu dikirim sebagai kelas terpisah.
 
@@ -650,7 +650,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Kuis lokal untuk latihan mandiri. Jawaban ada di dalam HTML dan nilai siswa tidak dikirim ke pengajar.
 
-## 55. Bangun personal brand dari eksperimen yang lo kerjakan sendiri
+## 55. Membangun Personal Brand dari Eksperimen Sendiri
 
 **Sebelum audit** Draf memakai contoh bawaan tanpa pasangan bukti yang bisa ditelusuri per tulisan.
 
@@ -662,7 +662,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Kerangka teks lokal perlu disunting dengan gaya sendiri. Respons pembaca dan performa unggahan belum diukur.
 
-## 56. Satukan order, revisi dan bukti pembayaran dalam satu dashboard
+## 56. Dashboard Pesanan, Revisi, dan Bukti Pembayaran
 
 **Sebelum audit** Panel contoh belum menggabungkan order, keputusan dan bukti dari daftar terpisah.
 
@@ -674,7 +674,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Status berasal dari isian pemilik. Referensi pembayaran perlu dicocokkan sendiri dengan transaksi asli.
 
-## 57. Rancang brand produk fisik sampai siap menguji sampel
+## 57. Perancangan Merek Produk Fisik hingga Uji Sampel
 
 **Sebelum audit** Perhitungan minimum cetak belum memisahkan spesifikasi vendor dari batas biaya pemilik.
 
@@ -686,7 +686,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Harga contoh fiktif. Produksi fisik, permintaan ke vendor dan pemeriksaan sampel perlu dilakukan sendiri.
 
-## 58. Bikin subtitle Indonesia dan Inggris untuk satu video YouTube
+## 58. Subtitle Indonesia dan Inggris untuk Satu Video YouTube
 
 **Sebelum audit** Contoh dua bahasa belum bisa mengekspor pasangan subtitle dari waktu milik pengguna.
 
@@ -698,7 +698,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Terjemahan ditulis atau diperiksa pengguna. Pengunggahan ke YouTube serta publikasi belum dilakukan.
 
-## 59. Jadwalkan agen malam yang menyiapkan draf saat lo tidur
+## 59. Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman
 
 **Sebelum audit** Tombol jadwal hanya menampilkan ID tanpa membaca isi atau menulis draf.
 
@@ -710,7 +710,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Jalur bawaan mengekstrak kalimat dengan aturan lokal. Ollama dan pemicu terjadwal Windows perlu diuji di perangkat pengguna.
 
-## 60. Uji ide layanan berbayar dari proyek open source dengan dua akun lokal
+## 60. Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal
 
 **Sebelum audit** Kuota dan pemisahan akun sebelumnya hanya berupa angka yang bisa diubah di halaman.
 
@@ -722,7 +722,7 @@ Setiap bagian mencatat kekurangan versi sebelumnya, cara memulai dari ZIP yang s
 
 **Batas** Prototipe internal menyimpan data di memori. Belum ada transaksi, akun permanen, sertifikasi lisensi atau layanan publik.
 
-## 61. Bikin presentasi profesional pakai Codex untuk bisnis atau tugas kelas
+## 61. Presentasi Profesional untuk Bisnis dan Tugas Kelas dengan Codex
 
 **Sebelum audit** Editor hanya menyunting teks. JSON hasil unduh belum bisa diimpor kembali dan tabel harus diedit dalam kode.
 

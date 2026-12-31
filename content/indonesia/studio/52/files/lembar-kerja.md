@@ -1,4 +1,4 @@
-# Jalankan media teknologi sendiri dengan bantuan AI
+# Mengelola Media Teknologi dengan Bantuan AI
 
 ## Bahan
 

@@ -11,6 +11,10 @@ npm run dev
 
 Buka /pustaka/workflow dan pilih edisi 2027. Alamat langsungnya /pustaka/workflow/2027. Hentikan server pengembangan sebelum membuat build karena keduanya memakai .next.
 
+## Gaya bahasa Pustaka
+
+Gunakan sapaan “kamu” bila perlu dan utamakan instruksi langsung. Misalnya, “Pilih alat yang kamu gunakan” atau “Buka folder hasil unduhan”. Judul mengikuti pola panduan Pustaka, seperti “Portofolio Interaktif dengan AI”. Dalam prompt, gunakan “saya” untuk pemilik proyek. Samakan nama tombol dengan tulisan yang muncul di editor. Periksa juga takarir, gambar pratinjau, dan teks di dalam contoh video saat mengubah naskah.
+
 ## Mengubah panduan
 
 1. Edit guide.json di content/indonesia/{kelompok}/{nomor}. Ikuti src/workflows/schema.ts atau research/workflow-schema.json. Pertahankan nomor dan slug jika topiknya tetap sama. Perubahan slug perlu diperiksa bersama research/id/previous.json, tautan lama dan bookmark.

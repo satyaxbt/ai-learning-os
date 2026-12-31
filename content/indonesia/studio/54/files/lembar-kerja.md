@@ -1,4 +1,4 @@
-# Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP
+# Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel
 
 ## Bahan
 

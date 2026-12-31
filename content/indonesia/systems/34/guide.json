@@ -1,7 +1,7 @@
 {
   "id": 34,
   "slug": "pemotong-klip-wawancara",
-  "title": "Bikin mesin pemotong klip sendiri dengan agen AI",
+  "title": "Pemotongan Klip Video dengan Agen AI",
   "description": "Pilih jawaban beserta pertanyaannya, atur ulang waktu subtitle, lalu ekspor klip vertikal enam detik dari terminal.",
   "category": "video",
   "minutes": 40,
@@ -28,7 +28,7 @@
   "processing": "Render sampel beberapa detik hingga beberapa menit.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": true,
   "inputs": [
@@ -46,11 +46,11 @@
   "prerequisites": [
     "Gunakan FFmpeg dengan encoder libx264 dan filter subtitles. Jalankan ffmpeg -filters untuk memeriksa. Siapkan izin narasumber sebelum mengolah rekaman sendiri.",
     "Ekstrak seluruh ZIP ke folder baru. Buka terminal di folder sumber.mp4. Uji ffmpeg -version dan ffmpeg -filters sebelum menyiapkan subtitle.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Pilih 02 untuk latihan dengan sumber.mp4 dan transkrip.txt.",
-    "Untuk video sendiri, buat folder terpisah. Salin rekaman MP4 berizin sebagai sumber.mp4. Buka panel Pakai rekaman lo dan ikuti tahap 2–4."
+    "Untuk video sendiri, buat folder terpisah. Salin rekaman MP4 berizin sebagai sumber.mp4. Buka panel Gunakan rekaman sendiri dan ikuti tahap 2–4."
   ],
   "variables": {
     "TEMA": "harga tertutup judul di HP",

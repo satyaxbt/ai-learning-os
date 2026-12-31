@@ -2,7 +2,7 @@
   {
     "id": 1,
     "slug": "anime-krl-terakhir",
-    "title": "Bikin film pendek anime dengan karakter yang konsisten",
+    "title": "Film Pendek Anime dengan Karakter yang Konsisten",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -27,7 +27,7 @@
   {
     "id": 2,
     "slug": "uji-lima-sudut-wajah",
-    "title": "Jaga wajah karakter tetap sama dari berbagai sudut kamera",
+    "title": "Konsistensi Wajah Karakter dari Lima Sudut Kamera",
     "category": "design",
     "origin": "Usulan pengguna",
     "sources": [
@@ -44,7 +44,7 @@
   {
     "id": 3,
     "slug": "lembar-tokoh-produksi",
-    "title": "Bikin lembar referensi karakter untuk produksi video AI",
+    "title": "Lembar Referensi Karakter untuk Video AI",
     "category": "design",
     "origin": "Usulan pengguna",
     "sources": [
@@ -61,7 +61,7 @@
   {
     "id": 4,
     "slug": "tambal-dua-detik-video",
-    "title": "Perbaiki satu adegan AI yang rusak tanpa mengulang seluruh video",
+    "title": "Perbaikan Satu Adegan Tanpa Mengulang Seluruh Video AI",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -90,7 +90,7 @@
   {
     "id": 5,
     "slug": "bedah-ritme-video",
-    "title": "Bedah video referensi jadi rencana syuting",
+    "title": "Dari Video Referensi ke Rencana Produksi",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -115,7 +115,7 @@
   {
     "id": 6,
     "slug": "logo-simpul-tanpa-distorsi",
-    "title": "Animasikan logo tanpa merusak bentuk aslinya",
+    "title": "Animasi Logo Tanpa Mengubah Bentuk Asli",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -148,7 +148,7 @@
   {
     "id": 7,
     "slug": "kamera-pasar-malam",
-    "title": "Atur gerak kamera sinematik di video AI",
+    "title": "Gerakan Kamera Sinematik untuk Video AI",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -177,7 +177,7 @@
   {
     "id": 8,
     "slug": "portofolio-meja-karya",
-    "title": "Bikin portofolio interaktif pakai AI",
+    "title": "Portofolio Interaktif dengan AI",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -202,7 +202,7 @@
   {
     "id": 9,
     "slug": "cerita-gulir-bawah-laut",
-    "title": "Bikin website sinematik yang ceritanya bergerak saat di-scroll",
+    "title": "Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -223,7 +223,7 @@
   {
     "id": 10,
     "slug": "screenshot-jadi-situs",
-    "title": "Ubah screenshot jadi website yang benar-benar berfungsi",
+    "title": "Dari Tangkapan Layar ke Website Katalog Kelas",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -244,7 +244,7 @@
   {
     "id": 11,
     "slug": "kamera-analog-threejs",
-    "title": "Bikin website 3D interaktif dengan Three.js",
+    "title": "Website 3D Interaktif dengan Three.js",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -269,7 +269,7 @@
   {
     "id": 12,
     "slug": "desktop-warnet-retro",
-    "title": "Bikin sistem operasi retro di dalam browser",
+    "title": "Simulasi Desktop Retro di Browser",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -294,7 +294,7 @@
   {
     "id": 13,
     "slug": "landing-page-saas-interaktif",
-    "title": "Bikin landing page SaaS dengan animasi khusus",
+    "title": "Landing Page SaaS dengan Animasi Interaktif",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -315,7 +315,7 @@
   {
     "id": 14,
     "slug": "poster-jadi-jadwal-festival",
-    "title": "Ubah desain statis jadi pengalaman interaktif",
+    "title": "Dari Poster Statis ke Jadwal Festival Interaktif",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -336,7 +336,7 @@
   {
     "id": 15,
     "slug": "game-kurir-satu-tombol",
-    "title": "Bikin game browser sampai bisa dimainkan bareng teman bergantian",
+    "title": "Game Browser untuk Dua Pemain Bergiliran",
     "category": "creative",
     "origin": "Usulan pengguna",
     "sources": [
@@ -357,7 +357,7 @@
   {
     "id": 16,
     "slug": "desa-pohon-threejs",
-    "title": "Bangun dunia 3D yang santai di Three.js",
+    "title": "Desa 3D Interaktif dengan Three.js",
     "category": "creative",
     "origin": "Usulan pengguna",
     "sources": [
@@ -378,7 +378,7 @@
   {
     "id": 17,
     "slug": "karakter-2d-ke-3d",
-    "title": "Ubah karakter 2D jadi karakter 3D yang bisa dimainkan",
+    "title": "Dari Sketsa 2D ke Karakter 3D yang Bisa Dimainkan",
     "category": "creative",
     "origin": "Usulan pengguna",
     "sources": [
@@ -407,7 +407,7 @@
   {
     "id": 18,
     "slug": "sepuluh-aset-warung",
-    "title": "Bikin satu set aset 3D untuk satu dunia game",
+    "title": "Satu Set Aset 3D yang Konsisten untuk Game",
     "category": "creative",
     "origin": "Usulan pengguna",
     "sources": [
@@ -436,7 +436,7 @@
   {
     "id": 19,
     "slug": "racik-gaya-visual",
-    "title": "Gabungkan beberapa referensi jadi satu gaya visual baru",
+    "title": "Pengembangan Gaya Visual dari Beberapa Referensi",
     "category": "design",
     "origin": "Usulan pengguna",
     "sources": [
@@ -457,7 +457,7 @@
   {
     "id": 20,
     "slug": "dua-puluh-gaya-logo",
-    "title": "Eksplorasi satu logo dalam 20 gaya visual",
+    "title": "Eksplorasi Satu Logo dalam 20 Gaya Visual",
     "category": "design",
     "origin": "Usulan pengguna",
     "sources": [
@@ -478,7 +478,7 @@
   {
     "id": 21,
     "slug": "ikon-transit-kota",
-    "title": "Bikin satu paket ikon yang konsisten",
+    "title": "Paket Ikon dengan Gaya yang Konsisten",
     "category": "design",
     "origin": "Usulan pengguna",
     "sources": [
@@ -503,7 +503,7 @@
   {
     "id": 22,
     "slug": "claude-code-dan-codex",
-    "title": "Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa",
+    "title": "Kolaborasi Claude Code dan Codex dalam Satu Proyek",
     "category": "automation",
     "origin": "Usulan pengguna",
     "sources": [
@@ -532,7 +532,7 @@
   {
     "id": 23,
     "slug": "skill-poster-kedai",
-    "title": "Ubah pekerjaan berulang jadi skill AI sendiri",
+    "title": "Menyusun Skill AI untuk Pekerjaan Berulang",
     "category": "automation",
     "origin": "Usulan pengguna",
     "sources": [
@@ -557,7 +557,7 @@
   {
     "id": 24,
     "slug": "agen-riset-x-dan-web",
-    "title": "Bikin agen riset yang memantau X dan web",
+    "title": "Agen Riset untuk Memantau X dan Web",
     "category": "research",
     "origin": "Usulan pengguna",
     "sources": [
@@ -586,7 +586,7 @@
   {
     "id": 25,
     "slug": "panduan-gaya-dari-postingan",
-    "title": "Bikin AI menulis seperti lo dari postingan lama",
+    "title": "Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya",
     "category": "content",
     "origin": "Usulan pengguna",
     "sources": [
@@ -607,7 +607,7 @@
   {
     "id": 26,
     "slug": "video-afiliasi-shopee-foto",
-    "title": "Bikin video affiliate Shopee dari foto produk tanpa beli barangnya",
+    "title": "Video Afiliasi Shopee dari Foto Produk Tanpa Membeli Barang",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -648,7 +648,7 @@
   {
     "id": 27,
     "slug": "dokumenter-kota-lama-semarang",
-    "title": "Bikin dokumenter pendek sejarah Indonesia dengan AI",
+    "title": "Dokumenter Pendek Sejarah Indonesia dengan AI",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -681,7 +681,7 @@
   {
     "id": 28,
     "slug": "undangan-pernikahan-vertikal",
-    "title": "Bikin video undangan pernikahan sinematik",
+    "title": "Video Undangan Pernikahan Sinematik",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -706,7 +706,7 @@
   {
     "id": 29,
     "slug": "patungan-foto-struk",
-    "title": "Bikin aplikasi patungan dari foto struk",
+    "title": "Aplikasi Patungan dari Foto Struk",
     "category": "web",
     "origin": "Usulan pengguna",
     "sources": [
@@ -731,7 +731,7 @@
   {
     "id": 30,
     "slug": "uji-klon-suara-sendiri",
-    "title": "Bikin klon suara sendiri dengan ElevenLabs",
+    "title": "Klon Suara Sendiri dengan ElevenLabs",
     "category": "content",
     "origin": "Usulan pengguna",
     "sources": [
@@ -760,7 +760,7 @@
   {
     "id": 31,
     "slug": "uji-ai-lokal-laptop",
-    "title": "Jalankan AI lokal di laptop spek rendah",
+    "title": "Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas",
     "category": "experimental",
     "origin": "Usulan pengguna",
     "sources": [
@@ -793,7 +793,7 @@
   {
     "id": 32,
     "slug": "studio-blender-lewat-agen",
-    "title": "Kendalikan Blender lewat agen AI",
+    "title": "Mengendalikan Blender dengan Agen AI",
     "category": "creative",
     "origin": "Usulan pengguna",
     "sources": [
@@ -818,7 +818,7 @@
   {
     "id": 33,
     "slug": "carousel-tujuh-slide",
-    "title": "Bikin carousel Instagram pakai Claude Code atau Codex",
+    "title": "Carousel Instagram dengan Claude Code atau Codex",
     "category": "design",
     "origin": "Usulan pengguna",
     "sources": [
@@ -843,7 +843,7 @@
   {
     "id": 34,
     "slug": "pemotong-klip-wawancara",
-    "title": "Bikin mesin pemotong klip sendiri dengan agen AI",
+    "title": "Pemotongan Klip Video dengan Agen AI",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -860,7 +860,7 @@
   {
     "id": 35,
     "slug": "animasi-produk-terurai",
-    "title": "Bikin animasi produk terurai lapis demi lapis",
+    "title": "Animasi Komponen Produk dalam Tampilan Terurai",
     "category": "video",
     "origin": "Usulan pengguna",
     "sources": [
@@ -877,7 +877,7 @@
   {
     "id": 36,
     "slug": "rekam-prompt-lab-peluncuran",
-    "title": "Ubah website yang sudah jadi ke video peluncuran 15 detik",
+    "title": "Dari Website ke Video Peluncuran 15 Detik",
     "category": "video",
     "origin": "Eksperimen kreator",
     "sources": [
@@ -910,7 +910,7 @@
   {
     "id": 37,
     "slug": "roket-tiga-gaya",
-    "title": "Bikin tiga versi motion graphics dari satu naskah",
+    "title": "Tiga Versi Motion Graphics dari Satu Naskah",
     "category": "video",
     "origin": "Eksperimen kreator",
     "sources": [
@@ -939,7 +939,7 @@
   {
     "id": 38,
     "slug": "balapan-grafik-penjualan",
-    "title": "Ubah spreadsheet jadi video grafik balapan",
+    "title": "Dari Spreadsheet ke Video Peringkat dengan Grafik Batang",
     "category": "video",
     "origin": "Eksperimen kreator",
     "sources": [
@@ -960,7 +960,7 @@
   {
     "id": 39,
     "slug": "tegang-dari-desain-suara",
-    "title": "Bikin penonton tegang lewat suara dari satu adegan yang sama",
+    "title": "Desain Suara untuk Membangun Ketegangan dalam Satu Adegan",
     "category": "video",
     "origin": "Eksperimen kreator",
     "sources": [
@@ -993,7 +993,7 @@
   {
     "id": 40,
     "slug": "lirik-ikuti-vokal",
-    "title": "Bikin video lirik yang gerak hurufnya mengikuti vokal",
+    "title": "Video Lirik dengan Animasi Huruf yang Mengikuti Vokal",
     "category": "video",
     "origin": "Eksperimen kreator",
     "sources": [
@@ -1022,7 +1022,7 @@
   {
     "id": 41,
     "slug": "bisnis-satu-orang",
-    "title": "Bangun bisnis satu orang dengan AI sampai siap terima order",
+    "title": "Merintis Bisnis Sendiri dengan AI hingga Siap Menerima Pesanan",
     "category": "business",
     "origin": "Revisi bisnis solo",
     "sources": [
@@ -1043,7 +1043,7 @@
   {
     "id": 42,
     "slug": "mencari-klien-pertama",
-    "title": "Cari calon klien pertama meski followers masih sedikit",
+    "title": "Mencari Klien Pertama dengan Contoh Karya",
     "category": "business",
     "origin": "Revisi bisnis solo",
     "sources": [
@@ -1060,7 +1060,7 @@
   {
     "id": 43,
     "slug": "enam-bot-satu-kreator",
-    "title": "Bikin tim konten enam bot buat satu kreator",
+    "title": "Tim Konten dengan Enam Bot untuk Satu Kreator",
     "category": "automation",
     "origin": "Eksperimen kreator",
     "sources": [
@@ -1085,7 +1085,7 @@
   {
     "id": 44,
     "slug": "voice-note-jadi-proposal",
-    "title": "Ubah voice note klien jadi proposal dan rincian harga",
+    "title": "Dari Pesan Suara Klien ke Proposal dan Rincian Harga",
     "category": "business",
     "origin": "Revisi bisnis solo",
     "sources": [
@@ -1106,7 +1106,7 @@
   {
     "id": 45,
     "slug": "coretan-jadi-concept-art",
-    "title": "Ubah coretan jadi concept art sambil menggambar",
+    "title": "Dari Sketsa ke Concept Art dengan Live Painting",
     "category": "design",
     "origin": "Teknik publik",
     "sources": [
@@ -1131,7 +1131,7 @@
   {
     "id": 46,
     "slug": "avatar-vtuber-webcam",
-    "title": "Bikin avatar VTuber yang mengikuti ekspresi lo lewat webcam",
+    "title": "Avatar VTuber yang Mengikuti Ekspresi Wajah melalui Webcam",
     "category": "experimental",
     "origin": "Teknik publik",
     "sources": [
@@ -1156,7 +1156,7 @@
   {
     "id": 47,
     "slug": "asisten-telegram-bisnis",
-    "title": "Bikin asisten bisnis di Telegram yang tahu kapan lo penuh",
+    "title": "Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja",
     "category": "business",
     "origin": "Revisi bisnis solo",
     "sources": [
@@ -1181,7 +1181,7 @@
   {
     "id": 48,
     "slug": "tur-warkop-3d",
-    "title": "Ubah warkop asli jadi tur 3D di browser",
+    "title": "Tur 3D Warung Kopi di Browser",
     "category": "creative",
     "origin": "Teknik publik",
     "sources": [
@@ -1198,7 +1198,7 @@
   {
     "id": 49,
     "slug": "jual-produk-digital",
-    "title": "Kemas workflow carousel jadi produk digital yang bisa dijual",
+    "title": "Mengemas Workflow Carousel sebagai Produk Digital",
     "category": "business",
     "origin": "Revisi bisnis solo",
     "sources": [
@@ -1219,7 +1219,7 @@
   {
     "id": 50,
     "slug": "micro-saas-solo",
-    "title": "Bikin prototipe micro-SaaS untuk revisi video bertanda waktu",
+    "title": "Prototipe Micro-SaaS untuk Revisi Video dengan Penanda Waktu",
     "category": "business",
     "origin": "Revisi bisnis solo",
     "sources": [
@@ -1240,7 +1240,7 @@
   {
     "id": 51,
     "slug": "agensi-kreatif-solo",
-    "title": "Kelola tiga klien agensi kreatif seorang diri",
+    "title": "Mengelola Tiga Klien Agensi Kreatif secara Mandiri",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1257,7 +1257,7 @@
   {
     "id": 52,
     "slug": "media-ai-mandiri",
-    "title": "Jalankan media teknologi sendiri dengan bantuan AI",
+    "title": "Mengelola Media Teknologi dengan Bantuan AI",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1274,7 +1274,7 @@
   {
     "id": 53,
     "slug": "validasi-sebelum-coding",
-    "title": "Uji ide startup sebelum nulis kode",
+    "title": "Validasi Ide Startup Sebelum Menulis Kode",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1291,7 +1291,7 @@
   {
     "id": 54,
     "slug": "kursus-interaktif-sendiri",
-    "title": "Ubah keahlian lo jadi kelas interaktif yang bisa dicoba di HP",
+    "title": "Dari Keahlian Pribadi ke Kelas Interaktif di Ponsel",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1308,7 +1308,7 @@
   {
     "id": 55,
     "slug": "personal-brand-dari-nol",
-    "title": "Bangun personal brand dari eksperimen yang lo kerjakan sendiri",
+    "title": "Membangun Personal Brand dari Eksperimen Sendiri",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1325,7 +1325,7 @@
   {
     "id": 56,
     "slug": "sistem-operasional-bisnis",
-    "title": "Satukan order, revisi dan bukti pembayaran dalam satu dashboard",
+    "title": "Dashboard Pesanan, Revisi, dan Bukti Pembayaran",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1346,7 +1346,7 @@
   {
     "id": 57,
     "slug": "brand-produk-fisik",
-    "title": "Rancang brand produk fisik sampai siap menguji sampel",
+    "title": "Perancangan Merek Produk Fisik hingga Uji Sampel",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1363,7 +1363,7 @@
   {
     "id": 58,
     "slug": "youtube-multibahasa",
-    "title": "Bikin subtitle Indonesia dan Inggris untuk satu video YouTube",
+    "title": "Subtitle Indonesia dan Inggris untuk Satu Video YouTube",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1388,7 +1388,7 @@
   {
     "id": 59,
     "slug": "agen-kerja-malam",
-    "title": "Jadwalkan agen malam yang menyiapkan draf saat lo tidur",
+    "title": "Penjadwalan Agen AI untuk Menyiapkan Draf Semalaman",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1417,7 +1417,7 @@
   {
     "id": 60,
     "slug": "repositori-menjadi-saas",
-    "title": "Uji ide layanan berbayar dari proyek open source dengan dua akun lokal",
+    "title": "Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal",
     "category": "business",
     "origin": "Tambahan bisnis solo",
     "sources": [
@@ -1442,7 +1442,7 @@
   {
     "id": 61,
     "slug": "presentasi-profesional-codex",
-    "title": "Bikin presentasi profesional pakai Codex untuk bisnis atau tugas kelas",
+    "title": "Presentasi Profesional untuk Bisnis dan Tugas Kelas dengan Codex",
     "category": "content",
     "origin": "Presentasi untuk bisnis dan pelajar",
     "sources": [

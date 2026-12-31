@@ -1,7 +1,7 @@
 {
   "id": 28,
   "slug": "undangan-pernikahan-vertikal",
-  "title": "Bikin video undangan pernikahan sinematik",
+  "title": "Video Undangan Pernikahan Sinematik",
   "description": "Rangkai undangan vertikal 18 detik dengan nama, jam dan alamat yang tetap terbaca tanpa audio. Sisakan satu kartu lengkap untuk disimpan tamu.",
   "category": "video",
   "tags": [
@@ -45,7 +45,7 @@
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Isi acara.json dengan data lokal dan simpan satu kartu PNG melalui pemutar.",

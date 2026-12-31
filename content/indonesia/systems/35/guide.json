@@ -1,7 +1,7 @@
 {
   "id": 35,
   "slug": "animasi-produk-terurai",
-  "title": "Bikin animasi produk terurai lapis demi lapis",
+  "title": "Animasi Komponen Produk dalam Tampilan Terurai",
   "description": "Geser tutup, perapat dan saringan dalam satu sumbu, beri label lalu rakit lagi. Wadah tetap di titik awal.",
   "category": "video",
   "minutes": 30,
@@ -26,7 +26,7 @@
   "processing": "Satu siklus berdurasi enam detik. Tunggu unduhan selesai sebelum menutup tab.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": true,
   "inputs": [
@@ -45,7 +45,7 @@
   "prerequisites": [
     "Siapkan diagram produk berizin jika ingin mengganti bentuk. Jangan menebak komponen internal. Buka lapisan.csv untuk acuan koordinat.",
     "Ekstrak ZIP. Buka index.html di Chrome yang mendukung WebM. Siapkan empat nama komponen pendek sesuai urutan dari bawah.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Gunakan contoh.mp4 sebagai acuan gerak.",

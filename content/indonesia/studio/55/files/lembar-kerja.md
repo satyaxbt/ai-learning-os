@@ -1,4 +1,4 @@
-# Bangun personal brand dari eksperimen yang lo kerjakan sendiri
+# Membangun Personal Brand dari Eksperimen Sendiri
 
 ## Bahan
 

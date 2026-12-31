@@ -4,7 +4,7 @@ Pemeriksaan 31 Desember 2026 mencakup nomor 8–21 dan 29. Setiap panduan menghu
 
 ## Alur yang diuji
 
-Buka index.html dari hasil ekstraksi. Tekan Buat versi lo, ganti parameter, periksa Lihat hasil lalu pilih Simpan proyek dan Unduh hasil. Proyek menyertakan editor dan parameter terbaru. Hasil akhir berupa HTML mandiri tanpa editor. File media yang sengaja dimasukkan sebagai bagian karya ikut tertanam. Gambar acuan perbandingan untuk 10, 17 dan 19 dikeluarkan saat ekspor. Bukti khusus setiap nomor dan batas fungsi tersedia di audit.json.
+Buka index.html dari hasil ekstraksi. Tekan Ubah contoh, ganti parameter, periksa Lihat hasil lalu pilih Simpan proyek dan Unduh hasil. Proyek menyertakan editor dan parameter terbaru. Hasil akhir berupa HTML mandiri tanpa editor. File media yang sengaja dimasukkan sebagai bagian karya ikut tertanam. Gambar acuan perbandingan untuk 10, 17 dan 19 dikeluarkan saat ekspor. Bukti khusus setiap nomor dan batas fungsi tersedia di audit.json.
 
 - 8–10. Kamera memutar klip uji MP4 satu detik dan buku menampilkan gambar lokal. Dialog melepaskan media ketika ditutup. Cerita berganti bab mengikuti tombol dan guliran. Katalog menolak kombinasi filter kosong, menghapus pilihan lama dan menulis permintaan ke TXT. Acuan PNG katalog diambil dari contoh akhir.
 - 11–14. Tiga gambar lokal berbeda dan keterangan diuji lewat tombol bagian kamera. Titik klik di pusat lensa memanggil pasangan pertama. Desktop memuat WAV uji senyap satu detik dan menulis TXT. Kalkulator kapasitas kustom menghasilkan TXT dengan kelebihan lima jam. Agenda menolak jam terbalik serta bentrokan dan mengizinkan jadwal bersambung.

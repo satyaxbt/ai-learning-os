@@ -1,7 +1,7 @@
 {
   "id": 1,
   "slug": "anime-krl-terakhir",
-  "title": "Bikin film pendek anime dengan karakter yang konsisten",
+  "title": "Film Pendek Anime dengan Karakter yang Konsisten",
   "description": "Animasikan kisah dua penumpang KRL yang hampir tertinggal karena satu kartu terselip. Jaga posisi tas dan jepit, lalu render film pendek 45 detik.",
   "category": "video",
   "tags": [
@@ -28,7 +28,7 @@
   "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
   "coding": true,
   "inputs": [
-    "Karakter orisinal Lara dan Bima atau desain lo",
+    "Karakter orisinal Lara dan Bima atau desainmu",
     "Tiga potongan cerita dan naskah dialog"
   ],
   "outputs": [
@@ -41,15 +41,15 @@
   "lastVerified": "2026-12-31",
   "tested": "Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video. Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu.",
   "prerequisites": [
-    "Siapkan dua tokoh ciptaan lo dan satu alasan mereka menunggu kereta. Contoh memakai Lara dan Bima. Jangan pakai tokoh serial yang sudah ada.",
+    "Siapkan dua tokoh ciptaanmu dan satu alasan mereka menunggu kereta. Contoh memakai Lara dan Bima. Jangan pakai tokoh serial yang sudah ada.",
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Pakai bentuk dan palet bawaan untuk menguji cerita tanpa biaya render AI.",
-    "Kalau mau gaya gambar lebih rinci, minta ChatGPT membuat satu uji pose dari frame milik lo. Tolak perubahan atribut sebelum lanjut ke shot lain."
+    "Kalau mau gaya gambar lebih rinci, minta ChatGPT membuat satu uji pose dari frame milikmu. Tolak perubahan atribut sebelum lanjut ke shot lain."
   ],
   "variables": {
     "PROYEK": "Kereta terakhir dan kartu yang terselip",
@@ -123,7 +123,7 @@
       "tool": "Node.js, Playwright dan FFmpeg",
       "actions": [
         "Jalankan perintah berikut di folder yang berisi index.html. Biarkan terminal terbuka sampai muncul 1080 frames. Untuk menghasilkan versi kedua, simpan hasil lebih dulu dengan nama berbeda.",
-        "Putar MP4 dan bandingkan frame 115 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+        "Putar MP4 dan bandingkan frame 115 dengan PNG yang kamu simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
       ],
       "command": "node render.mjs 0 hasil.mp4",
       "prompt": "Periksa empat PNG sambungan dari {{PROYEK}} pada frame 311, 312, 599 dan 600. Catat perubahan {{DETAIL}} yang tidak bisa dijelaskan oleh potongan kamera. Sebutkan siapa yang memegang karcis sebelum masuk gerbong. Jika tidak terlihat, tandai belum terkonfirmasi.",
@@ -180,8 +180,8 @@
   ],
   "delivery": [
     "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
-    "Lampirkan empat PNG sambungan dan teks penutup. Kalau menambah suara, pakai rekaman suasana milik lo.",
-    "Kalimat sudah ada di layar. Jangan menumpuk dialog.srt lagi. Untuk versi bersuara, rekam dialog dan suasana milik lo sepanjang 45 detik ke suara.wav lalu jalankan node suara.mjs hasil.mp4 suara.wav film.mp4."
+    "Lampirkan empat PNG sambungan dan teks penutup. Kalau menambah suara, pakai rekaman suasana milikmu.",
+    "Kalimat sudah ada di layar. Jangan menumpuk dialog.srt lagi. Untuk versi bersuara, rekam dialog dan suasana milikmu sepanjang 45 detik ke suara.wav lalu jalankan node suara.mjs hasil.mp4 suara.wav film.mp4."
   ],
   "advanced": [
     "Tambahkan satu shot pintu menutup memakai lapisan terpisah. Cek pintu tidak menutup wajah sebelum kedua tokoh terbaca."

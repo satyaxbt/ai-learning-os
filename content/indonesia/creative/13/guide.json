@@ -1,7 +1,7 @@
 {
   "id": 13,
   "slug": "landing-page-saas-interaktif",
-  "title": "Bikin landing page SaaS dengan animasi khusus",
+  "title": "Landing Page SaaS dengan Animasi Interaktif",
   "description": "Buat landing page kalkulator kerja dengan merek sendiri. Pengunjung dapat mengatur beban kerja, melihat grafik dan mengunduh rencana Senin–Jumat.",
   "category": "web",
   "tags": [
@@ -20,10 +20,10 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
@@ -39,7 +39,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, kapasitas diubah ke dua jam sehari. Beban 15 jam menghasilkan kelebihan lima jam di TXT. Contoh bawaan juga dicek pada batas persis. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -109,13 +109,13 @@
       "fix": "Pendekkan judul dan pertahankan output dekat penggeser."
     },
     {
-      "title": "Hitung kapasitas studio lo",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Isi kapasitas yang benar-benar tersedia setiap hari selama lima hari, setelah mengurangi rapat dan jeda. Masukkan jumlah hasil dan waktu rata-rata yang dibutuhkan untuk masing-masing.",
+      "title": "Hitung kapasitas studio",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Isi kapasitas yang benar-benar tersedia setiap hari selama lima hari, setelah mengurangi rapat dan jeda. Masukkan jumlah hasil dan waktu rata-rata yang dibutuhkan untuk masing-masing.",
       "tool": "Browser",
       "input": "Landing page siap demo",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.",
-        "Contoh untuk studio foto, pakai judul Muat berapa album?, satuan album dan nama studio lo. Jelaskan bahwa hitungan berlaku Senin sampai Jumat.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.",
+        "Contoh untuk studio foto, pakai judul Muat berapa album?, satuan album dan nama studiomu. Jelaskan bahwa hitungan berlaku Senin sampai Jumat.",
         "Isi 2 jam kerja per hari, 5 hasil dan 3 jam per hasil. Pastikan muncul Lewat 5 jam. Tekan Ubah lagi, ganti dengan data sebenarnya dan periksa ulang.",
         "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
       ],
@@ -131,13 +131,13 @@
       "input": "Pratinjau kapasitas.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk kapasitas-proyek.html. Tekan Unduh hasil untuk kapasitas.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin kapasitas.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin kapasitas.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk kapasitas.html milik {{PRODUK}}. Fokus pada {{BATAS}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Kapasitas pada grafik sama dengan jam harian dikali lima. Kelebihan selalu tercantum meski semua batang penuh.",
+      "prompt": "Siapkan pemeriksaan akhir untuk kapasitas.html milik {{PRODUK}}. Fokus pada {{BATAS}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Kapasitas pada grafik sama dengan jam harian dikali lima. Kelebihan selalu tercantum meski semua batang penuh.",
       "output": "kapasitas.html dan rencana.txt",
       "check": "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
-      "fix": "Buka kapasitas-proyek.html lalu klik Buat versi lo. Periksa apakah yang diisi jam per hari atau per pekan. Pakai angka bulat 1–12 dan bedakan jumlah hasil dari jam kerja. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka kapasitas-proyek.html lalu klik Ubah contoh. Periksa apakah yang diisi jam per hari atau per pekan. Pakai angka bulat 1–12 dan bedakan jumlah hasil dari jam kerja. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -162,7 +162,7 @@
   ],
   "delivery": [
     "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
-    "Simpan kapasitas-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan kapasitas-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
   ],
   "advanced": [

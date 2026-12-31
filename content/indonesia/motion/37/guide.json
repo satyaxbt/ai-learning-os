@@ -1,7 +1,7 @@
 {
   "id": 37,
   "slug": "roket-tiga-gaya",
-  "title": "Bikin tiga versi motion graphics dari satu naskah",
+  "title": "Tiga Versi Motion Graphics dari Satu Naskah",
   "description": "Uji satu penjelasan 12 detik dalam tiga gaya. Berhenti di detik kelima dan ganti tampilan tanpa menggeser waktu untuk melihat arah gerak yang paling jelas.",
   "category": "video",
   "tags": [
@@ -46,7 +46,7 @@
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Pilih Piksel, Diagram atau Kertas di pemutar yang sama. Semua memakai jam dan titik awal bersama.",
@@ -188,7 +188,7 @@
   ],
   "delivery": [
     "Hasil dasar berupa MP4 tanpa audio, 720 × 1280 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
-    "Ketiga versi pembanding lengkap ada di folder contoh. Taruh rekaman suara lo sepanjang 12 detik di suara.wav. Untuk versi Kertas bersuara, jalankan node suara.mjs kertas.mp4 suara.wav kertas-final.mp4. Gunakan rekaman yang sama pada gaya lain agar tempo bisa dibandingkan."
+    "Ketiga versi pembanding lengkap ada di folder contoh. Simpan rekaman suaramu sepanjang 12 detik di suara.wav. Untuk versi Kertas bersuara, jalankan node suara.mjs kertas.mp4 suara.wav kertas-final.mp4. Gunakan rekaman yang sama pada gaya lain agar tempo bisa dibandingkan."
   ],
   "advanced": [
     "Acak urutan tampilan untuk tiga penonton. Catat gaya yang paling jarang disalahpahami dan pisahkan dari pilihan warna favorit."

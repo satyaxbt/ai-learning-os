@@ -1,4 +1,4 @@
-# Bikin subtitle Indonesia dan Inggris untuk satu video YouTube
+# Subtitle Indonesia dan Inggris untuk Satu Video YouTube
 
 ## Bahan
 

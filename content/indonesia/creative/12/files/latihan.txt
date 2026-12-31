@@ -1,1 +1,1 @@
-Tulis Cek warnet 01, unduh TXT, lalu muat ulang. Di tampilan pratinjau terisolasi, penyimpanan lokal bisa diblokir. Uji audio dengan rekaman pendek buatan lo sendiri.
+Tulis Cek warnet 01, unduh TXT, lalu muat ulang. Di tampilan pratinjau terisolasi, penyimpanan lokal bisa diblokir. Uji audio dengan rekaman pendek yang kamu buat sendiri.

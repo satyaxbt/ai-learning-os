@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 import json
+import re
 import subprocess
 import sys
 
@@ -28,6 +29,10 @@ with ZipFile(root/'nurailabs-2027.zip') as collection:
             assert b'{{' not in md
             metadata = json.loads(z.read('metadata.json'))
             assert all(metadata['practical'][k].encode() in md for k in ['start','finish','proof','limit'])
+            for n in names:
+                if n.endswith(('.json','.txt','.md','.srt','.vtt','.csv')):
+                    match = re.search(r'\b(lo|lu|gue|gua|nggak|bikin)\b',z.read(n).decode('utf-8-sig'),re.I)
+                    assert not match, (slug,n,match.group(0))
             assert set(names) == set(metadata['resources'])
             assert row['title'] == metadata['title']
             assert len(metadata['diagram']) == len(metadata['workflowSteps'])

@@ -58,7 +58,7 @@ for(const id of list.length?list:[22,23,24,25,31,32,33,34,35,38,43,45,46,48]){
  await L('#masuk').fill(read('latihan.txt'));const f=await save('#simpan');assert.match(read(f).toLowerCase(),/berubah/);
  }
  if(id===25){
- await L('#lama').fill('Draf uji pilihan lo?');await L('#baru').fill('Kenapa?');
+ await L('#lama').fill('Draf uji pilihanmu?');await L('#baru').fill('Kenapa?');
  assert.match(await L('#b').innerText(),/1 kata/);
  assert.match(read(await save('#skill')),/3 dari 3/);
  assert.equal(read(await save('#final')),'Kenapa?');assert.match(read(await save(btn)),/Draf uji pilihan/);

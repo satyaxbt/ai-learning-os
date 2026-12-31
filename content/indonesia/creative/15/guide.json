@@ -1,7 +1,7 @@
 {
   "id": 15,
   "slug": "game-kurir-satu-tombol",
-  "title": "Bikin game browser sampai bisa dimainkan bareng teman bergantian",
+  "title": "Game Browser untuk Dua Pemain Bergiliran",
   "description": "Buat gim kurir dua pemain dengan nama, warna dan tempo pilihan. Main bergantian lewat tombol, sentuhan atau spasi.",
   "category": "creative",
   "tags": [
@@ -20,10 +20,10 @@
   ],
   "setup": 3,
   "minutes": 25,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
@@ -38,7 +38,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Di Chrome, nama pemain baru muncul di HTML mandiri. Lima lompatan dengan tombol layar menghasilkan status Terkirim. Tabrakan, pergantian giliran dan spasi juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Siapkan dua nama berbeda. Baca level.json untuk melihat kecepatan awal, kekuatan lompat dan posisi lima kerucut.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -99,7 +99,7 @@
       "tool": "Browser",
       "input": "Skor tiap pemain",
       "actions": [
-        "Minta teman memakai tombol layar saat lo selesai. Uji putaran menang dengan lima lompatan terpisah. Setelah Terkirim, pemain berikutnya mulai lewat tombol yang sama.",
+        "Minta teman memakai tombol layar saat kamu selesai. Uji putaran menang dengan lima lompatan terpisah. Setelah Terkirim, pemain berikutnya mulai lewat tombol yang sama.",
         "Pindah tab saat permainan aktif. Versi contoh membatalkan putaran dan menawarkan Ulang giliran tanpa memindahkan pemain. Muat ulang menghapus kedua rekor."
       ],
       "prompt": "Audit alur mulai, gagal, menang dan ulang giliran di {{GAME}}. Tulis urutan tombol untuk menguji tiap jalur di HP dan desktop.",
@@ -109,11 +109,11 @@
     },
     {
       "title": "Buat pertandingan dua pemain",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Isi nama panggilan dan warna helm untuk membedakan pemain saat bergantian di satu perangkat. Rentang 190–285 piksel per detik menjaga jarak antarhalangan tetap masuk akal.",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Isi nama panggilan dan warna helm untuk membedakan pemain saat bergantian di satu perangkat. Rentang 190–285 piksel per detik menjaga jarak antarhalangan tetap masuk akal.",
       "tool": "Browser",
       "input": "Game dua pemain lokal",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Isi dua nama panggilan, pilih warna helm dan atur kecepatan permainan.",
         "Isi nama pendek yang berbeda. Tetapkan dua warna helm yang mudah dibedakan dari langit. Pilih 190 untuk belajar atau 230 untuk kecepatan contoh.",
         "Di pratinjau, tekan Mulai lalu tunggu tabrakan. Klik Giliran diikuti nama pemain berikutnya. Saat kerucut mendekat, tekan Lompat.",
         "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
@@ -130,13 +130,13 @@
       "input": "Pratinjau kurir.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk kurir-proyek.html. Tekan Unduh hasil untuk kurir.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin kurir.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin kurir.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk kurir.html milik {{GAME}}. Fokus pada {{TARGET}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Nama di layar berganti ketika putaran berikutnya dimulai. Skor aktif kembali nol, rekor pemain pertama tetap terlihat.",
+      "prompt": "Siapkan pemeriksaan akhir untuk kurir.html milik {{GAME}}. Fokus pada {{TARGET}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Nama di layar berganti ketika putaran berikutnya dimulai. Skor aktif kembali nol, rekor pemain pertama tetap terlihat.",
       "output": "kurir.html",
       "check": "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
-      "fix": "Buka kurir-proyek.html lalu klik Buat versi lo. Jika kerucut terasa datang terlalu cepat, turunkan kecepatan satu langkah dan tes lagi dari awal. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka kurir-proyek.html lalu klik Ubah contoh. Jika kerucut terasa datang terlalu cepat, turunkan kecepatan satu langkah dan tes lagi dari awal. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -161,7 +161,7 @@
   ],
   "delivery": [
     "Buka kurir.html, tekan Mulai dan biarkan terjadi tabrakan. Pastikan giliran dan helm berpindah ke pemain kedua saat dimulai lagi.",
-    "Simpan kurir-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan kurir-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Dua orang bermain bergantian di satu perangkat. Rekor hilang saat tab dimuat ulang. Tidak ada permainan daring."
   ],
   "advanced": [

@@ -1,7 +1,7 @@
 {
   "id": 36,
   "slug": "rekam-prompt-lab-peluncuran",
-  "title": "Ubah website yang sudah jadi ke video peluncuran 15 detik",
+  "title": "Dari Website ke Video Peluncuran 15 Detik",
   "description": "Ubah satu interaksi nyata Prompt Lab menjadi trailer 15 detik. Tampilkan keadaan awal, klik dan hasil dengan susunan khusus untuk layar lebar dan vertikal.",
   "category": "video",
   "tags": [
@@ -40,17 +40,17 @@
   "preview": "Rekaman ulang interaksi memakai tangkapan Prompt Lab lokal. Kursor oranye dianimasikan terpisah. Tidak ada klaim bahwa slide selesai dibuat.",
   "status": "End-to-end tested",
   "lastVerified": "2026-12-31",
-  "tested": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame. Kursor dianimasikan di atas tangkapan asli. Untuk situs lain lo perlu menentukan posisi klik dan mengambil tiga PNG sendiri.",
+  "tested": "Tiga layar Prompt Lab ditangkap ulang, dipasang dari PNG dan dirender menjadi dua MP4 masing-masing 360 frame. Kursor dianimasikan di atas tangkapan asli. Untuk situs lain, kamu perlu menentukan posisi klik dan mengambil tiga PNG sendiri.",
   "prerequisites": [
-    "Siapkan tiga tangkapan PNG dari situs yang boleh lo tampilkan, atau gunakan kosong.png, terisi.png dan hasil.png bawaan. Hindari data akun, token dan identitas pengunjung. Untuk jalur PNG tidak diperlukan server atau akses situs NuraiLabs.",
+    "Siapkan tiga tangkapan PNG dari situs yang boleh kamu tampilkan, atau gunakan kosong.png, terisi.png dan hasil.png bawaan. Hindari data akun, token dan identitas pengunjung. Untuk jalur PNG tidak diperlukan server atau akses situs NuraiLabs.",
     "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
     "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
     "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
-    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+    "Buka folder contoh untuk melihat hasil akhirnya. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
   ],
   "paths": [
     "Gunakan tiga tangkapan yang sudah tertanam di index.html lalu uji dua komposisi tanpa akun.",
-    "Pakai Playwright untuk merekam ulang di salinan situs milik lo. ChatGPT bisa memeriksa storyboard dari gambar yang sudah disamarkan."
+    "Pakai Playwright untuk merekam ulang di salinan situs milikmu. ChatGPT bisa memeriksa storyboard dari gambar yang sudah disamarkan."
   ],
   "variables": {
     "PROYEK": "Prompt Lab 15 detik",
@@ -63,7 +63,7 @@
       "tool": "Browser dan ChatGPT opsional",
       "input": "Tiga keadaan antarmuka",
       "actions": [
-        "Lihat tiga PNG bawaan. Di Prompt Lab, kolom mulai kosong, tombol Isi dengan contoh mengisi formulir lalu pratinjau prompt berubah. Video hanya menunjukkan proses menyiapkan prompt. Untuk situs lo, pilih satu tombol dengan perubahan yang mudah dilihat dan tulis hasil yang benar-benar muncul.",
+        "Lihat tiga PNG bawaan. Di Prompt Lab, kolom mulai kosong, tombol Isi dengan contoh mengisi formulir lalu pratinjau prompt berubah. Video hanya menunjukkan proses menyiapkan prompt. Untuk situsmu, pilih satu tombol dengan perubahan yang mudah dilihat dan tulis hasil yang benar-benar muncul.",
         "Pada proyek peluncuran Nurai, pengetikan dan klik punya penanda waktu sendiri. Untuk latihan ini cukup satu klik. Tulis janji yang sesuai hasil sebenarnya. Alat menyiapkan prompt, bukan berkas presentasi."
       ],
       "prompt": "Rancang trailer {{PROYEK}} untuk {{DETAIL}}. Tulis tiga judul pendek yang bisa dibuktikan oleh layar. Hapus janji membuat slide otomatis atau tindakan yang tidak pernah direkam.",
@@ -78,7 +78,7 @@
       "tool": "Browser",
       "input": "Tiga keadaan aplikasi",
       "actions": [
-        "Di situs lo ambil tiga tangkapan PNG berurutan, maksimal 6 MB per berkas. Potong area yang sama untuk awal kosong dan sesudah klik. Simpan sebagai kosong.png dan terisi.png. Potong hasil dekat sebagai hasil.png. Contoh memakai 776 × 466 untuk formulir dan 760 × 381 untuk hasil.",
+        "Di situsmu, ambil tiga tangkapan PNG berurutan, maksimal 6 MB per berkas. Potong area yang sama untuk awal kosong dan sesudah klik. Simpan sebagai kosong.png dan terisi.png. Potong hasil dekat sebagai hasil.png. Contoh memakai 776 × 466 untuk formulir dan 760 × 381 untuk hasil.",
         "Jalankan perintah ini di salinan folder. pasang.mjs mencadangkan index.html lama ke awal.html satu kali lalu menyematkan tiga PNG ke index.html. Buka lagi untuk memastikan gambar baru tampil.",
         "Cara khusus pengembang NuraiLabs memakai node rekam.mjs hanya jika situs sudah berjalan di http://127.0.0.1:3211/prompt-lab/slide. Skrip tersebut merekam tiga layar secara otomatis dan menimpa gambar tertanam. Lewati untuk situs sendiri."
       ],

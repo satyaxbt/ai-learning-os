@@ -1,7 +1,7 @@
 {
   "id": 56,
   "slug": "sistem-operasional-bisnis",
-  "title": "Satukan order, revisi dan bukti pembayaran dalam satu dashboard",
+  "title": "Dashboard Pesanan, Revisi, dan Bukti Pembayaran",
   "description": "Satukan brief, status produksi dan invoice dalam satu ID proyek. Cek kenapa proyek yang hasilnya sudah disetujui belum boleh masuk arsip.",
   "minutes": 90,
   "category": "business",

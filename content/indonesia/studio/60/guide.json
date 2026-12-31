@@ -1,7 +1,7 @@
 {
   "id": 60,
   "slug": "repositori-menjadi-saas",
-  "title": "Uji ide layanan berbayar dari proyek open source dengan dua akun lokal",
+  "title": "Uji Layanan Berbayar dari Proyek Open Source dengan Dua Akun Lokal",
   "description": "Coba konversi CSV untuk dua tim yang punya daftar hasil dan kuota masing-masing. Gunakan temuan uji untuk menilai apakah fitur tim layak ditawarkan.",
   "minutes": 100,
   "category": "business",
@@ -141,7 +141,7 @@
     "Arsipkan isian-60.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
   ],
   "advanced": [
-    "Hitung biaya penyimpanan dan dukungan dari penggunaan simulasi. Bedakan harga perangkat lunak dari biaya layanan yang lo sediakan."
+    "Hitung biaya penyimpanan dan dukungan dari penggunaan simulasi. Bedakan harga perangkat lunak dari biaya layanan yang kamu sediakan."
   ],
   "sources": [
     {

@@ -1,7 +1,7 @@
 {
   "id": 31,
   "slug": "uji-ai-lokal-laptop",
-  "title": "Jalankan AI lokal di laptop spek rendah",
+  "title": "Menjalankan AI Lokal di Laptop dengan Spesifikasi Terbatas",
   "description": "Jalankan tiga ringkasan bahasa Indonesia per model lewat Ollama. Simpan respons asli dan median waktu ke JSON sebelum membandingkan akurasi.",
   "category": "experimental",
   "minutes": 35,
@@ -112,7 +112,7 @@
       "prompt": "Rekomendasikan model untuk {{TUGAS}} memakai CSV dan teks mentah. Syaratnya {{FAKTA}} lengkap tanpa tambahan palsu. Jika keduanya gagal, tulis belum memadai.",
       "output": "Tabel uji lokal",
       "check": "CSV berisi satu baris per model.",
-      "fix": "Jika cuma satu model selesai, simpan catatan mentah saja dan tandai perbandingan belum lengkap."
+      "fix": "Jika hanya satu model yang selesai, simpan catatan mentah saja dan tandai perbandingan belum lengkap."
     }
   ],
   "troubleshooting": [

@@ -1,4 +1,4 @@
-# Bikin asisten bisnis di Telegram yang tahu kapan lo penuh
+# Asisten Telegram untuk Memeriksa Jadwal dan Kapasitas Kerja
 
 ## Bahan
 

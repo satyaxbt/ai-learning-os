@@ -1,4 +1,4 @@
-# Ubah voice note klien jadi proposal dan rincian harga
+# Dari Pesan Suara Klien ke Proposal dan Rincian Harga
 
 ## Bahan
 

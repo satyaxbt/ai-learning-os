@@ -1,8 +1,8 @@
 {
   "id": 25,
   "slug": "panduan-gaya-dari-postingan",
-  "title": "Bikin AI menulis seperti lo dari postingan lama",
-  "description": "Simpan satu post buat tes akhir. Pakai tiga post lain untuk menyusun panduan gaya dan menulis topik baru tanpa mengarang pengalaman.",
+  "title": "Panduan Gaya Tulisan untuk AI dari Unggahan Sebelumnya",
+  "description": "Gunakan tiga unggahanmu untuk menyusun panduan gaya tulisan. Tulis draf baru, lalu bandingkan dengan unggahan keempat yang kamu sisihkan untuk pengujian.",
   "category": "content",
   "minutes": 30,
   "related": [
@@ -26,7 +26,7 @@
   "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": false,
   "inputs": [
@@ -41,9 +41,9 @@
   "lastVerified": "2026-12-31",
   "tested": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan. Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis.",
   "prerequisites": [
-    "Pilih empat post yang lo tulis sendiri di kanal yang sama. Hapus identitas orang lain dan bagian kutipan. Paket berisi arsip.txt untuk latihan tanpa akun sosial.",
+    "Pilih empat unggahan yang kamu tulis sendiri di kanal yang sama. Hapus identitas orang lain dan bagian kutipan. Paket berisi arsip.txt untuk latihan tanpa akun sosial.",
     "Ekstrak ZIP dan buka index.html. Siapkan satu fakta topik baru dan simpan post D di luar percakapan asisten.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Gunakan editor lokal untuk membuat pedoman dari tiga contoh dan mengunduh draf pilihan.",
@@ -60,10 +60,10 @@
       "tool": "Editor teks",
       "input": "Empat tulisan milik sendiri dan satu topik baru",
       "actions": [
-        "Buka arsip.txt dan sisihkan D. Di bagian bawah index.html tempel tulisan A, B dan C tanpa label, masing-masing satu baris. Ganti seluruh isinya dengan tiga tulisan lo sendiri kalau sudah siap.",
+        "Buka arsip.txt dan sisihkan D. Di bagian bawah index.html tempel tulisan A, B dan C tanpa label, masing-masing satu baris. Ganti seluruh isinya dengan tiga tulisanmu sendiri kalau sudah siap.",
         "Isi Fakta topik baru. Hindari memasukkan angka, nama atau pengalaman yang belum terkonfirmasi."
       ],
-      "prompt": "Baca tiga tulisan gue untuk {{PEMBACA}}. Tunjukkan pola pembuka, sapaan, panjang kalimat dan penutup beserta bukti pendek dari A, B atau C. Tandai pola yang cuma muncul sekali.",
+      "prompt": "Baca tiga tulisan saya untuk {{PEMBACA}}. Tunjukkan pola pembuka, sapaan, panjang kalimat dan penutup beserta bukti pendek dari A, B atau C. Tandai pola yang hanya muncul sekali.",
       "output": "Catatan gaya berbukti",
       "check": "Setiap kebiasaan merujuk teks tertentu.",
       "fix": "Buang aturan yang hanya berdasarkan tebakan tentang kepribadian."
@@ -80,7 +80,7 @@
       "prompt": "Buat panduan lima baris untuk menulis soal {{TOPIK}}. Pakai tiga aturan yang punya bukti, satu larangan dan satu tes baca keras. Jangan mengambil kejadian atau angka dari post lama.",
       "output": "pedoman.txt dan fakta untuk topik baru",
       "check": "Aturan bisa dipakai tanpa kutipan panjang.",
-      "fix": "Kalau panduannya cuma kata sifat, minta satu contoh perubahan kalimat."
+      "fix": "Kalau panduannya hanya berisi kata sifat, minta satu contoh perubahan kalimat."
     },
     {
       "title": "Tulis draf dengan fakta terbatas",
@@ -102,7 +102,7 @@
       "tool": "Browser",
       "input": "Dua draf baru",
       "actions": [
-        "Ganti Tulisan pembanding di kiri dengan D dan Draf baru di kanan dengan pilihan lo. Tidak perlu membuka kode.",
+        "Ganti Tulisan pembanding di kiri dengan D dan Draf baru di kanan dengan pilihanmu. Tidak perlu membuka kode.",
         "Bandingkan jumlah kata, jeda kalimat dan pertanyaan. Baca keras, revisi satu kalimat lalu pilih Unduh perbandingan dan Unduh draf."
       ],
       "prompt": "Bandingkan draf {{TOPIK}} dengan tulisan uji yang baru dibuka. Tandai satu frasa kaku, satu potensi salinan dan satu fakta yang perlu dibuktikan. Usulkan edit minimal tanpa menjadikan dua teks identik.",

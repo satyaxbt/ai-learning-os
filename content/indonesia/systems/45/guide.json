@@ -1,7 +1,7 @@
 {
   "id": 45,
   "slug": "coretan-jadi-concept-art",
-  "title": "Ubah coretan jadi concept art sambil menggambar",
+  "title": "Dari Sketsa ke Concept Art dengan Live Painting",
   "description": "Gambar pantulan cahaya di gang selepas hujan, geser gerobak dan ekspor konsep jadi SVG serta PNG. Coba Live Painting bila versi Krita cocok.",
   "category": "design",
   "minutes": 50,
@@ -28,7 +28,7 @@
   "processing": "Slider lokal langsung merespons. Lama inferensi bergantung GPU dan model.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Browser untuk latihan. Pengembang plugin menyarankan GPU NVIDIA dengan VRAM minimal 6 GB untuk server lokal. Siapkan ruang untuk model.",
   "coding": false,
   "inputs": [
@@ -46,7 +46,7 @@
   "prerequisites": [
     "Untuk Live Painting periksa versi sebelum mengunduh. Plugin 2.1.0 meminta Krita 6.0.1 atau lebih baru. Halaman unduhan umum yang diperiksa menampilkan 5.3.5. Jangan pasang plugin tersebut pada versi yang tidak cocok.",
     "Ekstrak ZIP. Buka index.html di desktop atau layar sentuh. Goresan hanya bertahan sampai halaman ditutup, jadi unduh SVG sebelum memuat ulang.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Pakai kuas dan ekspor vektor atau PNG langsung dari browser. Semua tahap bisa diselesaikan tanpa plugin.",

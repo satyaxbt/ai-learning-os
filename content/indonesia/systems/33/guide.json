@@ -1,7 +1,7 @@
 {
   "id": 33,
   "slug": "carousel-tujuh-slide",
-  "title": "Bikin carousel Instagram pakai Claude Code atau Codex",
+  "title": "Carousel Instagram dengan Claude Code atau Codex",
   "description": "Ubah naskah jadi tujuh PNG. Ganti judul seri sekali lalu cek apakah kata terpanjang masih muat di layar HP.",
   "category": "design",
   "minutes": 30,
@@ -28,7 +28,7 @@
   "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": false,
   "inputs": [
@@ -45,16 +45,16 @@
   "lastVerified": "2026-12-31",
   "tested": "Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor. Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP.",
   "prerequisites": [
-    "Pakai naskah.txt atau tujuh gagasan yang boleh lo terbitkan. Siapkan browser dan folder khusus untuk PNG. Tidak perlu memasukkan akun Instagram.",
+    "Pakai naskah.txt atau tujuh gagasan yang boleh kamu terbitkan. Siapkan browser dan folder khusus untuk PNG. Tidak perlu memasukkan akun Instagram.",
     "Ekstrak ZIP, lalu buka naskah.txt dan index.html berdampingan. Sisakan ruang untuk mengekstrak carousel.zip sesudah pengunduhan.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Pakai index.html langsung untuk mengganti isi.",
     "Kalau mau mengubah tata letak, buka salinan folder di Claude Code atau Codex dengan akses edit terbatas. Cek kuota sebelum memulai sesi."
   ],
   "variables": {
-    "TOPIK": "teks poster kepotong di HP",
+    "TOPIK": "teks poster terpotong di layar HP",
     "JUDUL": "Catatan studio"
   },
   "steps": [

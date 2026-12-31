@@ -1,7 +1,7 @@
 {
   "id": 9,
   "slug": "cerita-gulir-bawah-laut",
-  "title": "Bikin website sinematik yang ceritanya bergerak saat di-scroll",
+  "title": "Website Sinematik dengan Cerita yang Bergerak Saat Halaman Digulir",
   "description": "Ganti narasi dan warna untuk membuat cerita tiga bab di bawah laut. Guliran pembaca menggerakkan pari dan membuka pemandangan kota.",
   "category": "web",
   "tags": [
@@ -20,10 +20,10 @@
   ],
   "setup": 3,
   "minutes": 35,
-  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "processing": "Pilih Lihat hasil untuk melihat perubahan. Waktu muat dan ukuran unduhan bergantung pada bahan yang kamu gunakan.",
   "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
   "paid": false,
-  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "subscriptions": "Tanpa langganan untuk contoh lokal. Penggunaan ChatGPT dan Codex bersifat opsional dan mengikuti batas akunmu. Contoh ini tidak memanggil API.",
   "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
   "coding": false,
   "inputs": [
@@ -38,7 +38,7 @@
   "lastVerified": "2026-12-31",
   "tested": "Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
   "prerequisites": [
-    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Buka contoh di halaman awal, lalu pilih Ubah contoh untuk menyesuaikannya tanpa mengedit kode.",
     "Siapkan tiga kalimat dengan satu kejadian setiap bab. Baca urutan pose di alur.txt.",
     "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
   ],
@@ -71,7 +71,7 @@
       "tool": "Browser",
       "input": "Tiga bab berurutan",
       "actions": [
-        "Perhatikan ombak yang naik saat lo menggulir dan menara yang muncul dari bawah. Pari mengecil di antara keduanya.",
+        "Perhatikan ombak yang naik saat kamu menggulir dan menara yang muncul dari bawah. Pari mengecil di antara keduanya.",
         "Berhenti di bab tengah. Pastikan ujung menara mulai terlihat, lalu periksa bab terakhir. Gerak acuan ombak 360 unit dan kota 465 unit."
       ],
       "prompt": "Baca transform {{TOKOH}} dan dua bidang di sekitarnya. Hitung offset ketiganya pada setengah perjalanan. Sarankan satu perubahan yang mengurangi tabrakan visual tanpa mengubah judul.",
@@ -109,11 +109,11 @@
     },
     {
       "title": "Isi perjalanan baru",
-      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Beri pembaca satu kalimat per bab. Lihat hasil lalu gulir di dalam bingkai. Gunakan Turun dan Naik untuk berpindah bab.",
+      "purpose": "Ganti isi contoh dengan bahan yang sudah kamu siapkan. Beri pembaca satu kalimat per bab. Lihat hasil lalu gulir di dalam bingkai. Gunakan Turun dan Naik untuk berpindah bab.",
       "tool": "Browser",
       "input": "Cerita dengan dua mode",
       "actions": [
-        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
+        "Kembali ke halaman utama index.html. Tekan Ubah contoh pada bilah paling atas. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
         "Pakai urutan Permukaan, Pusaran dan Kota sebagai latihan. Buat judul maksimal 20 karakter dan kalimat maksimal 96 karakter per bab.",
         "Pilih warna air yang menjaga teks krem tetap terbaca. Di pratinjau, gulir di atas ilustrasi. Coba juga tombol bawah.",
         "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
@@ -130,13 +130,13 @@
       "input": "Pratinjau selam.html",
       "actions": [
         "Di bagian bawah editor, tekan Simpan proyek untuk selam-proyek.html. Tekan Unduh hasil untuk selam.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
-        "Buka folder Unduhan. Salin selam.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka folder Unduhan. Salin selam.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Ubah contoh hanya muncul di versi proyek.",
         "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul."
       ],
-      "prompt": "Siapkan pemeriksaan akhir untuk selam.html milik {{CERITA}}. Fokus pada {{TOKOH}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Tiap pergantian bab mengganti judul dan kalimat secara bersamaan. Semua tombol tetap terbaca di HP.",
+      "prompt": "Siapkan pemeriksaan akhir untuk selam.html milik {{CERITA}}. Fokus pada {{TOKOH}}. Susun langkah uji tanpa koneksi internet. Pisahkan hasil pengamatan dari dugaan. Tiap pergantian bab mengganti judul dan kalimat secara bersamaan. Semua tombol tetap terbaca di HP.",
       "output": "selam.html",
       "check": "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
-      "fix": "Buka selam-proyek.html lalu klik Buat versi lo. Pendekkan kalimat yang menutupi pari atau pilih biru lebih gelap. Ulangi Unduh hasil dan buka salinan terbaru."
+      "fix": "Buka selam-proyek.html lalu klik Ubah contoh. Pendekkan kalimat yang menutupi pari atau pilih biru lebih gelap. Ulangi Unduh hasil dan buka salinan terbaru."
     }
   ],
   "troubleshooting": [
@@ -161,7 +161,7 @@
   ],
   "delivery": [
     "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
-    "Simpan selam-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Simpan selam-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Ubah contoh. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
     "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
   ],
   "advanced": [

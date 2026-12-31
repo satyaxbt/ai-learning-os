@@ -1,7 +1,7 @@
 {
   "id": 38,
   "slug": "balapan-grafik-penjualan",
-  "title": "Ubah spreadsheet jadi video grafik balapan",
+  "title": "Dari Spreadsheet ke Video Peringkat dengan Grafik Batang",
   "description": "Lima menu saling mendahului selama dua belas bulan. Uji nilai seri dan data kosong lalu simpan video vertikal dengan sumber angka di sampingnya.",
   "category": "video",
   "minutes": 30,
@@ -27,7 +27,7 @@
   "processing": "Rekaman lokal sekitar 12 detik ditambah penyimpanan berkas.",
   "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
   "paid": false,
-  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Jika menggunakan prompt, pemakaian mengikuti kuota akunmu. Kamu tidak memerlukan akses API.",
   "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
   "coding": false,
   "inputs": [
@@ -45,7 +45,7 @@
   "prerequisites": [
     "Gunakan browser dengan MediaRecorder untuk mengekspor WebM. Sediakan tabel angka bulanan, tanpa tanda ribuan dan tanpa data pribadi.",
     "Ekstrak ZIP lalu buka menu.csv dan index.html berdampingan. Pastikan judul memuat tahun dan sumber boleh disertakan dalam video.",
-    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+    "Jika menggunakan asisten AI, tempel prompt pada setiap tahap bersama bahan yang sudah kamu periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
   ],
   "paths": [
     "Pakai contoh MP4 untuk menunjukkan hasil tanpa merekam.",
