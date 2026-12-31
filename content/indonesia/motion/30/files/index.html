@@ -1,0 +1,14 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tes pelafalan</title>
+<style>*{box-sizing:border-box}body{background:#16263b;color:#f8e9ce;font:20px/1.47 Arial;margin:0 auto;max-width:1220px;padding:24px}h1{font:700 clamp(32px,5vw,62px) Georgia;margin:.3em 0}form{display:grid;gap:14px;grid-template-columns:1fr 1fr}section{padding:22px;background:#f5e4ce;color:#18273b;border-radius:17px;min-width:0}section+section{background:#8ad4ae}button,input,audio,textarea{display:block;max-width:100%;margin:8px 0;padding:8px;font:inherit}textarea,audio{width:100%}button{background:#fed774;border:0;border-radius:10px;cursor:pointer}small{font-size:16px}@media(max-width:720px){form{grid-template-columns:100%}}</style>
+<h1>Nama, jam, singkatan.</h1>
+<p>“Dari Yogyakarta, naik KRL pukul 07.15 menuju Solo.”</p>
+<form>
+<section><strong>A   /   Rekaman lo sendiri</strong><input type=file accept="audio/*" aria-label="Pilih suara asli"><audio controls></audio><label>Yang terdengar<textarea rows="3" placeholder="Tulis persis bunyi nama dan angka."></textarea></label></section>
+<section><strong>B   /   Klon suara lo</strong><input type=file accept="audio/*" aria-label="Pilih hasil klon sendiri"><audio controls></audio><label>Yang terdengar<textarea rows="3" placeholder="Bagian mana yang beda?"></textarea></label></section>
+</form>
+<button id=save>Simpan perbandingan</button><small>Audio dibuka di perangkat ini. Alat ini tidak membuat klon. Catatan hilang saat halaman ditutup.</small>
+<script>
+const cards=[...document.querySelectorAll('section')];
+cards.forEach(s=>{let url;const file=s.querySelector('input'),a=s.querySelector('audio');file.onchange=()=>{if(!file.files[0])return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file.files[0]);a.src=url};a.onplay=()=>cards.filter(k=>k!==s).forEach(k=>k.querySelector("audio").pause())});
+document.getElementById("save").onclick=()=>{let body=cards.map(s=>s.querySelector("strong").textContent+"\n"+(s.querySelector("textarea").value.trim()||"Belum dinilai")).join("\n\n");let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));a.download='catatan-ucapan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)};
+</script></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kabar baru, sumber jelas</title><style>
+:root{--bg:#f1f5ed;--ink:#113e3a;--accent:#c74e28;--paper:#fffef4}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+article{border-left:5px solid #287a58;margin-bottom:9px;padding:13px 20px}article:first-child{border-color:#cf6028}article p{margin:3px 0;font-weight:bold}code{font-size:13px}h1{font:italic 64px Georgia}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 24</b><span>Meja riset / contoh data lokal</span></header>
+<h1>Apa yang berubah?</h1><div class="grid"><div id="lapor"></div><aside><small>Catatan pengamatan</small><label>Baris sumber<textarea id="masuk" rows="11"></textarea></label><div class="row"><button id="baca">Bandingkan</button><button id="simpan">Simpan laporan</button></div></aside></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+const contoh='2026-12-30|web|https://www.jsonfeed.org/version/1.1/|terbaca|Format memuat daftar items.\n2026-12-31|web|https://www.jsonfeed.org/version/1.1/|terbaca|Format memuat daftar items.\n2026-12-31|web|https://docs.x.com/x-api/getting-started/pricing|terbaca|API memakai kredit sesuai penggunaan.\n2026-12-31|X|https://x.com/satyaXBT/status/2112877394210197796|gagal|Akses belum tersedia.';
+$('#masuk').value=contoh;
+function baca(){
+ const seen=new Map(),out=$('#lapor');out.replaceChildren();
+ for(const baris of $('#masuk').value.trim().split('\n')){
+ const [tanggal,jenis,url,status,isi]=baris.split('|').map(x=>x.trim());
+ const ok=/^\d{4}-\d\d-\d\d$/.test(tanggal)&&/^https:\/\//.test(url)&&isi&&status==='terbaca';
+ const flag=!ok?'Belum terbaca':!seen.has(url)?'Baru':seen.get(url)===isi?'Sama':'Berubah';
+ if(ok)seen.set(url,isi);
+ const el=document.createElement('article');el.innerHTML='<small></small><p></p><code></code>';
+ el.firstChild.textContent=flag+' · '+(jenis||'?')+' · '+tanggal;el.querySelector('p').textContent=isi||'Periksa format baris';el.lastChild.textContent=url||'URL kosong';out.prepend(el);
+ }}
+$('#baca').onclick=baca;$('#simpan').onclick=()=>{baca();simpan('kabar.txt',$('#lapor').innerText)};baca();
+</script></body></html>

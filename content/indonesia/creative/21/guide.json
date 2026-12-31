@@ -1,0 +1,196 @@
+{
+  "id": 21,
+  "slug": "ikon-transit-kota",
+  "title": "Bikin satu paket ikon yang konsisten",
+  "description": "Buat paket 24 ikon aplikasi. Sesuaikan nama, jalur, tebal serta warna, lalu unduh SVG tunggal atau pustaka simbol.",
+  "category": "design",
+  "tags": [
+    "ikon",
+    "transportasi",
+    "SVG",
+    "UI"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "aturan.txt dan daftar fungsi aplikasi",
+    "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah."
+  ],
+  "outputs": [
+    "SVG",
+    "HTML"
+  ],
+  "preview": "Dua puluh empat ikon orisinal untuk aplikasi transportasi. Pilihan ukuran mengubah seluruh papan serentak.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, ikon pertama diganti Rumah dan ID baru muncul di ekspor. Jumlah 24 simbol dan lebar 16 pada SVG tunggal juga diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Baca aturan.txt dan siapkan daftar nama fitur. Gunakan huruf Latin untuk memulai nama, lalu huruf, angka, tanda hubung atau garis bawah.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik. Pilih Lihat hasil lalu Unduh hasil. Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
+    "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
+  ],
+  "variables": {
+    "APLIKASI": "Transit Kota",
+    "PASANGAN": "Masuk dan Keluar"
+  },
+  "steps": [
+    {
+      "title": "Bedakan fungsi yang mirip",
+      "purpose": "Garis yang konsisten tidak banyak membantu kalau arah tindakan tertukar.",
+      "tool": "Browser",
+      "input": "aturan.txt dan daftar fungsi aplikasi",
+      "actions": [
+        "Buka papan pada ukuran 48. Kelompokkan simbol menjadi moda, navigasi, fasilitas dan tindakan. Bandingkan Masuk dengan Keluar, lalu Jadwal dengan Waktu.",
+        "Tutup label dan tebak fungsi empat ikon itu. Catat kalau arah panah atau detail kalender terasa rancu. Pertahankan label pada aplikasi akhir."
+      ],
+      "prompt": "Audit 24 label {{APLIKASI}}. Kelompokkan menurut fungsi dan tandai pasangan ambigu, khususnya {{PASANGAN}}. Ajukan perubahan paling kecil agar tindakannya berbeda.",
+      "output": "Daftar fungsi dan pasangan rawan",
+      "check": "Masuk mengarah ke dalam pintu. Keluar meninggalkan pintu.",
+      "fix": "Jika dua ikon berarti hal yang sama, benahi bentuk atau nama sebelum menambah jumlah ikon."
+    },
+    {
+      "title": "Tetapkan satu grid",
+      "purpose": "Ukuran file dan ketebalan optik perlu tetap selaras.",
+      "tool": "Browser",
+      "input": "Daftar fungsi dan pasangan rawan",
+      "actions": [
+        "Buka aturan.txt. Pada index.html, fungsi bentuk memasang stroke 1,8 serta ujung dan sambungan round pada semua path. ViewBox tetap 24 × 24 walau ukuran tampilan berubah.",
+        "Jika menambah ikon, pakai area utama antara koordinat 2 dan 22. Simpan bentuk sebagai data path tanpa deklarasi warna baru. Lihat contoh Kartu dan Tiket untuk bidang persegi panjang."
+      ],
+      "prompt": "Periksa {{PASANGAN}} terhadap aturan {{APLIKASI}}. Cari koordinat di luar grid dan perbedaan tebal, ujung atau sambungan. Sertakan nilai path yang perlu ditinjau.",
+      "output": "Aturan konstruksi",
+      "check": "Tidak ada ikon yang menjadi padat hanya karena diganti warnanya atau fill-nya berbeda.",
+      "fix": "Gunakan fill none dan pindahkan aturan garis ke fungsi bentuk agar perubahan berlaku ke semua ikon."
+    },
+    {
+      "title": "Uji detail 16 piksel",
+      "purpose": "Detail tipis paling mudah rusak di ukuran terkecil.",
+      "tool": "Browser",
+      "input": "Aturan konstruksi",
+      "actions": [
+        "Ubah pilihan dari 48 ke 24 lalu 16 pada zoom browser 100%. Periksa roda Sepeda, jarum Waktu dan panah Pindah. Nilai stroke nominal menjadi 1,2 piksel pada ukuran 16.",
+        "Klik Bus dan buka unduhan sebagai teks. Periksa width dan height 16, sementara viewBox tetap sama. Bandingkan juga kontras di latar terang dan gelap."
+      ],
+      "prompt": "Nilai hasil 48, 24 dan 16 piksel untuk {{APLIKASI}}. Tentukan ikon yang perlu penyederhanaan optik. Bedakan masalah tampilan dari masalah arti simbol.",
+      "output": "Bukti tiga ukuran",
+      "check": "Perubahan ukuran tidak memotong tepi dan tombol tetap mudah ditekan.",
+      "fix": "Hapus detail sekunder di salinan kecil bila garis berimpit. Hindari mengecilkan area tombol bersama ikonnya."
+    },
+    {
+      "title": "Serahkan file yang tepat",
+      "purpose": "Ikon tunggal dan kumpulan simbol dipakai dengan cara berbeda.",
+      "tool": "Browser",
+      "input": "Bukti tiga ukuran",
+      "actions": [
+        "Klik ikon untuk SVG tunggal. Tekan Unduh semua simbol untuk simbol.svg. Buka berkas gabungan sebagai teks dan cari 24 elemen symbol. Saat dibuka langsung tampilan bisa kosong karena belum ada pemanggil.",
+        "Untuk uji lokal, ambil simbol Bus ke dalam elemen SVG halaman uji, lalu buat elemen use dengan href bernilai #Bus. Tetapkan lebar dan tinggi pada elemen pembungkus dan beri label teks pada tombol."
+      ],
+      "prompt": "Buat panduan pemasangan {{APLIKASI}} dengan dua cara, SVG tunggal dan pustaka symbol. Tambahkan daftar pemeriksaan ID, ukuran, kontras dan nama kontrol.",
+      "output": "Paket 24 ikon",
+      "check": "Setiap ID unik. Ikon tunggal terlihat ketika dibuka langsung.",
+      "fix": "Kalau aplikasi belum mendukung simbol, gunakan file SVG tunggal dari papan."
+    },
+    {
+      "title": "Ubah satu ikon lalu terapkan sistem garis",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Ganti nama dan bentuk yang diperlukan. Setiap baris mengisi satu simbol di bidang 24 × 24. Awali nama dengan huruf, tanpa spasi. Hindari karakter non-ASCII agar ID mudah dipakai di HTML.",
+      "tool": "Browser",
+      "input": "Paket 24 ikon",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Pilih warna dan tebal garis. Ganti baris yang diperlukan di daftar Nama | nilai d. Pertahankan 24 nama unik.",
+        "Mulai dengan mengganti seluruh baris Bus menjadi Rumah | M3 11L12 3L21 11V21H3Z. Tanda | memisahkan nama dari perintah gambar. Jangan tambahkan baris ke-25.",
+        "Pilih tebal 1,8 sebagai awal. Pertahankan bentuk di dalam bidang 24 × 24. Untuk perubahan lain, kelompokkan nama menurut fungsi dan ganti baris satu per satu.",
+        "Masukkan nama berbeda, maksimal 24 karakter tanpa spasi. Uji di 16 piksel. Lihat apakah sudut atap Rumah masih jelas.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Tulis satu baris pengganti ikon {{APLIKASI}} dalam format Nama | nilai d. Pertahankan bidang 24 × 24 dan ujung garis membulat. Jelaskan cara mengecek apakah artinya berbeda dari {{PASANGAN}}.",
+      "output": "Pratinjau paket-ikon.html",
+      "check": "Nama baru muncul sebagai tombol ikon. Setiap simbol tetap bisa diekspor sendiri maupun dalam satu pustaka.",
+      "fix": "Periksa nomor baris pada pesan galat. Hapus spasi dalam nama, bandingkan ID tanpa membedakan huruf besar dan kecil, lalu cek pemisah |."
+    },
+    {
+      "title": "Ekspor dan buka paket-ikon.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau paket-ikon.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk paket-ikon-proyek.html. Tekan Unduh hasil untuk paket-ikon.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin paket-ikon.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Untuk contoh Rumah, pilih ukuran 16 lalu klik Rumah. Buka Rumah.svg. Dalam simbol.svg gunakan editor teks untuk mencari id=\"Rumah\".",
+        "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk paket-ikon.html milik {{APLIKASI}}. Fokus pada {{PASANGAN}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Nama baru muncul sebagai tombol ikon. Setiap simbol tetap bisa diekspor sendiri maupun dalam satu pustaka.",
+      "output": "paket-ikon.html dan simbol.svg",
+      "check": "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
+      "fix": "Buka paket-ikon-proyek.html lalu klik Buat versi lo. Periksa nomor baris pada pesan galat. Hapus spasi dalam nama, bandingkan ID tanpa membedakan huruf besar dan kecil, lalu cek pemisah |. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "File gabungan tampak kosong",
+      "cause": "Symbol menunggu elemen use",
+      "fix": "Panggil ID di SVG pembungkus",
+      "fallback": "Unduh ikon tunggal"
+    },
+    {
+      "symptom": "Detail sepeda berimpit",
+      "cause": "Terlalu banyak garis kecil",
+      "fix": "Hilangkan satu batang sekunder",
+      "fallback": "Tampilkan ukuran 24"
+    },
+    {
+      "symptom": "Ikon hilang di latar gelap",
+      "cause": "Warna tetap hijau tua",
+      "fix": "Ganti stroke di salinan khusus tema gelap",
+      "fallback": "Gunakan latar terang"
+    }
+  ],
+  "delivery": [
+    "Buka paket-ikon.html. Klik satu ikon pada ukuran 16 untuk SVG tunggal. Tekan Unduh semua simbol lalu periksa 24 elemen symbol di simbol.svg.",
+    "Simpan paket-ikon-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Panjang daftar tetap 24. Bentuk memakai path SVG 24 × 24. File simbol.svg berisi definisi sehingga bisa tampak kosong saat dibuka langsung."
+  ],
+  "advanced": [
+    "Gunakan currentColor pada SVG inline untuk mengikuti warna tombol. Pastikan status aktif juga dibedakan lewat teks atau bentuk, lalu uji fokus setiap kontrol."
+  ],
+  "sources": [
+    {
+      "title": "Simbol SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol"
+    },
+    {
+      "title": "Koordinat SVG dan viewBox",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+    },
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "URL sementara untuk berkas lokal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+    }
+  ],
+  "related": [
+    19,
+    20,
+    10
+  ]
+}

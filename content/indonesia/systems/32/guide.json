@@ -1,0 +1,164 @@
+{
+  "id": 32,
+  "slug": "studio-blender-lewat-agen",
+  "title": "Kendalikan Blender lewat agen AI",
+  "description": "Minta agen menyusun dua silinder, lantai dan dua lampu. Ganti warna badan produk tanpa menggeser sudut kamera.",
+  "category": "creative",
+  "minutes": 45,
+  "related": [
+    35,
+    18,
+    11
+  ],
+  "tags": [
+    "Blender",
+    "Python",
+    "produk",
+    "agen coding"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Blender"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 20,
+  "processing": "Dua render CPU dengan empat utas pada mesin uji membutuhkan sekitar 38–43 detik per gambar. Waktu perangkat lain bisa berbeda.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Desktop sesuai persyaratan Blender, acuan 8 GB RAM dan 2 GB VRAM dengan GPU yang didukung. Sisakan ruang untuk dua proyek.",
+  "coding": true,
+  "inputs": [
+    "studio.py dan Blender yang bisa dipanggil dari terminal"
+  ],
+  "outputs": [
+    "BLEND",
+    "PNG",
+    "PY"
+  ],
+  "preview": "Render asli Blender 5.2.3 dengan bahan hijau laut dan merah bata. Kamera 57 mm, 32 sampel Cycles dan posisi lampu sama.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung. Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan.",
+  "prerequisites": [
+    "Pasang Blender 5.2. Ekstrak ZIP dan buka terminal di folder studio.py. Buka index.html untuk melihat hasil asli kedua warna sebelum merender.",
+    "Perintah di langkah memakai blender dari PATH. Jika PowerShell tidak mengenalinya, ganti kata blender di awal tiap perintah dengan & \"C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe\" sesuai lokasi instalasi.",
+    "Periksa studio.py dan gunakan proses baru, terpisah dari proyek kerja. Gunakan folder baru agar hasil yang sudah ada tetap aman."
+  ],
+  "paths": [
+    "Gunakan skrip bawaan tanpa agen untuk dua varian.",
+    "Dengan Codex, beri akses hanya ke salinan skrip. Agen menyiapkan perubahan dan lo memeriksa sebelum proses render dijalankan."
+  ],
+  "variables": {
+    "PRODUK": "wadah tabung dua bagian",
+    "VARIAN": "laut dan bata"
+  },
+  "steps": [
+    {
+      "title": "Tentukan batas revisi",
+      "purpose": "Pisahkan parameter bahan dari pencahayaan.",
+      "tool": "Browser",
+      "input": "studio.py dan Blender yang bisa dipanggil dari terminal",
+      "actions": [
+        "Buka index.html. Klik Hijau laut dan Merah bata untuk membandingkan dua render referensi. Perhatikan batas tutup dan titik pertemuan badan dengan lantai.",
+        "Baca studio.py. Cari nilai laut dan bata pada kamus warna. Untuk menguji revisi agen, beri akses hanya ke salinan skrip di folder baru dan periksa diff warna sebelum dijalankan."
+      ],
+      "prompt": "Tinjau skrip {{PRODUK}} untuk varian {{VARIAN}}. Daftar objek, ukuran dan bahan. Tandai operasi di luar proyek latihan.",
+      "output": "Daftar komponen terkunci",
+      "check": "Hanya warna dasar badan yang berbeda.",
+      "fix": "Jika geometri berubah, kembali ke skrip paket."
+    },
+    {
+      "title": "Siapkan proses terpisah",
+      "purpose": "Proyek aktif lo harus tetap utuh.",
+      "tool": "Terminal",
+      "input": "Daftar komponen terkunci",
+      "actions": [
+        "Periksa versi. Pastikan studio-laut dan studio-bata belum ada di folder kerja.",
+        "Cek dua lampu area berdaya 580 dan 250, lensa 57 mm, lantai dan bevel 0,05. Kamera mengarah ke ketinggian 1,1. Tidak ada tekstur eksternal atau simulasi fisika."
+      ],
+      "prompt": "Periksa API Blender terpasang terhadap studio.py untuk {{PRODUK}}. Usulkan koreksi minimal dalam diff. Jangan instal add-on atau buka berkas kerja gue.",
+      "output": "Skrip yang sudah ditinjau",
+      "check": "Nama versi dan lokasi Blender jelas.",
+      "fix": "Cek lokasi aplikasi sebelum mengubah Python.",
+      "command": "blender --version"
+    },
+    {
+      "title": "Render acuan",
+      "purpose": "Siluet dan bayangan jadi acuan varian kedua.",
+      "tool": "Blender",
+      "input": "Skrip yang sudah ditinjau",
+      "actions": [
+        "Jalankan proses latar baru. Buka studio-laut/hasil.png setelah selesai. Skrip memakai Cycles, 32 sampel dan ukuran 1080 × 1080.",
+        "Periksa tepi tutup, titik kontak lantai dan sorotan sisi badan."
+      ],
+      "prompt": "Bandingkan render {{PRODUK}} dengan daftar ukuran. Catat bagian terpotong dan bayangan melayang. Jangan menilai gambar yang belum tersedia.",
+      "output": "Render hijau laut",
+      "check": "Ada hasil.png dan studio.blend di folder varian.",
+      "fix": "Cek posisi Z tutup jika bagian saling menembus.",
+      "command": "blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut"
+    },
+    {
+      "title": "Ubah satu bahan",
+      "purpose": "Perbandingan adil butuh dua kamera identik.",
+      "tool": "Blender",
+      "input": "Render hijau laut",
+      "actions": [
+        "Jalankan varian kedua. Lihat dua PNG bergantian pada skala yang sama.",
+        "Bandingkan juga nilai kamera dan lampu pada kedua proyek. Warna badan bisa memengaruhi pantulan sekitar."
+      ],
+      "prompt": "Audit gambar {{VARIAN}}. Laporkan elemen yang tetap dan perubahan akibat bahan. Bila kamera berbeda, tunjukkan properti yang harus dikembalikan.",
+      "output": "Dua proyek dan dua PNG",
+      "check": "Siluet produk tidak berpindah.",
+      "fix": "Periksa bahwa material Tutup terpisah dari Badan.",
+      "command": "blender --background --factory-startup --python-exit-code 1 --python studio.py -- bata"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Folder sudah ada",
+      "cause": "Skrip melindungi hasil lama",
+      "fix": "Gunakan salinan di folder baru.",
+      "fallback": "Bandingkan hasil lama dahulu."
+    },
+    {
+      "symptom": "Python tidak mengenali bpy",
+      "cause": "Skrip dijalankan lewat Python sistem",
+      "fix": "Gunakan perintah Blender lengkap.",
+      "fallback": "Periksa versi Blender."
+    },
+    {
+      "symptom": "Bayangan berbintik",
+      "cause": "Sampel rendah",
+      "fix": "Uji 64 sampel pada salinan.",
+      "fallback": "Pertahankan 32 untuk pratinjau."
+    }
+  ],
+  "delivery": [
+    "Kemas kedua folder varian dan skrip. Buka ulang proyek sebelum mengirim. Pisahkan sketsa dari bukti render."
+  ],
+  "advanced": [
+    "Buat daftar konfigurasi warna dan satu folder per varian. Tolak perubahan jika matriks kamera berbeda."
+  ],
+  "sources": [
+    {
+      "title": "Unduh Blender",
+      "url": "https://www.blender.org/download/"
+    },
+    {
+      "title": "Kebutuhan perangkat Blender",
+      "url": "https://www.blender.org/download/requirements/"
+    },
+    {
+      "title": "Perintah terminal Blender",
+      "url": "https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html"
+    },
+    {
+      "title": "Geometri Blender Python",
+      "url": "https://docs.blender.org/api/main/bpy.ops.mesh.html"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Buka terminal di folder hasil ekstraksi. Jalankan node malam.mjs tiga kali dengan tugas.json bawaan. Lihat folder draf dan riwayat.txt setelah setiap putaran.
+
+tugas.json dengan dua pekerjaan — A12 dan C30 berbeda. Batas pada properti max adalah 1.
+
+Satu draf dan catatan eksekusi — Keluaran awal berlabel Ekstraksi aturan lokal dan memuat kalimat tentang judul yang terpotong.
+
+Arsip draf unik dan riwayat pengulangan — Dua sumber lama tetap memiliki dua file. Jalur model yang berhasil berlabel Draf model lokal.
+
+Pemicu harian yang bisa dihentikan — Ada satu entri Selesai untuk ID baru pada waktu uji. Tanggal log menggunakan UTC.
+
+Dua catatan menghasilkan post-A12.md dan post-C30.md. Putaran berikutnya melewati keduanya tanpa menimpa hasil editor.
+
+Jalur bawaan mengekstrak kalimat dengan aturan lokal. Ollama dan pemicu terjadwal Windows perlu diuji di perangkat pengguna.

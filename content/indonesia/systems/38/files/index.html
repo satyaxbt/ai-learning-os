@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Balapan lima menu</title><style>
+:root{--bg:#f8f3e7;--ink:#243434;--accent:#b45733;--paper:#fffaf2}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+.grid{grid-template-columns:.75fr 1fr}canvas{width:min(100%,345px);justify-self:center;border-radius:10px}h1{font-family:Georgia}textarea{min-height:280px}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 38</b><span>Grafik bulanan / data fiktif</span></header>
+<div class="grid"><canvas width="1080" height="1920"></canvas><section><h1>Balapan menu</h1><label>CSV penjualan bulanan<textarea rows="8">Bulan,Kopi,Teh,Roti,Susu,Jus
+Jan,62,48,36,29,16
+Feb,66,52,41,32,33
+Mar,74,77,47,39,43
+Apr,78,85,49,44,53
+Mei,92,92,56,48,62
+Jun,99,93,53,61,69
+Jul,87,90,72,69,85
+Agu,89,85,80,73,95
+Sep,88,96,81,86,102
+Okt,108,93,90,99,106
+Nov,118,112,103,98,101
+Des,139,116,118,93,105</textarea></label><p id="cek"></p><label>Posisi waktu<input type="range" min="0" max="120" value="70"></label><div class="row"><button id="go">Putar</button><button id="video">Rekam WebM</button></div><small id="hasil"></small><label>Judul dan tahun<input maxlength="26" id="judul" value="WARUNG  /  2026"></label><label>Unit dan sumber<input maxlength="38" id="unit" value="Porsi terjual   /   Data latihan"></label><button id="tabel">Simpan CSV</button></section></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+const c=$('canvas'),g=c.getContext('2d'),r=$('input'),months='Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split(' ');
+let baris=[],menu=[],lanjut,recording=false;
+function cek(){
+const [h,...rows]=$('textarea').value.trim().split(/\r?\n/).map(l=>l.split(',').map(v=>v.trim()));
+menu=h.slice(1);
+const ok=$('#judul').value.trim()&&$('#unit').value.trim()&&h[0]==='Bulan'&&menu.length===5&&menu.every(x=>x&&x.length<=12&&!/^[=+@-]/.test(x))&&new Set(menu).size===5&&rows.length===12&&rows.every((a,i)=>a[0]===months[i]&&a.length===6&&a.slice(1).every(x=>/^\d{1,4}$/.test(x)));
+if(!recording)cancelAnimationFrame(lanjut);
+$('#tabel').disabled=$('#go').disabled=$('#video').disabled=r.disabled=!ok;
+if(!ok){$('#cek').textContent='Cek judul, urutan bulan atau angka kosong.';baris=[];g.clearRect(0,0,1080,1920);return}
+baris=rows.map(a=>a.slice(1).map(Number));
+const seri=baris.filter(a=>new Set(a).size!==5).length;
+$('#cek').textContent='12 bulan valid · '+seri+' bulan dengan nilai seri.';frame(+r.value/10)}
+function frame(t){
+if(!baris.length)return;
+const a=Math.min(11,Math.floor(t)),b=Math.min(11,a+1),fraction=Math.max(0,Math.min(1,(t-a-.55)/.45)),p=fraction*fraction*(3-2*fraction);
+const max=Math.max(1,...baris.flat()),rank=i=>[0,1,2,3,4].sort((x,y)=>baris[i][y]-baris[i][x]||x-y);
+const old=rank(a),next=rank(b);
+g.fillStyle='#123b3a';g.fillRect(0,0,1080,1920);
+function text(v,x,y,size,color='#fff4c9'){g.fillStyle=color;g.font='bold '+size+'px Arial';g.fillText(v,x,y,920)}
+text($('#judul').value,75,160,48);text(months[a],70,387,205);
+for(let i=0;i<5;i++){
+ const y=550+((1-p)*old.indexOf(i)+p*next.indexOf(i))*230,n=(1-p)*baris[a][i]+p*baris[b][i];
+ const w=775*n/max;g.fillStyle=['#ffb454','#f69498','#9adce2','#f8edb2','#b8da85'][i];
+ g.fillRect(79,y,w,95);text(menu[i],78,y-24,55);text(Math.round(n),98+w,y+72,58);
+}
+text($('#unit').value,80,1810,47)}
+function go(end=()=>{}){
+cancelAnimationFrame(lanjut);const awal=performance.now();function tick(now){
+const t=Math.max(0,Math.min(12,(now-awal)/1000));frame(t);r.value=t*10;if(t<12)lanjut=requestAnimationFrame(tick);else end()}
+lanjut=requestAnimationFrame(tick)}
+$('#tabel').onclick=()=>simpan('menu-final.csv',['Bulan,'+menu.join(','),...baris.map((a,i)=>months[i]+','+a.join(','))].join('\n'),'text/csv');$('#judul').oninput=$('#unit').oninput=$('textarea').oninput=cek;
+r.oninput=()=>{cancelAnimationFrame(lanjut);frame(+r.value/10)};
+$('#go').onclick=()=>go();
+$('#video').onclick=()=>{
+if(!window.MediaRecorder||!MediaRecorder.isTypeSupported('video/webm')){$('#hasil').textContent='Browser ini belum bisa merekam WebM.';return}
+const stream=c.captureStream(30),rec=new MediaRecorder(stream,{mimeType:'video/webm'}),chunks=[];
+rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{simpan('menu.webm',new Blob(chunks,{type:'video/webm'}));stream.getTracks().forEach(t=>t.stop());recording=false;$('#judul').disabled=$('#unit').disabled=$('textarea').disabled=false;cek();$('#hasil').textContent='Rekaman selesai.'};
+recording=true;$('#judul').disabled=$('#unit').disabled=r.disabled=$('textarea').disabled=$('#go').disabled=$('#video').disabled=true;
+$('#hasil').textContent='Biarkan tab ini terbuka selama 12 detik.';frame(0);rec.start();go(()=>rec.stop())};
+cek()
+</script></body></html>

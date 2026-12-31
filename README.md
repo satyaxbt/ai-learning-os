@@ -2,6 +2,10 @@
 
 Situs belajar AI berbahasa Indonesia. Aplikasi memakai Next.js App Router, TypeScript, Plus Jakarta Sans lokal dan npm. Tidak perlu akun atau layanan AI untuk membacanya.
 
+## Workflow 2027
+
+Koleksi Indonesia berisi 61 panduan. Buka /pustaka/workflow/2027 dari halaman /pustaka/workflow. Lihat [panduan pemeliharaan](WORKFLOWS.md), [status proyek](PROJECT_STATUS.md), [laporan QA](research/id/QA.md) dan [audit per panduan](research/id/AUDIT.md). Perintah `npm run workflows` membuat ulang indeks, pratinjau dan unduhan dari sumber lokal.
+
 ## Navigasi
 
 - /creator-network adalah formulir berbahasa Inggris untuk kreator yang tertarik dengan kampanye berbayar. Ikuti [panduan Google Sheets](CREATOR_NETWORK.md) sebelum membuka pendaftaran.

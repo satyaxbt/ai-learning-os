@@ -1,0 +1,158 @@
+{
+  "id": 49,
+  "slug": "jual-produk-digital",
+  "title": "Kemas workflow carousel jadi produk digital yang bisa dijual",
+  "description": "Uji apakah pembeli baru bisa membuat tujuh slide tanpa chat dengan pembuatnya. Bikin paket mandiri dari workflow yang selama ini cuma jalan di laptop lo.",
+  "minutes": 55,
+  "category": "business",
+  "related": [
+    33,
+    54,
+    60
+  ],
+  "tags": [
+    "paket carousel tujuh slide",
+    "satu ZIP yang bisa diuji pembeli baru",
+    "digital product",
+    "template"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Merek, warna dan tujuh pasang judul serta isi singkat"
+  ],
+  "outputs": [
+    "PNG",
+    "ZIP",
+    "HTML",
+    "JSON"
+  ],
+  "preview": "Contoh tampilan editor tujuh slide pada materi kedua.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Kedua ZIP diekstrak. Dimensi tujuh PNG, nama merek saat dibuka ulang dan pemuatan contoh kedua diperiksa.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Merek, warna dan tujuh pasang judul serta isi singkat."
+  ],
+  "paths": [
+    "Pilih Simpan JSON untuk melanjutkan proyek lewat Muat JSON. Ekspor ZIP pembeli setelah hasil PNG diperiksa.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "paket carousel tujuh slide",
+    "TARGET": "satu ZIP yang bisa diuji pembeli baru"
+  },
+  "steps": [
+    {
+      "title": "Tulis satu materi berurutan",
+      "purpose": "Pembeli seharusnya cukup mengganti satu sumber data.",
+      "tool": "Browser dan editor teks",
+      "input": "Merek, warna dan tujuh pasang judul serta isi singkat",
+      "actions": [
+        "Isi baris pertama dengan masalah spesifik. Pakai lima baris untuk tindakan atau temuan, lalu tutup dengan tugas kecil. Pisahkan judul dan isi dengan satu tanda | per baris.",
+        "Klik angka 1 sampai 7. Cocokkan kontras, ejaan merek dan pemenggalan kalimat. Klik Simpan JSON."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Susun skema JSON untuk tujuh slide. Tandai kolom wajib, contoh isi, dan batas panjang judul. Buat dua naskah lengkap, satu cerita dan satu perbandingan angka.",
+      "output": "carousel.json yang bisa diubah lagi",
+      "check": "Setiap tombol menampilkan judul berbeda dan indikator siap ekspor.",
+      "fix": "Jika nomor slide muncul di peringatan, pendekkan teks pada baris itu. Jangan menambah baris kedelapan."
+    },
+    {
+      "title": "Periksa paket gambar",
+      "purpose": "File bernama benar belum tentu berfungsi.",
+      "tool": "Browser dan editor teks",
+      "input": "carousel.json yang bisa diubah lagi",
+      "actions": [
+        "Klik 7 PNG (ZIP) dan ekstrak tujuh-slide.zip ke folder baru. Lihat slide-01.png dan slide-07.png pada ukuran aktual.",
+        "Gunakan Properti atau Info untuk memeriksa dimensi. Urutkan berdasarkan nama, lalu geser satu per satu di HP."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat daftar berkas wajib dan cek referensi gambar, font, serta izin distribusi. Laporkan setiap rujukan yang masih menuju lokasi di laptop pembuat.",
+      "output": "Tujuh gambar siap ditinjau",
+      "check": "Semua gambar 1080 × 1350 piksel dan nomor urutnya sama seperti di editor.",
+      "fix": "Jika teks padat, pecah gagasan dengan mengganti isi slide lain lalu ekspor ulang seluruh seri."
+    },
+    {
+      "title": "Coba dari sisi pembeli",
+      "purpose": "Tes sesungguhnya terjadi saat pembuat berhenti menjelaskan.",
+      "tool": "Browser dan editor teks",
+      "input": "Tujuh gambar siap ditinjau",
+      "actions": [
+        "Klik Paket pembeli. Ekstrak paket-carousel.zip ke folder kosong di luar folder kerja. Buka panduan.md sebagai teks dan buka index.html yang baru.",
+        "Muat contoh-b.json, lalu contoh-a.json. Ubah warna, ekspor lagi dan buka gambar tanpa mengakses folder sumber."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat lembar pengamatan berisi titik berhenti, tindakan terakhir, jumlah slide berhasil dan jenis bantuan. Usulkan satu perbaikan instruksi per kegagalan.",
+      "output": "Editor mandiri dengan dua contoh dan panduan",
+      "check": "Contoh A mengembalikan merek sendiri. Contoh B memberi materi berbeda.",
+      "fix": "Jika contoh A dan B identik, ganti materi di editor utama dan buat paket baru."
+    },
+    {
+      "title": "Tulis penawaran dari hasil uji",
+      "purpose": "Calon pembeli perlu melihat batas produk.",
+      "tool": "Browser dan editor teks",
+      "input": "Editor mandiri dengan dua contoh dan panduan",
+      "actions": [
+        "Buat deskripsi.txt berisi isi ZIP, browser yang dipakai, dimensi, batas tujuh halaman dan cara meminta bantuan. Jelaskan apakah lisensi memperbolehkan penjualan kembali.",
+        "Tambahkan dua PNG contoh ke halaman produk. Minta satu orang menguji hanya dengan panduan.md dan catat langkah pertama yang sulit."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis deskripsi toko maksimal 120 kata dengan dua contoh, isi ZIP, kebutuhan aplikasi dan batas dukungan. Hindari klaim hasil penjualan.",
+      "output": "paket-carousel.zip dan deskripsi produk",
+      "check": "Penguji bisa mengganti nama dan menghasilkan tujuh PNG dengan bahan di dalam ZIP.",
+      "fix": "Tambahkan instruksi yang kurang sebelum membuka penjualan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Pembeli kehilangan gambar",
+      "cause": "Tautan masih absolut",
+      "fix": "Pindahkan aset yang berizin ke folder relatif.",
+      "fallback": "Sertakan petunjuk memasukkan gambar sendiri."
+    },
+    {
+      "symptom": "Pembeli berhenti di awal",
+      "cause": "Cara memuat JSON hilang",
+      "fix": "Tulis langkah impor memakai nama tombol yang terlihat.",
+      "fallback": "Sertakan versi contoh yang sudah terisi."
+    },
+    {
+      "symptom": "Ekspektasi salah",
+      "cause": "Halaman menjanjikan format lain",
+      "fix": "Cantumkan format nyata dari percobaan.",
+      "fallback": "Buka versi uji sebelum menerima pembelian."
+    }
+  ],
+  "delivery": [
+    "tujuh-slide.zip berisi tujuh PNG 1080 × 1350. paket-carousel.zip berisi editor yang bisa dipakai pembeli beserta dua contoh JSON dan panduan.",
+    "Penguji bisa mengganti nama dan menghasilkan tujuh PNG dengan bahan di dalam ZIP.",
+    "Distribusi, harga jual dan uji oleh pembeli sungguhan belum dilakukan."
+  ],
+  "advanced": [
+    "Minta pembaca kedua mencoba judul tiga kali lebih panjang. Tambah aturan pemenggalan bila angka atau logo tertutup."
+  ],
+  "sources": [
+    {
+      "title": "Uji kegunaan dengan calon pengguna",
+      "url": "https://www.nngroup.com/articles/usability-testing-101/"
+    },
+    {
+      "title": "Unduhan berkas dengan Blob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob"
+    },
+    {
+      "title": "Struktur halaman yang bisa dinavigasi",
+      "url": "https://www.w3.org/WAI/tutorials/page-structure/"
+    }
+  ]
+}

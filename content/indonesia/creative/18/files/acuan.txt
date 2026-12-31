@@ -1,0 +1,1 @@
+1 unit = 1 meter. Sumbu Y ke atas. Bangku 45 cm. Bahan kayu, hijau, merah, krem dan hitam. Tiap grup punya titik lokal di dasar. Data ekspor Three.js JSON tanpa alas pajangan.

@@ -1,0 +1,203 @@
+{
+  "id": 17,
+  "slug": "karakter-2d-ke-3d",
+  "title": "Ubah karakter 2D jadi karakter 3D yang bisa dimainkan",
+  "description": "Terjemahkan sketsa robot 2D menjadi karakter Three.js. Bentuk badan dari empat ukuran, pasang warna dan kendalikan lewat keyboard.",
+  "category": "creative",
+  "tags": [
+    "rig",
+    "Three.js",
+    "karakter",
+    "animasi"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Three.js"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 55,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan browser modern dan WebGL 2 aktif. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan gambar.",
+  "coding": false,
+  "inputs": [
+    "sketsa.svg dan daftar gerak",
+    "Mulai dengan sketsa.svg. Untuk sketsa sendiri, pakai tampak depan setinggi sekitar 500 piksel dengan titik bahu hingga panggul yang jelas."
+  ],
+  "outputs": [
+    "HTML"
+  ],
+  "preview": "Si Lentera adalah robot orisinal yang dibangun dari bentuk 3D dan sendi Bone. Tubuhnya terdiri atas bagian kaku.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, lebar dada diubah menjadi 150. Badan hasil ekspor memuat geometri ekstrusi. Tombol Lari serta perpindahan dengan Shift dan panah diuji. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Mulai dengan sketsa.svg. Untuk sketsa sendiri, pakai tampak depan setinggi sekitar 500 piksel dengan titik bahu hingga panggul yang jelas.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala. Pilih Lihat hasil lalu Unduh hasil. Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah.",
+    "Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB.",
+    "Three.js 0.188.0 sudah tertanam di HTML. Untuk mengubah geometri lewat kode, cari const T = THREE di salinan file. Pertahankan pemberitahuan lisensi dan THREE-LICENSE.txt."
+  ],
+  "variables": {
+    "TOKOH": "Si Lentera",
+    "GERAK": "lari"
+  },
+  "steps": [
+    {
+      "title": "Terjemahkan sketsa ke volume",
+      "purpose": "Tampak depan tidak memberi tahu kedalaman badan.",
+      "tool": "Three.js",
+      "input": "sketsa.svg dan daftar gerak",
+      "actions": [
+        "Buka sketsa.svg dan bandingkan dengan model di sudut nol. Cari visor gelap, dua mata, antena dan empat sisi badan merah.",
+        "Kepala awal berjari-jari 0,86 unit. Garis bawah badan pada sketsa selebar 162 piksel, yaitu 1,35 unit sebelum pembulatan tepi. Putar badan untuk melihat ketebalan yang tidak tampak di sketsa."
+      ],
+      "prompt": "Urai {{TOKOH}} menjadi volume sederhana. Tulis ukuran relatif, warna dan koordinat lokal. Tandai dugaan kedalaman yang harus dicek lewat tampak samping.",
+      "output": "Proporsi karakter",
+      "check": "Kepala tetap lebih lebar dari badan dan kedua mata tampak di depan.",
+      "fix": "Jika visor masuk ke kepala, geser pusat kotaknya sedikit ke +Z sebelum memperbesar mata."
+    },
+    {
+      "title": "Tempatkan sendi yang benar",
+      "purpose": "Kalau poros salah, seluruh lengan terlihat lepas saat berjalan.",
+      "tool": "Three.js",
+      "input": "Proporsi karakter",
+      "actions": [
+        "Ikuti fungsi sendi. Bone badan menjadi induk kepala, dua lengan dan dua kaki. Sendi kaki berjarak 0,34 unit ke kiri atau kanan dari pusat. Mesh betis turun 0,46 dari pangkalnya.",
+        "Tekan Jalan. Perhatikan apakah sepatu dan betis ikut berputar sebagai satu bagian. Kamera ortografis dan lampu tetap membantu membedakan rotasi dari perubahan skala."
+      ],
+      "prompt": "Gambarkan hierarki enam Bone {{TOKOH}} dari kode. Tandai induk, poros dan bagian kaku yang dibawa tiap sendi. Periksa risiko tangan saling menembus.",
+      "output": "Rangka enam sendi",
+      "check": "Rotasi lengan terjadi dari bahu. Sepatu ikut kaki.",
+      "fix": "Pindahkan mesh ke bawah Bone yang tepat. Jangan memasang sepatu langsung ke pusat panggung."
+    },
+    {
+      "title": "Bangun tiga pose bergerak",
+      "purpose": "Kecepatan dan amplitudo membedakan jalan dari lari.",
+      "tool": "Three.js",
+      "input": "Rangka enam sendi",
+      "actions": [
+        "Buka pose. Mode Diam memakai ayunan kaki nol dan kepala miring tipis mengikuti waktu. Jalan memakai frekuensi sudut 6 dan amplitudo 0,5 radian. Lari memakai 10 dan 0,82.",
+        "Bandingkan ketiga tombol. Lengan bergerak berlawanan dengan kaki. Periksa pada sudut 90 derajat untuk melihat langkah dan kemungkinan tembus geometri."
+      ],
+      "prompt": "Bandingkan kurva diam, jalan dan {{GERAK}} milik {{TOKOH}}. Tunjukkan fase kiri dan kanan, amplitudo serta satu koreksi bila sepatu menembus panggung.",
+      "output": "Diam, jalan dan lari",
+      "check": "Langkah lari lebih cepat dan lebih lebar dari jalan.",
+      "fix": "Kalau gerak kaki sama arah, pulihkan tanda negatif pada salah satu ayunan."
+    },
+    {
+      "title": "Hubungkan karakter ke pemain",
+      "purpose": "Kontrol harus bergerak dan berhenti saat diminta.",
+      "tool": "Three.js",
+      "input": "Diam, jalan dan lari",
+      "actions": [
+        "Klik Diam untuk melepaskan fokus penggeser. Tahan panah kiri, lalu lepaskan. Tahan Shift sebelum menekan panah kanan. Karakter bergerak lebih cepat dengan Shift.",
+        "Batas X adalah ±1,65. Ini penjaga tepi panggung, belum mencakup benturan antarobjek. Saat tab berganti, mode kembali Diam."
+      ],
+      "prompt": "Tulis tes kontrol {{TOKOH}} untuk panah, Shift, batas panggung, kehilangan fokus dan perubahan tab. Tolak hasil yang terus berlari sesudah tombol dilepas.",
+      "output": "Karakter yang bisa dikendalikan",
+      "check": "Tombol mencoba animasi di tempat. Keyboard memindahkan tokoh tanpa keluar panggung.",
+      "fix": "Jika panah hanya memutar badan, fokus masih di penggeser. Tekan Tab atau klik Diam."
+    },
+    {
+      "title": "Ukur siluet dan bentuk badan 3D",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Baca lebar siluet badan dari atas ke bawah pada sketsa setinggi sekitar 500 piksel. Empat lebar ini membentuk garis luar simetris yang ditebalkan menjadi mesh. Acuan gambar hanya untuk membandingkan, tanpa pelacakan otomatis.",
+      "tool": "Browser",
+      "input": "Karakter yang bisa dikendalikan",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Ukur bahu, dada, pinggang dan panggul dari sketsa tampak depan. Masukkan keempat lebar, ketebalan, warna dan skala kepala.",
+        "Untuk acuan sendiri, pilih salinan PNG, JPG atau WebP maksimal 4 MB. Acuan ini hanya pembanding. Buka file asli terpisah pada ukuran penuh agar bisa mengukur lebar.",
+        "Tarik empat garis ukur mendatar pada batas atas badan, sepertiga, dua pertiga, dan batas bawah. Catat jarak kiri ke kanan tanpa lengan. Untuk sketsa.svg gunakan 116, 131, 147 dan 162 piksel. Untuk sumber dengan tinggi H, kalikan ukuran gambar dengan 500/H terlebih dahulu.",
+        "Masukkan empat lebar antara 90 dan 170 piksel. Ubah dada ke 150 untuk percobaan. Lebar dibagi 240 menjadi jarak dari sumbu pusat ke tiap sisi. Profil kiri dan kanan membentuk poligon yang ditebalkan lewat ExtrudeGeometry.",
+        "Atur kedalaman ke 90 untuk badan setebal 0,90 unit sebelum tepi dibulatkan. Ubah warna serta skala kepala, tekan Lihat hasil dan putar ke sudut 90°. Bandingkan dengan tampak depan.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Uraikan sketsa robot {{TOKOH}} menjadi empat ukuran lebar dalam piksel pada tinggi 500 piksel. Bedakan hasil pengukuran dari tebakan kedalaman. Periksa risiko benturan lengan saat {{GERAK}}.",
+      "output": "Pratinjau tokoh.html",
+      "check": "Perubahan ukuran terlihat dari depan dan ketebalan terlihat dari samping. Pelat dada ikut maju ketika badan dipertebal. Lengan dan kaki masih terhubung.",
+      "fix": "Kalau lengan menembus badan saat bergerak, kurangi lebar dada dan bahu. Untuk ukuran di luar rentang, sederhanakan gambar agar cocok dengan kerangka."
+    },
+    {
+      "title": "Ekspor dan buka tokoh.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau tokoh.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk tokoh-proyek.html. Tekan Unduh hasil untuk tokoh.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin tokoh.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Klik Diam agar penggeser tidak menerima input panah. Tahan Shift lalu panah kanan, lepaskan keduanya. Karakter harus kembali ke Diam.",
+        "Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk tokoh.html milik {{TOKOH}}. Fokus pada {{GERAK}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Perubahan ukuran terlihat dari depan dan ketebalan terlihat dari samping. Pelat dada ikut maju ketika badan dipertebal. Lengan dan kaki masih terhubung.",
+      "output": "tokoh.html",
+      "check": "Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah.",
+      "fix": "Buka tokoh-proyek.html lalu klik Buat versi lo. Kalau lengan menembus badan saat bergerak, kurangi lebar dada dan bahu. Untuk ukuran di luar rentang, sederhanakan gambar agar cocok dengan kerangka. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Karakter terus diam",
+      "cause": "Penggeser memegang fokus",
+      "fix": "Klik Diam sebelum memakai panah",
+      "fallback": "Coba tombol Lari"
+    },
+    {
+      "symptom": "Lengan berputar seperti baling-baling",
+      "cause": "Sudut dimasukkan dalam derajat",
+      "fix": "Gunakan radian pada rotation.x",
+      "fallback": "Pulihkan amplitudo 0,5"
+    },
+    {
+      "symptom": "Model terpotong",
+      "cause": "Ukuran kepala membesar",
+      "fix": "Perlebar frustum kamera",
+      "fallback": "Pulihkan ukuran dari sketsa"
+    }
+  ],
+  "delivery": [
+    "Buka tokoh.html. Putar badan sampai samping, cek siluet baru, lalu uji Diam, Jalan, Lari serta Shift dan panah.",
+    "Simpan tokoh-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Sketsa ditafsirkan manual. Empat lebar mengubah tubuh simetris robot dengan rangka tetap. Tidak ada pemindaian otomatis, kulit lentur atau ekspor GLB.",
+    "Sertakan THREE-LICENSE.txt saat mendistribusikan HTML. Uji WebGL 2 di perangkat penerima sebelum presentasi."
+  ],
+  "advanced": [
+    "Tambahkan target pijakan berdasarkan tinggi panggung dan kontak kaki. Untuk karakter lentur, siapkan mesh berbobot dan uji deformasi siku terpisah."
+  ],
+  "sources": [
+    {
+      "title": "Three.js · ExtrudeGeometry",
+      "url": "https://threejs.org/docs/pages/ExtrudeGeometry.html"
+    },
+    {
+      "title": "Three.js · Bone",
+      "url": "https://threejs.org/docs/pages/Bone.html"
+    },
+    {
+      "title": "Three.js · Group",
+      "url": "https://threejs.org/docs/pages/Group.html"
+    },
+    {
+      "title": "Mengatur waktu animasi",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+    },
+    {
+      "title": "Nama tombol keyboard",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key"
+    }
+  ],
+  "related": [
+    3,
+    15,
+    16
+  ]
+}

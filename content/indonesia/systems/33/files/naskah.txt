@@ -1,0 +1,7 @@
+Kenapa teks di HP kepotong?
+Mulai dari layar paling sempit.
+Pasang judul terpanjang.
+Hitung jumlah barisnya.
+Cek sisa ruang di bawah.
+Pendekkan satu frasa dulu.
+Tes lagi sebelum kirim.

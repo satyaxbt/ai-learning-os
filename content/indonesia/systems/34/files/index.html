@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potong jawaban</title><style>
+:root{--bg:#181826;--ink:#eee9fa;--accent:#ffab62;--paper:#2d2a44}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+aside{background:#12121b;text-align:center}.layar{width:215px;aspect-ratio:9/16;background:linear-gradient(145deg,#674989,#fb8e51);display:flex;align-items:flex-end;margin:12px auto;border:2px solid;border-radius:15px;padding:14px}.layar p{background:black;margin-bottom:42px}article p{font:32px Georgia}select{width:100%}button{background:#ffab62}pre{font-size:14px}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 34</b><span>Pemilih klip / transkrip simulasi</span></header>
+<h1>Potong, tapi jangan putus.</h1><div class="grid"><section><small>Pilih konteks</small><label><select><option>01 · Masalah di layar kecil</option><option>02 · Cara memperbaiki</option></select></label><article><p id="teks"></p></article><p id="waktu"></p><button>Simpan subtitle</button></section><aside><small>Bingkai subtitle</small><div class="layar"><p id="cuplikan"></p></div></aside></div><pre></pre><h2>Pakai rekaman lo</h2><p>Salin video MP4 ke folder baru dengan nama sumber.mp4. Masukkan tiga waktu dalam detik dan dua kalimat asli. Simpan subtitle yang baru di folder itu dan jalankan perintah di atas.</p><div class="row"><label>Mulai<input type="number" id="awal" value="6" min="0"></label><label>Ganti teks<input type="number" id="pisah" value="9" min="0"></label><label>Akhir<input type="number" id="akhir" value="12" min="0"></label></div><label>Kalimat pertama<input id="satu" value="Terus lo ubah apa?"></label><label>Kalimat kedua<input id="dua" value="Gue pendekin dua kata di judul."></label><button id="pakai">Terapkan waktu dan teks</button>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+const cues=[['Kenapa posternya direvisi?','Judulnya nutup harga di HP.'],['Terus lo ubah apa?','Gue pendekin dua kata di judul.']];
+let sendiri='';function show(){sendiri='';$('button').disabled=false;const i=$('select').selectedIndex;
+$('#teks').textContent=cues[i].join(' ');$('#cuplikan').textContent=cues[i][1];
+$('#waktu').textContent=(i*6)+'–'+(i*6+6)+' detik · 2 kalimat';
+$('pre').textContent='ffmpeg -n -ss '+i*6+' -i sumber.mp4 -t 6 -vf "setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=pilihan.srt" -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart hasil-'+(i+1)+'.mp4'}
+$('select').onchange=show;show();
+$('button').onclick=()=>simpan('pilihan.srt',sendiri||cues[$('select').selectedIndex].map((s,i)=>(i+1)+'\n00:00:0'+(i*3)+',000 --> 00:00:0'+(i*3+3)+',000\n'+s+'\n').join('\n'));
+const jam=ms=>new Date(ms).toISOString().slice(11,23).replace('.',',');
+for(const el of document.querySelectorAll('input'))el.oninput=()=>{$('button').disabled=true;$('pre').textContent='Klik Terapkan waktu dan teks sebelum mengunduh.'};
+$('#pakai').onclick=()=>{
+ const [a,b,d]=['#awal','#pisah','#akhir'].map(k=>Math.round($(k).valueAsNumber*1000));
+ const [x,y]=['#satu','#dua'].map(k=>$(k).value.trim());
+ const valid=a>=0&&a<b&&b<d&&d<86400000&&x&&y&&!/[<>{}]/.test(x+y);
+ $('button').disabled=!valid;
+ if(!valid){$('pre').textContent='Urutkan tiga waktu sebelum 24 jam dan isi kedua teks tanpa tag.';return}
+ sendiri='1\n'+jam(0)+' --> '+jam(b-a)+'\n'+x+'\n\n2\n'+jam(b-a)+' --> '+jam(d-a)+'\n'+y+'\n';
+ $('#teks').textContent=x+' '+y;$('#cuplikan').textContent=y;
+ $('#waktu').textContent=a/1000+'–'+d/1000+' detik · waktu sendiri';
+ $('pre').textContent='ffmpeg -n -ss '+a/1000+' -i sumber.mp4 -t '+(d-a)/1000+' -vf "setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles=pilihan.srt" -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart hasil-sendiri.mp4';
+ $('select').selectedIndex=-1;
+};
+</script></body></html>

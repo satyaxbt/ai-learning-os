@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikin dokumenter pendek sejarah Indonesia dengan AI | NuraiLabs</title>
+<style>
+*{box-sizing:border-box}body{background:#101523;color:#faf6e8;font:16px system-ui;margin:0}main{max-width:1320px;margin:auto;padding:16px}h1{font-size:clamp(16px,2vw,24px);font-weight:550}canvas{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#080c1c}nav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}button{font:inherit;padding:10px 16px;background:#f3f4f9;color:#151b41;border:0;border-radius:8px;cursor:pointer}input{min-width:80px;flex:1;accent-color:#e9ce6c;height:38px}output{font:14px monospace}
+button[aria-pressed=true]{background:#80dfbf}input,audio{max-width:100%}nav{justify-content:center}</style>
+<main>
+<h1>Bikin dokumenter pendek sejarah Indonesia dengan AI</h1>
+<canvas id="art" width="1280" height="720" aria-label="Bikin dokumenter pendek sejarah Indonesia dengan AI"></canvas>
+
+<nav id="pilihan"></nav>
+<nav><button id="mulai">Putar</button><button id="ulang">Ulang</button><input aria-label="Bingkai" id="geser" type="range" min=0 step=1><output id="waktu"></output><button id="simpan">Simpan PNG</button></nav>
+<p>Ilustrasi skematis, tanpa foto arsip. Cocokkan kode sumber di layar dengan naskah.txt.</p></main>
+<script>
+"use strict";
+const DATA={
+  "detik": 60,
+  "waktu": [
+    0,
+    12,
+    26,
+    42,
+    53
+  ],
+  "teks": [
+    [
+      0,
+      "Satu gedung bisa punya dua tanggal penting."
+    ],
+    [
+      6,
+      "Yang mana tahun bangunan awal?"
+    ],
+    [
+      12,
+      "Pemkot Semarang mencatat tahun 1753."
+    ],
+    [
+      18,
+      "Catatan itu menyebut bentuk rumah panggung."
+    ],
+    [
+      26,
+      "Lebih dari satu abad kemudian, gedung ini dipugar."
+    ],
+    [
+      34,
+      "Kedua sumber mencatat rentang 1894–1895."
+    ],
+    [
+      42,
+      "Saat melihat foto gedung berkubah, cek keterangannya."
+    ],
+    [
+      48,
+      "Tahunnya merujuk ke tahap yang mana?"
+    ],
+    [
+      53,
+      "Baca dua sumber lengkap di naskah.txt."
+    ]
+  ]
+};
+const opsi=[];
+let mode=0,f=0,t=0,aktif=false,awal=0,raf,track=null;
+const $=id=>document.getElementById(id),kan=$("art"),c=kan.getContext("2d"),fps=24,jumlah=DATA.detik*fps;
+const TAU=Math.PI*2,cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,x)=>a+(b-a)*x;
+function E(t,a,b){const v=cl((t-a)/(b-a));return v*v*(3-2*v)}
+function at(x,y,s,fn,r=0){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);fn();c.restore()}
+function rect(x,y,w,h,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function oval(x,y,rx,ry,color,rot=0){c.beginPath();c.ellipse(x,y,rx,ry,rot,0,TAU);c.fillStyle=color;c.fill()}
+function line(x,y,u,v,width,color){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=width;c.strokeStyle=color;c.stroke()}
+function poly(points,color){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=color;c.fill()}
+function label(str,x,y,size,color,weight=700,align="left",face="Arial",limit=1180){
+ c.save();c.font=weight+" "+size+"px "+face;c.fillStyle=color;c.textAlign=align;
+ c.fillText(str,x,y,limit);c.restore()
+}
+function grad(y,z,...colors){const g=c.createLinearGradient(0,y,0,z);colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g}
+function mask(x,y,w,h,fn){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore()}
+function fade(alpha,fn){c.save();c.globalAlpha*=cl(alpha);fn();c.restore()}
+
+
+function txt(s,x,y,size,col,align="center",font="Arial",w=700,max=1180){c.font=w+" "+size+"px "+font;c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y,max)}
+const ink="#172139",cream="#fff3d4",red="#f06444",mint="#80dfbf";
+let W,H;
+
+function paint(){
+ const k=DATA.waktu.filter(v=>t>=v).length-1,bg="#eee1ba",green="#24483f";
+ rect(0,0,W,H,bg);
+ for(let j=0;j<W;j+=53)line(j,0,j,H,1,"#65513618");
+ for(let j=0;j<H;j+=53)line(0,j,W,j,1,"#65513618");
+ txt("SEMARANG    /    KOTA LAMA",50,72,33,green,"left","monospace");
+ txt("Gereja Blenduk",47,184,81,ink,"left","Georgia");
+ txt(["Jejak waktu","1753","1894–1895","Dua tahap","Cek sumber"][k],49,318,90,green,"left","Georgia",700,559);
+ txt(["Satu gedung, tahun berbeda","Bangunan awal","Masa pemugaran","Awal dan perubahan","A  Pemkot   •   B  Marzuki"][k],52,390,36,ink,"left");
+ txt(k===0?"PETA WAKTU":k<3?"RUJUKAN   A + B":"LIHAT NASKAH",53,480,27,green,"left","monospace");
+ at(927,360,1+.055*E(t,26,40),()=>{
+  if(k===1){
+    poly([[-244,-12],[0,-170],[244,-12]],red);
+    rect(-204,-12,408,143,green);for(let i=0;i<6;i++)rect(i*74-190,112,17,71,green)
+  }else{
+   oval(0,-47,158,155,"#a54d35");
+   rect(-163,-39,326,228,green);
+   for(let i of [-1,1]){
+    rect(i*178-44,-87,88,273,"#a57049");oval(i*178,-105,50,45,green);rect(i*178-24,-89,48,61,bg)
+   }
+   poly([[-205,34],[0,-44],[205,34]],cream);
+   for(let j=0;j<6;j++)rect(j*56-153,34,26,148,cream)
+  }
+ });
+ rect(48,503,1182,75,green,13);
+ txt(DATA.teks.filter(a=>t>=a[0]).at(-1)[1],640,554,37,cream,"center","Arial",600,1123);
+ line(54,595,1225,595,5,green);line(54,595,54+1171*t/60,595,6,red);
+ for(let v of DATA.waktu)oval(54+1171*v/60,595,10,10,green);
+ txt("ILUSTRASI SKEMATIS   /   BUKAN ARSIP",51,674,31,green,"left","monospace")
+}
+function frame(n){
+ f=Math.max(0,Math.min(jumlah-1,Math.floor(n)));t=f/fps;
+ const vert=DATA.vertikal===true||(DATA.ganda&&mode===1);
+ W=vert?720:1280;H=vert?1280:720;
+ if(kan.width!==W||kan.height!==H){kan.width=W;kan.height=H}
+ c.save();c.clearRect(0,0,W,H);c.lineCap=c.lineJoin="round";paint();c.restore();
+ $("geser").value=f;$("waktu").textContent=t.toFixed(2)+" dtk · f"+f;
+}
+function pilih(i){mode=i;[...$("pilihan").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));frame(f)}
+function stop(){aktif=false;cancelAnimationFrame(raf);$("mulai").textContent="Putar";if(track)track.pause();if(typeof diam==="function")diam()}
+function tick(now){if(!aktif)return;let n=(track?track.currentTime:(now-awal)/1000)*fps;if(n>=jumlah||track?.ended){stop();frame(jumlah-1);return}frame(n);raf=requestAnimationFrame(tick)}
+$("mulai").onclick=()=>{if(aktif)return stop();if(f===jumlah-1)frame(0);if(track){track.currentTime=t;track.play().catch(()=>stop())}if(typeof bunyi==="function")bunyi();aktif=true;awal=performance.now()-t*1000;$("mulai").textContent="Jeda";raf=requestAnimationFrame(tick)};
+$("ulang").onclick=()=>{stop();frame(0)};
+$("geser").max=jumlah-1;$("geser").oninput=e=>{stop();frame(Number(e.target.value))};
+$("simpan").onclick=()=>{stop();const a=document.createElement("a");a.href=kan.toDataURL();a.download="bukti-"+f+".png";a.click()};
+opsi.forEach((label,i)=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>pilih(i);$("pilihan").append(b)});
+window.projectReady=(async()=>{if(typeof muat==="function")await muat();f=755;pilih(0);return jumlah})();
+window.gaya=pilih;window.renderFrame=n=>{frame(n);return kan.toDataURL().split(",")[1]};
+</script></html>

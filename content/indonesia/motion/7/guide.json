@@ -1,0 +1,230 @@
+{
+  "id": 7,
+  "slug": "kamera-pasar-malam",
+  "title": "Atur gerak kamera sinematik di video AI",
+  "description": "Bandingkan dorongan kamera, orbit pendek, dan gerak mengikuti gerobak di pasar malam. Tentukan gerak mana yang membantu penonton membaca adegan.",
+  "category": "video",
+  "tags": [
+    "Kamera",
+    "Paralaks",
+    "Sinematik"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Runway"
+  ],
+  "setup": 20,
+  "minutes": 55,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk latihan kamera lokal. Opsi Runway Gen-4.5 memakai 12 kredit per detik menurut dokumentasi, sekitar 72 kredit untuk satu klip enam detik sebelum pengulangan.",
+  "paid": false,
+  "subscriptions": "Browser lokal tanpa akun. Runway Gen-4.5 perlu akses Standard atau lebih tinggi. Periksa biaya akun, ketersediaan dan hak pakai sebelum menghasilkan klip.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Sketsa pasar",
+    "Posisi kamera"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Tiga potongan simulasi kamera dari proyeksi titik. Objek tetap berupa ilustrasi datar.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tiga versi 1280 × 720 masing-masing 144 frame dirender dan diperiksa dengan ffprobe. Metode lokal memproyeksikan ilustrasi datar pada beberapa kedalaman. Membuat video AI dari prompt tetap memerlukan generator pilihan lo.",
+  "prerequisites": [
+    "Siapkan satu barang yang bergerak dan dua lapis latar. Demo memproyeksikan titik ruang ke layar. Objek digambar datar, jadi sisi belakang gerobak tidak pernah dibuat.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Bandingkan tiga gerakan dalam simulasi browser dengan pencahayaan dan durasi sama.",
+    "Untuk menerapkan gerak di video AI, gunakan gambar bersih dan satu prompt gerak di Runway Gen-4.5. Tahap enam opsional dan memerlukan kredit."
+  ],
+  "variables": {
+    "PROYEK": "Gerobak Pasar Sore",
+    "DETAIL": "gerobak merah, papan kuning dan dua lampion depan"
+  },
+  "steps": [
+    {
+      "title": "Tandai jarak depan dan belakang",
+      "purpose": "Paralaks baru kelihatan kalau ada lebih dari satu kedalaman.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Sketsa pasar",
+      "actions": [
+        "Putar contoh/versi-0.mp4, versi-1.mp4 dan versi-2.mp4. Pilih satu tujuan, misalnya membaca nama gerobak selama enam detik. Ganti DATA.pasar di index.html dengan teks pendek milik lo lalu simpan dan muat ulang.",
+        "Lihat fungsi proy. Lampion dekat di z 5, gerobak z 7 dan kios di z 10 sampai 18. Simpan frame pertama dari setiap mode. Cek tulisan pada papan.",
+        "Pakai warna biru gelap untuk malam dan aksen merah tetap pada gerobak."
+      ],
+      "prompt": "Susun peta kedalaman {{PROYEK}} berisi {{DETAIL}}. Tandai tiga jarak dan kemungkinan objek depan menutup papan. Hasilkan catatan sederhana untuk kamerawan.",
+      "output": "Peta tiga lapisan",
+      "check": "Posisi gerobak bisa diikuti tanpa mengandalkan judul.",
+      "fix": "Kurangi ukuran lampion sebelum mengubah lintasan.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Uji kamera mendekat",
+      "purpose": "Dorongan mengubah ukuran benda sekaligus hubungan depan dan belakang.",
+      "tool": "Browser",
+      "input": "Peta tiga lapisan",
+      "actions": [
+        "Putar mode Mendekat. Selama enam detik kamera maju dua unit. Fokus visual di papan, horizon tetap. Bandingkan roda pada detik 1 dan 5.",
+        "Gunakan satu gerak per uji. Perbesar seluruh gambar hanya bila memang menginginkan zoom digital."
+      ],
+      "prompt": "Arahkan kamera {{PROYEK}} maju perlahan selama enam detik. Papan tetap terbaca, tanpa ganti fokus atau putaran mendadak. Sebutkan tanda bahwa objek terlalu dekat.",
+      "output": "Contoh dorongan",
+      "check": "Ukuran gerobak bertambah tanpa menutupi seluruh kios.",
+      "fix": "Turunkan faktor p dikali 2 menjadi 1,2."
+    },
+    {
+      "title": "Bedakan orbit dan mengikuti",
+      "purpose": "Keduanya menggeser latar, tapi tujuannya berbeda.",
+      "tool": "Browser",
+      "input": "Contoh dorongan",
+      "actions": [
+        "Jeda di frame 58, pilih Mengorbit. Sudut bergerak dari sekitar minus 36° ke plus 36°. Amati lampion dekat lebih dulu, lalu garis kios.",
+        "Pilih Mengikuti di waktu yang sama. X kamera meniru perpindahan gerobak sebesar 1,7 unit. Pusat gerobak bertahan saat kios melintas."
+      ],
+      "prompt": "Bandingkan orbit dan tracking pada {{PROYEK}}. Jelaskan arah gerak {{DETAIL}} serta kapan papan keluar bingkai. Jangan menyebutnya rekonstruksi tiga dimensi penuh.",
+      "output": "Perbandingan dua mode",
+      "check": "Di mode Mengikuti papan cenderung tetap di tengah.",
+      "fix": "Samakan perpindahan kamera dengan subjek dan pertahankan kedalaman 7."
+    },
+    {
+      "title": "Pilih satu alasan gerak",
+      "purpose": "Keputusan kamera perlu sesuai informasi yang mau dijual.",
+      "tool": "Browser",
+      "input": "Perbandingan dua mode",
+      "actions": [
+        "Simpan PNG di detik 1, 3 dan 5 dari tiap mode. Tutup keterangannya. Untuk membaca papan pilih Mengikuti. Untuk memperkenalkan pasar coba Mengorbit.",
+        "Uji pada lebar layar HP. Cek bagian roda, ruang di depan dan nama gerobak.",
+        "Jalankan node render.mjs 0 maju.mp4 lalu node render.mjs 1 orbit.mp4. Bandingkan kedua file pada detik ketiga. Catat di kamera.csv gerak mana yang menjaga papan tetap utuh. Tahap terakhir menghasilkan opsi ketiga."
+      ],
+      "prompt": "Dari tiga gambar {{PROYEK}}, pilih satu gerak untuk memperlihatkan nama dagangan. Beri bukti keterbacaan papan dan satu risiko tertutup lampion.",
+      "output": "Pilihan gerak utama",
+      "check": "Nama terbaca tanpa menghentikan video.",
+      "fix": "Batasi rotasi bila objek depan lewat terlalu cepat."
+    },
+    {
+      "title": "Render 6 detik dan cek hasilnya",
+      "purpose": "Periksa papan tetap terbaca saat gerobak bergerak.",
+      "input": "Pilihan gerak utama",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Simpan index.html lalu jalankan perintah di bawah dari foldernya. Angka setelah render.mjs memilih versi, mulai dari 0. Tiap frame digambar lagi pada 24 fps, jadi hasil ekspor tidak bergantung pada lancarnya pratinjau.",
+        "Putar MP4 dan bandingkan frame 58 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+      ],
+      "command": "node render.mjs 2 ikuti.mp4",
+      "prompt": "Lihat tiga PNG {{PROYEK}} pada detik 1, 3 dan 5. Untuk {{DETAIL}}, urutkan apa yang bergerak paling banyak di layar. Gerobak seharusnya dekat pusat. Sebutkan jika papan tertutup atau roda terpotong dan pada waktu berapa.",
+      "output": "ikuti.mp4",
+      "check": "Video berdurasi 6 detik. Periksa papan tetap terbaca saat gerobak bergerak.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    },
+    {
+      "title": "Uji gerak pilihan di Runway bila ada kredit",
+      "purpose": "Bandingkan hasil AI dengan lintasan lokal yang sudah disetujui.",
+      "tool": "Runway Gen-4.5 opsional",
+      "input": "ikuti.mp4",
+      "actions": [
+        "Di halaman lokal pilih Mengikuti, klik Ulang, centang Sembunyikan judul lalu Simpan PNG. Bisa juga gunakan contoh/awal.png. Pastikan hak mengunggah gambar dan hapus data pribadi.",
+        "Di Runway web pilih Video dan Gen-4.5. Tarik satu PNG ke area prompt untuk Image to Video. Tempel prompt gerak di bawah. Pilih rasio 16:9 dan durasi 6 detik. Cek kredit yang akan dipakai dan tekan Generate hanya bila lo setuju.",
+        "Unduh hasil melalui kontrol klip di akun bila tersedia, lalu simpan sebagai uji-ai.mp4. Bandingkan pada detik 1, 3 dan 5 dengan ikuti.mp4. Tulis perubahan bentuk papan dan jarak layar di kamera.csv. Kalau tak ada akses, simpan PNG dan prompt bersama hasil lokal."
+      ],
+      "prompt": "Buat satu shot enam detik untuk {{PROYEK}}. Kamera mengikuti gerobak secara sejajar dari kiri ke kanan. Gerobak tetap di tengah, kios bergeser ke kiri lebih lambat daripada lampion depan. Horizon stabil. Pertahankan {{DETAIL}}. Perlambat gerak menjelang akhir.",
+      "output": "uji-ai.mp4 bila dibuat, atau PNG dan prompt siap uji",
+      "check": "Posisi gerobak konsisten dan papan tidak berubah huruf. Tidak ada potongan tambahan.",
+      "fix": "Jika gerak melenceng, sederhanakan ke satu instruksi kamera. Periksa biaya sebelum percobaan baru. Gunakan render lokal selama teks belum stabil."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–2 dtk",
+      "visual": "Lorong dan gerobak",
+      "camera": "Tinggi papan",
+      "motion": "Mulai lambat",
+      "audio": "Ambiens opsional",
+      "prompt": "Buka {{PROYEK}} dengan lapisan depan dan kios tetap terbaca."
+    },
+    {
+      "time": "2–4 dtk",
+      "visual": "Gerobak bergerak",
+      "camera": "Gerak sejajar",
+      "motion": "Ikuti subjek",
+      "audio": "Suasana pasar",
+      "prompt": "Jaga {{DETAIL}} dalam bingkai selama perpindahan."
+    },
+    {
+      "time": "4–6 dtk",
+      "visual": "Papan nama",
+      "camera": "Kamera stabil",
+      "motion": "Berhenti bertahap",
+      "audio": "Redam ambiens",
+      "prompt": "Tutup {{PROYEK}} tanpa menambah gerak kedua."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Papan keluar bingkai",
+      "cause": "Dorongan terlalu dekat",
+      "fix": "Kurangi kedalaman maju.",
+      "fallback": "Pakai mode Mengikuti."
+    },
+    {
+      "symptom": "Orbit terasa seperti stiker",
+      "cause": "Objek datar selalu menghadap kamera",
+      "fix": "Kurangi sudut maksimal.",
+      "fallback": "Gunakan model geometri sungguhan untuk orbit besar."
+    },
+    {
+      "symptom": "Gerobak bergeser pada tracking",
+      "cause": "Perpindahan X berbeda",
+      "fix": "Gunakan faktor 1,7 yang sama.",
+      "fallback": "Kunci kamera sebelum mengubah latar."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Kirim satu hasil pilihan dari maju.mp4, orbit.mp4 dan ikuti.mp4. Sembilan PNG dan kamera.csv menjadi catatan keputusan."
+  ],
+  "advanced": [
+    "Tambahkan jalur kamera setinggi mata dengan offset y konstan. Bandingkan ukuran gerobak tanpa mengubah kedalaman kios."
+  ],
+  "sources": [
+    {
+      "title": "Runway · Gen-4.5 dan Image to Video",
+      "url": "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5/"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    5,
+    11,
+    35
+  ]
+}

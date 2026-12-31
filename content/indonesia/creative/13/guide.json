@@ -1,0 +1,190 @@
+{
+  "id": 13,
+  "slug": "landing-page-saas-interaktif",
+  "title": "Bikin landing page SaaS dengan animasi khusus",
+  "description": "Buat landing page kalkulator kerja dengan merek sendiri. Pengunjung dapat mengatur beban kerja, melihat grafik dan mengunduh rencana Senin–Jumat.",
+  "category": "web",
+  "tags": [
+    "SaaS",
+    "landing page",
+    "kalkulator",
+    "animasi"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "uji.csv dan aturan kapasitas",
+    "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan."
+  ],
+  "outputs": [
+    "HTML",
+    "TXT"
+  ],
+  "preview": "BagiHari menampilkan lima batang kerja yang bereaksi terhadap jumlah video dan jam edit. Semua hitungan lokal.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, kapasitas diubah ke dua jam sehari. Beban 15 jam menghasilkan kelebihan lima jam di TXT. Contoh bawaan juga dicek pada batas persis. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Tentukan satuan hasil, waktu untuk satu hasil dan kapasitas harian bersih setelah dikurangi rapat. Lihat uji.csv untuk membandingkan hitungan.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil. Pilih Lihat hasil lalu Unduh hasil. Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
+    "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
+  ],
+  "variables": {
+    "PRODUK": "BagiHari",
+    "BATAS": "20 jam"
+  },
+  "steps": [
+    {
+      "title": "Temukan keputusan utama",
+      "purpose": "Pengunjung perlu menjawab satu pertanyaan cepat.",
+      "tool": "Browser",
+      "input": "uji.csv dan aturan kapasitas",
+      "actions": [
+        "Baca uji.csv. Mulai dengan lima video, masing-masing tiga jam. Hitung 5 × 3 dan kurangi dari kapasitas 20 jam.",
+        "Buka index.html. Bandingkan angka sendiri dengan teks di bawah penggeser. Pernyataan Masih muat satu lagi mengarahkan orang ke percobaan itu."
+      ],
+      "prompt": "Rumuskan satu pertanyaan utama untuk {{PRODUK}} dengan batas {{BATAS}}. Tetapkan dua masukan, satu keluaran dan tiga kasus pengujian yang bisa dihitung manual.",
+      "output": "Kontrak kapasitas",
+      "check": "Tersisa lima jam dari dua puluh.",
+      "fix": "Kalau memakai kapasitas berbeda, ubah angka acuan dan label sekaligus."
+    },
+    {
+      "title": "Petakan jam ke panjang batang",
+      "purpose": "Perubahan visual harus mengikuti angka, termasuk saat kapasitas penuh.",
+      "tool": "Browser",
+      "input": "Kontrak kapasitas",
+      "actions": [
+        "Pada contoh, setiap hari punya empat jam. Isi Senin dulu sampai penuh, lalu teruskan sisanya ke hari berikutnya. Lebar batang adalah 360 dikali jam terpakai dibagi jam tersedia per hari.",
+        "Pada 15 jam, tiga hari terisi penuh dan Kamis 270 dari 360 unit. Jumat masih kosong. Tekan Unduh rencana TXT dan cocokkan urutan 4, 4, 4, 3, 0."
+      ],
+      "prompt": "Turunkan fungsi pembagi beban {{PRODUK}} untuk lima batang. Tampilkan panjang masing-masing pada 15, 20 dan 25 jam. Jelaskan cara menampilkan kelebihan tanpa melebarkan grafik.",
+      "output": "Grafik lima hari",
+      "check": "Lebar tiap batang tidak melebihi 360.",
+      "fix": "Kalau hari awal ikut menyusut, periksa penggunaan indeks mulai nol dalam total dikurangi i × 4."
+    },
+    {
+      "title": "Sinkronkan angka dan gerak",
+      "purpose": "Input cepat tidak boleh meninggalkan status lama.",
+      "tool": "Browser",
+      "input": "Grafik lima hari",
+      "actions": [
+        "Pilih empat jam per video lalu naikkan ke lima jam. Event input memperbarui output dan lebar SVG dari satu nilai total. Transisi lebar berjalan 280 milidetik.",
+        "Aktifkan pengurangan gerak. Pastikan batang langsung sampai ke nilai baru. Warna oranye harus didampingi tulisan Lewat."
+      ],
+      "prompt": "Audit hubungan slider, angka dan warna {{PRODUK}}. Beri revisi CSS untuk pengurangan gerak dan uji keyboard ketika batas {{BATAS}} terlampaui.",
+      "output": "Dua kondisi kapasitas",
+      "check": "Pada lima video empat jam, sisa nol. Naik satu jam per video membuat beban lewat lima jam.",
+      "fix": "Pulihkan pemanggilan hitung untuk kedua penggeser. Hapus animasi yang berjalan memakai timer terpisah."
+    },
+    {
+      "title": "Uji layar kecil",
+      "purpose": "Orang yang melihat grafik harus tetap tahu angka aslinya.",
+      "tool": "Browser",
+      "input": "Dua kondisi kapasitas",
+      "actions": [
+        "Atur delapan video dan enam jam. Cocokkan kelebihan 28 dengan uji.csv. Di HP penggeser muncul di atas grafik setelah lebar turun ke 720 piksel.",
+        "Pakai Tab dan panah untuk mengubah kedua nilai. Pastikan judul tidak mengalahkan akses ke kontrol."
+      ],
+      "prompt": "Rancang uji {{PRODUK}} pada 360 dan 1280 piksel. Pisahkan risiko tata letak, hitungan, urutan fokus dan animasi. Gunakan kasus ekstrem dari CSV.",
+      "output": "Landing page siap demo",
+      "check": "Kapasitas penuh selalu terlihat lewat angka, sekalipun grafik penuh semua.",
+      "fix": "Pendekkan judul dan pertahankan output dekat penggeser."
+    },
+    {
+      "title": "Hitung kapasitas studio lo",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Isi kapasitas yang benar-benar tersedia setiap hari selama lima hari, setelah mengurangi rapat dan jeda. Masukkan jumlah hasil dan waktu rata-rata yang dibutuhkan untuk masing-masing.",
+      "tool": "Browser",
+      "input": "Landing page siap demo",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Ganti merek dan satuan pekerjaan. Isi jam tersedia per hari, jumlah hasil dan jam per hasil.",
+        "Contoh untuk studio foto, pakai judul Muat berapa album?, satuan album dan nama studio lo. Jelaskan bahwa hitungan berlaku Senin sampai Jumat.",
+        "Isi 2 jam kerja per hari, 5 hasil dan 3 jam per hasil. Pastikan muncul Lewat 5 jam. Tekan Ubah lagi, ganti dengan data sebenarnya dan periksa ulang.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Susun teks pembuka {{PRODUK}} untuk pembaca dengan kapasitas {{BATAS}} per pekan. Hitung contoh jadwal lima hari saat penuh dan saat beban lewat 5 jam. Cocokkan rumus dan teks status.",
+      "output": "Pratinjau kapasitas.html",
+      "check": "Kapasitas pada grafik sama dengan jam harian dikali lima. Kelebihan selalu tercantum meski semua batang penuh.",
+      "fix": "Periksa apakah yang diisi jam per hari atau per pekan. Pakai angka bulat 1–12 dan bedakan jumlah hasil dari jam kerja."
+    },
+    {
+      "title": "Ekspor dan buka kapasitas.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau kapasitas.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk kapasitas-proyek.html. Tekan Unduh hasil untuk kapasitas.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin kapasitas.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk kapasitas.html milik {{PRODUK}}. Fokus pada {{BATAS}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Kapasitas pada grafik sama dengan jam harian dikali lima. Kelebihan selalu tercantum meski semua batang penuh.",
+      "output": "kapasitas.html dan rencana.txt",
+      "check": "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
+      "fix": "Buka kapasitas-proyek.html lalu klik Buat versi lo. Periksa apakah yang diisi jam per hari atau per pekan. Pakai angka bulat 1–12 dan bedakan jumlah hasil dari jam kerja. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Grafik tidak bergerak",
+      "cause": "Listener hanya terpasang pada satu input",
+      "fix": "Hubungkan kedua penggeser ke hitung",
+      "fallback": "Panggil hitung sesudah perubahan"
+    },
+    {
+      "symptom": "Semua batang penuh tanpa alasan",
+      "cause": "Tidak ada keterangan kelebihan",
+      "fix": "Tampilkan selisih total dan batas",
+      "fallback": "Tulis beban per hari sebagai teks"
+    },
+    {
+      "symptom": "Penggeser terlalu sempit",
+      "cause": "Kolom tidak berpindah di HP",
+      "fix": "Gunakan satu kolom sampai 720 piksel",
+      "fallback": "Turunkan ukuran judul"
+    }
+  ],
+  "delivery": [
+    "Buka kapasitas.html, geser beban kerja lalu tekan Unduh rencana TXT. Cocokkan lima hari, total dan selisih di rencana.txt.",
+    "Simpan kapasitas-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Perhitungan memakai lima hari berkapasitas sama dan membagi jam secara berurutan. Belum menangani hari libur, antrean atau banyak pekerja."
+  ],
+  "advanced": [
+    "Ubah kapasitas tiap hari menjadi array. Hitung lebar relatif terhadap kapasitas hari itu dan perlakukan hari libur sebagai kapasitas nol."
+  ],
+  "sources": [
+    {
+      "title": "Penggeser angka",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+    },
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "Mengikuti pengaturan gerak pengguna",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+    }
+  ],
+  "related": [
+    10,
+    36,
+    41
+  ]
+}

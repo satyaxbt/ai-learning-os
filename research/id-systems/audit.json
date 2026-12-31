@@ -1,0 +1,114 @@
+[
+  {
+    "id": 22,
+    "before": "Dua berkas harus disalin manual dan hasil tes tidak tersimpan.",
+    "start": "Pasang Node.js 24. Di terminal folder ekstraksi, baca fitur/cari.mjs dan uji/cari.test.mjs lalu jalankan node gabung.mjs.",
+    "finish": "Buka hasil/tes.txt dan cari tiga tes lulus. Jalankan node hasil/menu.mjs \" ES \" untuk melihat Es kopi dan Es jeruk.",
+    "proof": "Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu.",
+    "limit": "Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna."
+  },
+  {
+    "id": 23,
+    "before": "Pengguna harus menyalin tiga bidang dan belum punya jalur memasang skill.",
+    "start": "Buka index.html dari hasil ekstraksi. Klik Pakai brief untuk memuat tiga baris Teh melati, lalu klik Simpan poster.",
+    "finish": "Buka poster.png 1080 × 1350 dan cek Rp12.500 serta 09.30. Simpan folder poster-kopi untuk dipakai lagi.",
+    "proof": "PNG diperiksa ukurannya. Brief Susu kurma tanpa harga memblokir unduhan.",
+    "limit": "Impor skill di Codex belum dicoba. Isian diperiksa lokal dan angka harus dibandingkan dengan brief."
+  },
+  {
+    "id": 24,
+    "before": "Papan hanya membandingkan catatan yang sudah diketik.",
+    "start": "Pasang Node.js 24. Dari folder ekstraksi jalankan node pantau.mjs dua kali. Saat siap membaca feed publik, gunakan node pantau.mjs --web.",
+    "finish": "Buka laporan bertanggal. Dua contoh berubah dari Baru ke Sama. Tempel riwayat.txt hasil mode web di index.html lalu simpan kabar.txt.",
+    "proof": "Dua entri JSON Feed publik terbaca. Mode lokal membedakan Baru, Sama dan Berubah. Laporan TXT berhasil diunduh.",
+    "limit": "Mode web mengambil hingga 10 entri per eksekusi. X memerlukan ID, token baca dan potensi biaya. API X belum diuji."
+  },
+  {
+    "id": 25,
+    "before": "Tulisan pembanding harus diganti di kode HTML dan tidak ada berkas panduan gaya.",
+    "start": "Buka index.html dari hasil ekstraksi. Isi tiga tulisan di kotak arsip dan satu fakta baru. Klik Unduh pedoman.",
+    "finish": "Pakai pedoman.txt untuk menulis dua versi. Tempel pilihan dan tulisan uji, lalu simpan draf.txt serta banding.txt.",
+    "proof": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan.",
+    "limit": "Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis."
+  },
+  {
+    "id": 31,
+    "before": "Setiap percobaan harus diulang manual dan respons hanya dicetak di terminal.",
+    "start": "Pasang Node.js 24 dan Ollama. Di folder ekstraksi, buka tugas.txt, jalankan ollama pull qwen2.5:0.5b lalu node ukur.mjs qwen2.5:0.5b.",
+    "finish": "Cari tiga respons dan median di uji-0.5b-*.json. Bila RAM cukup, ulangi untuk 1.5b dan ekspor uji-model.csv dari index.html.",
+    "proof": "Respons tiruan menguji enam permintaan, dua JSON dan median. Formulir CSV menolak kolom kosong.",
+    "limit": "Belum menjalankan inferensi Ollama. RAM puncak dan skor fakta perlu dicatat sendiri. Angka uji tiruan bukan tolok ukur."
+  },
+  {
+    "id": 32,
+    "before": "Hanya ada sketsa dan pemeriksaan sintaks Python.",
+    "start": "Pasang Blender 5.2, buka terminal di folder ekstraksi dan jalankan blender --background --factory-startup --python-exit-code 1 --python studio.py -- laut.",
+    "finish": "Buka studio-laut/hasil.png dan studio-laut/studio.blend. Ganti argumen laut dengan bata untuk folder kedua.",
+    "proof": "Blender 5.2.3 merender dua PNG 1080 × 1080 dan menyimpan dua proyek BLEND. Hasil warna dibandingkan langsung.",
+    "limit": "Render dilakukan lewat skrip lokal. Revisi melalui Codex belum diuji. Pakai folder baru tiap pengulangan."
+  },
+  {
+    "id": 33,
+    "before": "Ketujuh slide harus diunduh satu per satu tanpa salinan naskah akhir.",
+    "start": "Buka index.html dari hasil ekstraksi. Tempel tujuh baris naskah.txt, ganti judul lalu klik Unduh 7 PNG + naskah.",
+    "finish": "Ekstrak carousel.zip. Cek slide-01.png sampai slide-07.png, judul.txt dan naskah.txt.",
+    "proof": "Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor.",
+    "limit": "Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP."
+  },
+  {
+    "id": 34,
+    "before": "Pemilih klip hanya menerima dua rentang bawaan.",
+    "start": "Buka index.html dari hasil ekstraksi. Pilih 02 dan Simpan subtitle. Taruh pilihan.srt di samping sumber.mp4 lalu jalankan perintah FFmpeg yang tampil.",
+    "finish": "Putar hasil-2.mp4 selama enam detik. Untuk potongan lain, masukkan tiga waktu beserta dua kalimat lalu ekspor hasil-sendiri.mp4.",
+    "proof": "Klip bawaan berisi 180 bingkai. Rentang khusus 2,25–7,25 detik menghasilkan 150 bingkai dengan pergantian teks di detik 2,25.",
+    "limit": "Sumber latihan berupa video sintetis tanpa suara. Tinjau sinkronisasi dan area wajah saat memakai wawancara berizin."
+  },
+  {
+    "id": 35,
+    "before": "Nama bagian ditanam dalam kode dan rekaman ulang perlu perekam layar.",
+    "start": "Buka index.html dari hasil ekstraksi. Isi empat nama dari bawah ke atas, misalnya Botol,Ring,Karet,Tutup. Klik Rekam WebM.",
+    "finish": "Buka lapisan.webm. Pastikan tutup mencapai posisi atas di tengah video lalu seluruh bagian kembali rapat.",
+    "proof": "Keempat label diganti dan rekaman 720 × 840 diperiksa dengan FFprobe. Contoh MP4 berisi 150 bingkai.",
+    "limit": "Diagram 2D tanpa audio. Jaga tab aktif selama enam detik dan pakai browser yang mendukung perekaman WebM."
+  },
+  {
+    "id": 38,
+    "before": "Video tetap menampilkan tahun dan sumber contoh ketika data diganti.",
+    "start": "Buka index.html dari hasil ekstraksi dan tempel menu.csv. Isi judul, tahun, unit dan sumber. Klik Simpan CSV lalu Rekam WebM.",
+    "finish": "Periksa menu-final.csv dan menu.webm. Pada data contoh, Mei menampilkan dua angka 92 dan Kopi mencapai 139 pada Desember.",
+    "proof": "Judul dan unit diganti. CSV serta video vertikal 1080 piksel berhasil diunduh. Data tidak lengkap menahan pemutaran.",
+    "limit": "Format menerima lima seri dan 12 bulan. Animasi nilai antarbulan hanya transisi visual. Jaga tab aktif 12 detik."
+  },
+  {
+    "id": 43,
+    "before": "Persetujuan hanya menyalin satu contoh tetap tanpa menjalankan peran.",
+    "start": "Pasang Node.js 24. Dari folder ekstraksi jalankan node tim.mjs ide.json dan buka folder redaksi yang tercetak.",
+    "finish": "Gunakan enam brief untuk menyusun konten. Tempel draf bertanda [R1] di index.html, isi peninjau dan periksa bukti sebelum menyimpan persetujuan.txt.",
+    "proof": "Enam brief dan rute empat peran dibuat. Perubahan draf membatalkan centang. Respons tiruan menguji operan enam peran.",
+    "limit": "Jawaban otomatis perlu Ollama dan model lokal. Belum ada inferensi nyata. Persetujuan tidak mengirim atau menerbitkan konten."
+  },
+  {
+    "id": 45,
+    "before": "Hanya posisi gerobak dan cahaya yang bisa digeser, tanpa alat menggambar.",
+    "start": "Buka index.html dari hasil ekstraksi. Atur gerobak, pilih kuas Cahaya, lalu tarik garis pantulan di permukaan jalan.",
+    "finish": "Matikan Garis perspektif, klik Simpan SVG dan Simpan PNG. Buka gang.svg serta gang.png 1520 × 1300.",
+    "proof": "Goresan baru masuk ke ilustrasi. Ekspor SVG dan PNG serta pembatalan goresan berhasil diuji.",
+    "limit": "Editor browser menggambar vektor manual. Inferensi gambar memakai Krita AI Diffusion memerlukan versi yang sesuai dan belum diuji."
+  },
+  {
+    "id": 46,
+    "before": "Penggeser manual belum terhubung ke webcam dan memerlukan proyek VRM lain.",
+    "start": "Pasang Node.js 24. Di folder ekstraksi jalankan node kamera.mjs dan buka http://127.0.0.1:4176/. Klik Muat pelacak, lalu Aktifkan kamera saat siap.",
+    "finish": "Miringkan kepala, kedip dan buka mulut. Klik Hentikan lalu Unduh pose SVG. Buka robot.svg dan bandingkan dengan pose terakhir.",
+    "proof": "MediaPipe berjalan di Chrome dengan video sintetis tanpa wajah. Data ekspresi tiruan mengubah pose dan ekspor SVG berhasil.",
+    "limit": "Webcam fisik dan wajah manusia belum diuji. Pelacak 2D mengunduh kode dan model saat dimuat. Tidak merekam audio."
+  },
+  {
+    "id": 48,
+    "before": "Penerima harus memilih berkas OBJ lagi dan mengedit kode untuk mengubah sudut.",
+    "start": "Buka index.html dari hasil ekstraksi. Pilih warkop.obj atau hasil pindai berizin. Atur sudut Pintu, Kasir dan Meja lalu klik Simpan tur HTML.",
+    "finish": "Buka tur.html di folder lain. Ketiga sudut tersimpan dan model langsung tampil tanpa memilih berkas ulang.",
+    "proof": "OBJ latihan diimpor. Sesudah ekspor dan buka ulang, nilai Putar 97 pada Meja tetap tersimpan.",
+    "limit": "Penampil geometri ringan tanpa tekstur. Belum memindai lokasi fisik. Batas 6 MB, 50.000 titik dan 20.000 bidang."
+  }
+]

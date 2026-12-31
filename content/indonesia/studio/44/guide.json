@@ -1,0 +1,159 @@
+{
+  "id": 44,
+  "slug": "voice-note-jadi-proposal",
+  "title": "Ubah voice note klien jadi proposal dan rincian harga",
+  "description": "Kalimat “sekalian versi Inggris” mengubah jumlah file. Uji apakah harga dan jadwal ikut berubah saat permintaan klien bertambah.",
+  "minutes": 30,
+  "category": "business",
+  "related": [
+    41,
+    47,
+    61
+  ],
+  "tags": [
+    "video produk Kasir Rintik",
+    "penawaran satu halaman tanpa menebak isi brief",
+    "voice note",
+    "quotation"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Transkrip berizin, daftar rasio, bahasa, tenggat, tarif dasar dan tarif tambahan"
+  ],
+  "outputs": [
+    "HTML",
+    "TXT",
+    "PDF",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Pilihan dua bahasa menggandakan baris keluaran menjadi empat dan menambah biaya adaptasi satu kali.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Transkrip berizin, daftar rasio, bahasa, tenggat, tarif dasar dan tarif tambahan."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "video produk Kasir Rintik",
+    "TARGET": "penawaran satu halaman tanpa menebak isi brief"
+  },
+  "steps": [
+    {
+      "title": "Pisahkan ucapan dan keputusan",
+      "purpose": "Nada santai bisa menyamarkan keputusan yang belum dibuat.",
+      "tool": "Browser dan editor teks",
+      "input": "Transkrip berizin, daftar rasio, bahasa, tenggat, tarif dasar dan tarif tambahan",
+      "actions": [
+        "Dengarkan voice note yang boleh diproses. Ketik kalimat lengkap di editor teks, ganti identitas sensitif, simpan UTF-8 sebagai catatan.txt. Pakai Muat berkas teks atau tempel langsung.",
+        "Tandai kata seperti “sekalian” dan “Jumat depan”. Pertahankan Belum jelas dan Belum disepakati sampai ada jawaban."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Kelompokkan transkrip menjadi permintaan pasti, pertanyaan dan bagian yang rancu. Pertahankan kutipan Jumat depan. Jangan mengubahnya menjadi tanggal tertentu tanpa konfirmasi.",
+      "output": "Transkrip dan pertanyaan konfirmasi",
+      "check": "Bahasa Inggris yang baru ditanyakan belum menambah biaya.",
+      "fix": "Jika pembicara sulit didengar, tulis waktu bagian tersebut dan tanyakan ulang."
+    },
+    {
+      "title": "Hitung jumlah ekspor",
+      "purpose": "Jumlah format dan bahasa perlu dihitung terpisah.",
+      "tool": "Browser dan editor teks",
+      "input": "Transkrip dan pertanyaan konfirmasi",
+      "actions": [
+        "Isi 9:16, 16:9. Masukkan 1200000 untuk dasar, 250000 per rasio tambahan dan 350000 untuk satu adaptasi bahasa.",
+        "Baca hasil awal Rp1.450.000. Setelah bahasa kedua disetujui, pilih Indonesia dan Inggris dan hitung ulang baris MP4."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat satu baris per kombinasi ukuran dan bahasa. Tarif bahasa Inggris Rp350.000 berlaku sekali per naskah. Tampilkan total dasar dan tambahan secara terpisah.",
+      "output": "Matriks rasio, bahasa dan biaya",
+      "check": "Dua rasio kali dua bahasa menghasilkan empat file dengan satu biaya adaptasi.",
+      "fix": "Pisahkan dengan koma. Hapus rasio ganda dan spasi di sekitar tanda titik dua."
+    },
+    {
+      "title": "Tentukan awal produksi",
+      "purpose": "Pekerjaan baru bisa dijadwalkan setelah bahan lengkap.",
+      "tool": "Browser dan editor teks",
+      "input": "Matriks rasio, bahasa dan biaya",
+      "actions": [
+        "Tulis tenggat lengkap beserta zona waktu. Pada bagian ruang lingkup masukkan durasi, aset wajib, siapa yang menyetujui dan berapa putaran revisi.",
+        "Periksa estimasi tiga hari dasar, satu per rasio tambahan dan satu untuk versi Inggris. Hitung dari tanggal bahan lengkap memakai kalender kerja sendiri."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Susun urutan penyerahan bahan, draf, persetujuan teks dan ekspor. Beri pertanyaan penentu tanggal, zona waktu dan penanggung jawab revisi.",
+      "output": "Ruang lingkup dan jadwal",
+      "check": "Contoh dua rasio dua bahasa menampilkan lima hari kerja.",
+      "fix": "Jika waktu kurang, negosiasikan pengiriman bertahap dan ubah ruang lingkup."
+    },
+    {
+      "title": "Cetak dokumen klien",
+      "purpose": "Klien perlu tahu apa yang disetujui.",
+      "tool": "Browser dan editor teks",
+      "input": "Ruang lingkup dan jadwal",
+      "actions": [
+        "Unduh dua file. Buka proposal.html dan gunakan Ctrl+P atau Cmd+P, pilih Simpan sebagai PDF, kertas A4 dan nonaktifkan header serta footer.",
+        "Baca ulang PDF. Cari setiap rasio dan kode bahasa. Simpan catatan-brief.txt di folder internal terpisah."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Satukan matriks, biaya dan jadwal dalam draf satu halaman. Tandai setiap asumsi. Akhiri dengan permintaan jawaban untuk informasi yang mengubah harga atau waktu.",
+      "output": "Proposal cetak dan catatan konfirmasi",
+      "check": "Harga dasar ditambah kedua komponen sama dengan angka di bagian atas.",
+      "fix": "Bila ada pertanyaan terbuka, bagikan sebagai draf dan revisi setelah mendapat jawaban."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Harga terjemahan dobel",
+      "cause": "Biaya naskah dihitung per ukuran",
+      "fix": "Pisahkan item per naskah dari item per format.",
+      "fallback": "Tulis dua penawaran terpisah."
+    },
+    {
+      "symptom": "Tenggat tampak terlalu pasti",
+      "cause": "Tanggal penerimaan aset belum diketahui",
+      "fix": "Gunakan Hari 1 setelah aset lengkap.",
+      "fallback": "Minta tanggal mutlak sebelum mengikat slot."
+    },
+    {
+      "symptom": "Versi file tertukar",
+      "cause": "Tidak ada penanda bahasa",
+      "fix": "Gunakan nama produk-rasio-bahasa-versi.",
+      "fallback": "Lampirkan matriks sebagai halaman kedua."
+    }
+  ],
+  "delivery": [
+    "proposal.html memuat empat keluaran MP4 dan rincian Rp1.800.000 pada contoh dua bahasa. catatan-brief.txt menyimpan bahan internal.",
+    "Harga dasar ditambah kedua komponen sama dengan angka di bagian atas.",
+    "Transkripsi dan keputusan lingkup dilakukan manusia. Tanggal, tarif dan asumsi hari kerja harus disetujui sendiri.",
+    "Arsipkan isian-44.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Tambah permintaan 1:1 setelah persetujuan. Simpan selisih harga dan durasi sebagai perubahan lingkup terpisah."
+  ],
+  "sources": [
+    {
+      "title": "Rangkuman rencana bisnis satu halaman",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"
+    },
+    {
+      "title": "Memetakan biaya awal",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+    },
+    {
+      "title": "Struktur tabel",
+      "url": "https://www.w3.org/WAI/tutorials/tables/"
+    }
+  ]
+}

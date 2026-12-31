@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio carousel • Nurai</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae8e2;color:#121c38;font:16px/1.5 system-ui}main{margin:2vw auto;padding:22px 4%;max-width:1200px}h1{font-size:clamp(30px,4.2vw,55px);line-height:1;letter-spacing:-.05em;margin:10px 0 24px}b{font-size:13px;letter-spacing:2px}section{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5%}textarea,input,button{font:inherit;display:block;width:100%;padding:10px;border:1px solid #a6aab5;border-radius:9px;color:inherit;background:white}label{font-weight:650;display:block;margin-bottom:12px}textarea{font-size:15px;font-weight:400;min-height:240px}canvas{width:100%;border-radius:10px}button{font-weight:650;background:#142e69;color:white;width:auto;display:inline-block;cursor:pointer;margin:3px 4px 3px 0}button:disabled{opacity:.48;cursor:default}nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:transparent;color:#151d3a}nav button[aria-pressed=true]{background:#152d60;color:white}div>button:last-of-type{background:#14624f}input[type=color]{height:44px}output{display:block;padding:10px 0;font-weight:650}input[type=file]{font-size:14px}aside{min-width:0}@media(max-width:680px){section{display:block}aside{margin-top:20px}}
+</style>
+<main><b>NURAI / STUDIO SOSIAL</b><h1>Tujuh slide dalam satu paket</h1><section><div>
+<label>Nama merek<input id="brand" maxlength="36"></label>
+<label>Warna latar<input id="color" type="color"></label>
+<label>Judul | isi singkat (tujuh baris)<textarea id="copy" rows="9"></textarea></label>
+<label>Muat JSON<input type="file" accept=".json" id="file"></label>
+<button id="png">7 PNG (ZIP)</button><button id="config">Simpan JSON</button><button id="package">Paket pembeli</button><output aria-live="polite"></output></div>
+<aside><canvas width="1080" height="1350" aria-label="Slide aktif"></canvas><nav aria-label="Slide"></nav><p>1080 × 1350 px. Paket pembeli berisi editor, dua naskah dan petunjuk. Buka kembali ZIP di folder baru sebelum dijual.</p></aside></section></main>
+<script>
+const presets=[{brand:'Sore / Studio',color:'#183b80',copy:['Bikin demo aplikasi | Tunjukkan satu keputusan pelanggan dalam 15 detik.','Tentukan pertanyaan | Berapa kopi susu yang terjual hari ini?','Buka laporannya | Rekam alur dari transaksi sampai daftar menu.','Saring satu item | Pilih Kopi Susu dan periode Hari ini.','Tahan hasil akhir | Beri waktu untuk membaca jumlah gelas.','Uji tanpa audio | Pastikan perubahan filter masih terlihat.','Coba sendiri | Rekam alur satu fitur yang paling sering ditanyakan.'].join('\n')},
+{brand:'Kelas / 02',color:'#ffcc54',copy:['Belajar berapa lama? | Kita pakai lima data latihan.','Lima durasi | 10, 10, 10, 15 dan 80 menit.','Total waktu | Kelima durasi berjumlah 125 menit.','Rata-rata | Bagikan 125 menit ke lima siswa. Hasilnya 25 menit.','Median | Nilai ketiga setelah diurutkan adalah 10 menit.','Uji satu perubahan | Ganti 80 dengan 20 menit. Kini rata-rata 13 menit.','Diskusi | Mengapa median masih 10 menit?'].join('\n')}];
+const q=s=>document.querySelector(s),canvas=q('canvas'),ctx=canvas.getContext('2d'),enc=new TextEncoder();let index=0;
+function zip(files){
+ const chunks=[],directory=[];let offset=0,cd=0;
+ for(const [name,data] of Object.entries(files)){
+ const raw=typeof data==='string'?enc.encode(data):data,n=enc.encode(name);let c=-1;
+ for(const v of raw){c^=v;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}
+ const h=new Uint8Array(30),dv=new DataView(h.buffer);dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(12,0x5d9f,true);dv.setUint32(14,~c,true);dv.setUint32(18,raw.length,true);dv.setUint32(22,raw.length,true);dv.setUint16(26,n.length,true);
+ const d=new Uint8Array(46),v=new DataView(d.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);d.set(h.slice(4),6);v.setUint32(42,offset,true);directory.push(d,n);chunks.push(h,n,raw);cd+=d.length+n.length;offset+=h.length+n.length+raw.length;
+ }
+ const e=new Uint8Array(22),z=new DataView(e.buffer);z.setUint32(0,0x06054b50,true);for(const i of [8,10])z.setUint16(i,directory.length/2,true);z.setUint32(12,cd,true);z.setUint32(16,offset,true);return new Blob([...chunks,...directory,e],{type:'application/zip'})
+}
+function save(n,b){const a=document.createElement('a');a.download=n;a.href=URL.createObjectURL(b);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const data=()=>({brand:q('#brand').value.trim(),color:q('#color').value,copy:q('#copy').value.trim()});
+function paint(i,d=data()){
+ const rows=d.copy.split(/\r?\n/);if(rows.length!==7||!d.brand)throw Error('Isi nama merek dan tepat tujuh baris.');
+ const [title,body,...other]=rows[i].split('|').map(x=>x.trim());if(!title||!body||other.length)throw Error('Slide '+(i+1)+' perlu satu judul dan isi dengan pemisah |.');
+ const [r,g,b]=d.color.slice(1).match(/../g).map(x=>parseInt(x,16));
+ ctx.fillStyle=d.color;ctx.fillRect(0,0,1080,1350);ctx.fillStyle=(r*.3+g*.59+b*.11)>151?'#0e1528':'#ffffff';
+ ctx.font='bold 36px Arial';if(ctx.measureText(d.brand).width>850)throw Error('Pendekkan nama merek.');ctx.fillText(d.brand,75,104);ctx.fillRect(75,152,930,4);ctx.fillText('0'+(i+1)+' / 07',75,1260);
+ function wrap(s,font,y,step,limit){ctx.font=font;let line='';for(const w of s.split(/\s+/)){if(ctx.measureText(w).width>925)throw Error('Kata terlalu panjang di slide '+(i+1));if(ctx.measureText(line+' '+w).width>925){ctx.fillText(line,75,y);y+=step;line=''}line+=(line?' ':'')+w}if(y>limit)throw Error('Persingkat teks slide '+(i+1)+'.');ctx.fillText(line,75,y);return y}
+ const end=wrap(title,'bold 98px Arial',360,108,720);wrap(body,'54px Arial',end+130,72,1120);
+}
+function draw(){let msg='Siap ekspor';let invalid=false;try{for(let i=0;i<7;i++)paint(i);paint(index)}catch(e){invalid=true;msg=e.message;ctx.clearRect(0,0,1080,1350)}
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));q('output').textContent=msg;for(const id of ['#config','#package','#png'])q(id).disabled=invalid}
+function load(d){if(typeof d.brand!=='string'||typeof d.copy!=='string'||!/^#[\da-f]{6}$/i.test(d.color))throw Error('File JSON tidak sesuai.');for(const k of ['brand','copy','color'])q('#'+k).value=d[k];draw()}
+for(let i=0;i<7;i++){const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{index=i;draw()};q('nav').append(b)}
+document.oninput=e=>{if(e.target.id!=='file')draw()};
+q('#file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()))}catch{q('output').textContent='JSON belum dimuat. Periksa format.'}e.target.value=''};
+q('#config').onclick=()=>save('carousel.json',new Blob([JSON.stringify(data(),null,2)]));
+q('#png').onclick=async()=>{const d=data(),files={};try{for(let i=0;i<7;i++){paint(i,d);const blob=await new Promise(resolve=>canvas.toBlob(resolve));files['slide-0'+(i+1)+'.png']=new Uint8Array(await blob.arrayBuffer())}save('tujuh-slide.zip',zip(files))}finally{draw()}};
+q('#package').onclick=()=>{const html=document.documentElement.cloneNode(true);html.querySelector('nav').replaceChildren();html.querySelector('output').textContent='';html.querySelector('textarea').textContent='';html.querySelector('#file').removeAttribute('value');const copy=document.createElement('textarea');copy.textContent=JSON.stringify(data()).replaceAll('<','\\u003c');
+ const script=Array.from(html.querySelectorAll('script')).at(-1);for(const other of html.querySelectorAll('script'))if(other!==script)other.remove();script.textContent=script.textContent.replace(/\nload\([^\n]*\);\s*$/,()=> '\nload('+copy.textContent+');');
+ save('paket-carousel.zip',zip({'index.html':'<!doctype html>'+html.outerHTML,'contoh-a.json':JSON.stringify(data(),null,2),'contoh-b.json':JSON.stringify(presets[1],null,2),'panduan.md':'# Ekspor carousel\n\nEkstrak ke folder baru. Buka index.html di browser, muat contoh-a.json atau contoh-b.json. Isi satu baris per slide dengan pemisah |. Ubah merek dan warna. Periksa semua tombol angka. Klik 7 PNG (ZIP), ekstrak dan cek tujuh gambar 1080 × 1350. Simpan JSON agar bisa diedit lagi. Pastikan izin konten serta ketentuan penjualan sendiri sebelum distribusi.'}))};
+load(presets[0]);
+</script></body></html>

@@ -1,0 +1,154 @@
+{
+  "id": 51,
+  "slug": "agensi-kreatif-solo",
+  "title": "Kelola tiga klien agensi kreatif seorang diri",
+  "description": "Saat dua revisi menyela hari produksi, hitung klien mana yang masih bisa dilayani. Pisahkan berkas dan standar persetujuan tiap merek.",
+  "minutes": 55,
+  "category": "business",
+  "related": [
+    41,
+    43,
+    56
+  ],
+  "tags": [
+    "agensi Reels tiga klien",
+    "antrean produksi terpisah untuk Rintik, Kopi Sore dan Roda Dua",
+    "creative agency",
+    "agensi"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Jam tersedia, waktu revisi dan satu baris per order beserta peninjau"
+  ],
+  "outputs": [
+    "HTML",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Jam kerja diubah menjadi sepuluh dan tiga file tinjauan diekspor. Nama klien ketiga tidak muncul di file pertama.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Jam tersedia, waktu revisi dan satu baris per order beserta peninjau."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "agensi Reels tiga klien",
+    "TARGET": "antrean produksi terpisah untuk Rintik, Kopi Sore dan Roda Dua"
+  },
+  "steps": [
+    {
+      "title": "Catat setiap pesanan",
+      "purpose": "Kesalahan merek sering terjadi saat dua brief mirip.",
+      "tool": "Browser dan editor teks",
+      "input": "Jam tersedia, waktu revisi dan satu baris per order beserta peninjau",
+      "actions": [
+        "Isi lima kolom kode | klien | pekerjaan | jam | peninjau. Gunakan titik untuk 2.5 jam. Beri nomor unik S1, S2, S3 sesuai urutan datang.",
+        "Tempel catatan sendiri atau muat TXT dengan format sama. Baca ulang nama peninjau untuk setiap proyek."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Ubah tiga brief menjadi kartu per klien. Tetapkan kode unik, format, peninjau dan alasan yang membuat order tertahan. Jangan mengisi aset kosong dari klien lain.",
+      "output": "Daftar order prioritas",
+      "check": "Setiap kode punya satu pemilik keputusan.",
+      "fix": "Gabungkan dua revisi proyek yang sama atau beri kode berbeda bila benar-benar dua pesanan."
+    },
+    {
+      "title": "Potong waktu revisi lebih dulu",
+      "purpose": "Urutan produksi harus mengakomodasi pekerjaan kemarin.",
+      "tool": "Browser dan editor teks",
+      "input": "Daftar order prioritas",
+      "actions": [
+        "Isi 7 dan 2. Setelah S1 memakai 3 jam, sisa 2 belum cukup untuk S2 yang perlu 2.5 jam. Sistem menahan S3 supaya tidak menyalip.",
+        "Coba 10 jam lalu kembalikan sesuai jam kerja nyata. Unduh jadwal-studio.html."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Susun blok produksi sesuai urutan datang. Tolak blok yang melebihi waktu tersisa. Jelaskan siapa yang harus mendapat usulan jadwal baru.",
+      "output": "Antrean harian internal",
+      "check": "Pada 10 jam ketiga order muat dengan sisa 1.5 jam.",
+      "fix": "Untuk mengubah prioritas, sepakati urutan baru lalu pindahkan baris beserta seluruh isinya."
+    },
+    {
+      "title": "Siapkan lembar review privat",
+      "purpose": "Satu orang bisa berpindah peran tanpa mencampur bahan.",
+      "tool": "Browser dan editor teks",
+      "input": "Antrean harian internal",
+      "actions": [
+        "Unduh review-1.txt hingga review-3.txt. Masukkan setiap lembar ke folder berkode order masing-masing.",
+        "Isi versi ekspor, koreksi dan tanggal keputusan. Baca file pertama tanpa membuka jadwal lengkap."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat instruksi untuk penulis dan pemeriksa visual secara terpisah. Keduanya harus mengembalikan kode proyek, versi dan satu hal yang menunggu persetujuan.",
+      "output": "Tiga lembar tinjauan terpisah",
+      "check": "review-1.txt hanya menyebut Rintik dan peninjau Nara pada contoh.",
+      "fix": "Jika urutan berubah, pakai kode di dalam file untuk memasangkan klien, bukan nomor unduhan."
+    },
+    {
+      "title": "Tutup antrean hari ini",
+      "purpose": "Versi yang ditinjau perlu jejak yang jelas.",
+      "tool": "Browser dan editor teks",
+      "input": "Tiga lembar tinjauan terpisah",
+      "actions": [
+        "Bandingkan versi di file tinjauan dengan ekspor terakhir. Catat keputusan tertulis dan waktu terpakai. Pindahkan yang masih antre ke daftar besok.",
+        "Simpan isian per tanggal. Coba muat ulang JSON hari ini sebelum mengganti isian untuk besok."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat laporan sore dengan pesanan selesai, menunggu dan perlu keputusan. Susun draf balasan per klien tanpa menyebut klien lain.",
+      "output": "Jadwal, lembar review dan arsip isian",
+      "check": "Jumlah jam yang sudah dijanjikan tidak melampaui waktu bersih.",
+      "fix": "Jika revisi bertambah, naikkan cadangannya dan konfirmasikan ulang order terdampak."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua klien dijanjikan hari ini",
+      "cause": "Jam revisi terabaikan",
+      "fix": "Sisihkan slot koreksi sebelum membagi kapasitas.",
+      "fallback": "Tahan penawaran kilat."
+    },
+    {
+      "symptom": "Nama merek tertukar",
+      "cause": "Riwayat chat bercampur",
+      "fix": "Pisahkan sesi dan folder.",
+      "fallback": "Tinjau satu klien hingga selesai."
+    },
+    {
+      "symptom": "Draf dikira final",
+      "cause": "Versi tidak dicatat",
+      "fix": "Tambahkan tanggal persetujuan dan ID peninjau.",
+      "fallback": "Kunci folder final hingga tinjauan selesai."
+    }
+  ],
+  "delivery": [
+    "jadwal-studio.html berisi antrean internal. Tiap review-N.txt hanya memuat satu klien.",
+    "Jumlah jam yang sudah dijanjikan tidak melampaui waktu bersih.",
+    "Alat menghitung jatah jam secara berurutan tanpa menghubungkan kalender, mengirim berkas atau mengonfirmasi persetujuan.",
+    "Arsipkan isian-51.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Simpan durasi perkiraan dan aktual tiga minggu, lalu ubah cadangan revisi sesuai waktu yang benar-benar terpakai."
+  ],
+  "sources": [
+    {
+      "title": "Rangkuman rencana bisnis satu halaman",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan"
+    },
+    {
+      "title": "Struktur tabel",
+      "url": "https://www.w3.org/WAI/tutorials/tables/"
+    }
+  ]
+}

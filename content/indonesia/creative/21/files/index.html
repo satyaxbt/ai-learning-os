@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transit kota</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 Arial,
+          sans-serif;
+        color: var(--ink, #151922);
+        background: var(--paper, #f5f5ef);
+      }
+      button,
+      textarea,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+      }
+      button,
+      a,
+      input[type="range"],
+      select,
+      summary {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        border: 1px solid currentColor;
+        padding: 10px 17px;
+        border-radius: 32px;
+        background: transparent;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      button:hover {
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      input,
+      textarea,
+      select {
+        border: 1px solid currentColor;
+        padding: 10px 12px;
+        border-radius: 0.55rem;
+        background: transparent;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #2298ff;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        letter-spacing: -0.05em;
+        line-height: 1;
+      }
+      small,
+      .mono {
+        font:
+          600 12px/1.4 "Courier New",
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      svg,
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      output {
+        display: block;
+      }
+      button.primary {
+        color: var(--paper, #fff);
+        background: var(--ink, #151922);
+        border-color: transparent;
+      }
+      main {
+        width: min(1130px, 92%);
+        margin: auto;
+        padding: 4vh 0;
+      }
+      h1 {
+        font-size: clamp(40px, 5.7vw, 90px);
+        letter-spacing: -0.075em;
+      }
+      header {
+        margin-bottom: 3vh;
+      }
+      button[aria-pressed="true"] {
+        color: var(--paper);
+        background: var(--ink);
+      }
+      button:disabled {
+        cursor: not-allowed;
+      }
+      p {
+        font-size: clamp(16px, 1.5vw, 23px);
+      }
+      @media (max-width: 670px) {
+        .row {
+          gap: 10px;
+        }
+        button {
+          font-size: 14px;
+          padding: 10px 13px;
+        }
+      }
+      :root {
+        --paper: #f1f5ee;
+        --ink: #124e51;
+      }
+      h1 {
+        font-size: clamp(40px, 4.9vw, 72px);
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+      }
+      section button {
+        background: white;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        border: 0;
+        border-radius: 9px;
+        min-height: 112px;
+        padding: 12px 5px;
+        align-content: center;
+      }
+      section button:nth-child(3n + 1) {
+        background: #c4e9da;
+      }
+      footer {
+        padding: 13px 0;
+      }
+      @media (max-width: 680px) {
+        section {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      h1,
+      h2,
+      output,
+      p,
+      button,
+      small,
+      .row > *,
+      strong {
+        overflow-wrap: anywhere;
+      }
+      main > * {
+        min-width: 0;
+      }
+    </style>
+    <script type="application/json" id="konfigurasi">
+      {
+        "judul": "Transit kota",
+        "garis": "#124e51",
+        "tebal": 1.8,
+        "ikon": "Bus | M4 18V5Q4 3 6 3H18Q20 3 20 5V18H4M4 12H20M7 18V21M17 18V21M8 15H9M15 15H16\nKereta | M5 17V4H19V17ZM5 11H19M12 4V11M8 17L4 21M16 17L20 21M9 14H10M14 14H15\nSepeda | M8 16A3 3 0 1 1 2 16A3 3 0 1 1 8 16M22 16A3 3 0 1 1 16 16A3 3 0 1 1 22 16M5 16L9 8L13 16H5M13 16L17 8L19 16M17 8L16 5H13M7 8H10\nTiket | M3 6H21V10Q17 12 21 14V18H3V14Q7 12 3 10ZM14 6V9M14 13V18\nJalur | M4 19L10 5L16 19M6 14H14M18 5V12M16 10L18 12L20 10\nPeta | M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21ZM9 3V18M15 6V21\nLokasi | M12 21Q4 14 4 10A8 8 0 0 1 20 10Q20 14 12 21ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10\nJadwal | M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15H10\nWaktu | M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 6V12L16 15\nPindah | M3 8H21L17 4M21 16H3L7 20\nMasuk | M12 4H20V20H12M3 12H15M10 7L15 12L10 17\nKeluar | M12 4H4V20H12M8 12H21M16 7L21 12L16 17\nTangga | M3 20H8V15H13V10H18V5H21M3 4H9M9 4V10M9 4L3 10\nLift | M4 3H20V21H4ZM8 10L12 6L16 10M8 14L12 18L16 14\nBagasi | M4 7H20V19H4ZM9 7V3H15V7M8 19V21M16 19V21M9 11V15M15 11V15\nHalte | M4 21V4H16V12H4M8 8H12M10 17H21M14 17V21M19 17V21\nParkir | M5 3H19V21H5ZM10 17V7H13A3 3 0 0 1 13 13H10\nKapal | M3 14L12 10L21 14L18 19H6ZM7 12V6H17V12M12 6V3M12 10V16\nKartu | M3 5H21V19H3ZM3 10H21M7 15H10\nTambah | M4 4H20V20H4ZM8 12H16M12 8V16\nCari | M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21\nFavorit | M12 20L4 12Q0 5 7 4Q10 4 12 7Q14 4 17 4Q24 5 20 12Z\nArah | M3 12L21 3L12 21L10 14Z\nPusat | M12 3V7M12 17V21M3 12H7M17 12H21M19 12A7 7 0 1 1 5 12A7 7 0 1 1 19 12"
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="row">
+        <div>
+          <small>24 ikon / Pilih satu untuk unduh SVG</small>
+          <h1>Transit kota</h1>
+        </div>
+        <select aria-label="Ukuran ikon">
+          <option>48</option>
+          <option>24</option>
+          <option>16</option>
+        </select>
+      </header>
+      <section></section>
+      <footer class="row">
+        <output role="status"></output
+        ><button id="set" class="primary">Unduh semua simbol</button>
+      </footer>
+    </main>
+    <script id="perakit">
+      function aturStudio(awal) {
+        const fields = [
+          ["judul", "Nama paket", "text", "", null],
+          ["garis", "Garis", "color", "", null],
+          ["tebal", "Ketebalan 1–3", "number", "", [1, 3, 0.1]],
+          [
+            "ikon",
+            "24 baris Nama | nilai d",
+            "area",
+            "Contoh: Rumah | M3 11L12 3L21 11V21H3Z",
+            null,
+          ],
+        ];
+        const namaBerkas = "paket-ikon";
+        const sumber = document.documentElement.cloneNode(true);
+        sumber
+          .querySelectorAll("meta[http-equiv],script:not([id])")
+          .forEach((n) => n.remove());
+        const kepala = document.createElement("div");
+        kepala.id = "studio-lo";
+        document.body.prepend(kepala);
+        const akar = kepala.attachShadow({ mode: "open" });
+        akar.innerHTML =
+          '<style> *{box-sizing:border-box} :host{display:block;position:relative;z-index:100000;font:15px/1.4 Arial,sans-serif;color:#102656;text-align:left;letter-spacing:0} .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;background:#102656;padding:7px min(3vw,30px);flex-wrap:wrap} button,textarea,input{font:inherit;max-width:100%;color:inherit}button{cursor:pointer;border:1px solid #b8c6e0;background:white;border-radius:9px;padding:9px 14px;min-height:42px;font-weight:600}button:disabled{opacity:.6}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f18030}#mulai{background:#c5edff;color:#102656}button.utama{background:#123db1;color:white;border-color:#123db1}dialog{background:#f5f8ff;color:#102656;border:0;padding:0;width:min(980px,96vw);max-width:none;border-radius:18px;max-height:96svh;overflow:auto}dialog::backdrop{background:#0b163eae}h2{margin:0;font-size:21px}header,footer{display:flex;align-items:center;flex-wrap:wrap;padding:12px 19px;gap:9px;background:white;position:sticky;z-index:2}header{top:0;justify-content:space-between;border-bottom:1px solid #dbe6f7}footer{bottom:0;border-top:1px solid #dbe6f7} .isi{padding:14px 19px}p{margin:0 0 12px;max-width:75ch}label{display:block;font-weight:bold;margin:0;padding:9px 0}input,textarea{width:100%;background:white;border:1px solid #9aaccb;border-radius:8px;padding:10px;display:block;margin-top:6px;font-weight:normal;font-size:16px}input[type=color]{height:50px;padding:5px} textarea{resize:vertical;min-height:75px}small{display:block;font-size:13px;font-weight:normal;margin:4px 0}iframe{width:100%;height:60svh;border:none;background:white}#pesan{font-weight:bold;color:#99270f;width:100%;overflow-wrap:anywhere}#pesan:empty{display:none}#hasil[hidden],#isian[hidden]{display:none}#isian{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.lebar{grid-column:1/-1}.lampiran{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lampiran img{max-height:72px;max-width:110px}.lampiran button{min-height:34px;padding:4px 12px}.lampiran:empty{display:none}@media(max-width:640px){#isian{display:block}button{padding:7px 10px;font-size:14px}header,footer,.isi{padding:10px}footer{gap:6px}.bar{font-size:13px}h2{font-size:17px}}</style><div class="bar"><b>Proyek lokal · NuraiLabs</b><button id="mulai">Buat versi lo</button></div><dialog><header><h2></h2><button id="tutup">Tutup</button></header><div class="isi"><p></p><form id="isian"></form><div id="hasil" hidden></div></div><footer><div id="pesan" role="status"></div><button id="lihat">Lihat hasil</button><button id="simpan">Simpan proyek</button><button id="unduh" class="utama">Unduh hasil</button><small>Proyek menyimpan editor. Hasil hanya berisi karya siap buka. File tidak diunggah. Simpan dulu sebelum memuat ulang.</small></footer></dialog>';
+        const elem = (q) => akar.querySelector(q),
+          dialog = elem("dialog"),
+          form = elem("form"),
+          msg = elem("#pesan");
+        let lampiran = {};
+        let sibuk = 0;
+        elem("h2").textContent = "Isi sistem ikon lo";
+        elem("p").textContent =
+          "Ganti nama dan bentuk yang diperlukan. Setiap baris mengisi satu simbol di bidang 24 × 24. Awali nama dengan huruf, tanpa spasi. Hindari karakter non-ASCII agar ID mudah dipakai di HTML.";
+        const ubahRaw = () => {
+          elem("#hasil").replaceChildren();
+          elem("#hasil").hidden = true;
+          form.hidden = false;
+          elem("#lihat").textContent = "Lihat hasil";
+        };
+        elem("#mulai").onclick = () => {
+          ubahRaw();
+          msg.textContent = "";
+          dialog.showModal();
+          dialog.scrollTop = 0;
+        };
+        elem("#tutup").onclick = () => dialog.close();
+        dialog.onclose = ubahRaw;
+        form.onsubmit = (e) => e.preventDefault();
+        for (const [key, label, type, info, params] of fields) {
+          const box = document.createElement("div"),
+            w = document.createElement("label"),
+            el = document.createElement(type === "area" ? "textarea" : "input");
+          if (
+            type === "area" ||
+            type === "path" ||
+            type === "file" ||
+            type === "video" ||
+            type === "audio"
+          )
+            box.className = "lebar";
+          w.textContent = label;
+          el.id = key;
+          el.name = key;
+          if (type === "area") {
+            el.rows = Math.min(11, Math.max(3, awal[key].split("\n").length));
+            el.maxLength = 8000;
+          } else if (type === "number") {
+            el.type = "number";
+            el.min = params[0];
+            el.max = params[1];
+            el.step = params[2] || 1;
+          } else if (type === "color") el.type = "color";
+          else if (["file", "video", "audio", "ref"].includes(type)) {
+            el.type = "file";
+            el.accept =
+              type === "video"
+                ? "video/mp4,video/webm"
+                : type === "audio"
+                  ? "audio/mpeg,audio/wav,audio/ogg"
+                  : "image/jpeg,image/png,image/webp";
+            lampiran[key] = awal[key] || "";
+            const zona = document.createElement("div");
+            zona.className = "lampiran";
+            function tayang() {
+              zona.replaceChildren();
+              if (!lampiran[key]) return;
+              if (type === "file" || type === "ref") {
+                const img = document.createElement("img");
+                img.src = lampiran[key];
+                img.alt = label;
+                zona.append(img);
+              }
+              const hapus = document.createElement("button");
+              hapus.type = "button";
+              hapus.textContent = "Lepas berkas";
+              hapus.onclick = () => {
+                lampiran[key] = "";
+                el.value = "";
+                tayang();
+              };
+              zona.append(hapus);
+            }
+            el.onchange = async () => {
+              const f = el.files[0];
+              if (!f) return;
+              const max = type === "file" || type === "ref" ? 4 : 10;
+              msg.textContent = "";
+              if (
+                !el.accept.split(",").includes(f.type) ||
+                f.size > max * 1000000
+              ) {
+                el.value = "";
+                msg.textContent =
+                  "Gunakan " + el.accept + " maksimal " + max + " MB.";
+                return;
+              }
+              sibuk++;
+              try {
+                const data = await new Promise((res, rej) => {
+                  const reader = new FileReader();
+                  reader.onload = () => res(reader.result);
+                  reader.onerror = rej;
+                  reader.readAsDataURL(f);
+                });
+                if (type === "file" || type === "ref") {
+                  const probe = new Image();
+                  probe.src = data;
+                  await probe.decode();
+                }
+                lampiran[key] = data;
+                tayang();
+                msg.textContent = "Berkas dibaca di perangkat ini.";
+              } catch {
+                msg.textContent =
+                  "Berkas gagal dibaca. Periksa format dan coba lagi.";
+                el.value = "";
+              } finally {
+                sibuk--;
+              }
+            };
+            box.append(w, zona);
+            tayang();
+          } else {
+            el.type = "text";
+            el.maxLength = params || 128;
+          }
+          if (el.type !== "file") {
+            el.value = awal[key];
+            el.required = true;
+          }
+          w.append(el);
+          if (info) {
+            const hint = document.createElement("small");
+            hint.textContent = info;
+            w.append(hint);
+          }
+          if (!box.contains(w)) box.append(w);
+          form.append(box);
+        }
+        function baca() {
+          if (sibuk) throw Error("Tunggu sampai berkas selesai dibaca.");
+          if (!form.checkValidity()) {
+            ubahRaw();
+            form.reportValidity();
+            throw Error(
+              "Lengkapi semua isian sesuai rentang yang ditunjukkan.",
+            );
+          }
+          const cfg = {};
+          for (const [k, l, t] of fields) {
+            const v = form.elements.namedItem(k);
+            cfg[k] =
+              t === "number"
+                ? Number(v.value)
+                : v.type === "file"
+                  ? t === "ref"
+                    ? ""
+                    : lampiran[k]
+                  : v.value.trim();
+            if (
+              t === "path" &&
+              !/^M[\s.,\d+\-MmLlHhVvCcSsQqTtAaZzEe]+$/.test(cfg[k])
+            )
+              throw Error(
+                l + " harus berupa nilai d, dimulai dengan M, tanpa tag.",
+              );
+            if (v.type !== "file" && cfg[k] === "")
+              throw Error("Isi " + l + " lebih dulu.");
+          }
+          function cekKurva(nama, d, w, h) {
+            if (
+              !/^M[\s.,\d+\-MmLlHhVvCcSsQqTtAaZzEe]+$/.test(d) ||
+              !CSS.supports("d", 'path("' + d + '")')
+            )
+              throw Error(
+                nama + ": periksa nilai d. Gunakan perintah SVG tanpa tag.",
+              );
+            const svg = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "svg",
+            );
+            svg.style.cssText = "position:absolute;visibility:hidden";
+            const path = document.createElementNS(svg.namespaceURI, "path");
+            path.setAttribute("d", d);
+            svg.append(path);
+            document.body.append(svg);
+            try {
+              const r = path.getBBox();
+              if (
+                !path.getTotalLength() ||
+                r.x < -0.01 ||
+                r.y < -0.01 ||
+                r.x + r.width > w + 0.01 ||
+                r.y + r.height > h + 0.01
+              )
+                throw Error(
+                  nama +
+                    ": gambar kosong atau di luar bidang " +
+                    w +
+                    " × " +
+                    h +
+                    ".",
+                );
+            } finally {
+              svg.remove();
+            }
+          }
+          const set = new Set();
+          const bars = cfg.ikon.split("\n");
+          if (bars.length !== 24) throw Error("Isi tepat 24 baris.");
+          for (const [i, s] of bars.entries()) {
+            const kolom = s.split("|").map((t) => t.trim());
+            const [n, d] = kolom;
+            if (
+              kolom.length !== 2 ||
+              !/^[A-Za-z][A-Za-z0-9_-]{0,23}$/.test(n) ||
+              set.has(n.toLowerCase())
+            )
+              throw Error(
+                "Baris " +
+                  (i + 1) +
+                  ": gunakan nama unik tanpa spasi dan satu pemisah |.",
+              );
+            set.add(n.toLowerCase());
+            cekKurva(n, d, 24, 24);
+          }
+          return cfg;
+        }
+        function rakit(edit) {
+          const cfg = baca(),
+            html = sumber.cloneNode(true);
+          html.querySelector("#konfigurasi").textContent = JSON.stringify(
+            cfg,
+          ).replaceAll("<", "\\u003c");
+          if (!edit) html.querySelector("#perakit").remove();
+          html.querySelector("title").textContent = cfg.judul;
+          return "<!doctype html>\n" + html.outerHTML;
+        }
+        function tangkap(aksi) {
+          msg.textContent = "";
+          try {
+            aksi();
+          } catch (e) {
+            msg.textContent = e.message;
+          }
+        }
+        elem("#lihat").onclick = () =>
+          tangkap(() => {
+            if (form.hidden) {
+              ubahRaw();
+              dialog.scrollTop = 0;
+              return;
+            }
+            const f = document.createElement("iframe");
+            f.title = "Pratinjau hasil";
+            f.setAttribute("sandbox", "allow-scripts allow-downloads");
+            f.srcdoc = rakit(false);
+            elem("#hasil").replaceChildren(f);
+            elem("#hasil").hidden = false;
+            form.hidden = true;
+            elem("#lihat").textContent = "Ubah lagi";
+            dialog.scrollTop = 0;
+          });
+        const ekspor = (edit) =>
+          tangkap(() => {
+            const file = new Blob([rakit(edit)], {
+                type: "text/html;charset=utf-8",
+              }),
+              a = document.createElement("a");
+            a.download = namaBerkas + (edit ? "-proyek" : "") + ".html";
+            a.href = URL.createObjectURL(file);
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+            msg.textContent = "Cek folder unduhan untuk " + a.download + ".";
+          });
+        elem("#simpan").onclick = () => ekspor(true);
+        elem("#unduh").onclick = () => ekspor(false);
+      }
+    </script>
+    <script id="aplikasi">
+      const $ = (selector) => document.querySelector(selector);
+      const NP = JSON.parse($("#konfigurasi").textContent);
+      window.aturStudio?.(NP);
+      document.querySelector("h1").textContent = NP.judul;
+      function save(filename, content, type = "text/plain;charset=utf-8") {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          content instanceof Blob ? content : new Blob([content], { type }),
+        );
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+      }
+      const ikon = Object.fromEntries(
+        NP.ikon.split("\n").map((s) => s.split("|").map((x) => x.trim())),
+      );
+      const bentuk = (d) =>
+        '<path d="' +
+        d +
+        '" fill="none" stroke="' +
+        NP.garis +
+        '" stroke-width="' +
+        NP.tebal +
+        '" stroke-linecap="round" stroke-linejoin="round"/>';
+      function gambar() {
+        const s = $("select").value;
+        $("section").replaceChildren();
+        for (const [nama, d] of Object.entries(ikon)) {
+          const svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' +
+            s +
+            '" height="' +
+            s +
+            '">' +
+            bentuk(d) +
+            "</svg>";
+          const b = document.createElement("button");
+          b.innerHTML = svg + "<span>" + nama + "</span>";
+          b.onclick = () => {
+            save(nama + ".svg", svg, "image/svg+xml");
+            $("output").value = nama + " · " + s + " px";
+          };
+          $("section").append(b);
+        }
+      }
+      $("select").onchange = gambar;
+      gambar();
+      $("#set").onclick = () =>
+        save(
+          "simbol.svg",
+          '<svg xmlns="http://www.w3.org/2000/svg">' +
+            Object.entries(ikon)
+              .map(
+                ([n, d]) =>
+                  '<symbol id="' +
+                  n +
+                  '" viewBox="0 0 24 24">' +
+                  bentuk(d) +
+                  "</symbol>",
+              )
+              .join("") +
+            "</svg>",
+          "image/svg+xml",
+        );
+    </script>
+  </body>
+</html>

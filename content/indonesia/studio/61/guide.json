@@ -1,0 +1,190 @@
+{
+  "id": 61,
+  "slug": "presentasi-profesional-codex",
+  "title": "Bikin presentasi profesional pakai Codex untuk bisnis atau tugas kelas",
+  "description": "Punya catatan mentah dan lima menit buat presentasi? Pilih pitch satu video untuk calon klien atau materi statistika untuk kelas. Edit enam slide, cek hitungan, lalu ekspor PDF tanpa menyertakan catatan pembicara.",
+  "minutes": 35,
+  "category": "content",
+  "related": [
+    33,
+    41,
+    44,
+    54
+  ],
+  "tags": [
+    "presentasi",
+    "powerpoint",
+    "slide profesional",
+    "pitch deck",
+    "kuliah",
+    "tugas sekolah",
+    "PPT",
+    "statistika",
+    "proposal",
+    "belajar"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser",
+    "Codex"
+  ],
+  "optionalTools": [],
+  "setup": 5,
+  "processing": "Ekspor lokal beberapa detik pada perangkat uji. Waktu respons Codex bervariasi.",
+  "cost": "Contoh HTML dan PDF bisa dipakai tanpa biaya tambahan. Jalur pembuatan lewat Codex membutuhkan akses dan kuota yang cukup.",
+  "paid": false,
+  "subscriptions": "Akses Codex sesuai akun. Biaya mode API terpisah. Templat lokal berfungsi tanpa akun.",
+  "hardware": "Laptop dengan browser modern. Gunakan folder lokal yang boleh ditulis untuk menyimpan salinan.",
+  "coding": false,
+  "inputs": [
+    "Brief, angka sumber dan satu keputusan atau pertanyaan kelas"
+  ],
+  "outputs": [
+    "HTML",
+    "PDF",
+    "JSON",
+    "CSV"
+  ],
+  "preview": "Sampul dari contoh bisnis. Coba demo untuk mengganti jalur ke Pelajar, membuka catatan, dan mengedit isi.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dua PDF enam halaman dibuat di Chrome. Judul tersimpan saat dibuka ulang. Impor JSON valid, penolakan data rusak dan perubahan grafik diuji untuk kedua jalur.",
+  "prerequisites": [
+    "Ekstrak ZIP lalu buka index.html di Chrome desktop. Pilih Bisnis atau Pelajar. Buka folder yang sama di Codex dengan izin membuat salinan.",
+    "Bahan latihan ada di bahan.csv dan dua JSON. Setiap PDF memuat satu contoh enam slide. Nama klien dan angka merupakan simulasi.",
+    "Untuk materi sendiri, siapkan sumber yang boleh dibagikan, durasi presentasi, audiens dan gambar berizin. Hapus data pribadi sebelum menggunakannya."
+  ],
+  "paths": [
+    "Buka folder kerja di Codex. Bandingkan bahan.csv dengan bisnis.json atau pelajar.json lalu minta draf baru dalam format yang sama.",
+    "Editor dan cetak PDF juga berfungsi tanpa akun. Gunakan Muat JSON untuk memasukkan revisi dan Simpan HTML untuk menyiapkan file presentasi offline."
+  ],
+  "variables": {
+    "PROYEK": "Studio Sela, video demo fitur untuk Kasir Rintik",
+    "TARGET": "persetujuan satu video Rp1.200.000 untuk tim produk, enam slide dengan sesi tanya jawab"
+  },
+  "steps": [
+    {
+      "title": "Pilih jalur dan buka bahan di Codex",
+      "purpose": "Susunan pitch berbeda dari penjelasan di kelas.",
+      "tool": "Codex",
+      "input": "Brief, angka sumber dan satu keputusan atau pertanyaan kelas",
+      "actions": [
+        "Ekstrak ZIP ke folder tersendiri. Buka index.html dan coba pilihan Bisnis atau Pelajar. Di Codex buka folder tersebut. Untuk jalur kelas, ubah PROYEK ke Statistika waktu belajar dan TARGET ke Menjelaskan median pada teman sekelas dengan lima durasi. Sisakan data yang boleh dibaca.",
+        "Baca bahan.csv dan JSON jalur yang saya pilih."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Baca bahan.csv dan JSON jalur yang saya pilih. Untuk bisnis, susun keputusan yang perlu disetujui dan rincian tiap biaya. Untuk pelajar, tulis satu pertanyaan pemantik dan minta kelas menebak ukuran yang mewakili lima siswa. Pisahkan data contoh dari fakta yang saya berikan. Jangan mengubah berkas dulu. Kembalikan brief satu paragraf dan daftar bukti. Tandai informasi yang perlu saya lengkapi.",
+      "output": "Brief satu paragraf dan daftar bukti",
+      "check": "Jalur bisnis berakhir dengan keputusan klien. Jalur pelajar berakhir dengan pertanyaan yang bisa dijawab dari data.",
+      "fix": "Hapus rincian yang tidak membantu audiens mengambil keputusan atau menjawab pertanyaan."
+    },
+    {
+      "title": "Cek angka sebelum memilih layout",
+      "purpose": "Satu angka salah bisa membuat seluruh judul meleset.",
+      "tool": "Browser",
+      "input": "Brief satu paragraf dan daftar bukti",
+      "actions": [
+        "Untuk pitch jumlahkan 200.000, 800.000 dan 200.000. Untuk kelas urutkan 10, 10, 10, 15, 80. Catat posisi tengah dan bagi total dengan lima.",
+        "Coba ganti 80 menjadi 30 di salinan bahan.csv. Jumlah baru 75, rata-rata 15, median 10 menit. Untuk Bisnis, menaikkan satu biaya Rp50.000 mengubah total ke Rp1.250.000. Minta Codex mencatat semua slide yang terdampak. CSV perlu disalin ke JSON secara eksplisit."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis skrip pemeriksa JavaScript untuk bahan.csv. Untuk jalur bisnis cek total dan rincian per item. Untuk kelas hitung jumlah, rata-rata dan median, lalu bandingkan skenario nilai terakhir berubah. Tunjukkan baris asal angka dan hentikan jika satuan bercampur. Laporkan hasilnya sebelum membuat slide. Kembalikan tabel angka yang terverifikasi. Tandai informasi yang perlu saya lengkapi.",
+      "output": "Tabel angka yang terverifikasi",
+      "check": "Total awal Rp1.200.000. Kelas memiliki rata-rata 25 dan median 10. Bila 80 diganti 30, rata-rata menjadi 15 dan median tetap 10.",
+      "fix": "Periksa kembali kolom satuan dan minta Codex menyesuaikan JSON, termasuk tabel, judul dan catatan."
+    },
+    {
+      "title": "Rancang cerita enam slide",
+      "purpose": "Urutan yang jelas memudahkan penonton mengikuti penjelasan.",
+      "tool": "Codex",
+      "input": "Tabel angka yang terverifikasi",
+      "actions": [
+        "Untuk bisnis pakai sampul, pertanyaan pemilik toko, urutan demo, rincian biaya, jadwal lalu persetujuan. Untuk kelas gunakan sampul, lima data, mean, median, percobaan ganti nilai dan pertanyaan penutup.",
+        "Tulis enam entri mengikuti bentuk JSON contoh.",
+        "Simpan hasil Codex sebagai enam-slide.json tanpa pagar kode. Setiap slide berupa array empat teks. Elemen kelima opsional untuk slide 2–5 berupa array angka nonnegatif atau tabel berisi teks dengan jumlah kolom sama."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis enam entri mengikuti bentuk JSON contoh. Setiap entri berisi topik, gagasan utama, penjelasan, catatan bicara dan bila perlu tabel atau larik angka. Batasi satu pesan inti per slide. Catatan harus memandu penyaji dan tidak mengulang teks layar. Tandai sumber per angka di catatan. Pertahankan judul singkat. Kembalikan draf enam slide dan catatan presenter. Tandai informasi yang perlu saya lengkapi.",
+      "output": "Draf enam slide dan catatan presenter",
+      "check": "Membaca judul saja sudah menunjukkan urutan argumen.",
+      "fix": "Pindahkan contoh lisan ke catatan dan sisakan satu kalimat pendukung."
+    },
+    {
+      "title": "Bangun tampilan yang bisa direvisi",
+      "purpose": "Desain harus tahan perubahan isi.",
+      "tool": "Codex",
+      "input": "Draf enam slide dan catatan presenter",
+      "actions": [
+        "Pilih jalur lalu buka Edit slide ini. Simpan salinan kerja sebelumnya. Muat enam-slide.json lewat Muat JSON enam slide ke jalur aktif. Jika impor ditolak, cocokkan dengan bisnis.json atau pelajar.json.",
+        "Ubah teks dan isi kotak Grafik atau tabel JSON pada slide 2–5. Contoh grafik [10,10,10,15,30] atau tabel [[\"Naskah\",\"Rp250.000\"],[\"Animasi\",\"Rp800.000\"],[\"Revisi\",\"Rp200.000\"]]. Tekan Terapkan sebelum berpindah halaman. Ubah juga judul, penjelasan dan catatan terkait.",
+        "Lihat keenam slide dengan tombol panah. Pilih Simpan HTML dan Unduh data slide. Buka ulang hasil HTML lalu muat ulang JSON di tab editor baru. Hanya jalur yang dipilih disimpan ke HTML."
+      ],
+      "prompt": "Untuk {{PROYEK}} dengan tujuan {{TARGET}}, cocokkan enam-slide.json terhadap bahan.csv. Tulis revisi terpisah yang mengikuti format editor. Uji satu array berisi enam baris, setiap baris empat teks dan bila perlu grafik maksimal lima angka nonnegatif atau tabel 2–3 kolom teks maksimal empat baris pada slide 2–5. Tandai angka yang belum ada sumbernya. Jangan menyisipkan kode HTML atau mengubah sumber.",
+      "output": "Presentasi HTML yang tetap bisa diedit",
+      "check": "Salinan HTML menampilkan judul baru, angka pada grafik dan catatan pembicara yang sesuai dengan sumber.",
+      "fix": "Kembalikan pilihan jalur yang sesuai di index.html dan muat JSON enam slide. Tekan Terapkan sebelum mengunduh."
+    },
+    {
+      "title": "Latihan dan ekspor versi final",
+      "purpose": "Layar pembaca PDF tidak menampilkan interaksi.",
+      "tool": "Codex",
+      "input": "Presentasi HTML yang tetap bisa diedit",
+      "actions": [
+        "Buka file lokal di luar demo. Pilih jalur, simpan perubahan, lalu tekan Cetak / PDF dan pilih Simpan sebagai PDF. Gunakan margin nol, nonaktifkan header dan footer browser, serta aktifkan grafik latar. Cek enam halaman di pratinjau cetak.",
+        "Render setiap slide pada 1280 × 720 dan periksa tumpang tindih, garis teks terpotong serta kontras."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Render setiap slide pada 1280 × 720 dan periksa tumpang tindih, garis teks terpotong serta kontras. Ekspor hanya jalur yang dipilih ke PDF jika peramban lokal mendukungnya. Buka ulang PDF, laporkan jumlah halaman, nilai kunci dan elemen yang tidak bisa diperiksa. Berikan tiga pertanyaan sulit dari calon audiens beserta jawaban berdasarkan bahan sumber. Kembalikan pdf enam halaman dan daftar latihan tanya jawab. Tandai informasi yang perlu saya lengkapi.",
+      "output": "PDF enam halaman dan daftar latihan tanya jawab",
+      "check": "Buka halaman empat. Pitch harus memuat tiga biaya dan total, sedangkan slide kelas menyorot posisi ketiga. Tidak ada toolbar atau lembar kosong.",
+      "fix": "Gunakan aturan print yang menampilkan semua section dalam jalur aktif dengan satu pemisah per slide."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Judul tidak sesuai grafik",
+      "cause": "Satu angka diganti hanya di naskah",
+      "fix": "Minta Codex memperbarui data di blok items dalam salinan HTML, termasuk judul dan catatan terkait.",
+      "fallback": "Kembalikan CSV awal dan hitung satu baris dulu."
+    },
+    {
+      "symptom": "Semua slide berisi paragraf",
+      "cause": "Catatan pembicara masuk layar",
+      "fix": "Pindahkan contoh lisan ke catatan dan sisakan satu kalimat pendukung.",
+      "fallback": "Bagi satu gagasan besar dengan menghapus topik sekunder."
+    },
+    {
+      "symptom": "Judul panjang menabrak ilustrasi",
+      "cause": "Teks tidak cocok di layar kecil",
+      "fix": "Pendekkan judul dan pindahkan kualifikasi ke catatan.",
+      "fallback": "Gunakan sampul asli sambil menguji judul yang lebih pendek."
+    },
+    {
+      "symptom": "Cetak hanya satu slide",
+      "cause": "Tampilan layar aktif saat ekspor",
+      "fix": "Gunakan aturan print yang menampilkan semua section dalam jalur aktif dengan satu pemisah per slide.",
+      "fallback": "Buka PDF contoh sambil memperbaiki CSS."
+    }
+  ],
+  "delivery": [
+    "Simpan salinan HTML, data JSON, bahan sumber dan PDF enam halaman. Buka PDF di perangkat lain dan pastikan catatan pembicara serta tombol editor tidak ikut tercetak.",
+    "Untuk penonton, bagikan PDF yang sudah diperiksa. Simpan file HTML dan JSON bersama catatan sumber hanya untuk tim penyaji."
+  ],
+  "advanced": [
+    "Latihan satu menit. Tampilkan hanya grafik waktu belajar dan minta teman menjelaskan kenapa median tetap 10. Untuk bisnis, tanyakan apa saja yang termasuk dalam satu revisi."
+  ],
+  "sources": [
+    {
+      "title": "Codex untuk proyek lokal",
+      "url": "https://developers.openai.com/codex/quickstart/"
+    },
+    {
+      "title": "Memberi konteks ke Codex",
+      "url": "https://developers.openai.com/codex/prompting/"
+    },
+    {
+      "title": "Cetak halaman web",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing"
+    },
+    {
+      "title": "Menjelaskan grafik",
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+    }
+  ]
+}

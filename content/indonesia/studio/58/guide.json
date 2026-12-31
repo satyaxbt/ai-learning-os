@@ -1,0 +1,162 @@
+{
+  "id": 58,
+  "slug": "youtube-multibahasa",
+  "title": "Bikin subtitle Indonesia dan Inggris untuk satu video YouTube",
+  "description": "Siapkan judul, deskripsi dan subtitle bahasa Inggris. Uji apakah penonton sempat membaca terjemahan sebelum tampilan layar berganti.",
+  "minutes": 55,
+  "category": "business",
+  "related": [
+    30,
+    34,
+    52
+  ],
+  "tags": [
+    "tutorial aplikasi kasir berbahasa Indonesia",
+    "paket lokalisasi Indonesia dan Inggris untuk satu video",
+    "YouTube",
+    "multilingual"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Video, judul dua bahasa, durasi detik dan pasangan terjemahan"
+  ],
+  "outputs": [
+    "VTT",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dua cue baru diekspor dan terjemahan dibaca ulang. Waktu tumpang tindih ditolak sebelum unduh.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Video, judul dua bahasa, durasi detik dan pasangan terjemahan."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "tutorial aplikasi kasir berbahasa Indonesia",
+    "TARGET": "paket lokalisasi Indonesia dan Inggris untuk satu video"
+  },
+  "steps": [
+    {
+      "title": "Kunci kosakata aplikasi",
+      "purpose": "Nama tombol tetap perlu ditemukan di layar.",
+      "tool": "Browser dan editor teks",
+      "input": "Video, judul dua bahasa, durasi detik dan pasangan terjemahan",
+      "actions": [
+        "Putar video, catat nama tombol yang terlihat dan istilah yang boleh diterjemahkan. Pertahankan “Kopi Susu” jika penonton harus mencari nama itu di layar.",
+        "Isi dua judul dan durasi video dalam detik. Tulis baris pertama dengan pola mulai | akhir | Indonesia | Inggris."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat glosarium dua bahasa. Pertahankan label tombol asli dalam tanda kutip dan jelaskan artinya singkat. Jangan mengubah rupiah menjadi mata uang lain.",
+      "output": "Pasangan istilah dan satu cue",
+      "check": "Urutan tindakan dan label di layar cocok pada kedua bahasa.",
+      "fix": "Kalau istilah Inggris berbeda dari tombol asli, pertahankan nama tombol dan terjemahkan instruksi di sekitarnya."
+    },
+    {
+      "title": "Ukur waktu baca",
+      "purpose": "Kalimat yang terdengar singkat bisa terlalu panjang di layar.",
+      "tool": "Browser dan editor teks",
+      "input": "Pasangan istilah dan satu cue",
+      "actions": [
+        "Isi sisa dialog berurutan. Gunakan titik untuk pecahan detik, misalnya 2.5. Mulai dari batas latihan 15 karakter per detik.",
+        "Cari tanda persingkat. Ringkas terjemahan yang panjang atau perluas interval tanpa menggeser dialog berikutnya. Uji awal baris kedua pada 2 saat baris pertama selesai pada 3."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Beri dua terjemahan berbeda untuk tiap cue. Hitung karakter termasuk spasi dibagi waktu tampil. Pilih versi yang masih menyebut tindakan dan benda yang benar.",
+      "output": "Daftar cue tanpa tumpang tindih",
+      "check": "Waktu yang bertumpuk ditolak. Kembalikan awal ke 3 dan periksa peringatan baca.",
+      "fix": "Jika batas baca terlewati, pecah dialog menjadi dua baris dengan waktu berbeda dan empat kolom lengkap."
+    },
+    {
+      "title": "Bandingkan dua trek",
+      "purpose": "Penonton perlu melihat bagian yang dijelaskan tepat waktu.",
+      "tool": "Browser dan editor teks",
+      "input": "Daftar cue tanpa tumpang tindih",
+      "actions": [
+        "Unduh id.vtt dan en.vtt ke folder baru. Buka sebagai teks, periksa WEBVTT di awal dan bandingkan setiap baris bertanda panah.",
+        "Di pemutar yang mendukung WebVTT, buka video lalu tambahkan satu trek. Ulangi untuk bahasa lain dan cek awal, bagian tengah serta akhir pada kecepatan normal."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Periksa pasangan cue id dan en. Tolak akhir sebelum awal, benturan waktu atau cue melewati video. Laporkan istilah berbeda dari glosarium.",
+      "output": "Dua trek VTT yang selaras",
+      "check": "Contoh tiga cue dimulai pada 0, 3, 5 dan berakhir pada 8 detik di kedua file.",
+      "fix": "Jika waktu bergeser setelah potong ulang video, perbaiki angka di editor lalu ekspor ulang kedua bahasa."
+    },
+    {
+      "title": "Siapkan versi unggah",
+      "purpose": "Judul bahasa kedua harus menjanjikan isi yang sama.",
+      "tool": "Browser dan editor teks",
+      "input": "Dua trek VTT yang selaras",
+      "actions": [
+        "Unduh metadata.txt. Siapkan deskripsi singkat untuk kedua judul. Simpan video, dua VTT dan metadata sebagai satu versi.",
+        "Jika punya akses kanal, buka Subtitle di YouTube Studio, pilih video sendiri, tambahkan bahasa dan unggah file dengan waktu. Periksa pratinjau per bahasa sebelum memilih publikasi."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Susun judul dan deskripsi kedua bahasa dengan satu tindakan utama. Cantumkan bahwa tampilan aplikasi berbahasa Indonesia. Siapkan daftar uji trek dan bahasa asli sebelum publikasi.",
+      "output": "Paket lokalisasi dua bahasa",
+      "check": "Pilih salah satu bahasa di pemutar dan pastikan hanya trek pilihan yang muncul.",
+      "fix": "Jika unggahan ditolak, cek format UTF-8, waktu akhir dan header. Pertahankan file lokal selama pemeriksaan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Terjemahan sulit diikuti",
+      "cause": "Kalimat melebihi durasi",
+      "fix": "Hapus pengulangan tanpa mengubah arti.",
+      "fallback": "Bagi cue pada jeda pembicara."
+    },
+    {
+      "symptom": "Subtitle terlambat",
+      "cause": "Intro berubah setelah transkripsi",
+      "fix": "Selaraskan awal narasi dan periksa cue terakhir.",
+      "fallback": "Atur waktu secara manual per adegan."
+    },
+    {
+      "symptom": "Nama tombol tidak ditemukan",
+      "cause": "Seluruh label UI diterjemahkan",
+      "fix": "Tampilkan nama asli bersama penjelasan.",
+      "fallback": "Tahan versi kedua sampai diperiksa."
+    }
+  ],
+  "delivery": [
+    "id.vtt dan en.vtt memiliki batas waktu yang sama. metadata.txt berisi dua judul dan catatan kepadatan tiap cue.",
+    "Pilih salah satu bahasa di pemutar dan pastikan hanya trek pilihan yang muncul.",
+    "Terjemahan ditulis atau diperiksa pengguna. Pengunggahan ke YouTube serta publikasi belum dilakukan.",
+    "Arsipkan isian-58.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Minta penutur kedua mengikuti tutorial dengan suara dimatikan. Catat tombol pertama yang sulit ditemukan."
+  ],
+  "sources": [
+    {
+      "title": "YouTube dan terjemahan judul",
+      "url": "https://support.google.com/youtube/answer/6289575?hl=en"
+    },
+    {
+      "title": "YouTube dan berkas subtitel",
+      "url": "https://support.google.com/youtube/answer/2734796?hl=en"
+    },
+    {
+      "title": "Teks untuk video HTML",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track"
+    },
+    {
+      "title": "Format WebVTT",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format"
+    }
+  ]
+}

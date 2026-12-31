@@ -1,0 +1,153 @@
+{
+  "id": 42,
+  "slug": "mencari-klien-pertama",
+  "title": "Cari calon klien pertama meski followers masih sedikit",
+  "description": "Coba fitur produk sebelum menawarkan jasa. Susun sketsa demo 15 detik dan pisahkan draf yang punya bukti dari calon yang masih perlu dicek.",
+  "minutes": 40,
+  "category": "business",
+  "related": [
+    41,
+    44
+  ],
+  "tags": [
+    "jasa video demo fitur",
+    "tiga draf pendek untuk calon klien yang berbeda",
+    "prospek",
+    "freelance"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Catatan uji produk bertanggal, nama tim, pertanyaan calon pengguna dan identitas pengirim"
+  ],
+  "outputs": [
+    "TXT",
+    "Markdown",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Nama pengirim baru masuk ke berkas. Baris duplikat ditolak dan status tunggu menahan draf.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Catatan uji produk bertanggal, nama tim, pertanyaan calon pengguna dan identitas pengirim."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "jasa video demo fitur",
+    "TARGET": "dua draf personal dan satu calon yang fiturnya belum diverifikasi"
+  },
+  "steps": [
+    {
+      "title": "Kumpulkan tiga bukti",
+      "purpose": "Setiap pembuka perlu alasan yang nyata.",
+      "tool": "Browser dan editor teks",
+      "input": "Catatan uji produk bertanggal, nama tim, pertanyaan calon pengguna dan identitas pengirim",
+      "actions": [
+        "Cari tiga produk lokal yang menyediakan demo publik. Coba satu tugas per produk dengan data contoh. Catat halaman asal, tanggal dan fitur yang terlihat.",
+        "Isi satu baris per tim mengikuti urutan di label. Jika hanya melihat klaim iklan, masukkan tunggu di bagian terakhir."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Pisahkan klaim pengembang, pengamatan saya, dan dugaan kebutuhan. Jangan menyebut hasil penjualan atau masalah pengguna yang belum teramati.",
+      "output": "Daftar prospek dengan sumber",
+      "check": "Setiap tim punya jejak yang bisa dibuka ulang.",
+      "fix": "Tanpa demo, minta akses dulu dan biarkan status tunggu."
+    },
+    {
+      "title": "Tulis pertanyaan pembeli",
+      "purpose": "Demo menarik ketika menjawab hal yang ingin dilakukan.",
+      "tool": "Browser dan editor teks",
+      "input": "Daftar prospek dengan sumber",
+      "actions": [
+        "Ganti bagian keempat dengan pertanyaan spesifik. Untuk laporan kasir pakai “Berapa kopi susu yang laku hari ini?”. Untuk stok, tanyakan barang yang akan habis.",
+        "Isi jenis jasa dan nama pengirim. Pastikan dua pertanyaan tidak identik meskipun fiturnya serupa."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis satu kalimat tanya dari sudut pemilik toko untuk masing-masing fitur. Jawabannya harus terlihat dalam satu layar sesudah satu tindakan.",
+      "output": "Pertanyaan per fitur",
+      "check": "Jumlah draf mengikuti baris berstatus uji.",
+      "fix": "Jika muncul ID ganda, cek nama maupun kalimat pertanyaan."
+    },
+    {
+      "title": "Rancang contoh yang bisa direkam",
+      "purpose": "Sketsa kecil cukup untuk menguji ide sebelum produksi.",
+      "tool": "Browser dan editor teks",
+      "input": "Pertanyaan per fitur",
+      "actions": [
+        "Unduh bukti-dan-sketsa.md. Buka sebagai teks. Lengkapi baris terakhir dengan hasil yang benar-benar terlihat saat pengujian.",
+        "Rekam contoh sendiri jika diizinkan. Alokasikan tiga detik untuk pertanyaan, enam untuk aksi dan enam untuk hasil."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat tiga baris storyboard per calon klien. Batasi satu gerakan per adegan, sebut teks layar dan tandai aset yang perlu diminta izinnya.",
+      "output": "Sketsa 15 detik per fitur",
+      "check": "Akhir sketsa menjawab pertanyaan pembeli dengan bukti yang terlihat.",
+      "fix": "Sembunyikan identitas dan ganti data asli dengan akun demo berizin."
+    },
+    {
+      "title": "Uji dengan menukar nama",
+      "purpose": "Pesan yang sama persis untuk tiga tim sulit dibedakan dari spam.",
+      "tool": "Browser dan editor teks",
+      "input": "Sketsa 15 detik per fitur",
+      "actions": [
+        "Unduh draf-pesan.txt. Tukar dua nama tim sementara. Bila pesan masih cocok, kembalikan nama dan pertajam pertanyaan di editor.",
+        "Bandingkan dengan bukti-dan-sketsa.md. Pisahkan satu draf per tujuan. Sisihkan baris TAHAN dari daftar kirim."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis ulang setiap pesan maksimal 65 kata. Buka dengan hasil percobaan, usulkan satu video, tutup dengan izin mengirim sketsa. Jangan mengirim apa pun.",
+      "output": "Draf pesan yang bisa diperiksa satu per satu",
+      "check": "Pada contoh hanya Rintik dan Laci mendapat draf. Sore masih ditahan.",
+      "fix": "Hilangkan janji kenaikan penjualan dan klaim pernah memakai produk jika belum terbukti."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Pesan terasa massal",
+      "cause": "Pertanyaannya terlalu umum",
+      "fix": "Sebut nama kontrol dan satu hasil yang diamati.",
+      "fallback": "Gunakan satu calon klien dengan bukti terkuat."
+    },
+    {
+      "symptom": "Sketsa menjanjikan fitur khayalan",
+      "cause": "Langkah terakhir belum diuji",
+      "fix": "Ganti hasil dengan tampilan yang sudah dilihat.",
+      "fallback": "Ajukan pertanyaan klarifikasi."
+    },
+    {
+      "symptom": "Draf mengaku kenal penerima",
+      "cause": "Asisten menambah cerita pribadi",
+      "fix": "Pertahankan tindakan yang benar-benar tercatat saja.",
+      "fallback": "Tulis salam dan pertanyaan dengan tangan."
+    }
+  ],
+  "delivery": [
+    "Dua draf personal dan satu calon yang ditahan muncul di draf-pesan.txt. Bukti dan urutan gambar ada di bukti-dan-sketsa.md.",
+    "Pada contoh hanya Rintik dan Laci mendapat draf. Sore masih ditahan.",
+    "Riset, izin menghubungi dan reaksi calon klien perlu diperiksa sendiri. Aplikasi tidak mencari atau mengirim pesan.",
+    "Arsipkan isian-42.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Catat balasan yang meminta contoh, bertanya soal harga atau menolak. Jangan mengirim pengingat pada orang yang menolak."
+  ],
+  "sources": [
+    {
+      "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+    },
+    {
+      "title": "Uji kegunaan dengan calon pengguna",
+      "url": "https://www.nngroup.com/articles/usability-testing-101/"
+    }
+  ]
+}

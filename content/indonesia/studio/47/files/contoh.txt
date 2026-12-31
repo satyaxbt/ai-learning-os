@@ -1,0 +1,13 @@
+Buka index.html lalu unduh jadwal.json. Letakkan di samping bot.mjs dalam salinan folder dan jalankan node bot.mjs.
+
+jadwal.json untuk satu hari — Tiga jam Rintik ditambah dua jam Sela tetap terpesan meski bahan Rintik belum lengkap.
+
+Ringkasan terminal dan enam uji lokal — Bentrok 2 jam berubah menjadi Sisa 0 jam dan invoice S-08 masih tercantum.
+
+ID pribadi dan token di lingkungan proses — Hanya satu percakapan yang cocok dengan kode yang baru dikirim.
+
+Agenda lokal atau balasan pribadi /pagi — Pesan biasa diabaikan. Menjalankan ulang tidak menghapus proyek.
+
+Terminal membaca jadwal pilihan. Setelah koneksi diaktifkan sendiri, /pagi ditujukan hanya untuk chat pribadi yang terdaftar.
+
+Bot API langsung dan token pengguna belum dicoba. Kalender dan pembayaran tidak diubah.

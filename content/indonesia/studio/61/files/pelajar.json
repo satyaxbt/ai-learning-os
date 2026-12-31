@@ -1,0 +1,74 @@
+[
+  [
+    "Statistika di kelas",
+    "Berapa lama kita belajar?",
+    "Rata-rata dan median dari lima catatan waktu",
+    "Ajak teman sekelas memilih angka yang kira-kira mewakili kelompok. Data ini simulasi."
+  ],
+  [
+    "Lima catatan setelah pulang sekolah",
+    "Waktu belajar, dalam menit",
+    "Empat siswa belajar paling lama 15 menit. Satu siswa belajar 80 menit.",
+    "Semua durasi berasal dari satu sore yang sama. Ajak kelas menaksir rata-rata sebelum berpindah halaman.",
+    [
+      10,
+      10,
+      10,
+      15,
+      80
+    ]
+  ],
+  [
+    "Rata-rata memperhitungkan setiap menit",
+    "25 menit",
+    "Jumlah waktunya 125 menit. Bagilah dengan jumlah siswa, yaitu lima.",
+    "Tulis 10 + 10 + 10 + 15 + 80 di papan. Tanyakan berapa siswa yang durasinya tepat 25 menit."
+  ],
+  [
+    "Median berada di tengah urutan",
+    "10 menit",
+    "Urutkan lima durasi dari yang terpendek. Nilai pada posisi ketiga adalah median.",
+    "Tanyakan mengapa posisi ketiga tetap di tengah meski nilainya sama dengan dua posisi pertama.",
+    [
+      10,
+      10,
+      10,
+      15,
+      80
+    ]
+  ],
+  [
+    "Jika siswa kelima belajar 20 menit",
+    "Rata-rata turun 12 menit",
+    "Total waktu berkurang 60 menit. Rata-rata berubah dari 25 ke 13 menit, sedangkan median tetap 10 menit.",
+    "Ajak kelas menghitung 65 dibagi 5. Tekankan bahwa ini skenario kedua.",
+    [
+      [
+        "",
+        "Awal",
+        "Skenario kedua"
+      ],
+      [
+        "Total",
+        "125 menit",
+        "65 menit"
+      ],
+      [
+        "Rata-rata",
+        "25 menit",
+        "13 menit"
+      ],
+      [
+        "Median",
+        "10 menit",
+        "10 menit"
+      ]
+    ]
+  ],
+  [
+    "Ukuran mana yang kamu pilih?",
+    "Tergantung pertanyaannya",
+    "Untuk mengetahui waktu belajar siswa di posisi tengah, pilih median. Untuk membagi total waktu secara merata, gunakan rata-rata.",
+    "Latihan penutup. Ubah 80 menjadi 30 menit. Totalnya 75, rata-rata 15 dan median 10 menit."
+  ]
+]

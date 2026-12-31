@@ -1,0 +1,13 @@
+{
+  "max": 1,
+  "tugas": [
+    {
+      "id": "A12",
+      "isi": "Uji carousel di telepon. Judul slide lima terpotong setelah kata kasir."
+    },
+    {
+      "id": "C30",
+      "isi": "Bandingkan dua kamera di dalam ruangan. Rekaman kedua terlalu gelap."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Buka index.html. Pisahkan lima bagian dengan tanda | seperti tiga baris contoh. Tulis uji hanya untuk fitur yang pernah dicoba.
+
+Daftar prospek dengan sumber — Setiap tim punya jejak yang bisa dibuka ulang.
+
+Pertanyaan per fitur — Jumlah draf mengikuti baris berstatus uji.
+
+Sketsa 15 detik per fitur — Akhir sketsa menjawab pertanyaan pembeli dengan bukti yang terlihat.
+
+Draf pesan yang bisa diperiksa satu per satu — Pada contoh hanya Rintik dan Laci mendapat draf. Sore masih ditahan.
+
+Dua draf personal dan satu calon yang ditahan muncul di draf-pesan.txt. Bukti dan urutan gambar ada di bukti-dan-sketsa.md.
+
+Riset, izin menghubungi dan reaksi calon klien perlu diperiksa sendiri. Aplikasi tidak mencari atau mengirim pesan.

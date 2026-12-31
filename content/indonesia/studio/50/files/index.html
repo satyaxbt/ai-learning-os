@@ -1,0 +1,45 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Ruang Revisi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101727;color:#f5f6fa;font:16px/1.5 system-ui}main{max-width:1180px;margin:3vw auto;padding:24px}h1{font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:1;margin:12px 0}b{color:#acdcff;letter-spacing:2px}section{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}video{display:block;background:#060a12;border-radius:16px;width:100%;aspect-ratio:16/9;margin-bottom:16px}p{color:#cbd7ed}aside,article{min-width:0}button,input,textarea{background:#26354c;bordeR:1px solid #607390;color:inherit;font:inherit;padding:10px 12px;border-radius:8px;max-width:100%;margin:5px 0}input,textarea{width:100%;display:block}button{cursor:pointer}button:hover{background:#384d6f}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],#save{color:#0d2143;background:#abdcff;font-weight:700}button.note{display:block;width:100%;text-align:left;white-space:pre-line;overflow-wrap:anywhere}output{display:block;color:#b9e5bd}summary{cursor:pointer;padding:10px 0}label{display:block}details{margin-top:10px}small{color:#cedaff}@media(max-width:740px){section{display:block}main{padding:16px}aside{margin-top:20px}}
+</style>
+<main><b>STUDIO / 50</b><h1>Ruang Revisi</h1><p>Video tetap di perangkat. Muat dua ekspor dari proyek yang sama. Klik catatan untuk kembali ke detiknya.</p>
+<section><article><video controls playsinline preload="metadata"></video>
+<button id="v1">Versi 1</button> <button id="v2">Versi 2</button>
+<label id="label">Buka MP4 atau WebM untuk versi aktif<input type="file" id="source" accept="video/mp4,video/webm"></label>
+<small id="meta">Pilih video untuk mulai.</small>
+<details><summary>Kirim catatan ke editor</summary><p>Unduh JSON. Di perangkat editor, buka video yang sama di versi yang cocok, lalu muat berkas catatan. Periksa nama dan durasi berkas.</p>
+<button id="export">Unduh catatan JSON</button> <button id="text">Unduh daftar TXT</button><label>Buka catatan JSON<input type="file" id="import" accept=".json"></label></details></article>
+<aside><button id="pause">Jeda dan catat</button>
+<label>Catatan<textarea id="message" rows="3" maxlength="1500" placeholder="Misalnya, tahan harga selama dua detik lagi."></textarea></label><button id="save">Simpan di detik ini</button><output role="status"></output><h2>Catatan <span id="count"></span></h2><div id="list"></div></aside></section>
+<p>Unduh catatan sebelum menutup tab. Tombol ekspor ada di “Kirim catatan ke editor”. Prototipe lokal ini memakai file yang lo bagikan sendiri, tanpa akun dan tagihan.</p></main>
+<script>
+const q=s=>document.querySelector(s),player=q('video'),v1=q('#v1'),v2=q('#v2');
+const versions=[null,null];let selected=0;
+const current=()=>versions[selected];
+const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(Math.floor(t*1000)%60000/1000).toFixed(3).padStart(6,'0');
+function draw(){
+ const v=current(),ok=!!v&&Number.isFinite(player.duration);v1.setAttribute('aria-pressed',selected===0);v2.setAttribute('aria-pressed',selected===1);
+ for(const id of ['#pause','#save','#export','#text','#import'])q(id).disabled=!ok;
+ q('#meta').textContent=v?v.name+' • '+(ok?stamp(player.duration):'Membaca video…'):'Pilih video untuk memulai versi '+(selected+1)+'.';
+ const notes=v?.notes||[];q('#count').textContent='v'+(selected+1)+' ('+notes.length+')';q('#list').replaceChildren();
+ for(const item of notes){const b=document.createElement('button');b.className='note';b.textContent=stamp(item.at)+'\n'+item.text;b.onclick=()=>{player.pause();player.currentTime=item.at};q('#list').append(b)}
+}
+function change(i){player.pause();selected=i;const v=current();q('#source').value='';q('output').textContent='';q('#message').value='';if(v)player.src=v.url;else player.removeAttribute('src');player.load();draw()}
+v1.onclick=()=>change(0);v2.onclick=()=>change(1);
+q('#source').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(current()?.notes.length){q('output').textContent='Unduh catatan lalu buka sesi baru agar catatan lama tidak menempel ke video lain.';return}
+ if(current())URL.revokeObjectURL(current().url);versions[selected]={name:f.name,size:f.size,url:URL.createObjectURL(f),notes:[]};change(selected)};
+player.onloadedmetadata=draw;player.onerror=()=>{if(current())q('output').textContent='Video gagal dibuka. Coba MP4 H.264 atau WebM.'};
+q('#pause').onclick=()=>{player.pause();q('#message').focus()};
+q('#save').onclick=()=>{player.pause();const text=q('#message').value.trim();if(!text){q('output').textContent='Isi catatan dulu.';return}
+ current().notes.push({at:player.currentTime,text});current().notes.sort((a,b)=>a.at-b.at);q('#message').value='';q('output').textContent='Tersimpan di tab ini. Unduh catatan sebelum keluar.';draw()};
+function save(text,ext){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.download='catatan-v'+(selected+1)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+q('#export').onclick=()=>{const {name,size,notes}=current();save(JSON.stringify({versi:selected+1,name,size,duration:player.duration,notes},null,2),'json')};
+q('#text').onclick=()=>save([current().name,...current().notes.map(n=>stamp(n.at)+' • '+n.text)].join('\n'),'txt');
+q('#import').onchange=async e=>{const old=current(),version=selected;try{const d=JSON.parse(await e.target.files[0].text());
+ if(version!==selected||old!==current()||d.versi!==selected+1||d.name!==old.name||d.size!==old.size||!Number.isFinite(d.duration)||Math.abs(d.duration-player.duration)>.01||!Array.isArray(d.notes)||d.notes.some(n=>!Number.isFinite(n.at)||n.at<0||n.at>player.duration||typeof n.text!=='string'||!n.text.trim()))throw Error();
+ for(const n of d.notes)if(!old.notes.some(x=>x.at===n.at&&x.text===n.text))old.notes.push(n);
+ old.notes.sort((a,b)=>a.at-b.at);draw();q('output').textContent='Catatan digabungkan.'
+ }catch{q('output').textContent='Catatan tidak cocok dengan versi, nama, ukuran atau durasi video.'}e.target.value=''};draw()
+</script></html>

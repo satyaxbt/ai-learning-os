@@ -1,0 +1,191 @@
+{
+  "id": 19,
+  "slug": "racik-gaya-visual",
+  "title": "Gabungkan beberapa referensi jadi satu gaya visual baru",
+  "description": "Satukan pilihan warna, arsiran, bayangan dan horizon untuk tiga ilustrasi. Simpan hasil sebagai satu berkas SVG.",
+  "category": "design",
+  "tags": [
+    "referensi",
+    "gaya visual",
+    "SVG",
+    "art direction"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "acuan.svg dan tiga subjek",
+    "Buka acuan.svg atau siapkan gambar berizin. Catat tiga warna, nama benda dan jalur SVG jika ingin mengganti siluet."
+  ],
+  "outputs": [
+    "SVG",
+    "HTML"
+  ],
+  "preview": "Lampu, botol dan mangkuk memakai palet senja serta arsiran yang sama. Ketiga sumber contoh digambar khusus untuk latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, satu nama objek berisi tanda & berhasil diekspor sebagai teks SVG. Palet alternatif dan ukuran 1080 piksel diperiksa. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Buka acuan.svg atau siapkan gambar berizin. Catat tiga warna, nama benda dan jalur SVG jika ingin mengganti siluet.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan. Pilih Lihat hasil lalu Unduh hasil. Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
+    "Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar."
+  ],
+  "variables": {
+    "SERI": "Jam pulang",
+    "SUBJEK": "lampu, botol, mangkuk"
+  },
+  "steps": [
+    {
+      "title": "Catat satu keputusan per acuan",
+      "purpose": "Menyalin keseluruhan komposisi membuat tiga sumber saling berebut perhatian.",
+      "tool": "Browser",
+      "input": "acuan.svg dan tiga subjek",
+      "actions": [
+        "Buka acuan.svg. Panel kiri memberi hubungan warna jingga dan merah. Panel tengah memberi arah bayangan ke kanan. Panel kanan menunjukkan arsiran diagonal.",
+        "Catat hue, kontras, arah cahaya dan jarak garis. Tentukan sendiri horizon rendah sebagai aturan komposisi baru. Jangan memindahkan bentuk subjek dari acuan."
+      ],
+      "prompt": "Bedah tiga acuan {{SERI}} menjadi palet, arah cahaya, tekstur dan komposisi. Ambil satu sifat terukur dari setiap acuan. Buat satu aturan komposisi baru yang bisa diterapkan ke {{SUBJEK}}.",
+      "output": "Catatan empat unsur",
+      "check": "Setiap keputusan bisa dijelaskan tanpa menyebut nama seniman.",
+      "fix": "Jika deskripsi masih berupa kata sifat, ganti dengan arah, posisi atau kode warna."
+    },
+    {
+      "title": "Pisahkan variabel yang berubah",
+      "purpose": "Perbandingan berguna ketika hanya satu hal diganti.",
+      "tool": "Browser",
+      "input": "Catatan empat unsur",
+      "actions": [
+        "Buka index.html. Hilangkan centang Palet utama. Perhatikan perubahan palet di ketiga panel. Nyalakan kembali dan coba Arsiran, Bayangan serta Horizon rendah satu per satu.",
+        "Warna awal memakai #fdb76f, #d4534a dan #37265a. Posisi horizon berubah dari y 287 ke 175 pada bidang 360 × 465."
+      ],
+      "prompt": "Buat matriks perbandingan {{SERI}} dengan empat pengaturan sumber. Beri satu perubahan per baris serta ciri yang harus tetap pada {{SUBJEK}}.",
+      "output": "Empat perbandingan gaya",
+      "check": "Siluet tiga subjek tetap sama selama pengaturan berubah.",
+      "fix": "Jika bingung kombinasi awal, muat ulang untuk mengaktifkan keempat pilihan."
+    },
+    {
+      "title": "Uji siluet dan cahaya",
+      "purpose": "Aturan yang cocok pada satu objek belum tentu cocok pada bentuk lain.",
+      "tool": "Browser",
+      "input": "Empat perbandingan gaya",
+      "actions": [
+        "Tutup label dengan tangan dan kenali ketiga benda. Bandingkan arah bayangan. Periksa apakah potongan terang di balik lampu masih memisahkan siluet dari latar.",
+        "Jika mengedit bentuk, gunakan kolom Siluet pada editor dengan path orisinal. Gunakan batas 360 × 465 dan dekatkan dasar ke y 330 agar bayangan masuk akal."
+      ],
+      "prompt": "Tinjau lembar {{SERI}} untuk kontras, arah bayangan, garis horizon dan perbedaan siluet. Ajukan satu koreksi lokal pada objek terlemah tanpa mengubah palet.",
+      "output": "Tiga subjek satu keluarga",
+      "check": "Benda tetap dapat dibedakan tanpa mengandalkan judul.",
+      "fix": "Kalau dua bentuk serupa, ubah kontur salah satunya sebelum mengubah palet bersama."
+    },
+    {
+      "title": "Simpan keputusan akhir",
+      "purpose": "File hasil perlu menyimpan keadaan yang benar saat pilihan berubah.",
+      "tool": "Browser",
+      "input": "Tiga subjek satu keluarga",
+      "actions": [
+        "Pilih kombinasi akhir. Tekan Unduh SVG dan buka seri.svg secara terpisah. Periksa ketiga panel dan label saat diperbesar.",
+        "Simpan daftar empat pilihan sebagai catatan. Memuat ulang halaman akan mengembalikan keadaan awal, sedangkan SVG menyimpan hasil saat diunduh."
+      ],
+      "prompt": "Tulis panduan satu halaman untuk meneruskan {{SERI}} ke ilustrator lain. Cantumkan nilai warna, proporsi, tekstur, aturan siluet dan hal yang tetap perlu diperiksa manusia.",
+      "output": "Papan gaya SVG",
+      "check": "Ukuran papan 1080 × 465. Tidak ada bidang yang kosong.",
+      "fix": "Jika satu panel hilang di aplikasi tujuan, buka ulang di browser dan cek dukungan SVG bersarang."
+    },
+    {
+      "title": "Rancang siluet dengan palet lo",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Pakai acuan sebagai pembanding warna dan arah cahaya saja. Untuk mengganti siluet, masukkan nilai d dari satu path di bidang 360 × 465. Sisakan area label di bawah y = 360.",
+      "tool": "Browser",
+      "input": "Papan gaya SVG",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Pilih warna langit, tanah dan siluet dari pengamatan acuan. Ganti tiga nama benda dan data bentuk yang diperlukan.",
+        "Pilih acuan gambar maksimal 4 MB bila ingin membandingkan warna. Acuan hanya tampil di editor dan tidak ikut ekspor. Pilih tiga warna yang berbeda tingkat terangnya.",
+        "Gunakan nama benda maksimal 14 karakter. Untuk contoh baru, ubah objek pertama menjadi Rumah dan masukkan M75 190L180 95L285 190V330H75Z pada Siluet 1.",
+        "Gunakan bidang 360 × 465. M memulai garis, L menarik garis, V dan H menuju posisi vertikal dan horizontal. Z menutup bidang. Sisakan ruang label di bawah y 360.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Tuliskan tiga siluet sederhana untuk {{SUBJEK}} dalam seri {{SERI}}. Hanya nilai d dengan koordinat 0–360 untuk X dan 0–330 untuk Y, dasar di 330 dan garis tertutup. Jelaskan bidang negatif yang perlu diperiksa.",
+      "output": "Pratinjau seri-ilustrasi.html",
+      "check": "Nama dan siluet baru tampil. Ketiga panel berbagi palet saat kotak Palet utama dicentang.",
+      "fix": "Hilangkan tag SVG dan pertahankan isi atribut d saja. Kembalikan ujung bentuk ke kisaran y 330 bila tampak melayang."
+    },
+    {
+      "title": "Ekspor dan buka seri-ilustrasi.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau seri-ilustrasi.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk seri-ilustrasi-proyek.html. Tekan Unduh hasil untuk seri-ilustrasi.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin seri-ilustrasi.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk seri-ilustrasi.html milik {{SERI}}. Fokus pada {{SUBJEK}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Nama dan siluet baru tampil. Ketiga panel berbagi palet saat kotak Palet utama dicentang.",
+      "output": "seri-ilustrasi.html dan seri.svg",
+      "check": "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
+      "fix": "Buka seri-ilustrasi-proyek.html lalu klik Buat versi lo. Hilangkan tag SVG dan pertahankan isi atribut d saja. Kembalikan ujung bentuk ke kisaran y 330 bila tampak melayang. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Bayangan tampak terpisah",
+      "cause": "Dasar benda terlalu tinggi",
+      "fix": "Geser path mendekati y 330",
+      "fallback": "Matikan Bayangan"
+    },
+    {
+      "symptom": "Tekstur mengganggu",
+      "cause": "Arsiran terlalu menonjol",
+      "fix": "Turunkan opacity garis",
+      "fallback": "Hilangkan Arsiran"
+    },
+    {
+      "symptom": "Label terpotong",
+      "cause": "Nama terlalu panjang",
+      "fix": "Singkat nama objek di editor",
+      "fallback": "Turunkan ukuran huruf semua label"
+    }
+  ],
+  "delivery": [
+    "Buka seri-ilustrasi.html. Atur arsiran dan cahaya, tekan Unduh SVG lalu periksa tiga panel di seri.svg berukuran 1080 × 465.",
+    "Simpan seri-ilustrasi-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Acuan dipakai untuk perbandingan visual manual. Bentuk khusus memakai data path SVG 360 × 465. Tidak ada penyalinan otomatis gambar."
+  ],
+  "advanced": [
+    "Uji aturan pada benda keempat dengan mengganti satu panel di salinan. Cek apakah pengamat masih mengenali keluarga visualnya tanpa melihat judul."
+  ],
+  "sources": [
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "Koordinat SVG dan viewBox",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+    },
+    {
+      "title": "URL sementara untuk berkas lokal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+    }
+  ],
+  "related": [
+    20,
+    21,
+    45
+  ]
+}

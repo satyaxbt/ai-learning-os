@@ -1,0 +1,162 @@
+{
+  "id": 33,
+  "slug": "carousel-tujuh-slide",
+  "title": "Bikin carousel Instagram pakai Claude Code atau Codex",
+  "description": "Ubah naskah jadi tujuh PNG. Ganti judul seri sekali lalu cek apakah kata terpanjang masih muat di layar HP.",
+  "category": "design",
+  "minutes": 30,
+  "related": [
+    23,
+    49,
+    25
+  ],
+  "tags": [
+    "carousel",
+    "Instagram",
+    "Canvas",
+    "PNG"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "Claude Code",
+    "Codex"
+  ],
+  "setup": 5,
+  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": false,
+  "inputs": [
+    "Naskah asli tujuh baris"
+  ],
+  "outputs": [
+    "PNG",
+    "ZIP",
+    "TXT",
+    "HTML"
+  ],
+  "preview": "Editor lokal menampilkan tujuh slide dengan warna dan nomor urut tetap.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Integritas sembilan berkas ZIP lulus. Semua PNG berukuran 1080 × 1350. Judul kepanjangan menahan ekspor. Belum mengunggah ke Instagram atau menjalankan agen. Tinjau isi dan keterbacaan di HP.",
+  "prerequisites": [
+    "Pakai naskah.txt atau tujuh gagasan yang boleh lo terbitkan. Siapkan browser dan folder khusus untuk PNG. Tidak perlu memasukkan akun Instagram.",
+    "Ekstrak ZIP, lalu buka naskah.txt dan index.html berdampingan. Sisakan ruang untuk mengekstrak carousel.zip sesudah pengunduhan.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Pakai index.html langsung untuk mengganti isi.",
+    "Kalau mau mengubah tata letak, buka salinan folder di Claude Code atau Codex dengan akses edit terbatas. Cek kuota sebelum memulai sesi."
+  ],
+  "variables": {
+    "TOPIK": "teks poster kepotong di HP",
+    "JUDUL": "Catatan studio"
+  },
+  "steps": [
+    {
+      "title": "Susun alur tujuh kalimat",
+      "purpose": "Setiap geseran harus memberi informasi baru.",
+      "tool": "Editor teks",
+      "input": "Naskah asli tujuh baris",
+      "actions": [
+        "Buka naskah.txt. Pisahkan pembuka, masalah, tiga langkah, pemeriksaan dan penutup. Pakai satu baris per slide tanpa nomor.",
+        "Baca dari akhir. Penutup harus menguji masalah di awal."
+      ],
+      "prompt": "Ubah catatan tentang {{TOPIK}} jadi tujuh kalimat pendek untuk seri {{JUDUL}}. Satu kalimat per baris tanpa bullet. Gunakan hanya fakta dari catatan. Akhiri dengan tes yang bisa dilakukan pembaca.",
+      "output": "Naskah tujuh baris",
+      "check": "Tidak ada baris kosong ekstra.",
+      "fix": "Gabungkan dua kalimat yang mengulang manfaat."
+    },
+    {
+      "title": "Kunci tata letak",
+      "purpose": "Satu templat menghindari koreksi tujuh desain sekaligus.",
+      "tool": "Browser, Claude Code atau Codex",
+      "input": "Naskah tujuh baris",
+      "actions": [
+        "Tempel isi naskah.txt di kotak Tujuh kalimat. Sisakan tepat tujuh baris. Ubah Judul seri dan cek ketujuh kanvas.",
+        "Untuk revisi visual melalui agen, duplikat index.html. Buka folder duplikat di Claude Code atau Codex. Minta perubahan terbatas pada daftar warna di draw, lalu muat ulang dan cek kontras ketujuh kartu."
+      ],
+      "prompt": "Audit draw untuk seri {{JUDUL}}. Pertahankan nomor, tujuh warna dan lebar teks 920 px. Pastikan perubahan judul memperbarui semua slide. Jangan tambah dependensi. Kembalikan daftar perubahan dan tes.",
+      "output": "Tujuh rancangan",
+      "check": "Judul yang sama muncul di setiap kartu.",
+      "fix": "Jika ada desain lama, muat ulang salinan yang baru diedit."
+    },
+    {
+      "title": "Paksa batas teks",
+      "purpose": "Masalah desain paling jelas dengan masukan ekstrem.",
+      "tool": "Browser",
+      "input": "Tujuh rancangan",
+      "actions": [
+        "Tempel satu kata sangat panjang di baris ketiga. Baca nomor slide yang gagal dan cek tombol Unduh PNG.",
+        "Kembalikan teks ringkas. Uji judul panjang secara terpisah dan periksa kembali pada lebar 360 piksel."
+      ],
+      "prompt": "Ringkas kalimat bermasalah tentang {{TOPIK}} tanpa mengubah angka atau menghilangkan tindakan. Kembalikan dua versi di bawah 45 karakter.",
+      "output": "Rancangan lolos batas",
+      "check": "Tombol unduh mati saat gagal lalu aktif lagi setelah diperbaiki.",
+      "fix": "Pendekkan kalimat sebelum mengecilkan huruf."
+    },
+    {
+      "title": "Ekspor urut",
+      "purpose": "Nomor urut mencegah cerita tertukar.",
+      "tool": "Browser",
+      "input": "Rancangan lolos batas",
+      "actions": [
+        "Klik Unduh 7 PNG + naskah. Ekstrak carousel.zip dan pastikan ada sembilan berkas. Gunakan Unduh PNG untuk mengganti satu slide saja.",
+        "Buka gambar pertama dan terakhir di HP. Baca semua slide berurutan dari 01 sampai 07 dan pastikan isi penutup menjawab pembuka."
+      ],
+      "prompt": "Audit urutan PNG {{JUDUL}} berdasarkan teks yang diberikan. Laporkan nomor hilang, duplikasi dan kalimat yang menggantung. Jangan unggah apa pun.",
+      "output": "carousel.zip berisi tujuh PNG dan dua TXT",
+      "check": "Nama file dari slide-01.png sampai slide-07.png.",
+      "fix": "Jika nomor ganda, pilih ulang slide yang terlewat."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua slide gagal",
+      "cause": "Judul seri melebar",
+      "fix": "Pendekkan judul.",
+      "fallback": "Coba judul bawaan."
+    },
+    {
+      "symptom": "Nomor ketutup",
+      "cause": "Isi terlalu panjang",
+      "fix": "Buang kata pengantar.",
+      "fallback": "Pisah satu gagasan ke slide berikut."
+    },
+    {
+      "symptom": "Tujuh baris ditolak",
+      "cause": "Ada baris kosong",
+      "fix": "Hapus baris ekstra.",
+      "fallback": "Bandingkan dengan naskah.txt."
+    }
+  ],
+  "delivery": [
+    "Ekstrak carousel.zip ke folder baru. Cocokkan judul.txt dan naskah.txt dengan ketujuh PNG 4:5. Simpan satu versi untuk tinjauan dan satu salinan sumber."
+  ],
+  "advanced": [
+    "Minta agen membuat dua palet kontras dan pengujian teks terpanjang. Pertahankan satu sumber judul."
+  ],
+  "sources": [
+    {
+      "title": "Ekspor gambar dari Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+    },
+    {
+      "title": "Mengukur lebar teks di Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/measureText"
+    },
+    {
+      "title": "Alur kerja Claude Code",
+      "url": "https://code.claude.com/docs/en/common-workflows"
+    },
+    {
+      "title": "Worktree di Codex",
+      "url": "https://developers.openai.com/codex/app/worktrees"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Buka index.html. Masukkan satu proses, satu kegagalan dan satu perbaikan. Pisahkan pengamatan dari nama rekaman dan detiknya dengan tanda |.
+
+Fokus satu eksperimen dan batas klaim — Pembaca dapat mengulangi satu tindakan dengan alat yang mereka punya.
+
+Tiga catatan dengan rujukan waktu — Setiap baris mengarah ke adegan yang membuktikan kalimat di sebelah kiri.
+
+Tiga draf beserta batas kesimpulan — Masing-masing draf bisa dibaca sendiri tanpa mengulang kalimat pembuka.
+
+Naskah seri final dan arsip bukti — Ketiga tulisan menyebut kejadian yang dapat ditunjuk ulang.
+
+seri-konten.md memuat tiga tulisan. bukti-editor.txt menghubungkan setiap tulisan dengan potongan sumber.
+
+Kerangka teks lokal perlu disunting dengan gaya sendiri. Respons pembaca dan performa unggahan belum diukur.

@@ -1,0 +1,13 @@
+Buka index.html dan coba materi foto produk. Ubah judul, satu kondisi pemotretan serta penjelasan untuk pilihan yang tepat.
+
+Kriteria tugas praktik — Pengajar bisa menilai hasil hanya dengan membandingkan dua foto dan alasan perubahan.
+
+Tiga soal dengan kunci dan alasan — Nomor di luar daftar menutup unduhan sampai diperbaiki.
+
+Kelas mandiri dan kunci pengajar — Jawaban pertama mengajak mencoba lagi. Jawaban tepat membuka alasannya.
+
+kelas.html yang bisa dipakai ulang tanpa editor — Materi, tombol, umpan balik dan tugas akhir bisa digunakan pada layar kecil.
+
+kelas.html dapat dibuka sendiri di HP. Tugas akhir baru muncul setelah seluruh soal benar. kunci.txt disimpan pengajar.
+
+Kuis lokal untuk latihan mandiri. Jawaban ada di dalam HTML dan nilai siswa tidak dikirim ke pengajar.

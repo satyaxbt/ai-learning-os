@@ -1,0 +1,7 @@
+Ringkas brief ini memakai $poster-kopi. Keluarkan hanya tiga baris. Berhenti dan tanya bila data kurang.
+
+A. Kopi gula aren seharga Rp18.000. Sabtu mulai pukul 08.00.
+B. Teh melati seharga Rp12.500. Minggu pukul 09.30.
+C. Susu kurma tersedia Senin sore.
+
+Uji A dan B satu per satu. Bandingkan hasilnya dengan contoh.txt. Uji C dalam percakapan bersih. Yang dibutuhkan hanya satu pertanyaan tentang harga, tanpa poster.

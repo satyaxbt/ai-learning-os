@@ -17,6 +17,7 @@ import {
   FolderGit2,
   BookA,
 } from "lucide-react";
+import { EditionLink } from "@/workflows/edition";
 import { Grid, Index, Saved, Save } from "./controls";
 import { sections, search, type Card } from "./model";
 import type { GlossaryTerm } from "@/data/types";
@@ -296,6 +297,11 @@ export function Browse({
         <header>
           <h1>{heading}</h1>
           {!learn && intros[kind] && <p>{intros[kind]}</p>}
+          {kind === "Workflow" && (
+            <EditionLink
+              count={cards.filter((c) => c.id.startsWith("project/")).length}
+            />
+          )}
           {book && (
             <p role="status">
               {saved.available

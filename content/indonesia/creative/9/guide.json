@@ -1,0 +1,189 @@
+{
+  "id": 9,
+  "slug": "cerita-gulir-bawah-laut",
+  "title": "Bikin website sinematik yang ceritanya bergerak saat di-scroll",
+  "description": "Ganti narasi dan warna untuk membuat cerita tiga bab di bawah laut. Guliran pembaca menggerakkan pari dan membuka pemandangan kota.",
+  "category": "web",
+  "tags": [
+    "scroll",
+    "paralaks",
+    "web",
+    "sinematik"
+  ],
+  "difficulty": "Beginner",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "alur.txt dan tiga bab",
+    "Siapkan tiga kalimat dengan satu kejadian setiap bab. Baca urutan pose di alur.txt."
+  ],
+  "outputs": [
+    "HTML"
+  ],
+  "preview": "Bab pembuka Selat Sunyi. Semua elemen air, pari dan menara berupa ilustrasi SVG berlapis.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, judul bab pertama diganti dan terbaca di file baru. Navigasi dua bab serta Mode ringan diuji juga pada contoh. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Siapkan tiga kalimat dengan satu kejadian setiap bab. Baca urutan pose di alur.txt.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab. Pilih Lihat hasil lalu Unduh hasil. Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
+    "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
+  ],
+  "variables": {
+    "CERITA": "Selat Sunyi",
+    "TOKOH": "pari"
+  },
+  "steps": [
+    {
+      "title": "Tentukan tiga titik cerita",
+      "purpose": "Gerakan punya tujuan kalau posisi awal dan akhirnya jelas.",
+      "tool": "Browser",
+      "input": "alur.txt dan tiga bab",
+      "actions": [
+        "Baca alur.txt. Buka halaman dan tekan Turun dua kali. Catat urutan permukaan, arus dan kota.",
+        "Tulis tiga pasangan judul dan kalimat pendek. Selaraskan tiap kalimat dengan perubahan gambar."
+      ],
+      "prompt": "Susun tiga bab {{CERITA}} dengan {{TOKOH}} sebagai penunjuk arah. Untuk posisi 0%, 50% dan 100%, beri judul maksimal tiga kata, satu aksi terlihat dan satu petunjuk visual menuju bab berikutnya.",
+      "output": "Tiga bab berurutan",
+      "check": "Judul dan tindakan subjek saling mendukung di ketiga posisi.",
+      "fix": "Pangkas deskripsi yang menutupi subjek di HP sebelum mengubah ukuran gambar."
+    },
+    {
+      "title": "Pisahkan jarak tiap lapisan",
+      "purpose": "Ombak dan istana perlu bergerak dengan kecepatan berbeda untuk memberi kesan turun.",
+      "tool": "Browser",
+      "input": "Tiga bab berurutan",
+      "actions": [
+        "Perhatikan ombak yang naik saat lo menggulir dan menara yang muncul dari bawah. Pari mengecil di antara keduanya.",
+        "Berhenti di bab tengah. Pastikan ujung menara mulai terlihat, lalu periksa bab terakhir. Gerak acuan ombak 360 unit dan kota 465 unit."
+      ],
+      "prompt": "Baca transform {{TOKOH}} dan dua bidang di sekitarnya. Hitung offset ketiganya pada setengah perjalanan. Sarankan satu perubahan yang mengurangi tabrakan visual tanpa mengubah judul.",
+      "output": "Komposisi tiga jarak",
+      "check": "Pari masih bisa dikenali ketika menara mulai muncul.",
+      "fix": "Kalau pari tenggelam di antara menara, naikkan posisi vertikal pari pada bab terakhir."
+    },
+    {
+      "title": "Hubungkan ke guliran",
+      "purpose": "Bab perlu sama saat pembaca maju atau mundur.",
+      "tool": "Browser",
+      "input": "Komposisi tiga jarak",
+      "actions": [
+        "Pertahankan main setinggi 340vh dan section sticky di atas layar. Nilai p berasal dari posisi gulir dibagi jarak gulir maksimum dan dibatasi 0 sampai 1.",
+        "Tarik bilah gulir ke tengah. Tekan Naik lalu Turun. Math.round atas dua kali p memilih indeks yang sama di kedua arah."
+      ],
+      "prompt": "Uji rumus bab {{CERITA}} saat gulir maju, mundur dan ketika viewport berganti tinggi. Beri nilai batas tiap indeks dan titik yang berisiko melompat.",
+      "output": "Navigasi bolak-balik",
+      "check": "Posisi tengah selalu memunculkan Arus biru. Di bab akhir tombol Turun nonaktif.",
+      "fix": "Kalau ditanam di halaman lain, ukur posisi awal dan tinggi pembungkus cerita saja."
+    },
+    {
+      "title": "Siapkan versi HP",
+      "purpose": "Sebagian pembaca perlu mengikuti cerita tanpa gerak berkelanjutan.",
+      "tool": "Browser",
+      "input": "Navigasi bolak-balik",
+      "actions": [
+        "Buka ulang di lebar 360 piksel. Mode ringan aktif sejak halaman dimuat jika lebar maksimal 620 piksel atau perangkat meminta pengurangan gerak. Tekan tombol mode untuk membandingkan.",
+        "Pakai Tab dan Enter sampai akhir. Periksa judul pendek, tombol dan kontras di ketiga pose."
+      ],
+      "prompt": "Periksa versi HP {{CERITA}}. Tandai posisi yang gagal menampilkan {{TOKOH}}, arah navigasi atau judul. Beri tes keyboard untuk tiap bab.",
+      "output": "Cerita dengan dua mode",
+      "check": "Mode ringan meniadakan buih dan mengunci gerak ke tiga pose.",
+      "fix": "Jika tombol menutupi teks, kurangi tinggi judul pada layar pendek dan pertahankan kontrol."
+    },
+    {
+      "title": "Isi perjalanan baru",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Beri pembaca satu kalimat per bab. Lihat hasil lalu gulir di dalam bingkai. Gunakan Turun dan Naik untuk berpindah bab.",
+      "tool": "Browser",
+      "input": "Cerita dengan dua mode",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Ganti judul cerita, warna air dan tiga pasang judul serta kalimat bab.",
+        "Pakai urutan Permukaan, Pusaran dan Kota sebagai latihan. Buat judul maksimal 20 karakter dan kalimat maksimal 96 karakter per bab.",
+        "Pilih warna air yang menjaga teks krem tetap terbaca. Di pratinjau, gulir di atas ilustrasi. Coba juga tombol bawah.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Uji kesinambungan {{CERITA}} pada tiga pose. Pertahankan {{TOKOH}} sebagai penunjuk. Balas tiga judul maksimal 20 karakter dan tiga kalimat maksimal 96 karakter.",
+      "output": "Pratinjau selam.html",
+      "check": "Tiap pergantian bab mengganti judul dan kalimat secara bersamaan. Semua tombol tetap terbaca di HP.",
+      "fix": "Pendekkan kalimat yang menutupi pari atau pilih biru lebih gelap."
+    },
+    {
+      "title": "Ekspor dan buka selam.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau selam.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk selam-proyek.html. Tekan Unduh hasil untuk selam.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin selam.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk selam.html milik {{CERITA}}. Fokus pada {{TOKOH}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Tiap pergantian bab mengganti judul dan kalimat secara bersamaan. Semua tombol tetap terbaca di HP.",
+      "output": "selam.html",
+      "check": "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
+      "fix": "Buka selam-proyek.html lalu klik Buat versi lo. Pendekkan kalimat yang menutupi pari atau pilih biru lebih gelap. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Bab tidak berubah",
+      "cause": "Pembungkus setinggi satu layar",
+      "fix": "Pulihkan tinggi 340vh",
+      "fallback": "Pisahkan contoh ke halaman sendiri"
+    },
+    {
+      "symptom": "Teks samar",
+      "cause": "Judul menumpuk di atas air terang",
+      "fix": "Tambahkan bidang gelap lokal di belakang teks",
+      "fallback": "Pindahkan teks ke luar SVG"
+    },
+    {
+      "symptom": "Tidak ada gerak halus",
+      "cause": "Mode ringan aktif",
+      "fix": "Periksa tombol mode dan preferensi aksesibilitas",
+      "fallback": "Gunakan tombol bab"
+    }
+  ],
+  "delivery": [
+    "Buka selam.html. Turun dua kali sampai bab terakhir, lalu naik lagi dan bandingkan urutan ketiga judul.",
+    "Simpan selam-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Tiga bab memakai ilustrasi laut yang sama. Mode ringan mengganti animasi kontinu dengan perpindahan antarpose."
+  ],
+  "advanced": [
+    "Ubah hitungan bab menjadi panjang array dikurangi satu sebelum menambah bab. Uji ulang posisi awal, tengah dan akhir setelah perubahan."
+  ],
+  "sources": [
+    {
+      "title": "Perubahan posisi gulir",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event"
+    },
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "Mengikuti pengaturan gerak pengguna",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+    }
+  ],
+  "related": [
+    8,
+    13,
+    16
+  ]
+}

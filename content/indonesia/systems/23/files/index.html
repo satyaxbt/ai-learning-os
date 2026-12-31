@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resep poster kopi</title><style>
+:root{--bg:#f8ede0;--ink:#312522;--accent:#bd3d20;--paper:#fce3b6}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+canvas{width:min(100%,418px);justify-self:center;box-shadow:8px 8px #321914}input{display:block;width:100%}h1{font-family:Georgia}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 23</b><span>Skill desain / pratinjau cetak</span></header>
+<div class="grid"><div><h1>Resep poster kopi</h1><label>Nama menu<input id="menu" value="Kopi gula aren"></label><label>Harga<input id="harga" value="Rp18.000"></label><label>Catatan<input id="info" value="Sabtu mulai pukul 08.00"></label><button>Simpan poster</button><p id="pesan"></p><label>Tempel tiga baris dari skill<textarea id="baris" rows="3">Teh melati
+Rp12.500
+Minggu pukul 09.30</textarea></label><button id="isi">Pakai brief</button></div><canvas width="1080" height="1350"></canvas></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+const c=$('canvas'),g=c.getContext('2d');
+function gambar(){
+g.fillStyle='#ef5b33';g.fillRect(0,0,1080,1350);
+g.fillStyle='#ffeabf';g.beginPath();g.arc(540,595,380,0,Math.PI*2);g.fill();
+g.save();g.translate(520,585);g.rotate(-.22);g.lineWidth=55;g.strokeStyle='#341d1b';g.beginPath();g.arc(194,0,118,0,Math.PI*2);g.stroke();g.fillStyle='#341d1b';g.beginPath();g.roundRect(-255,-160,480,380,[10,10,120,120]);g.fill();g.fillStyle='#ef5b33';g.beginPath();g.ellipse(-15,-148,193,44,0,0,Math.PI*2);g.fill();g.restore();
+let gagal=false;
+for(const [id,y,size] of [['menu',148,112],['harga',1155,155],['info',1284,54]]){
+const s=$('#'+id).value;g.fillStyle='#321914';g.font='bold '+size+'px Arial';g.textAlign='center';
+gagal||=(id==='harga'&&!/^Rp\s?\d+(?:\.\d{3})*$/.test(s.trim()))||!s.trim()||g.measureText(s).width>946;g.fillText(s,540,y)}
+$('#pesan').textContent=gagal?'Cek teks kosong, lebar atau format harga Rp12.500.':'1080 × 1350 · Semua teks muat.';$('button').disabled=gagal;
+}
+$('#isi').onclick=()=>{
+const nilai=$('#baris').value.trim().split(/\r?\n/).map(x=>x.trim());
+['menu','harga','info'].forEach((id,i)=>$('#'+id).value=nilai[i]||'');
+if(nilai.length!==3)$('#harga').value='';
+gambar();
+if(!$('#harga').value)$('#pesan').textContent='Harga belum ada atau format bukan tiga baris. Tanyakan harga sebelum lanjut.';
+};
+document.oninput=e=>{if(e.target.id==='baris'){$('button').disabled=true;$('#pesan').textContent='Klik Pakai brief untuk memeriksa isian.'}else gambar()};gambar();$('button').onclick=()=>c.toBlob(b=>simpan('poster.png',b));
+</script></body></html>

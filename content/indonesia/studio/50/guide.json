@@ -1,0 +1,156 @@
+{
+  "id": 50,
+  "slug": "micro-saas-solo",
+  "title": "Bikin prototipe micro-SaaS untuk revisi video bertanda waktu",
+  "description": "Ubah komentar “bagian tadi dibesarin” menjadi catatan yang membawa editor ke detik tepat. Bandingkan dua ekspor sambil menyimpan koreksi per versi.",
+  "minutes": 120,
+  "category": "business",
+  "related": [
+    22,
+    53,
+    60
+  ],
+  "tags": [
+    "Ruang Revisi, aplikasi ulasan video",
+    "komentar pada waktu yang benar dan batas proyek gratis",
+    "micro saas",
+    "solo founder"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 20,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Dua ekspor video MP4 atau WebM dan catatan revisi"
+  ],
+  "outputs": [
+    "JSON",
+    "TXT"
+  ],
+  "preview": "Pemutar lokal dengan catatan yang bisa diklik pada detik kedua.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Pemutar melompat ke detik 2 setelah impor ulang. v2 menolak JSON v1 dan daftar tetap kosong.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Dua ekspor video MP4 atau WebM dan catatan revisi."
+  ],
+  "paths": [
+    "Pilih berkas per versi di perangkat sendiri. Unduh catatan sebelum menutup tab. Siapkan file video yang sama ketika mengimpor komentar.",
+    "Untuk bantuan Codex, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "Ruang Revisi, aplikasi ulasan video",
+    "TARGET": "komentar bertanda waktu yang bisa dibuka ulang per versi"
+  },
+  "steps": [
+    {
+      "title": "Pasang video pertama",
+      "purpose": "Waktu diambil dari posisi pemutar saat koreksi dibuat.",
+      "tool": "Browser dan editor teks",
+      "input": "Dua ekspor video MP4 atau WebM dan catatan revisi",
+      "actions": [
+        "Ekstrak kedua video. Pilih Versi 1 lalu muat v1.mp4 lewat pemilih berkas. Tunggu nama dan durasi sebelum memutar.",
+        "Di detik kedua klik Jeda dan catat. Tulis “Tahan label dua detik”, tekan Simpan di detik ini, lalu lanjutkan pemutaran."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa pemutar di index.html. Uji komentar setelah seek ke 2 detik dan sesudah pause. Tunjukkan apakah waktu yang diekspor sama dengan currentTime.",
+      "output": "Catatan pertama pada v1",
+      "check": "Klik catatan. Pemutar berhenti di adegan semula.",
+      "fix": "Jika durasi tidak muncul, uji file bawaan lalu ekspor video sendiri ke MP4 H.264."
+    },
+    {
+      "title": "Pisahkan koreksi per ekspor",
+      "purpose": "Perubahan durasi bisa menggeser adegan pada ekspor baru.",
+      "tool": "Browser dan editor teks",
+      "input": "Catatan pertama pada v1",
+      "actions": [
+        "Buka Kirim catatan ke editor. Unduh JSON dan TXT v1. Pilih Versi 2, muat v2.mp4 dan tambahkan koreksi yang berbeda.",
+        "Unduh catatan v2. Klik kedua tombol versi bergantian dan cocokkan teks, waktu serta nama file."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Bandingkan bentuk catatan JSON untuk v1 dan v2. Buat skenario perpindahan versi tanpa memindahkan teks yang belum disimpan ke video lain.",
+      "output": "Dua pasang catatan versi",
+      "check": "Satu catatan terlihat pada masing-masing versi tanpa saling menimpa.",
+      "fix": "Buka sesi baru untuk proyek lain setelah menyimpan semua unduhan."
+    },
+    {
+      "title": "Uji serah terima editor",
+      "purpose": "Editor perlu menemukan kembali posisi tanpa akses ke tab pembuat.",
+      "tool": "Browser dan editor teks",
+      "input": "Dua pasang catatan versi",
+      "actions": [
+        "Pada v2 coba muat catatan-v1.json melalui Buka catatan JSON. Catat penolakannya. Buka tab baru, muat ulang v1.mp4 dan pilih JSON v1 yang sama.",
+        "Klik komentar pertama. Muat lagi JSON yang sama, lalu hitung ulang jumlah komentar. Kirim hanya berkas yang sudah diizinkan melalui kanal pilihan sendiri."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Di tab baru, uji impor JSON cocok, versi keliru, catatan identik dan waktu melebihi durasi. Catat jumlah komentar sebelum serta sesudah setiap percobaan.",
+      "output": "Paket video dan catatan yang cocok",
+      "check": "Entri identik muncul sekali dan detik komentar bisa dicari tanpa mengetik angka.",
+      "fix": "Gunakan ekspor video yang sama persis. Nama, ukuran, durasi dan nomor versi diperiksa, tetapi tidak membuktikan kepemilikan."
+    },
+    {
+      "title": "Ukur manfaat sebelum membangun layanan",
+      "purpose": "Bandingkan waktu pencarian sebelum membangun fitur berbayar.",
+      "tool": "Browser dan editor teks",
+      "input": "Paket video dan catatan yang cocok",
+      "actions": [
+        "Minta editor menemukan tiga koreksi dari TXT. Catat detik pencarian dan salah posisi. Ulangi dengan tiga koreksi setara memakai JSON pada pemutar.",
+        "Simpan hasil sebagai uji.csv dengan kolom metode,nomor,detik,salah,komentar. Untuk eksperimen dua tim di server lokal, lihat workflow 60 sebelum merancang akses produksi."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Dari uji.csv hitung median waktu pencarian dan salah posisi per metode. Tunjukkan jumlah percobaan dan pengaruh urutan. Hindari generalisasi bila sampel terlalu sedikit.",
+      "output": "Pemutar revisi lokal, arsip catatan dan hasil uji",
+      "check": "Semua koreksi bisa direproduksi setelah tab pertama ditutup.",
+      "fix": "Jika masih lambat, amati apakah hambatannya ada di pemilihan versi atau di navigasi catatan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Catatan lama muncul di versi baru",
+      "cause": "Filter hanya memakai nama proyek",
+      "fix": "Masukkan ID versi dalam setiap pencarian.",
+      "fallback": "Pakai ruang terpisah per versi."
+    },
+    {
+      "symptom": "Impor komentar ditolak",
+      "cause": "Nama, versi, ukuran atau durasi berbeda.",
+      "fix": "Pilih versi dan berkas video asli yang dipakai pembuat komentar.",
+      "fallback": "Gunakan waktu dalam TXT sebagai panduan setelah memeriksa kecocokan adegan."
+    },
+    {
+      "symptom": "Pengguna bingung memberi komentar",
+      "cause": "Tombol jauh dari pemutar",
+      "fix": "Pindahkan tombol Catat ke dekat jeda dan uji ulang.",
+      "fallback": "Batasi percobaan pada satu video bersama editor."
+    }
+  ],
+  "delivery": [
+    "Klik catatan untuk kembali ke adegan. catatan-v1.json bisa diimpor pada video yang cocok, sedangkan v2 menyimpan daftar terpisah.",
+    "Semua koreksi bisa direproduksi setelah tab pertama ditutup.",
+    "Prototipe berjalan lokal. Belum ada penyimpanan daring, akun, penagihan atau tautan bersama."
+  ],
+  "advanced": [
+    "Sebelum rilis terbatas, uji pencabutan akses, penghapusan video dan kuota penyimpanan bersama pemilik proyek."
+  ],
+  "sources": [
+    {
+      "title": "Membaca waktu pemutaran video",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/currentTime"
+    },
+    {
+      "title": "Pembayaran dalam mode pengujian",
+      "url": "https://docs.stripe.com/testing"
+    },
+    {
+      "title": "Codex untuk proyek lokal",
+      "url": "https://developers.openai.com/codex/quickstart/"
+    }
+  ]
+}

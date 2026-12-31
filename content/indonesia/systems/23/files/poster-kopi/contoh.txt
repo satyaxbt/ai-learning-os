@@ -1,0 +1,8 @@
+Latihan A
+Kopi gula aren, Rp18.000, Sabtu mulai pukul 08.00
+
+Latihan B
+Teh melati, Rp12.500, Minggu pukul 09.30
+
+Uji negatif
+Susu kurma, Senin sore. Jangan isi harga sendiri.

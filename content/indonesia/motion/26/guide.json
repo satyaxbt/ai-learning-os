@@ -1,0 +1,233 @@
+{
+  "id": 26,
+  "slug": "video-afiliasi-shopee-foto",
+  "title": "Bikin video affiliate Shopee dari foto produk tanpa beli barangnya",
+  "description": "Bikin draf promosi 20 detik dari satu foto produk berizin. Susun tiga potongan, tampilkan hubungan afiliasi dan cek tiap klaim sebelum dikirim ke penjual.",
+  "category": "video",
+  "tags": [
+    "Shopee",
+    "Affiliate",
+    "Foto produk",
+    "9:16"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Kling AI"
+  ],
+  "setup": 20,
+  "minutes": 50,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk render lokal. Jika memakai ChatGPT atau Kling AI, periksa paket, kuota dan biaya per percobaan di akun sebelum lanjut.",
+  "paid": false,
+  "subscriptions": "Contoh lokal tanpa akun. Akun dan hak penggunaan komersial diperlukan sesuai layanan eksternal pilihan lo. Cek Billing Rules Kling sebelum membuat klip.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Foto asli berizin dalam JPG atau PNG",
+    "Catatan penjual",
+    "Bukti izin"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Tiga frame iklan latihan dari foto cangkir Douglas Perkins berlisensi CC0. Tidak ada produk Shopee yang diuji.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Foto cangkir CC0 dipasang di browser dan dirender ke MP4 20 detik. Jalur latar bergerak diuji dengan MP4 gradasi lokal. Kling AI, pembuatan gambar eksternal dan pengiriman afiliasi belum dilakukan.",
+  "prerequisites": [
+    "Baca bukti.csv dan naskah.txt. Foto cangkir CC0 hanya untuk latihan. Untuk produk lain minta izin pemilik untuk foto, merek dan pemakaian promosi. Cek varian serta program afiliasi terkait sebelum menerbitkan.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Gunakan foto latihan CC0 dan naskah lokal untuk membuat MP4 tanpa akun. Untuk materi jualan, gunakan file asli penjual yang sesuai barang dan diizinkan untuk promosi.",
+    "Pakai ChatGPT untuk ide karakter pemandu fiktif, naskah dan urutan. Kling AI opsional untuk menggerakkan latar. Render menaruh foto produk terpisah di atas latar agar label tidak digambar ulang."
+  ],
+  "variables": {
+    "PROYEK": "Cangkir putih",
+    "DETAIL": "gagang melengkung yang terlihat di kiri foto"
+  },
+  "steps": [
+    {
+      "title": "Pisahkan bukti dari asumsi",
+      "purpose": "Orang harus bisa membedakan tampilan produk dari pengalaman pribadi.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Foto asli berizin dalam JPG atau PNG",
+      "actions": [
+        "Buka bukti.csv. Catat pemilik gambar, batas izin, sumber perincian dan waktu pemeriksaan. Pakai satu fitur yang bisa ditunjuk di foto. Hapus klaim daya tahan, rasa dan hasil pakai tanpa bukti.",
+        "Isi naskah.txt dengan tiga kalimat untuk detik 0, 5 dan 13. Pakai potongan.csv untuk batas frame 0, 120, 312 dan 480. Ringkas kalimat menjadi nama, detail dan catatan di iklan.json. Teks label menjelaskan jenis visual. Isi FOTO PRODUK untuk foto asli. Jika latar dibuat AI, isi LATAR AI • FOTO PRODUK."
+      ],
+      "prompt": "Usulkan satu karakter pemandu fiktif dan tiga kalimat pendek untuk {{PROYEK}} dari bukti {{DETAIL}}. Pakai batas 0, 5 dan 13 detik. Jangan menambah testimoni, harga atau klaim hasil. Tandai hubungan afiliasi dan tulis pengungkapan AI bila visual memakai AI.",
+      "output": "Naskah dan bukti",
+      "check": "Fitur yang disebut benar-benar terlihat atau tertulis di materi penjual.",
+      "fix": "Ganti klaim yang belum jelas dengan ajakan memeriksa varian di etalase.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Siapkan latar tanpa produk",
+      "purpose": "Pisahkan pembuatan gambar AI dari label kemasan.",
+      "tool": "Browser",
+      "input": "Naskah dan bukti",
+      "actions": [
+        "Gunakan produk.jpg bawaan untuk latihan. Bila lo punya foto lain, ganti dengan JPG bernama produk.jpg. Bila file PNG, pindahkan JPG contoh ke tempat lain lalu taruh produk.png sebagai satu-satunya foto. Gunakan nama ekstensi yang sesuai format.",
+        "Latar bawaan berupa bidang warna dari kode. Untuk alternatif, buat latar kosong memakai prompt berikut di ChatGPT Images. Simpan PNG 720 × 1280 sebagai latar.png di folder yang sama. Bila memakai produk potongan, cek tepi transparan terhadap latar terang dan gelap.",
+        "Untuk latar bergerak, opsi Kling ada di tips lanjutan. Uji tanpa akun dengan menyalin contoh/latar.mp4 ke samping render.mjs. Gunakan satu latar saja. Latar bergerak baru terlihat pada MP4 hasil render. Tenangkan gerak di sekitar label."
+      ],
+      "prompt": "Buat satu latar 9:16 untuk {{PROYEK}}. Meja warna madu di bawah, cahaya lembut dari kiri, bagian tengah kosong. Jangan gambar produk, logo, manusia, label, harga atau tulisan. Sisakan ruang untuk {{DETAIL}} yang akan dipasang terpisah.",
+      "output": "Satu produk.jpg atau produk.png, ditambah latar.png atau latar.mp4 bila perlu",
+      "check": "Hanya foto produk yang membawa tulisan merek.",
+      "fix": "Bila latar AI memunculkan barang atau label tambahan, pakai latar bawaan."
+    },
+    {
+      "title": "Atur gerak tanpa mengubah label",
+      "purpose": "Satu skala seragam menjaga rasio kemasan.",
+      "tool": "Browser",
+      "input": "Satu produk.jpg atau produk.png, ditambah latar.png atau latar.mp4 bila perlu",
+      "actions": [
+        "Buka index.html. Pilih Produk, pilih Latar jika ada dan klik Muat iklan.json. Cek teks Data siap. Foto maju dari skala 1 ke 1,16 selama lima detik. Gambar ditahan hingga detik 13 lalu mundur. Cek kontur di frame 0 dan 175.",
+        "Saat render, skrip membaca satu produk.jpg atau produk.png, iklan.json dan latar.png atau latar.mp4 jika ada. Taruh semua di samping render.mjs. Jika memakai latar.mp4, skrip mengulang gambar hingga 20 detik tanpa suara latar dan menyimpan 480 JPEG perantara di folder bingkai-hasil."
+      ],
+      "prompt": "Bandingkan frame 0 dan 175 dari {{PROYEK}} dengan foto resmi. Periksa kontur, warna, tulisan asli dan {{DETAIL}}. Jangan menyimpulkan performa barang.",
+      "output": "Tata letak vertikal",
+      "check": "Tulisan merek masih berasal dari foto awal.",
+      "fix": "Gunakan PNG beresolusi lebih tinggi bila huruf pecah."
+    },
+    {
+      "title": "Baca sebagai calon pembeli",
+      "purpose": "Keterangan afiliasi jangan hilang saat barang bergerak.",
+      "tool": "Browser",
+      "input": "Tata letak vertikal",
+      "actions": [
+        "Periksa KONTEN AFILIASI dan label asal visual di bagian atas serta Bukan ulasan pemakaian di bawah. Baca ketiga teks pada layar HP. Cocokkan ukuran dan varian dengan etalase terbaru. Jangan menyatakan aksesori di foto ikut dijual tanpa bukti.",
+        "Periksa aturan program di sumber resmi dan persetujuan pemilik foto. Jangan mengirim atau menerbitkan dari skrip ini.",
+        "Kalau memakai latar atau karakter AI, ubah label di iklan.json menjadi VISUALISASI AI. Pastikan tulisan KONTEN AFILIASI tetap terlihat. Jangan gunakan foto stok untuk mengiklankan varian yang berbeda."
+      ],
+      "prompt": "Tinjau {{PROYEK}} sebagai draf promosi. Pisahkan informasi terverifikasi, konten afiliasi dan visualisasi AI. Tandai kalimat yang memberi kesan penulis pernah memakai produk.",
+      "output": "Draf untuk persetujuan",
+      "check": "Teks pengungkapan terlihat sepanjang klip.",
+      "fix": "Geser tulisan ke area aman bila tertutup kontrol aplikasi."
+    },
+    {
+      "title": "Render 20 detik dan cek hasilnya",
+      "purpose": "Bandingkan foto di video dengan file asli sebelum menyerahkan draf.",
+      "input": "Draf untuk persetujuan",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Simpan index.html lalu jalankan perintah di bawah dari foldernya. Angka setelah render.mjs memilih versi, mulai dari 0. Tiap frame digambar lagi pada 24 fps, jadi hasil ekspor tidak bergantung pada lancarnya pratinjau.",
+        "Putar MP4 dan bandingkan frame 175 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+      ],
+      "command": "node render.mjs 0 hasil.mp4",
+      "prompt": "Audit video {{PROYEK}} dan foto asli. Cocokkan {{DETAIL}}, tampilan afiliasi, batas detik 5 dan 13, serta ajakan memeriksa etalase. Tunjukkan klaim tanpa bukti.",
+      "output": "hasil.mp4",
+      "check": "480 frame selama 20 detik. Foto dan teks iklan sesuai varian yang diminta.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–5 dtk",
+      "visual": "Produk utuh",
+      "camera": "Frontal",
+      "motion": "Maju 16 persen",
+      "audio": "Bisu",
+      "prompt": "Kenalkan {{PROYEK}} memakai lapisan asli dengan dua pengungkapan tetap."
+    },
+    {
+      "time": "5–13 dtk",
+      "visual": "Satu fitur",
+      "camera": "Tahan skala",
+      "motion": "Teks berganti",
+      "audio": "Tanpa testimoni",
+      "prompt": "Perlihatkan {{DETAIL}} sesuai foto. Pertahankan tulisan penjual."
+    },
+    {
+      "time": "13–20 dtk",
+      "visual": "Ajakan mengecek etalase",
+      "camera": "Frontal",
+      "motion": "Mundur lalu diam",
+      "audio": "Jeda",
+      "prompt": "Akhiri {{PROYEK}} dengan ajakan mengecek ukuran, tanpa janji hasil."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Cangkir contoh masih muncul",
+      "cause": "Foto baru hanya dipilih di browser",
+      "fix": "Ganti produk.jpg atau simpan produk.png dan pindahkan JPG contoh ke folder lain.",
+      "fallback": "Muat foto penjual sekali lagi di index.html dan cek nama file sebelum render."
+    },
+    {
+      "symptom": "Ada persegi putih",
+      "cause": "Gambar belum transparan",
+      "fix": "Minta PNG potongan resmi.",
+      "fallback": "Gunakan latar putih rata."
+    },
+    {
+      "symptom": "Narasi terdengar seperti ulasan",
+      "cause": "Naskah memakai pengalaman orang pertama",
+      "fix": "Ganti dengan deskripsi yang terlihat.",
+      "fallback": "Hilangkan narasi dan gunakan teks faktual."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 720 × 1280 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Kirim MP4 untuk pemeriksaan internal beserta bukti.csv. Jangan menyertakan izin privat dalam unduhan publik atau menerbitkan tanpa persetujuan.",
+    "Untuk menambah narasi sendiri, rekam naskah 20 detik ke suara.wav lalu jalankan node suara.mjs hasil.mp4 suara.wav promosi.mp4. Dengarkan sambil memeriksa apakah fitur yang disebut sedang terlihat."
+  ],
+  "advanced": [
+    "Untuk latar bergerak di Kling AI, buka Video Generation. Masukkan gambar latar kosong sebagai referensi bila akun lo mendukung, tanpa foto produk atau tulisan. Minta gerakan yang tetap di pinggir dan pusat bingkai kosong. Pilih 9:16 bila tersedia. Periksa biaya, izin promosi, ketentuan watermark dan durasi sebelum menekan Generate.",
+    "Contoh arahan untuk Kling AI — Kamera terkunci di depan meja warna madu. Bayangan daun di ujung kanan bergerak pelan lalu kembali ke posisi awal. Tengah gambar tetap polos dan terang. Tanpa barang, tulisan, logo, orang, musik atau suara.",
+    "Jika hasil aman dipakai, unduh MP4 dengan fitur akun dan simpan sebagai latar.mp4. Keluarkan latar.png dari folder render. Isi VISUALISASI AI di label. Jalankan node render.mjs 0 visual.mp4. Periksa sambungan ulang dan label. Bila posisi putaran mengganggu, kembali ke latar diam.",
+    "Pisahkan satu folder per varian. Minta pemilik foto menyetujui tangkapan frame terdekat sebelum mengekspor semua varian."
+  ],
+  "sources": [
+    {
+      "title": "Kling AI · Video Generation dan aset referensi",
+      "url": "https://app.klingai.com/llms.txt"
+    },
+    {
+      "title": "Douglas Perkins · Coffee and white saucer · CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Coffee_and_white_saucer.jpg"
+    },
+    {
+      "title": "Shopee · Ketentuan program",
+      "url": "https://help.shopee.co.id/portal/4/article/71217?previousPage=other+articles"
+    },
+    {
+      "title": "Shopee · Pengantar afiliasi",
+      "url": "https://help.shopee.co.id/portal/4/article/72053"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    6,
+    35,
+    41
+  ]
+}

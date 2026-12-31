@@ -1,0 +1,192 @@
+{
+  "id": 20,
+  "slug": "dua-puluh-gaya-logo",
+  "title": "Eksplorasi satu logo dalam 20 gaya visual",
+  "description": "Pakai kontur logo sendiri di 20 versi grafis. Simpan seluruh papan sebagai SVG atau ambil petak yang dipilih.",
+  "category": "design",
+  "tags": [
+    "logo",
+    "material",
+    "eksplorasi",
+    "SVG"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT",
+    "Codex"
+  ],
+  "setup": 3,
+  "minutes": 35,
+  "processing": "Perubahan terlihat sesudah lo menekan Lihat hasil. Waktu muat dan ukuran unduhan mengikuti bahan yang dipakai.",
+  "cost": "Rp0 per percobaan lokal dengan perangkat dan bahan sendiri.",
+  "paid": false,
+  "subscriptions": "Tanpa langganan untuk contoh lokal. ChatGPT dan Codex opsional, mengikuti akses dan batas akun lo. Contoh ini tidak memanggil API.",
+  "hardware": "Laptop atau PC dengan Chrome versi terbaru. Sediakan ruang 60 MB atau lebih untuk salinan proyek dan media.",
+  "coding": false,
+  "inputs": [
+    "pijar.svg dan bentuk logo orisinal",
+    "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya."
+  ],
+  "outputs": [
+    "SVG",
+    "HTML"
+  ],
+  "preview": "Papan empat kolom lima baris dengan satu siluet Pijar dalam 20 perlakuan grafis. Kaca dan bordir adalah interpretasi vektor.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dari salinan baru di Chrome, tag SVG mentah ditolak. Logo wajik baru muncul pada 20 petak ekspor dengan bayangannya. Lebar papan SVG 1000 piksel. Versi proyek dan hasil mandiri dibuka ulang. Pengujian memakai lebar 1280 dan 360 piksel di desktop. Perangkat fisik lain dan keluaran AI belum diuji.",
+  "prerequisites": [
+    "Ekstrak ZIP ke folder baru, lalu klik dua kali index.html. Lo bisa langsung mencoba contoh di halaman awal. Pakai tombol Buat versi lo untuk mengubahnya tanpa mengedit kode.",
+    "Siapkan logo orisinal berupa satu jalur tertutup pada bidang 100 × 100. Buka pijar.svg di editor teks untuk melihat contohnya.",
+    "Gunakan bahan sendiri atau berizin. Semua isian diproses di browser. Pakai prompt hanya jika butuh bantuan tambahan. Hapus nama pribadi dan data sensitif sebelum berbagi dengan AI."
+  ],
+  "paths": [
+    "Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis. Pilih Lihat hasil lalu Unduh hasil. Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
+    "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik."
+  ],
+  "variables": {
+    "LOGO": "Pijar",
+    "GAYA": "Enamel, Kaca, Bordir"
+  },
+  "steps": [
+    {
+      "title": "Bekukan bentuk dasar",
+      "purpose": "Setiap variasi perlu dibandingkan terhadap siluet yang sama.",
+      "tool": "Browser",
+      "input": "pijar.svg dan bentuk logo orisinal",
+      "actions": [
+        "Buka pijar.svg memakai editor teks. Temukan atribut d di elemen path. Salin bentuk ini ke catatan untuk melihat format data.",
+        "Tentukan bagian bentuk yang harus dipertahankan. Periksa rongga dan sudut runcing ketika dibandingkan dengan versi kertas dan enamel."
+      ],
+      "prompt": "Analisis bentuk {{LOGO}}. Tunjukkan ruang negatif dan tepi yang tidak boleh berubah ketika gaya {{GAYA}} diterapkan. Jangan menggambar ulang bentuk atau menambah elemen identitas.",
+      "output": "Siluet terkunci",
+      "check": "Keempat sudut dan rongga logo tidak berubah antarpetak.",
+      "fix": "Kalau logo terlalu kecil, normalkan koordinat sumber di salinan sebelum menerapkannya ke semua gaya."
+    },
+    {
+      "title": "Kelompokkan dua puluh variasi",
+      "purpose": "Nama material saja tidak memberi perbedaan yang bisa dinilai.",
+      "tool": "Browser",
+      "input": "Siluet terkunci",
+      "actions": [
+        "Periksa array nama dan warna. Masing-masing berisi 20 nilai. Daftar corak mengatur pola berulang dan kilau memilih gradien. Enamel memiliki garis tepi lebih tebal, sedangkan Bordir memakai garis terputus.",
+        "Di desktop baca empat kolom dan lima baris. Di HP papan menjadi dua kolom dengan urutan tetap. Catat dua gaya yang paling sulit dibedakan."
+      ],
+      "prompt": "Kelompokkan 20 variasi {{LOGO}} menurut isian, kontur dan tekstur. Bandingkan {{GAYA}} dengan kriteria yang sama. Sebutkan pasangan paling serupa dan alasan visualnya.",
+      "output": "Peta perlakuan grafis",
+      "check": "Setiap petak punya nama dan logo di skala yang sama.",
+      "fix": "Kalau dua hasil terlalu serupa, ubah arah pola atau kontras satu indeks. Jangan mengubah path."
+    },
+    {
+      "title": "Periksa pada ukuran pemakaian",
+      "purpose": "Efek yang terlihat di papan bisa menghilang di avatar kecil.",
+      "tool": "Browser",
+      "input": "Peta perlakuan grafis",
+      "actions": [
+        "Klik Enamel, Kaca dan Bordir. Buka tiga SVG yang terunduh. Pasang masing-masing pada bidang yang sama di halaman uji dan bandingkan saat lebar petak 250 dan 125 piksel.",
+        "Buka file sebagai teks. Bandingkan d pada path utama dengan sumber. Abaikan jalur tambahan di definisi pola dan bayangan."
+      ],
+      "prompt": "Tinjau keluaran {{GAYA}} untuk {{LOGO}} pada dua ukuran. Nilai keterbacaan dan kesetiaan bentuk per versi. Jangan menyatakan kelayakan produksi fisik tanpa uji bahan.",
+      "output": "Tiga bukti pembanding",
+      "check": "Kontur utama identik. Rongga dan tepi tidak lenyap saat ukuran turun.",
+      "fix": "Kalau tekstur membentuk garis palsu, sederhanakan isian atau gunakan versi tanpa pola."
+    },
+    {
+      "title": "Kemas pilihan yang berguna",
+      "purpose": "Penerima perlu tahu pilihan untuk layar dan mana yang perlu diuji lagi.",
+      "tool": "Browser",
+      "input": "Tiga bukti pembanding",
+      "actions": [
+        "Klik satu gaya yang ingin dikirim. File dimulai dengan logo- lalu nama gaya, misalnya logo-Enamel.svg. Tiap petak menyertakan latar dan bayangan.",
+        "Klik Unduh papan SVG untuk menyimpan semua gaya di papan-logo.svg. Buka file sendiri. Periksa empat kolom dan lima baris. Simpan sumber bentuk tanpa efek secara terpisah."
+      ],
+      "prompt": "Buat daftar aset {{LOGO}} berisi nama file, tujuan pemakaian, status cek bentuk dan uji tambahan. Tandai setiap material sebagai interpretasi grafis.",
+      "output": "Paket variasi logo",
+      "check": "Setiap file terbuka mandiri dan tidak mengandalkan gambar lain.",
+      "fix": "Jika gradien hilang, periksa kecocokan ID definisi dengan url pada fill."
+    },
+    {
+      "title": "Ganti Pijar dengan tanda lo",
+      "purpose": "Isi versi milik lo dengan bahan yang sudah disiapkan. Buka pijar.svg di editor teks untuk melihat contoh. Salin isi tanda kutip setelah d= dari satu path tertutup berskala 0–100. Jangan sertakan tag, transformasi atau kode lain.",
+      "tool": "Browser",
+      "input": "Paket variasi logo",
+      "actions": [
+        "Kembali ke halaman utama index.html. Tekan Buat versi lo pada bilah paling atas. Beri nama papan lalu tempel isi atribut d dari satu path logo tertutup di bidang 100 × 100. Pilih warna garis.",
+        "Buka SVG sumber di editor teks dan cari path d=. Salin isi di antara tanda kutip setelah d=. Jangan sertakan tag lengkap, efek atau transformasi. Nilai harus dimulai M dan ditutup Z.",
+        "Kalau belum punya sumber, pakai M50 5L95 50L50 95L5 50Z. Ini wajik yang dibuat dari empat sudut. Pilih garis gelap untuk petak terang dan garis terang untuk petak gelap.",
+        "Bandingkan dua hasil yang punya pola rapat dengan satu bentuk datar. Periksa apakah lekukan dan rongga masih bisa dibaca pada lebar sempit.",
+        "Klik Lihat hasil. Uji di dalam bingkai. Gunakan Ubah lagi jika ada yang meleset. Simpan sebelum memuat ulang atau menutup tab."
+      ],
+      "prompt": "Periksa nilai d untuk {{LOGO}}. Tunjukkan perintah yang keluar dari bidang 100 × 100, penutupan bentuk dan risiko garis tebal pada {{GAYA}}. Jangan mengubah identitas logo tanpa izin.",
+      "output": "Pratinjau papan-logo.html",
+      "check": "Semua kartu memakai tanda baru. Bentuk dasar sama dan tidak terpotong di tepi petak.",
+      "fix": "Jika viewBox sumber lebih besar, samakan skala koordinat sebelum menempel. Coba wajik dulu untuk memisahkan masalah templat dari data logo."
+    },
+    {
+      "title": "Ekspor dan buka papan-logo.html",
+      "purpose": "Pisahkan file kerja dari versi yang akan dipakai.",
+      "tool": "Browser",
+      "input": "Pratinjau papan-logo.html",
+      "actions": [
+        "Di bagian bawah editor, tekan Simpan proyek untuk papan-logo-proyek.html. Tekan Unduh hasil untuk papan-logo.html. Kalau browser memblokir unduhan ganda, ulangi tombol kedua setelah berkas pertama tersimpan.",
+        "Buka folder Unduhan. Salin papan-logo.html ke folder kosong. Matikan koneksi dan buka file itu di tab baru. Bilah Buat versi lo hanya muncul di versi proyek.",
+        "Buka papan-logo.svg sebagai gambar. Bandingkan versi Bordir dan Kaca dengan dua file kartu tunggal yang diunduh.",
+        "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri."
+      ],
+      "prompt": "Siapkan pemeriksaan akhir untuk papan-logo.html milik {{LOGO}}. Fokus pada {{GAYA}}. Susun langkah uji tanpa jaringan dan bedakan hasil yang lo lihat dari dugaan. Periksa juga syarat ini. Semua kartu memakai tanda baru. Bentuk dasar sama dan tidak terpotong di tepi petak.",
+      "output": "papan-logo.html dan papan-logo.svg",
+      "check": "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
+      "fix": "Buka papan-logo-proyek.html lalu klik Buat versi lo. Jika viewBox sumber lebih besar, samakan skala koordinat sebelum menempel. Coba wajik dulu untuk memisahkan masalah templat dari data logo. Ulangi Unduh hasil dan buka salinan terbaru."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Logo keluar kotak",
+      "cause": "Koordinat tidak dinormalisasi",
+      "fix": "Gunakan viewBox dasar 100 × 100",
+      "fallback": "Kembali ke Pijar"
+    },
+    {
+      "symptom": "Corak hilang",
+      "cause": "ID pola berbeda dari referensi",
+      "fix": "Samakan ID berdasarkan indeks",
+      "fallback": "Pakai isian tunggal"
+    },
+    {
+      "symptom": "Bordir terlihat putus berlebihan",
+      "cause": "Jarak dash terlalu besar",
+      "fix": "Kurangi nilai jarak kedua",
+      "fallback": "Gunakan tepi utuh di ukuran kecil"
+    }
+  ],
+  "delivery": [
+    "Buka papan-logo.html dan tekan Unduh papan SVG. Periksa 20 versi pada papan-logo.svg. Klik satu petak untuk mengunduh SVG tersendiri.",
+    "Simpan papan-logo-proyek.html sebagai berkas kerja. Untuk membuat revisi, buka proyek itu dan pilih Buat versi lo. Beri nomor versi pada hasil unduhan supaya file lama tidak tertimpa.",
+    "Sumber harus berupa data path yang sudah diskalakan. Kaca dan bordir adalah interpretasi grafis. Belum ada uji produksi fisik."
+  ],
+  "advanced": [
+    "Tambahkan pengujian skala otomatis dengan dua ukuran petak. Buat perbandingan siluet memakai fill tunggal untuk menghindari salah baca akibat bayangan."
+  ],
+  "sources": [
+    {
+      "title": "Gambar vektor SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch"
+    },
+    {
+      "title": "Koordinat SVG dan viewBox",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox"
+    },
+    {
+      "title": "URL sementara untuk berkas lokal",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"
+    }
+  ],
+  "related": [
+    6,
+    19,
+    21
+  ]
+}

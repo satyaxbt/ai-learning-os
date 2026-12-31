@@ -1,0 +1,235 @@
+{
+  "id": 27,
+  "slug": "dokumenter-kota-lama-semarang",
+  "title": "Bikin dokumenter pendek sejarah Indonesia dengan AI",
+  "description": "Susun dokumenter satu menit tentang Gereja Blenduk di Kota Lama Semarang. Kaitkan setiap klaim ke sumber dan bedakan bangunan awal dari tahap pemugaran.",
+  "category": "video",
+  "tags": [
+    "Dokumenter",
+    "Sejarah Indonesia",
+    "Semarang"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 95,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Dua sumber sejarah",
+    "Teks narasi",
+    "Ilustrasi"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Kartu pemugaran dari animasi 60 detik. Gambar bangunan adalah tafsir grafis, bukan foto atau rekonstruksi terukur.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Render 1.440 frame pada 24 fps dan penggabungan dengan audio uji 60 detik berhasil. Gedung digambar secara skematis. Tidak ada arsip visual maupun rekaman narator. Gunakan suara sendiri untuk versi bernarasi.",
+  "prerequisites": [
+    "Baca sumber A dari Pemkot Semarang dan B dari tulisan Irfanuddin Wahid Marzuki. Paket menyertakan naskah.txt dengan penanda waktu dan tautan. Tidak ada foto arsip yang disalin.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Render peta waktu dengan dua ilustrasi skematis dan naskah pendamping. Hasil bawaan bisu.",
+    "ChatGPT bisa menyusun matriks pernyataan dari potongan sumber yang lo berikan. Pembacaan ulang tetap tanggung jawab editor. Rekam narasi sendiri untuk versi bersuara."
+  ],
+  "variables": {
+    "PROYEK": "Dua tanggal Gereja Blenduk",
+    "DETAIL": "bangunan awal 1753 dan pemugaran 1894–1895"
+  },
+  "steps": [
+    {
+      "title": "Catat yang betul-betul tertulis",
+      "purpose": "Satu bangunan bisa punya beberapa tanggal yang menjelaskan peristiwa berbeda.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Dua sumber sejarah",
+      "actions": [
+        "Buka halaman A lalu cari 1753 dan 1894. Di B cari frasa rumah panggung dan rentang pemugaran. Buat empat kolom berisi pernyataan, sumber, letak kutipan dan tingkat kepastian.",
+        "Jangan menganggap dua teks otomatis independen. Kalau keduanya mengutip catatan yang sama, tulis hubungan itu. Jangan menebak tanggal lain dari bentuk atap."
+      ],
+      "prompt": "Dari kutipan A dan B yang gue lampirkan, periksa {{DETAIL}} untuk {{PROYEK}}. Buat matriks dukungan setiap sumber. Tandai konflik dan kosongkan data yang tidak tersedia.",
+      "output": "Matriks sumber",
+      "check": "Tahun awal dan pemugaran menempati dua baris berbeda.",
+      "fix": "Kalau sumber tidak memuat klaim, hapus klaim dari narasi.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Baca naskah pakai stopwatch",
+      "purpose": "Kata panjang saat membacakan tahun mudah melewati batas gambar.",
+      "tool": "Browser",
+      "input": "Matriks sumber",
+      "actions": [
+        "Untuk jalur tanpa mikrofon, baca DATA.teks di index.html. Setiap pasangan berisi detik masuk dan keterangan ringkas. Ikuti sembilan keterangan dari awal sampai dua rujukan penutup. Ubah hanya sesudah bahan sumber lo cek.",
+        "Buka naskah.txt. Bila perlu narasi, rekam suara sendiri dalam satu menit. Baca tahun dengan kata lengkap. Sisakan napas ketika kartu berganti pada detik 12, 26, 42 dan 53.",
+        "Dengarkan lagi tanpa gambar. Bedakan narasi dengan instruksi produksi. Jangan membacakan label sumber seperti A dan B sebagai bagian cerita."
+      ],
+      "prompt": "Rapikan narasi {{PROYEK}} ke lima rentang di naskah. Pertahankan {{DETAIL}} secara tepat. Hilangkan dramatisasi atau kutipan tokoh yang tidak ada bukti.",
+      "output": "Narasi satu menit",
+      "check": "Istilah pemugaran muncul jelas setelah cerita bangunan awal.",
+      "fix": "Pendekkan pertanyaan pembuka sebelum memotong penjelasan tahun."
+    },
+    {
+      "title": "Bedakan ilustrasi dan bukti",
+      "purpose": "Bentuk gambar bisa dianggap foto keadaan masa lalu jika labelnya hilang.",
+      "tool": "Browser",
+      "input": "Narasi satu menit",
+      "actions": [
+        "Bandingkan frame 360 dan 755. Label ILUSTRASI SKEMATIS harus terbaca. Jangan gunakan sketsa ini untuk menentukan ukuran menara atau detail fasad.",
+        "Kalau menambahkan gambar buatan AI, tulis Rekonstruksi AI di sepanjang shot terkait. Jika menggunakan foto arsip dengan izin, sebutkan pemilik, tanggal dan kode koleksi pada shot tersebut."
+      ],
+      "prompt": "Buat daftar visual {{PROYEK}} dengan jenis media, batas kesimpulan dan label layar. Bedakan bukti teks tentang {{DETAIL}} dari dugaan bentuk bangunan.",
+      "output": "Peta waktu berlabel",
+      "check": "Orang yang melihat satu frame tahu jenis gambarnya.",
+      "fix": "Tahan label pada satu posisi dengan kontras lebih tinggi."
+    },
+    {
+      "title": "Cocokkan klaim dengan waktu",
+      "purpose": "Penonton perlu bisa melacak sumber setelah menonton.",
+      "tool": "Browser",
+      "input": "Peta waktu berlabel",
+      "actions": [
+        "Putar dari awal. Pada detik 12 lihat sumber A dan B untuk bentuk awal. Pada detik 26 periksa sumber rentang pemugaran. Simpan PNG tiap kartu dan tautkan dengan paragraf naskah.",
+        "Cek nama kota dan gedung secara manual. Buka kedua tautan sebelum mengirim draf. Simpan status belum terkonfirmasi untuk rincian yang tak bisa diverifikasi."
+      ],
+      "prompt": "Periksa naskah akhir {{PROYEK}} terhadap dua kutipan. Cantumkan kode shot, klaim yang belum didukung, dan revisi berdasarkan {{DETAIL}}. Jangan membuat URL baru.",
+      "output": "Daftar sumber per shot",
+      "check": "Setiap pernyataan sejarah punya rujukan yang bisa dibaca.",
+      "fix": "Ganti detail lemah dengan pertanyaan yang jelas sebagai pertanyaan."
+    },
+    {
+      "title": "Render 60 detik dan cek hasilnya",
+      "purpose": "Pastikan kartu 1894–1895 tidak disebut sebagai tahun awal.",
+      "input": "Daftar sumber per shot",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Buka naskah.txt dan pastikan kedua tautan tetap menyertai video. Jalankan perintah ini untuk menghasilkan video tanpa suara. Bila perlu narasi tambahan, gunakan langkah penggabungan di bagian pengiriman.",
+        "Periksa label ILUSTRASI SKEMATIS dan rentang 1894–1895 di frame 755. Lihat apakah teks bawah masih terbaca sesudah kompresi.",
+        "Periksa detik 18, 34 dan 48 saat audio dimatikan. Teks harus menjawab perbedaan dua tahun. Video utuh tanpa narasi tersedia di contoh/versi-0.mp4."
+      ],
+      "command": "node render.mjs 0 hasil.mp4",
+      "prompt": "Periksa kartu di detik 18, 34 dan 48 dalam {{PROYEK}}. Cocokkan dengan {{DETAIL}} dan potongan sumber yang disertakan. Pisahkan pernyataan bertanggal dari ilustrasi bangunan. Tandai bagian yang belum didukung teks sumber.",
+      "output": "hasil.mp4",
+      "check": "Video berdurasi 60 detik. Pastikan kartu 1894–1895 tidak disebut sebagai tahun awal.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–12 dtk",
+      "visual": "Judul dan siluet",
+      "camera": "Lebar datar",
+      "motion": "Dorong halus",
+      "audio": "Pertanyaan pembuka",
+      "prompt": "Perkenalkan {{PROYEK}} lewat pertanyaan tentang arti tahun pada foto."
+    },
+    {
+      "time": "12–26 dtk",
+      "visual": "Sketsa rumah panggung",
+      "camera": "Tampak depan skematik",
+      "motion": "Penanda waktu berjalan",
+      "audio": "Narasi awal",
+      "prompt": "Ambil bagian awal {{DETAIL}} dengan label ilustrasi yang menempel."
+    },
+    {
+      "time": "26–42 dtk",
+      "visual": "Siluet berkubah",
+      "camera": "Tetap frontal",
+      "motion": "Sorot rentang tahun",
+      "audio": "Narasi pemugaran",
+      "prompt": "Tampilkan tahap kedua {{PROYEK}} tanpa menyebut gambar sebagai arsip."
+    },
+    {
+      "time": "42–53 dtk",
+      "visual": "Dua tahap",
+      "camera": "Tetap",
+      "motion": "Tahan",
+      "audio": "Pertanyaan balik",
+      "prompt": "Ajak penonton membedakan dua peristiwa dalam {{DETAIL}}."
+    },
+    {
+      "time": "53–60 dtk",
+      "visual": "Kredit",
+      "camera": "Tetap",
+      "motion": "Garis berakhir",
+      "audio": "Sebut sumber",
+      "prompt": "Tutup {{PROYEK}} dengan nama sumber dan ajakan membaca catatan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Tanggal awal disangka tahun kubah",
+      "cause": "Kartu bercampur",
+      "fix": "Pisahkan ilustrasi dan jenis peristiwa.",
+      "fallback": "Tampilkan garis waktu teks saja."
+    },
+    {
+      "symptom": "Narasi melewati pergantian",
+      "cause": "Tahun dibaca lebih lama dari perkiraan",
+      "fix": "Rekam ulang dengan kalimat lebih pendek.",
+      "fallback": "Geser batas waktu di DATA.waktu beserta naskah."
+    },
+    {
+      "symptom": "Foto tanpa izin masuk draf",
+      "cause": "Koleksi hanya boleh dilihat",
+      "fix": "Keluarkan foto dari urutan.",
+      "fallback": "Gunakan ilustrasi berlabel."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Sertakan naskah.txt dan dua tautan sumber. Jika suara lo sendiri berdurasi 60 detik dan disimpan sebagai suara.wav, gabungkan lalu periksa kembali suara terakhir.",
+    "node suara.mjs hasil.mp4 suara.wav dokumenter.mp4"
+  ],
+  "advanced": [
+    "Tambahkan transkrip berpenanda waktu dan penjelasan singkat untuk tiap gambar. Bila sumber baru mengoreksi fakta, perbarui matriks, narasi dan kartu bersamaan."
+  ],
+  "sources": [
+    {
+      "title": "A · Pemkot Semarang, Gereja Blenduk",
+      "url": "https://cagarbudaya.semarangkota.go.id/page/halaman/122"
+    },
+    {
+      "title": "B · Irfanuddin Wahid Marzuki, Pelestarian dan Pengelolaan Gereja Blenduk Semarang",
+      "url": "https://download.garuda.kemdikbud.go.id/article.php?article=953872&title=PELESTARIAN+DAN+PENGELOLAAN+GEREJA+BLENDUK+SEMARANG&val=14692#page=1"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    5,
+    39
+  ]
+}

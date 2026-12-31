@@ -1,0 +1,227 @@
+{
+  "id": 39,
+  "slug": "tegang-dari-desain-suara",
+  "title": "Bikin penonton tegang lewat suara dari satu adegan yang sama",
+  "description": "Dengar satu adegan radar dalam beberapa campuran. Matikan suara ruang, sonar atau alarm, lalu uji apakah jeda sebelum balasan mengubah rasa tegang.",
+  "category": "video",
+  "tags": [
+    "Efek suara",
+    "Web Audio",
+    "Mixing",
+    "Kapal selam"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 50,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Daftar kejadian 20 detik",
+    "Efek suara orisinal"
+  ],
+  "outputs": [
+    "WAV",
+    "MP4",
+    "HTML"
+  ],
+  "preview": "Tampilan radar yang sama dipakai untuk semua campuran. Pratinjau kartu bisu. Tekan Putar di demo untuk mendengar efek.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Dua WAV 48 kHz diekspor dari Chrome. Keduanya dipasangkan dengan video identik dan diperiksa sebagai MP4 H.264 dengan audio AAC. Efek sintetis nonmusik. Batang visual menunjukkan rancangan adegan dan tidak mengukur level audio.",
+  "prerequisites": [
+    "Gunakan headphone pada volume rendah dan siapkan satu ruangan tenang. Demo menyintesis efek suara lokal khusus latihan. Tidak perlu mikrofon, musik atau rekaman pihak lain.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Tombol di browser cukup untuk menguji lapisan dan menyimpan WAV. Gunakan FFmpeg hanya untuk menyatukan gambar dengan suara.",
+    "ChatGPT bisa menyusun jadwal dari catatan adegan dan mengecek tumpang tindih. Penilaian rasa tegang tetap perlu didengar sendiri."
+  ],
+  "variables": {
+    "PROYEK": "Sektor 07",
+    "DETAIL": "ruang mesin, ping sonar, alarm dan hening sebelum balasan"
+  },
+  "steps": [
+    {
+      "title": "Tuliskan kapan sesuatu terdengar",
+      "purpose": "Alarm tanpa latar tidak punya ukuran untuk dibandingkan.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Daftar kejadian 20 detik",
+      "actions": [
+        "Untuk mendengar hasil jadi, putar contoh/jeda.mp4 lalu contoh/utuh.mp4. Gambarnya sama, jadi jangan mengandalkan gerak indikator untuk membedakan suara. Di contoh/jeda.wav dan contoh/utuh.wav lo bisa mendengarkan campuran sebelum kompresi AAC.",
+        "Baca cue.csv. Suara ruang mulai sejak nol. Pasangan sonar pertama ada di 0,35 dan 0,85 detik, berikutnya 3,15 dan 3,65. Alarm menyusul di 4,4. Balasan muncul setelah jeda.",
+        "Tekan Ulang lalu Putar. Dengarkan sekali tanpa melihat layar. Catat detik ketika ekspektasi lo berubah. Jangan naikkan volume untuk mencari suara yang sengaja hilang."
+      ],
+      "prompt": "Dari cue.csv {{PROYEK}}, buat peta waktu {{DETAIL}}. Tandai bunyi utama, bunyi pendukung dan bagian yang tidak boleh diisi. Jangan menambah musik atau dialog.",
+      "output": "Peta masuk-keluar efek",
+      "check": "Setiap bunyi punya alasan hadir pada waktu tersebut.",
+      "fix": "Geser satu kejadian saja setiap kali menguji.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Isolasi setiap lapisan",
+      "purpose": "Perbedaan volume dan waktu perlu diuji terpisah.",
+      "tool": "Browser",
+      "input": "Peta masuk-keluar efek",
+      "actions": [
+        "Matikan semua selain Ruang. Putar dari nol. Tambah Sonar lalu putar dari nol lagi. Dengarkan serangan singkat dan ekor bunyinya. Tambahkan Alarm paling akhir.",
+        "Setiap sakelar menghentikan pemutar agar campuran dihitung ulang. Selalu mulai dari frame yang sama. Bentuk batang di layar adalah ilustrasi, bukan pengukur desibel."
+      ],
+      "prompt": "Susun tiga tes dengar untuk {{PROYEK}}. Pastikan setiap tes hanya mengubah satu unsur {{DETAIL}}. Catat yang harus didengarkan sebelum dan sesudah alarm.",
+      "output": "Tiga campuran uji",
+      "check": "Satu bunyi baru bisa dibedakan pada tiap pengulangan.",
+      "fix": "Kalau alarm menutupi sonar, turunkan koefisien 0,078 di sampel menjadi 0,05."
+    },
+    {
+      "title": "Berikan ruang untuk balasan",
+      "purpose": "Perubahan yang paling terasa bisa datang dari suara yang berhenti.",
+      "tool": "Browser",
+      "input": "Tiga campuran uji",
+      "actions": [
+        "Nyalakan semua pilihan. Geser ke detik 11 lalu putar. Suara ruang mereda sampai nol di 12,61. Dua ping balasan terdengar di 16 dan 16,5.",
+        "Ulangi dari titik yang sama dengan Hening dimatikan. Cek apakah balasan lebih terasa setelah jeda. Untuk perbandingan, jangan mengubah volume perangkat."
+      ],
+      "prompt": "Buat formulir A dan B {{PROYEK}} untuk menilai balasan sonar. Bedakan jeda yang sengaja dibuat dan suara yang hilang karena kesalahan. Jangan menyimpulkan penilaian manusia dari data waktu.",
+      "output": "Dua catatan dengar",
+      "check": "Bagian 13–15 detik sunyi hanya saat Hening aktif dan seluruh lapisan lain dinyalakan.",
+      "fix": "Periksa apakah ada suara dari tab lain. Simpan WAV lalu putar di pemutar terpisah."
+    },
+    {
+      "title": "Simpan campuran pilihan",
+      "purpose": "Menjaga sumber per lapisan memudahkan revisi tanpa mengubah gambar.",
+      "tool": "Browser",
+      "input": "Dua catatan dengar",
+      "actions": [
+        "Nyalakan konfigurasi pilihan lalu klik Simpan WAV. Nama berkas mix.wav, 20 detik, mono, PCM 16-bit, 48 kHz. Simpan di samping render.mjs. Untuk versi terpisah, aktifkan satu sumber suara dan simpan ke nama baru.",
+        "Uji WAV dari awal hingga akhir. Jangan mengganti nama versi yang belum didengar menjadi final. Pemutar video di kartu tidak membawa suara.",
+        "Untuk membandingkan, hidupkan semua sakelar dan simpan unduhan sebagai jeda.wav. Matikan Hening lalu simpan utuh.wav. Pilih satu untuk disalin menjadi mix.wav. Kalau memakai efek milik sendiri, siapkan WAV 20 detik dengan posisi sonar sesuai cue.csv."
+      ],
+      "prompt": "Susun daftar berkas {{PROYEK}} untuk {{DETAIL}}. Beri nama campuran, lapisan aktif, awal, akhir dan catatan uji. Tandai keluaran yang belum didengar.",
+      "output": "mix.wav disetujui",
+      "check": "Balasan muncul dua kali dan tidak terpotong di akhir.",
+      "fix": "Simpan ulang setelah memeriksa semua sakelar."
+    },
+    {
+      "title": "Satukan suara dan gambar ke MP4",
+      "purpose": "Pastikan video radar berjalan selama 20 detik.",
+      "input": "mix.wav disetujui",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Jalankan baris pertama untuk menghasilkan gambar dasar. Kalau sudah memakai contoh/versi-0.mp4, lewati baris ini dan ganti hasil.mp4 di baris kedua dengan nama contoh tersebut. Pastikan mix.wav ada di samping suara.mjs.",
+        "Baris kedua mengambil video tanpa menyandi ulang gambarnya dan memasang suara sebagai AAC. Dengarkan sektor.mp4 di detik 12 hingga 17. Ulangi dengan utuh.wav dan nama keluaran lain supaya tidak menimpa versi pertama."
+      ],
+      "command": "node render.mjs 0 hasil.mp4\nnode suara.mjs hasil.mp4 mix.wav sektor.mp4",
+      "prompt": "Bandingkan catatan dengar A dan B untuk {{PROYEK}} dengan cue.csv. Cari perubahan {{DETAIL}} antara detik 12 dan 17. Bedakan data waktu dari penilaian tegang. Jika hanya tersedia gambar, jangan menebak keras suara atau hasil uji dengar.",
+      "output": "sektor.mp4 dengan audio dan mix.wav terpisah",
+      "check": "Gambar dan audio sama-sama 20 detik. Dua bunyi balasan terdengar di 16 dan 16,5 detik jika Sonar aktif.",
+      "fix": "Jika panjang suara ditolak, cek kembali mix.wav. Gunakan file WAV langsung dari tombol Simpan WAV tanpa memotong awalnya."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–4,4 dtk",
+      "visual": "Radar berputar",
+      "camera": "Frontal tetap",
+      "motion": "Sapuan konstan",
+      "audio": "Ruang dan dua pasang sonar",
+      "prompt": "Buka {{PROYEK}} dengan suara ruang rendah dan ping jarang."
+    },
+    {
+      "time": "4,4–12,61 dtk",
+      "visual": "Kontak tetap",
+      "camera": "Tanpa potong",
+      "motion": "Alarm lalu reda",
+      "audio": "Alarm singkat",
+      "prompt": "Beri tanda peringatan {{PROYEK}} pada 4,4 detik lalu turunkan suara ruang."
+    },
+    {
+      "time": "12,61–16 dtk",
+      "visual": "Radar tetap aktif",
+      "camera": "Kamera tetap",
+      "motion": "Tidak ada perubahan gambar",
+      "audio": "Jeda",
+      "prompt": "Buat bagian hening untuk {{DETAIL}} sebelum ada balasan."
+    },
+    {
+      "time": "16–20 dtk",
+      "visual": "Layar sama",
+      "camera": "Tetap",
+      "motion": "Sapuan berlanjut",
+      "audio": "Dua ping",
+      "prompt": "Tutup {{PROYEK}} dengan dua balasan pendek tanpa musik."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Tidak ada suara sejak awal",
+      "cause": "Izin audio browser belum aktif",
+      "fix": "Tekan Putar sendiri pada file lokal dan periksa sakelar.",
+      "fallback": "Unduh WAV lalu dengar di pemutar lain."
+    },
+    {
+      "symptom": "Jeda masih berisik",
+      "cause": "Hening tidak aktif",
+      "fix": "Aktifkan Hening sebelum menyimpan.",
+      "fallback": "Periksa WAV dari detik 13."
+    },
+    {
+      "symptom": "Alarm terasa menyakitkan",
+      "cause": "Volume dengar terlalu tinggi",
+      "fix": "Hentikan dan kecilkan volume dengar.",
+      "fallback": "Uji tanpa lapisan alarm."
+    }
+  ],
+  "delivery": [
+    "Serahkan sektor.mp4 bersama mix.wav. Video memakai H.264 1280 × 720 pada 24 fps dan AAC. WAV sumber mono 48 kHz.",
+    "Untuk adegan buatan lo, gunakan video MP4 H.264 berdurasi 20 detik. Jalankan node suara.mjs adegan.mp4 mix.wav radar.mp4. Perintah memakai audio baru sebagai satu-satunya jalur suara. Simpan sumber asli.",
+    "Simpan versi WAV terpisah dan keterangan tertulis seperti dua ping pendek untuk aksesibilitas."
+  ],
+  "advanced": [
+    "Buat dua campuran bernama A dan B tanpa membocorkan pilihan jeda. Minta pendengar menandai kapan mereka mengantisipasi balasan."
+  ],
+  "sources": [
+    {
+      "title": "MDN · Web Audio",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+    },
+    {
+      "title": "MDN · AudioBuffer",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+    },
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    27,
+    40
+  ]
+}

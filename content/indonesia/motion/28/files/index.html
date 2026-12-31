@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikin video undangan pernikahan sinematik | NuraiLabs</title>
+<style>
+*{box-sizing:border-box}body{background:#101523;color:#faf6e8;font:16px system-ui;margin:0}main{max-width:1320px;margin:auto;padding:16px}h1{font-size:clamp(16px,2vw,24px);font-weight:550}canvas{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#080c1c}nav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}button{font:inherit;padding:10px 16px;background:#f3f4f9;color:#151b41;border:0;border-radius:8px;cursor:pointer}input{min-width:80px;flex:1;accent-color:#e9ce6c;height:38px}output{font:14px monospace}
+button[aria-pressed=true]{background:#80dfbf}input,audio{max-width:100%}nav{justify-content:center}</style>
+<main>
+<h1>Bikin video undangan pernikahan sinematik</h1>
+<canvas id="art" width="1280" height="720" aria-label="Bikin video undangan pernikahan sinematik"></canvas>
+
+<nav id="pilihan"></nav>
+<nav><button id="mulai">Putar</button><button id="ulang">Ulang</button><input aria-label="Bingkai" id="geser" type="range" min=0 step=1><output id="waktu"></output><button id="simpan">Simpan PNG</button></nav>
+<nav><label>Muat acara.json <input type=file id=undangan accept=".json"></label><output id=info></output></nav><p>Edit acara.json, muat dari sini untuk melihat teks. Ubah disetujui ke true hanya setelah kedua orang mengecek detail. Tombol Simpan PNG mengambil kartu pada waktu yang lo pilih.</p></main>
+<script>
+"use strict";
+const DATA={
+  "detik": 18,
+  "vertikal": true,
+  "nama": "Naya & Dipa",
+  "hari": "Sabtu, 17 Juli 2027",
+  "jam": "10.00 WIB",
+  "gedung": "Aula Rimbun",
+  "alamat": "Jl. Contoh 17, Bandung",
+  "disetujui": false
+};
+const opsi=[];
+let mode=0,f=0,t=0,aktif=false,awal=0,raf,track=null;
+const $=id=>document.getElementById(id),kan=$("art"),c=kan.getContext("2d"),fps=24,jumlah=DATA.detik*fps;
+const TAU=Math.PI*2,cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,x)=>a+(b-a)*x;
+function E(t,a,b){const v=cl((t-a)/(b-a));return v*v*(3-2*v)}
+function at(x,y,s,fn,r=0){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);fn();c.restore()}
+function rect(x,y,w,h,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function oval(x,y,rx,ry,color,rot=0){c.beginPath();c.ellipse(x,y,rx,ry,rot,0,TAU);c.fillStyle=color;c.fill()}
+function line(x,y,u,v,width,color){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=width;c.strokeStyle=color;c.stroke()}
+function poly(points,color){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=color;c.fill()}
+function label(str,x,y,size,color,weight=700,align="left",face="Arial",limit=1180){
+ c.save();c.font=weight+" "+size+"px "+face;c.fillStyle=color;c.textAlign=align;
+ c.fillText(str,x,y,limit);c.restore()
+}
+function grad(y,z,...colors){const g=c.createLinearGradient(0,y,0,z);colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g}
+function mask(x,y,w,h,fn){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore()}
+function fade(alpha,fn){c.save();c.globalAlpha*=cl(alpha);fn();c.restore()}
+
+
+function txt(s,x,y,size,col,align="center",font="Arial",w=700,max=1180){c.font=w+" "+size+"px "+font;c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y,max)}
+const ink="#172139",cream="#fff3d4",red="#f06444",mint="#80dfbf";
+let W,H;
+
+function paint(){
+ rect(0,0,W,H,"#f4e8d1");
+ for(let j=0;j<2;j++)at(j?720:0,j?1280:0,1,()=>{
+   for(let i=0;i<6;i++)at(i*41,185-i*23,1,()=>{
+    line(0,0,176,0,5,"#446655");
+    for(let k=1;k<6;k++){let n=k%2===0?1:-1;oval(k*29,14*n,28,12,"#749174",n*.69)}
+    for(let k=0;k<6;k++)oval(184+28*Math.cos(k*TAU/6),28*Math.sin(k*TAU/6),25,16,"#b6644d",k*TAU/6);
+    oval(184,0,15,15,"#e3bc67")
+   },i*.39-.63+.04*Math.sin(t+i))
+ },j*Math.PI);
+ const col="#37564c";
+ txt(DATA.disetujui?"UNDANGAN PERNIKAHAN":"UNDANGAN  •  CONTOH",360,372,28,col,"center","monospace");
+ txt(DATA.nama,360,504,97,col,"center","Georgia",400,625);
+ line(169,565,551,565,2,col);
+ fade(E(t,3,4),()=>{txt(DATA.hari,360,658,47,col,"center","Arial",700,608);txt(DATA.jam,360,728,48,col)});
+ fade(E(t,7,8),()=>{txt(DATA.gedung,360,861,58,col,"center","Georgia",700,601);txt(DATA.alamat,360,931,35,col,"center","Arial",700,612)})
+}
+window.impor=async (id,teks)=>{stop();const obj=JSON.parse(teks);const contoh={"nama":"Naya & Dipa","hari":"Sabtu, 17 Juli 2027","jam":"10.00 WIB","gedung":"Aula Rimbun","alamat":"Jl. Contoh 17, Bandung","disetujui":false};for(let key in contoh){if(typeof obj[key]!==typeof contoh[key]||(typeof obj[key]==="string"&&!obj[key].trim()))throw Error("Cek isian "+key)}for(let key in contoh)DATA[key]=obj[key];frame(f);$("info").textContent="Data siap"};
+$("undangan").onchange=async e=>{try{const file=e.target.files[0];if(file)await window.impor("undangan",await file.text())}catch(err){$("info").textContent="Gagal membaca. "+err.message}};
+
+function frame(n){
+ f=Math.max(0,Math.min(jumlah-1,Math.floor(n)));t=f/fps;
+ const vert=DATA.vertikal===true||(DATA.ganda&&mode===1);
+ W=vert?720:1280;H=vert?1280:720;
+ if(kan.width!==W||kan.height!==H){kan.width=W;kan.height=H}
+ c.save();c.clearRect(0,0,W,H);c.lineCap=c.lineJoin="round";paint();c.restore();
+ $("geser").value=f;$("waktu").textContent=t.toFixed(2)+" dtk · f"+f;
+}
+function pilih(i){mode=i;[...$("pilihan").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));frame(f)}
+function stop(){aktif=false;cancelAnimationFrame(raf);$("mulai").textContent="Putar";if(track)track.pause();if(typeof diam==="function")diam()}
+function tick(now){if(!aktif)return;let n=(track?track.currentTime:(now-awal)/1000)*fps;if(n>=jumlah||track?.ended){stop();frame(jumlah-1);return}frame(n);raf=requestAnimationFrame(tick)}
+$("mulai").onclick=()=>{if(aktif)return stop();if(f===jumlah-1)frame(0);if(track){track.currentTime=t;track.play().catch(()=>stop())}if(typeof bunyi==="function")bunyi();aktif=true;awal=performance.now()-t*1000;$("mulai").textContent="Jeda";raf=requestAnimationFrame(tick)};
+$("ulang").onclick=()=>{stop();frame(0)};
+$("geser").max=jumlah-1;$("geser").oninput=e=>{stop();frame(Number(e.target.value))};
+$("simpan").onclick=()=>{stop();const a=document.createElement("a");a.href=kan.toDataURL();a.download="bukti-"+f+".png";a.click()};
+opsi.forEach((label,i)=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>pilih(i);$("pilihan").append(b)});
+window.projectReady=(async()=>{if(typeof muat==="function")await muat();f=164;pilih(0);return jumlah})();
+window.gaya=pilih;window.renderFrame=n=>{frame(n);return kan.toDataURL().split(",")[1]};
+</script></html>

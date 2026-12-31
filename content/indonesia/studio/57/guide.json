@@ -1,0 +1,155 @@
+{
+  "id": 57,
+  "slug": "brand-produk-fisik",
+  "title": "Rancang brand produk fisik sampai siap menguji sampel",
+  "description": "Bangun merek tote bag lokal dari brief, spesifikasi bahan dan jumlah pesanan. Cek berapa tas yang belum punya pembeli saat vendor menetapkan minimum produksi.",
+  "minutes": 65,
+  "category": "business",
+  "related": [
+    19,
+    20,
+    53
+  ],
+  "tags": [
+    "tas kanvas Kopi Jalan",
+    "satu sampel dan keputusan jumlah cetak pertama",
+    "produk fisik",
+    "brand",
+    "merchandise"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Biaya sampel, pengiriman dan produksi bergantung penawaran vendor.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Spesifikasi fisik, jumlah pesanan, minimum vendor, tarif, biaya tambahan dan hasil ukur"
+  ],
+  "outputs": [
+    "HTML",
+    "TXT",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Angka pesanan diubah dari 17 ke 30. Dokumen vendor diekspor terpisah dan diperiksa agar batas biaya internal tidak muncul.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Spesifikasi fisik, jumlah pesanan, minimum vendor, tarif, biaya tambahan dan hasil ukur."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan ChatGPT, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "tas kanvas Kopi Jalan",
+    "TARGET": "satu sampel dan keputusan jumlah cetak pertama"
+  },
+  "steps": [
+    {
+      "title": "Tetapkan ukuran yang bisa diperiksa",
+      "purpose": "Vendor perlu ukuran dan bahan yang jelas.",
+      "tool": "Browser dan editor teks",
+      "input": "Spesifikasi fisik, jumlah pesanan, minimum vendor, tarif, biaya tambahan dan hasil ukur",
+      "actions": [
+        "Ukur satu tas acuan. Masukkan lebar, tinggi jadi, bahan, warna, ukuran bidang cetak, jarak dari tepi dan toleransi yang perlu dikonfirmasi.",
+        "Tulis permintaan satu sampel. Pastikan bagian spesifikasi bebas dari catatan negosiasi dan batas anggaran internal."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat brief sampel berisi ukuran jadi, bahan, warna, letak cetak, jahitan dan toleransi yang perlu ditanyakan. Gunakan nama merek rekaan dan satu motif orisinal.",
+      "output": "Spesifikasi siap dimintakan penawaran",
+      "check": "Vendor punya satuan jelas untuk memeriksa hasil potong dan letak motif.",
+      "fix": "Jika ketebalan belum diketahui, minta pilihan bahan beserta contoh fisiknya."
+    },
+    {
+      "title": "Periksa minimum dan stok sisa",
+      "purpose": "Minimum vendor menentukan berapa stok belum terjual.",
+      "tool": "Browser dan editor teks",
+      "input": "Spesifikasi siap dimintakan penawaran",
+      "actions": [
+        "Masukkan 17 pesanan, minimum 24, Rp42.000 per unit dan Rp120.000 untuk sampel serta persiapan. Ketik semua nominal tanpa pemisah ribuan.",
+        "Bandingkan total dengan batas 1150000. Coba kemasan dan kirim 50000, lalu ganti dengan estimasi yang telah diverifikasi."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Hitung jumlah cetak terbesar antara permintaan dan minimum, biaya persiapan sekali, serta selisih dengan batas percobaan. Pisahkan komponen yang belum ditawar.",
+      "output": "Rincian total batch dan stok tersisa",
+      "check": "24 unit memerlukan Rp1.128.000 sebelum ongkir, menyisakan tujuh unit. Tambahan Rp50.000 melewati batas Rp28.000.",
+      "fix": "Tanyakan minimum yang lebih kecil atau cari pesanan pasti tambahan sebelum menyetujui produksi."
+    },
+    {
+      "title": "Minta sampel dan penawaran",
+      "purpose": "Pisahkan permintaan sampel yang dikirim dari perkiraan dana yang disimpan sendiri.",
+      "tool": "Browser dan editor teks",
+      "input": "Rincian total batch dan stok tersisa",
+      "actions": [
+        "Unduh permintaan-vendor.html dan biaya-internal.txt ke folder berbeda. Buka permintaan vendor, periksa jumlah dan bidang cetak lalu gunakan Ctrl+P bila perlu versi PDF.",
+        "Mintakan harga unit, persiapan, kemasan, pengiriman, waktu pengerjaan dan opsi revisi sampel. Tandai gambar katalog sementara sebagai ilustrasi rancangan."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Tulis arahan tiga gambar yang mempertahankan warna dan ukuran motif. Cantumkan keterangan simulasi. Jangan tambahkan klaim ketahanan atau kualitas tanpa pengujian.",
+      "output": "Dokumen vendor tanpa catatan anggaran",
+      "check": "Batas biaya hanya muncul sebagai selisih di arsip internal.",
+      "fix": "Jika vendor memberi harga gabungan, minta rincian sebelum memasukkan ulang biaya."
+    },
+    {
+      "title": "Catat hasil ukur",
+      "purpose": "Selisih kecil antar layar dan cetakan perlu diperiksa langsung.",
+      "tool": "Browser dan editor teks",
+      "input": "Dokumen vendor tanpa catatan anggaran",
+      "actions": [
+        "Setelah sampel tiba, ukur produk dan motif dengan penggaris. Foto bagian jahitan dan jarak tepi. Bandingkan dengan toleransi tertulis vendor.",
+        "Pilih Belum ada, Perlu revisi atau Lolos ukur sesuai bukti. Masukkan harga terbaru dan simpan ulang biaya-internal.txt bersama foto."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat keputusan tahan, revisi atau lanjut berdasarkan pengukuran yang tersedia. Jika sampel belum ada, tampilkan cek yang tertunda. Periksa juga kemasan, ongkir dan cadangan cacat.",
+      "output": "Keputusan menahan, merevisi atau meninjau batch",
+      "check": "Sampel belum ada atau biaya melebihi batas tetap menahan keputusan.",
+      "fix": "Jika sampel meleset, kirim ukuran target dan hasil ukur berdampingan sebelum meminta revisi."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Biaya tampak terlalu rendah",
+      "cause": "Hitungan memakai 17 tas",
+      "fix": "Ganti kuantitas dengan minimum 24.",
+      "fallback": "Minta opsi vendor untuk batch kecil."
+    },
+    {
+      "symptom": "Mockup mengubah ukuran motif",
+      "cause": "Tidak ada patokan",
+      "fix": "Tempel grafis pada bidang dengan skala tetap.",
+      "fallback": "Pakai gambar garis berdimensi."
+    },
+    {
+      "symptom": "Pesanan disiapkan terlalu dini",
+      "cause": "Biaya tambahan belum terisi",
+      "fix": "Minta rincian total tertulis dahulu.",
+      "fallback": "Pertahankan satu sampel saja."
+    }
+  ],
+  "delivery": [
+    "permintaan-vendor.html berisi permintaan sampel dan spesifikasi. biaya-internal.txt menyimpan kebutuhan dana serta sisa stok.",
+    "Sampel belum ada atau biaya melebihi batas tetap menahan keputusan.",
+    "Harga contoh fiktif. Produksi fisik, permintaan ke vendor dan pemeriksaan sampel perlu dilakukan sendiri.",
+    "Arsipkan isian-57.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Bandingkan vendor kedua dengan ukuran, jumlah, metode cetak dan komponen biaya yang sama."
+  ],
+  "sources": [
+    {
+      "title": "Perbandingan alternatif dan kebutuhan calon pelanggan",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis"
+    },
+    {
+      "title": "Memetakan biaya awal",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs"
+    }
+  ]
+}

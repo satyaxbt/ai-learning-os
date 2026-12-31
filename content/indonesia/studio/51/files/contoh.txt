@@ -1,0 +1,13 @@
+Buka index.html. Coba tujuh jam tersedia, dua jam revisi dan daftar tiga order sesuai urutan masuk.
+
+Daftar order prioritas — Setiap kode punya satu pemilik keputusan.
+
+Antrean harian internal — Pada 10 jam ketiga order muat dengan sisa 1.5 jam.
+
+Tiga lembar tinjauan terpisah — review-1.txt hanya menyebut Rintik dan peninjau Nara pada contoh.
+
+Jadwal, lembar review dan arsip isian — Jumlah jam yang sudah dijanjikan tidak melampaui waktu bersih.
+
+jadwal-studio.html berisi antrean internal. Tiap review-N.txt hanya memuat satu klien.
+
+Alat menghitung jatah jam secara berurutan tanpa menghubungkan kalender, mengirim berkas atau mengonfirmasi persetujuan.

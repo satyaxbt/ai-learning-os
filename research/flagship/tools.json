@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Browser",
+    "url": "https://www.chromium.org/Home/",
+    "version": "Chromium family. Local test target Google Chrome 159.0.8154.113 on Windows.",
+    "capabilities": "Run local HTML, CSS, JavaScript, Canvas and SVG. Extension APIs and file permissions depend on the browser.",
+    "pricing": "No subscription or metered service for these local pages.",
+    "api": "Web platform APIs run locally. No account or hosted API key.",
+    "export": "No added watermark for local Canvas exports or screenshots. Cross-origin images can block export.",
+    "commercial": "The Chromium source licence covers its code. Clear asset rights separately and review your distribution terms before bundling a browser.",
+    "regions": "Local examples have no service region check. Browser downloads depend on network and enterprise policy.",
+    "hardware": "A current desktop browser. Graphics acceleration recommended for 3D, allow free memory for full-resolution frames.",
+    "sources": [
+      "https://chromium.googlesource.com/chromium/src/+/main/LICENSE",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using",
+      "https://developer.chrome.com/docs/web-platform/chrome-release-channels"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Node.js",
+    "url": "https://nodejs.org/en/download",
+    "version": "24.24.0 LTS tested here. The download page also listed 26.15.1 LTS.",
+    "capabilities": "Execute .mjs scripts, read and write files and launch local child processes.",
+    "pricing": "No licence fee, subscription or local usage cap.",
+    "api": "Local standard library, no hosted API billing.",
+    "export": "No watermark or application export cap. File access follows OS permissions.",
+    "commercial": "MIT with component notices. Review third-party dependencies separately if distributing.",
+    "regions": "Offline after installation. Package downloads require access to a registry.",
+    "hardware": "Use a supported 64-bit desktop and the installer for your OS. No dedicated GPU needed.",
+    "sources": [
+      "https://nodejs.org/api/",
+      "https://nodejs.org/en/about/previous-releases",
+      "https://github.com/nodejs/node/blob/main/LICENSE"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "Playwright",
+    "url": "https://playwright.dev/docs/library",
+    "version": "1.66.1 JavaScript library used in this project.",
+    "capabilities": "Drive a browser, capture screenshots and compare layouts at fixed viewport sizes.",
+    "pricing": "No paid plan for local runs. Allow disk space and time for the browser download.",
+    "api": "Local JS API. External test services outside this path may charge.",
+    "export": "No watermark. Compare captures on the same browser, fonts and OS.",
+    "commercial": "Apache 2.0 for Playwright. Browser binaries and page assets have their own terms.",
+    "regions": "Browser CDN availability varies. An installed Chrome channel can be used where the script supports it.",
+    "hardware": "Use a supported modern Windows, macOS or Linux desktop with Node LTS. Reserve 2 GB disk for browser and packages as a planning estimate.",
+    "sources": [
+      "https://github.com/microsoft/playwright/releases",
+      "https://playwright.dev/docs/intro",
+      "https://playwright.dev/docs/browsers",
+      "https://playwright.dev/docs/screenshots",
+      "https://playwright.dev/docs/test-snapshots",
+      "https://github.com/microsoft/playwright"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "FFmpeg",
+    "url": "https://ffmpeg.org/download.html",
+    "version": "8.1.2 full Windows build tested here. Official downloads also list 9.0.2.",
+    "capabilities": "Encode video and audio, filter media, mux streams and inspect outputs with ffprobe.",
+    "pricing": "No per-export fee or subscription for local encoding. Builds vary.",
+    "api": "Local command line and libraries, no API billing.",
+    "export": "No automatic watermark. Check available encoders before rendering. Some builds omit libx264.",
+    "commercial": "LGPL by default with GPL components in some builds. Check the actual build, redistribution and codec rights for commercial delivery. No binary is bundled.",
+    "regions": "Downloads and codec rights may vary by territory. No service region for local rendering.",
+    "hardware": "CPU encoding supported. Reserve free space for intermediates. GPU encoding is unnecessary for these examples.",
+    "sources": [
+      "https://ffmpeg.org/ffmpeg.html",
+      "https://ffmpeg.org/ffmpeg-filters.html",
+      "https://ffmpeg.org/legal.html"
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "name": "ChatGPT",
+    "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+    "version": "The Free FAQ listed GPT-5.6 Luna at review. Model routing and limits can change.",
+    "capabilities": "Optional text planning, code review and authorized file or image analysis in chat. No automatic connection to these downloads.",
+    "pricing": "Free chat is available with usage safeguards and separate tool limits. Paid plans can raise limits. No paid plan assumed.",
+    "api": "API billing is separate. Some subscribers may be eligible for opt-in credits. Check the API organization before incurring any charge. These kits never call an AI API.",
+    "export": "Copy the text into a local file. The examples export media locally and make no claim about provider watermarks on generated media.",
+    "commercial": "Review rights and accuracy. OpenAI assigns output rights as far as permitted under the applicable terms. Outputs may be similar to other users’ work.",
+    "regions": "Use only in supported territories. Check the live country list and your workspace policy before uploading.",
+    "hardware": "Internet and a supported browser. Use a permitted account for uploads. Local examples run without this service.",
+    "sources": [
+      "https://help.openai.com/en/articles/7947663-chatgpt-supported-countries",
+      "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+      "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+      "https://openai.com/policies/terms-of-use/",
+      "https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq"
+    ],
+    "checked": "2026-12-31"
+  }
+]

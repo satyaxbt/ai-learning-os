@@ -1,0 +1,212 @@
+{
+  "id": 1,
+  "slug": "anime-krl-terakhir",
+  "title": "Bikin film pendek anime dengan karakter yang konsisten",
+  "description": "Animasikan kisah dua penumpang KRL yang hampir tertinggal karena satu kartu terselip. Jaga posisi tas dan jepit, lalu render film pendek 45 detik.",
+  "category": "video",
+  "tags": [
+    "Anime",
+    "Kontinuitas",
+    "Film pendek"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js",
+    "Playwright",
+    "FFmpeg"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 20,
+  "minutes": 95,
+  "processing": "Contoh siap diputar. Untuk render sendiri, sisihkan beberapa menit tergantung CPU dan durasi. Tidak perlu GPU khusus.",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop, Chrome desktop dan ruang kosong sekitar 2 GB. Render memakai CPU.",
+  "coding": true,
+  "inputs": [
+    "Karakter orisinal Lara dan Bima atau desain lo",
+    "Tiga potongan cerita dan naskah dialog"
+  ],
+  "outputs": [
+    "MP4",
+    "HTML",
+    "PNG"
+  ],
+  "preview": "Cuplikan animatik orisinal. Dua tokoh digambar ulang oleh kode yang sama di setiap shot.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Render ulang lengkap menghasilkan H.264 1280 × 720 selama 45 detik. Empat tepi shot dicek dari video. Film pendek bergaya animatik dua dimensi dengan dialog tertulis. Suara direkam sendiri bila perlu.",
+  "prerequisites": [
+    "Siapkan dua tokoh ciptaan lo dan satu alasan mereka menunggu kereta. Contoh memakai Lara dan Bima. Jangan pakai tokoh serial yang sudah ada.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI.",
+    "Untuk render, pasang Google Chrome desktop dan Node.js 24 dengan npm. Pasang FFmpeg beserta ffprobe di PATH. Buka terminal di folder yang berisi index.html. Uji node --version, npm --version, ffprobe -version dan ffmpeg -encoders. Pastikan libx264 tersedia. Jalankan perintah pemasangan di tahap pertama sekali dengan internet. Setelah itu render berjalan lokal.",
+    "Buka folder contoh kalau lo mau memeriksa hasil lengkap dulu. Simpan keluaran baru di samping index.html. Kalau namanya sudah ada, pakai nama lain. Hindari menjalankan perintah di dalam ZIP."
+  ],
+  "paths": [
+    "Pakai bentuk dan palet bawaan untuk menguji cerita tanpa biaya render AI.",
+    "Kalau mau gaya gambar lebih rinci, minta ChatGPT membuat satu uji pose dari frame milik lo. Tolak perubahan atribut sebelum lanjut ke shot lain."
+  ],
+  "variables": {
+    "PROYEK": "Kereta terakhir dan kartu yang terselip",
+    "DETAIL": "Lara berjaket emas, Bima berjaket hijau, tinggi Bima 1,12 kali Lara"
+  },
+  "steps": [
+    {
+      "title": "Kunci identitas dua penumpang",
+      "purpose": "Kenali tokoh dari jauh sebelum mengatur kamera.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Sketsa dua karakter orisinal",
+      "actions": [
+        "Putar contoh/versi-0.mp4. Tulis masalah kecil yang selesai dengan satu benda. Dalam cerita ini Bima kehilangan kartu dan Lara menyuruhnya membalik karcis bioskop. Buka dialog.srt untuk melihat kapan setiap kalimat muncul.",
+        "Buka DATA. bajuA memakai #eda932, bajuB #469ba1 dan tas Lara #28465d. Catat warna jepit, arah tali dan tinggi bahu. Ambil PNG di frame 115.",
+        "Lihat fungsi tokoh. Letak tas dihitung dari badan, jadi tas ikut bergeser saat tokoh pindah."
+      ],
+      "prompt": "Buat tabel kontinuitas {{PROYEK}} untuk {{DETAIL}}. Catat kostum, arah tali, penanda wajah, tinggi relatif dan satu perubahan yang dilarang per tokoh.",
+      "output": "Kartu dua tokoh",
+      "check": "Kedua kaki bertumpu pada lantai yang sama di peron.",
+      "fix": "Hitung posisi kepala dari posisi kaki dikurangi tinggi karakter. Jangan menyamakan koordinat kepala.",
+      "command": "npm install --prefix . --no-save playwright@1.66.1"
+    },
+    {
+      "title": "Bagi kejadian jadi tiga ruang baca",
+      "purpose": "Perubahan jarak kamera harus mengubah informasi yang didapat penonton.",
+      "tool": "Browser",
+      "input": "Kartu dua tokoh",
+      "actions": [
+        "Tonton 0–13 detik untuk mengenalkan peron, 13–25 untuk melihat jepit dan tatapan, lalu 25–45 untuk gerbong. Potong langsung. Sisakan delapan detik terakhir untuk kalimat penutup.",
+        "Tandai Lara tetap di kiri. Latar jingga datang dari belakang, warna pakaian tetap.",
+        "Cari dialog di dalam DATA. Setiap baris berisi detik mulai, detik selesai dan teks pendek. Ubah satu kalimat dulu lalu muat ulang. Sisakan jeda antarkalimat dan gunakan awalan Lara atau Bima untuk menentukan mulut yang bergerak. Salin perubahan ke dialog.srt bila ingin mengirim naskah terpisah."
+      ],
+      "prompt": "Susun storyboard tiga shot {{PROYEK}}. Pertahankan {{DETAIL}}, Lara di kiri, cahaya senja belakang dan garis pandang ke kanan. Tunjukkan perpindahan tempat tanpa menambah orang.",
+      "output": "Urutan peron ke gerbong",
+      "check": "Perubahan latar terbaca meski teks ditutup.",
+      "fix": "Perjelas garis jendela dan bangku sebelum menambah efek transisi."
+    },
+    {
+      "title": "Tes pose di titik potong",
+      "purpose": "Temukan perubahan identitas tanpa menunggu film lengkap.",
+      "tool": "Browser",
+      "input": "Urutan peron ke gerbong",
+      "actions": [
+        "Jeda lalu pakai panah pada penggeser untuk membandingkan frame 311 dan 312, kemudian 599 dan 600. Simpan gambar di setiap sisi. Cek jepit ganda serta warna tas.",
+        "Kalau mencoba variasi AI, unggah hanya PNG yang sudah disetujui dan minta satu gambar per sudut. Bandingkan dengan kartu tokoh.",
+        "Bandingkan detik 20 dan 24. Karcis krem di tangan Bima harus berganti sisi jadi kartu hijau. Ubah waktu balik lewat E(t,22,23) bila kalimat Lara berubah. Pastikan kartu tidak menutupi muka."
+      ],
+      "prompt": "Periksa dua frame {{PROYEK}} yang dilampirkan. Laporkan perubahan {{DETAIL}}. Pisahkan perubahan akibat ukuran kamera dari kesalahan gambar. Jangan menerka bagian yang terpotong.",
+      "output": "Empat frame sambungan",
+      "check": "Perubahan skala tidak mengubah urutan tinggi atau menukar warna.",
+      "fix": "Kembalikan variabel b pada tokoh yang tertukar dan uji lagi hanya potongan itu."
+    },
+    {
+      "title": "Jaga gerak sesudah pindah tempat",
+      "purpose": "Gerbong perlu terasa bergerak walau kedua tokoh diam.",
+      "tool": "Browser",
+      "input": "Empat frame sambungan",
+      "actions": [
+        "Periksa kecepatan gedung di belakang jendela. Geser dari detik 28 ke 33. Gedung harus bergeser lebih cepat daripada latar di peron.",
+        "Baca kalimat terakhir satu kali sebelum video berakhir. Pastikan pergantian warna kartu di detik 23 sudah terbaca dan senyum terlihat saat mereka masuk gerbong."
+      ],
+      "prompt": "Audit penutup {{PROYEK}}. Cek urutan karcis, kartu, ekspresi, lalu teks sesudah detik 37. Tunjuk satu beat yang terlalu cepat dan beri revisi waktu.",
+      "output": "Potongan utuh 45 detik",
+      "check": "Latar bergerak sementara posisi penumpang stabil.",
+      "fix": "Batasi perubahan koordinat tokoh sebelum gerbong muncul."
+    },
+    {
+      "title": "Render 45 detik dan cek hasilnya",
+      "purpose": "Bandingkan penanda kedua tokoh di frame 115 dan 680.",
+      "input": "Potongan utuh 45 detik",
+      "tool": "Node.js, Playwright dan FFmpeg",
+      "actions": [
+        "Jalankan perintah berikut di folder yang berisi index.html. Biarkan terminal terbuka sampai muncul 1080 frames. Untuk menghasilkan versi kedua, simpan hasil lebih dulu dengan nama berbeda.",
+        "Putar MP4 dan bandingkan frame 115 dengan PNG yang lo simpan lewat tombol Simpan PNG. Periksa tepi objek dan panjang jeda sebelum menyerahkan file."
+      ],
+      "command": "node render.mjs 0 hasil.mp4",
+      "prompt": "Periksa empat PNG sambungan dari {{PROYEK}} pada frame 311, 312, 599 dan 600. Catat perubahan {{DETAIL}} yang tidak bisa dijelaskan oleh potongan kamera. Sebutkan siapa yang memegang karcis sebelum masuk gerbong. Jika tidak terlihat, tandai belum terkonfirmasi.",
+      "output": "hasil.mp4",
+      "check": "Video berdurasi 45 detik. Bandingkan penanda kedua tokoh di frame 115 dan 680.",
+      "fix": "Kalau file sudah ada, ganti nama tujuan jadi revisi.mp4. Untuk layar kosong, buka index.html lagi dan cek perubahan terakhir di DATA sebelum mengulang render."
+    }
+  ],
+  "shots": [
+    {
+      "time": "0–13 dtk",
+      "visual": "Dua penumpang terakhir",
+      "camera": "Lebar, sejajar mata",
+      "motion": "Lara berjalan, lalu berhenti",
+      "audio": "Suasana peron opsional",
+      "prompt": "Kenalkan {{DETAIL}} dari peron senja dengan kaki pada garis lantai yang sama."
+    },
+    {
+      "time": "13–25 dtk",
+      "visual": "Karcis diangkat, sisi hijau terlihat",
+      "camera": "Potongan dekat tanpa membalik arah",
+      "motion": "Bima membalik karcis pada detik 22–23",
+      "audio": "Sisakan jeda",
+      "prompt": "Dekatkan dua tokoh {{PROYEK}}. Pertahankan sisi tas saat wajah masuk bingkai."
+    },
+    {
+      "time": "25–45 dtk",
+      "visual": "Jendela dan bangku gerbong",
+      "camera": "Kembali lebar",
+      "motion": "Gedung melintas di belakang",
+      "audio": "Dengung roda opsional",
+      "prompt": "Akhiri {{PROYEK}} dengan dua tokoh tetap berdiri dan satu kalimat penutup."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Bima tampak lebih pendek",
+      "cause": "Kedua kepala dipaksa sejajar",
+      "fix": "Pulihkan faktor skala 1,12.",
+      "fallback": "Pakai garis lantai sebagai acuan tinggi."
+    },
+    {
+      "symptom": "Warna tas berbeda",
+      "cause": "Salinan karakter diedit sendiri",
+      "fix": "Gunakan DATA.tas untuk Lara di seluruh shot.",
+      "fallback": "Batalkan perubahan lokal pada fungsi tokoh."
+    },
+    {
+      "symptom": "Perpindahan terasa seperti wajah ganda",
+      "cause": "Dua skala ditumpuk",
+      "fix": "Gunakan potongan langsung.",
+      "fallback": "Sisipkan tanda peron di antara dua sudut."
+    }
+  ],
+  "delivery": [
+    "Hasil dasar berupa MP4 tanpa audio, 1280 × 720 piksel, H.264, 24 fps, yuv420p dan CRF 16. Simpan salinan sumber bersama PNG pembanding.",
+    "Lampirkan empat PNG sambungan dan teks penutup. Kalau menambah suara, pakai rekaman suasana milik lo.",
+    "Kalimat sudah ada di layar. Jangan menumpuk dialog.srt lagi. Untuk versi bersuara, rekam dialog dan suasana milik lo sepanjang 45 detik ke suara.wav lalu jalankan node suara.mjs hasil.mp4 suara.wav film.mp4."
+  ],
+  "advanced": [
+    "Tambahkan satu shot pintu menutup memakai lapisan terpisah. Cek pintu tidak menutup wajah sebelum kedua tokoh terbaca."
+  ],
+  "sources": [
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    },
+    {
+      "title": "Playwright · Pilihan browser",
+      "url": "https://playwright.dev/docs/browsers"
+    },
+    {
+      "title": "FFmpeg · Opsi video dan audio",
+      "url": "https://ffmpeg.org/ffmpeg.html"
+    }
+  ],
+  "related": [
+    2,
+    3,
+    7
+  ]
+}

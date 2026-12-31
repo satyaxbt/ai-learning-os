@@ -1,0 +1,152 @@
+{
+  "id": 2,
+  "slug": "uji-lima-sudut-wajah",
+  "title": "Jaga wajah karakter tetap sama dari berbagai sudut kamera",
+  "description": "Bandingkan lima gambar karakter dari depan sampai profil. Gunakan garis mata, pipi dan dagu untuk menandai bagian yang bergeser.",
+  "category": "design",
+  "tags": [
+    "Karakter",
+    "Sudut wajah",
+    "Anime"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "minutes": 35,
+  "processing": "Langsung di browser",
+  "cost": "Rp0 untuk contoh lokal dengan perangkat yang sudah ada. Kuota AI mengikuti akun.",
+  "paid": false,
+  "subscriptions": "Demo lokal tidak perlu akun. ChatGPT opsional. API dan kuota aplikasi terpisah.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 50 MB.",
+  "coding": false,
+  "inputs": [
+    "Lima potret karakter PNG atau JPEG",
+    "Catatan ciri wajah"
+  ],
+  "outputs": [
+    "PNG",
+    "HTML"
+  ],
+  "preview": "Lima potret ilustratif dari bentuk gambar yang sama. Angka sudut adalah target pose, bukan hasil pemindaian.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Lima PNG terpisah dimuat, posisi satu wajah digeser dan dua PNG 1280 × 720 diunduh dari Chrome. Lo perlu menyiapkan lima sudut. Alat ini menyusun gambar dan membantu pengecekan visual, tanpa membuat sudut baru otomatis.",
+  "prerequisites": [
+    "Siapkan satu wajah tokoh buatan lo, tanpa aksesori yang menutup mata. Gunakan Lara untuk mencoba cara ukurnya.",
+    "Ekstrak ZIP ke folder baru. Buka index.html di Chrome. Simpan salinan sebelum mengubah blok DATA di editor teks. Muat ulang setelah menyimpan.",
+    "Untuk bantuan AI, salin prompt sesuai tahap. Sertakan potongan DATA, catatan atau PNG yang boleh dibagikan. Jangan kirim identitas, bahan privat atau akses akun. Contoh bisa dijalankan tanpa layanan AI."
+  ],
+  "paths": [
+    "Gunakan lima sketsa bawaan sebagai latihan membaca perubahan sudut.",
+    "Pakai ChatGPT Images untuk menguji variasi wajah orisinal. Kuota gambar mengikuti akun. Penilaian akhir tetap visual."
+  ],
+  "variables": {
+    "PROYEK": "Putaran kepala Lara",
+    "DETAIL": "jepit kuning ganda dan titik pipi"
+  },
+  "steps": [
+    {
+      "title": "Tentukan sisi yang terlihat",
+      "purpose": "Ciri khas harus berada di sisi kepala yang benar.",
+      "tool": "Browser dan ChatGPT opsional",
+      "input": "Potret orisinal",
+      "actions": [
+        "Mulai dari gambar 0°. Catat dua jepit di kiri layar, titik di bawah mata dan ujung dagu. Pilih satu arah menoleh ke kanan. Jangan membalik gambar untuk mengisi sudut lain.",
+        "Untuk mulai dari nol, gambar kepala dari depan pada kanvas 440 × 440. Sisakan ruang seragam di atas rambut. Simpan sebagai 0.png. Bila belum punya karakter, buka contoh/0.png dari ZIP dan gunakan empat sudut pendampingnya."
+      ],
+      "prompt": "Susun kartu wajah {{PROYEK}}. Catat {{DETAIL}}, sisi anatomis, posisi terhadap mata dan kapan ciri boleh tertutup. Jangan menerka sisi belakang.",
+      "output": "Acuan tampak depan",
+      "check": "Semua ciri bisa ditunjuk pada acuan.",
+      "fix": "Pakai foto atau sketsa tanpa rotasi lebih dulu."
+    },
+    {
+      "title": "Pisahkan lima pose",
+      "purpose": "Setiap potret menjawab pertanyaan berbeda tentang bentuk wajah.",
+      "tool": "Browser",
+      "input": "Acuan tampak depan",
+      "actions": [
+        "Buat salinan sketsa dasar untuk 20°, 40°, 65° dan 90°. Geser hidung ke kanan, sempitkan mata jauh hingga hilang di profil. Pertahankan letak jepit pada sisi yang sama. Simpan tiap potret di kanvas seukuran gambar depan.",
+        "Untuk versi AI, buka percakapan gambar, unggah acuan yang diizinkan, minta satu pose dan ulangi dari acuan depan yang sama untuk sudut berikutnya.",
+        "Buka index.html. Di Gambar milik lo, isi lima slot 0° sampai 90° dengan gambar sesuai sudut. Setelah gambar pertama masuk, slot kosong ditandai Belum diisi. Sunting Nama dan Catatan. Klik Ulang lalu Putar untuk menyorot setiap wajah."
+      ],
+      "prompt": "Gambar satu studi wajah {{PROYEK}} menoleh 40 derajat ke kanan layar dari acuan terlampir. Pertahankan {{DETAIL}}, tinggi dagu, warna dan pencahayaan. Latar polos, kamera sejajar mata. Jangan balik gambar.",
+      "output": "Lima studi arah",
+      "check": "Di profil hanya satu mata yang tampak.",
+      "fix": "Jangan gunakan variasi terakhir sebagai satu-satunya referensi."
+    },
+    {
+      "title": "Bandingkan garis wajah",
+      "purpose": "Rotasi horizontal tidak seharusnya membuat kepala naik turun.",
+      "tool": "Browser",
+      "input": "Lima studi arah",
+      "actions": [
+        "Klik Garis ukur. Tiga garis memotong area mata, pipi dan dagu. Cek gambar 40° lalu 90°. Tulis bagian yang meleset dan bedakan dengan penyempitan alami karena perspektif.",
+        "Pakai Ukuran dan Geser Y di bawah masing-masing potret. Samakan tinggi dagu dan garis mata sebelum menilai. Kalau bagian rambut terpotong, kecilkan dulu lalu geser lagi. Kontrol tidak mengubah file asal."
+      ],
+      "prompt": "Periksa lembar {{PROYEK}} dari kiri ke kanan. Untuk tiap sudut beri status tetap, tertutup atau berubah untuk {{DETAIL}}. Jelaskan perubahan yang perlu digambar ulang.",
+      "output": "Daftar koreksi per sudut",
+      "check": "Tidak ada jepit baru di sisi berlawanan.",
+      "fix": "Perbaiki hanya satu pose yang salah sambil menahan acuan lain."
+    },
+    {
+      "title": "Simpan dua lembar",
+      "purpose": "Tim perlu melihat gambar bersih dan alasan koreksi.",
+      "tool": "Browser",
+      "input": "Daftar koreksi per sudut",
+      "actions": [
+        "Jeda di frame 54. Klik Lima sudut lalu Simpan PNG. Ubah nama hasil ke lara-bersih.png. Klik Garis ukur, simpan lagi sebagai lara-ukur.png.",
+        "Tulis sudut yang belum disetujui di catatan terpisah. Jangan menyimpulkan identitas wajah orang nyata dari alat gambar ini.",
+        "Bandingkan dengan contoh/bersih.png dan contoh/ukur.png. Simpan sebelum menekan Kembali ke Lara karena pilihan file hanya tersimpan selama halaman terbuka."
+      ],
+      "prompt": "Tulis catatan serah terima {{PROYEK}} dengan sudut lolos, sudut yang perlu revisi dan gambar pembanding untuk {{DETAIL}}.",
+      "output": "Sepasang PNG",
+      "check": "Kedua lembar memiliki ukuran sama dan urutan tetap.",
+      "fix": "Kembalikan sudut ke lima nilai semula bila label saling menutup."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Jepit berpindah sisi",
+      "cause": "Gambar dicerminkan",
+      "fix": "Bandingkan orientasi awal.",
+      "fallback": "Gambar ulang dengan arah kanan eksplisit."
+    },
+    {
+      "symptom": "Profil masih punya dua mata",
+      "cause": "Mata jauh belum ditutup",
+      "fix": "Sembunyikan mata jauh pada tampak samping.",
+      "fallback": "Gunakan pola profil bawaan di kepala."
+    },
+    {
+      "symptom": "Dagu terangkat",
+      "cause": "Sudut pandang kamera berubah",
+      "fix": "Samakan garis mata dan posisi kamera.",
+      "fallback": "Ambil ulang pose dengan kepala datar."
+    }
+  ],
+  "delivery": [
+    "Kirim dua PNG 1280 × 720 beserta daftar sudut dan nomor versi. Beri label sketsa latihan pada hasil bawaan."
+  ],
+  "advanced": [
+    "Uji arah sebaliknya lewat studi tambahan. Gambarkan sisi yang baru terlihat berdasarkan desain asli, lalu perbarui kartu acuan."
+  ],
+  "sources": [
+    {
+      "title": "MDN · Animasi Canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations"
+    },
+    {
+      "title": "ChatGPT · Membuat dan menyunting gambar",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+    }
+  ],
+  "related": [
+    1,
+    3
+  ]
+}

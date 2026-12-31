@@ -1,0 +1,173 @@
+{
+  "id": 59,
+  "slug": "agen-kerja-malam",
+  "title": "Jadwalkan agen malam yang menyiapkan draf saat lo tidur",
+  "description": "Proses catatan menjadi draf lokal satu per satu, lewati sumber yang sudah selesai dan baca log pagi. Pasang jadwal Windows setelah uji di terminal.",
+  "minutes": 80,
+  "category": "business",
+  "related": [
+    24,
+    47,
+    56
+  ],
+  "tags": [
+    "agen redaksi sif malam",
+    "satu ringkasan lokal per ID tanpa publikasi otomatis",
+    "agent",
+    "otomasi",
+    "jadwal"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "Codex",
+    "Ollama"
+  ],
+  "setup": 20,
+  "processing": "Skrip lokal berjalan dalam hitungan detik pada contoh kecil. Waktu menunggu layanan, model atau jadwal terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Model opsional perlu ruang disk dan daya komputasi tambahan.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan. Pasang Node.js 24 untuk skrip lokal. Langkah jadwal memakai Windows.",
+  "coding": false,
+  "inputs": [
+    "ID sumber, catatan teks, batas draf dan satu folder yang bisa ditulis"
+  ],
+  "outputs": [
+    "JSON",
+    "Markdown",
+    "TXT"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Skrip dijalankan ulang dengan data ekspor. Berkas yang sudah ada dilewati dan log menyatakan tidak ada bahan baru.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. ID sumber, catatan teks, batas draf dan satu folder yang bisa ditulis.",
+    "Pasang Node.js 24 dari nodejs.org. Buka folder hasil ekstraksi di File Explorer, klik kanan area kosong, pilih Buka di Terminal dan ketik node --version. Periksa bahwa hasil dimulai dengan v24. Baca skrip sebelum menjalankannya."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan Codex, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "agen redaksi sif malam",
+    "TARGET": "satu ringkasan lokal per ID tanpa publikasi otomatis"
+  },
+  "steps": [
+    {
+      "title": "Siapkan antrean malam",
+      "purpose": "Tugas yang aman untuk latihan cukup membaca folder contoh.",
+      "tool": "Browser dan editor teks",
+      "input": "ID sumber, catatan teks, batas draf dan satu folder yang bisa ditulis",
+      "actions": [
+        "Buka index.html. Isi satu baris per sumber dengan ID | isi catatan. Gunakan huruf Latin, angka, garis bawah atau tanda hubung pada ID. Batasi satu draf per putaran untuk uji pertama.",
+        "Unduh tugas.json. Di salinan folder kerja ganti file bernama sama di sebelah malam.mjs. Kosongkan data pelanggan dari sumber."
+      ],
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Periksa tugas.json dan malam.mjs. Cari ID ganda tanpa membedakan kapital serta catatan kosong. Simpan usulan koreksi di berkas terpisah.",
+      "output": "tugas.json dengan dua pekerjaan",
+      "check": "A12 dan C30 berbeda. Batas pada properti max adalah 1.",
+      "fix": "Gunakan ID baru untuk revisi sumber. Dua ID yang hanya berbeda kapital dianggap sama."
+    },
+    {
+      "title": "Jalankan satu putaran",
+      "purpose": "Pengulangan tanpa batas bisa memproses ID sama berkali-kali.",
+      "tool": "Node.js dan terminal",
+      "input": "tugas.json dengan dua pekerjaan",
+      "actions": [
+        "Dari folder kerja jalankan perintah di bawah. Buka draf/post-A12.md dan cocokkan pokok bahasan serta bukti dengan sumber di bagian akhir.",
+        "Buka riwayat.txt. Pastikan A12 selesai dan C30 belum diproses. Tambahkan catatan editor pada A12 lalu simpan."
+      ],
+      "command": "node malam.mjs",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Baca draf/post-A12.md. Tunjukkan bagian yang diekstrak persis dari sumber dan bagian yang berupa pertanyaan editor. Cocokkan batas putaran dengan log.",
+      "output": "Satu draf dan catatan eksekusi",
+      "check": "Keluaran awal berlabel Ekstraksi aturan lokal dan memuat kalimat tentang judul yang terpotong.",
+      "fix": "Jika folder tidak bisa ditulis, pindahkan salinan ke folder dokumen sendiri dan buka terminal di sana."
+    },
+    {
+      "title": "Periksa deduplikasi dan opsi model",
+      "purpose": "Pengujian ulang harus menjaga hasil sebelumnya.",
+      "tool": "Node.js dan terminal",
+      "input": "Satu draf dan catatan eksekusi",
+      "actions": [
+        "Jalankan skrip dua kali lagi. Pastikan C30 dibuat dan catatan editor di A12 tetap ada. Uji terakhir seharusnya menulis Tidak ada bahan baru.",
+        "Untuk AI lokal, ikuti workflow 31 dahulu. Tambahkan ID baru, jalankan ollama list dan isi variabel NURAI_MODEL dengan nama model lokal persis seperti yang terpasang. Baris opsional di bawah memakai PowerShell dan layanan Ollama lokal aktif."
+      ],
+      "command": "ollama list\n$env:NURAI_MODEL = \"GANTI_NAMA_MODEL_LOKAL\"\nnode malam.mjs --ollama",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Buat pengujian untuk dua kali jalan, file lama berisi koreksi dan respons Ollama yang kosong. Gunakan fixture lokal. Verifikasi draf lama tetap utuh.",
+      "output": "Arsip draf unik dan riwayat pengulangan",
+      "check": "Dua sumber lama tetap memiliki dua file. Jalur model yang berhasil berlabel Draf model lokal.",
+      "fix": "Jika layanan belum siap, jalankan tanpa --ollama. Jika aktif.lock tertinggal, pastikan proses lama benar-benar berhenti sebelum memindahkan kuncinya."
+    },
+    {
+      "title": "Pasang jadwal Windows",
+      "purpose": "Komputer perlu aktif saat pekerjaan berlangsung.",
+      "tool": "Windows Task Scheduler",
+      "input": "Arsip draf unik dan riwayat pengulangan",
+      "actions": [
+        "Di PowerShell jalankan perintah di bawah untuk melihat lokasi Node dan skrip. Buka Task Scheduler, pilih Create Basic Task, Daily, jadwalkan lima menit ke depan dan pilih Start a program.",
+        "Isi Program dengan lokasi node.exe. Pada Add arguments masukkan alamat lengkap malam.mjs diapit tanda kutip. Isi Start in dengan folder kerja tanpa kutip. Simpan saat login, tambah satu ID baru lalu periksa log setelah pemicu. Bila lulus, ubah jam ke malam. Gunakan Disable untuk menjeda."
+      ],
+      "command": "(Get-Command node).Source\n(Resolve-Path .\\malam.mjs).Path\n(Get-Location).Path",
+      "prompt": "Bantu saya mengerjakan {{PROYEK}} dengan sasaran {{TARGET}}. Susun konfigurasi penjadwalan Windows dari lokasi yang saya berikan. Jangan memasang tugas. Tulis prosedur uji lima menit ke depan, cara mengenali entri log UTC dan cara menonaktifkan pemicu.",
+      "output": "Pemicu harian yang bisa dihentikan",
+      "check": "Ada satu entri Selesai untuk ID baru pada waktu uji. Tanggal log menggunakan UTC.",
+      "fix": "Jika tidak muncul, klik Run di Task Scheduler dan periksa lokasi, izin tulis serta kondisi daya. Jalur terjadwal awal menggunakan mode aturan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Draf A12 muncul dua kali",
+      "cause": "Tugas selesai tidak dicatat",
+      "fix": "Pakai ID sebagai nama hasil dan periksa sebelum menulis.",
+      "fallback": "Jalankan satu item per sesi."
+    },
+    {
+      "symptom": "Proses bertumpuk",
+      "cause": "Dua pemicu berjalan bersamaan",
+      "fix": "Atur satu proses aktif dan tolak penulisan berkas yang sudah ada.",
+      "fallback": "Matikan jadwal sampai uji ulang lolos."
+    },
+    {
+      "symptom": "Tidak ada log pagi",
+      "cause": "Perangkat tidur atau jalur salah",
+      "fix": "Jalankan perintah absolut saat mesin aktif dan cek riwayat tugas.",
+      "fallback": "Jalankan manual setiap pagi."
+    }
+  ],
+  "delivery": [
+    "Dua catatan menghasilkan post-A12.md dan post-C30.md. Putaran berikutnya melewati keduanya tanpa menimpa hasil editor.",
+    "Ada satu entri Selesai untuk ID baru pada waktu uji. Tanggal log menggunakan UTC.",
+    "Jalur bawaan mengekstrak kalimat dengan aturan lokal. Ollama dan pemicu terjadwal Windows perlu diuji di perangkat pengguna.",
+    "Arsipkan isian-59.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Pisahkan uji terputus setelah membuat draf dan sebelum menyimpan status. Gunakan nama berkas per ID supaya pemulihan tidak menggandakan draf."
+  ],
+  "sources": [
+    {
+      "title": "Pemicu jadwal di GitHub Actions",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+    },
+    {
+      "title": "Mencegah dua proses berjalan bersamaan",
+      "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency"
+    },
+    {
+      "title": "Codex untuk proyek lokal",
+      "url": "https://developers.openai.com/codex/quickstart/"
+    },
+    {
+      "title": "API obrolan lokal Ollama",
+      "url": "https://docs.ollama.com/api/chat"
+    },
+    {
+      "title": "Penjadwalan tugas di Windows",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page"
+    }
+  ]
+}

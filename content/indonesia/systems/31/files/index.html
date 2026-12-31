@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adu model lokal</title><style>
+:root{--bg:#111b2c;--ink:#e7f6f5;--accent:#ffc755;--paper:#1e3048}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.48 Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+main{width:min(1110px,90%);margin:32px auto 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid;margin-bottom:32px}
+header,small{font:600 14px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+header b:before{content:'';width:14px;height:14px;display:inline-block;background:var(--accent);margin-right:10px;border-radius:50%}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,6vw,74px);font-weight:600;line-height:1.03;letter-spacing:-.06em;margin-bottom:22px}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.1;margin-bottom:16px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.grid>*{min-width:0}
+article,aside{padding:24px;background:var(--paper);border-radius:14px}
+label,textarea,select{display:block}
+label{margin:14px 0}
+textarea,input,select,button{padding:11px 15px;font:inherit;border:1px solid currentColor;border-radius:7px;max-width:100%;background:var(--bg);color:inherit}
+textarea{width:100%;resize:vertical;min-height:120px;font:16px/1.45 monospace}
+input[type=range]{accent-color:var(--accent);width:100%;display:block;min-height:40px;padding:0}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.65;cursor:default}button:hover{box-shadow:0 0 0 2px var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg,img,canvas{max-width:100%;display:block}
+pre{white-space:pre-wrap;font:16px/1.5 monospace}
+summary{cursor:pointer;margin:15px 0}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px;border-bottom:1px solid}
+h2{margin:10px 0;color:#8cdeb9;font-family:monospace}article+article h2{color:#ffc755}input{display:block;width:100%;padding:6px 12px}article{border:1px solid #425879}
+@media(max-width:740px){main{margin-top:18px}.grid{grid-template-columns:1fr}header{margin-bottom:22px}article,aside{padding:18px}textarea{font-size:15px}th,td{padding:6px}body{font-size:16px}}
+</style></head><body><main>
+<header><b>NuraiLabs · 31</b><span>Lembar uji / belum ada hasil model</span></header>
+<h1>Model kecil, tugas sama.</h1><p>Masukkan hasil pengukuran lo sendiri. Uji lokal ini belum menghubungi Ollama.</p><div class="grid"></div><div class="row"><p id="s"></p><button>Simpan hasil CSV</button></div>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+function simpan(nama,teks,tipe='text/plain'){
+const url=URL.createObjectURL(teks instanceof Blob?teks:new Blob([teks],{type:tipe+';charset=utf-8'}));
+const a=document.createElement('a');a.href=url;a.download=nama;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+const model=['qwen2.5:0.5b','qwen2.5:1.5b'];
+$('.grid').innerHTML=model.map((m,i)=>'<article><small>Unduhan '+[398,986][i]+' MB</small><h2>'+m+'</h2>'+['RAM sistem puncak (MB)','Durasi (detik)','Fakta tepat (0–3)'].map((l,n)=>'<label>'+l+'<input type="number" min="0" '+(n===2?'max="3" step="1"':'step="any"')+' placeholder="Belum diukur"></label>').join('')+'</article>').join('');
+function uji(){
+ const rows=[...document.querySelectorAll('article')].map((el,i)=>[model[i],...[...el.querySelectorAll('input')].map(x=>x.value)]);
+ const ok=[...document.querySelectorAll('input')].every((el,i)=>el.value!==''&&el.checkValidity()&&(i%3===2||+el.value>0));
+ $('button').disabled=!ok;
+ $('#s').textContent=ok?'Selisih waktu '+Math.abs(rows[0][2]-rows[1][2]).toFixed(2)+' detik. Cek fakta sebelum memilih.':'Lengkapi enam kolom untuk membandingkan.';
+ return ['model,ram_mb,detik,fakta',...rows.map(x=>x.join(','))].join('\n')
+}
+document.oninput=uji;uji();$('button').onclick=()=>simpan('uji-model.csv',uji(),'text/csv');
+</script></body></html>

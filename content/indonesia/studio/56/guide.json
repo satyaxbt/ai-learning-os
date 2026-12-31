@@ -1,0 +1,157 @@
+{
+  "id": 56,
+  "slug": "sistem-operasional-bisnis",
+  "title": "Satukan order, revisi dan bukti pembayaran dalam satu dashboard",
+  "description": "Satukan brief, status produksi dan invoice dalam satu ID proyek. Cek kenapa proyek yang hasilnya sudah disetujui belum boleh masuk arsip.",
+  "minutes": 90,
+  "category": "business",
+  "related": [
+    47,
+    51,
+    59
+  ],
+  "tags": [
+    "panel operasional Studio Sela",
+    "memisahkan persetujuan kreatif dari status pembayaran",
+    "business operating system",
+    "dashboard"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "Codex"
+  ],
+  "setup": 20,
+  "processing": "Hasil editor berubah saat mengetik. Waktu pengumpulan bahan, pengujian dengan orang lain dan persetujuan terpisah.",
+  "cost": "Pemrosesan pada perangkat sendiri Rp0 di luar biaya perangkat dan koneksi. Jika memakai prompt, periksa kuota akun terlebih dahulu.",
+  "paid": false,
+  "subscriptions": "Editor lokal bisa dipakai tanpa akun. Asisten AI opsional memakai akses yang tersedia di akun sendiri.",
+  "hardware": "Laptop dengan browser modern dan izin menyimpan unduhan.",
+  "coding": false,
+  "inputs": [
+    "Tiga tabel teks berisi ID order, versi terakhir dan referensi pembayaran"
+  ],
+  "outputs": [
+    "HTML",
+    "JSON"
+  ],
+  "preview": "Tampilan editor saat memakai contoh-isian.json. Angka dan nama pada contoh adalah data latihan.",
+  "status": "End-to-end tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Filter satu ID diuji. Dua proyek lain hilang dari tampilan HTML tetapi ketiga proyek tetap ada di ekspor JSON.",
+  "prerequisites": [
+    "Ekstrak seluruh ZIP ke folder baru. Simpan satu salinan asli. Buka index.html di Chrome atau Edge.",
+    "Siapkan bahan berikut dalam bentuk yang boleh dipakai untuk latihan. Tiga tabel teks berisi ID order, versi terakhir dan referensi pembayaran."
+  ],
+  "paths": [
+    "Editor bekerja langsung saat diisi. Pada Simpan atau buka isian, pilih Simpan isian sebelum menutup tab. Untuk melanjutkan, gunakan Buka isian JSON. File contoh-isian.json mengembalikan data latihan.",
+    "Untuk bantuan Codex, pilih prompt di tahap yang sedang dikerjakan dan sertakan hanya bahan yang diperlukan. Periksa usulannya terhadap hasil di editor sebelum mengganti data."
+  ],
+  "variables": {
+    "PROYEK": "panel operasional Studio Sela",
+    "TARGET": "memisahkan persetujuan kreatif dari status pembayaran"
+  },
+  "steps": [
+    {
+      "title": "Hubungkan tiga daftar",
+      "purpose": "Nama klien bisa dipakai beberapa proyek.",
+      "tool": "Browser dan editor teks",
+      "input": "Tiga tabel teks berisi ID order, versi terakhir dan referensi pembayaran",
+      "actions": [
+        "Buat satu ID untuk setiap order meski klien sama. Tulis ID | klien | lengkap atau kurang di kotak pertama. Di kotak kedua masukkan ID | versi | setuju atau revisi.",
+        "Isi kotak ketiga dengan ID | referensi bukti. Gunakan tanda - jika belum ada. Pertahankan ejaan dan kapitalisasi ID."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat contoh CSV tiga tabel dan pemeriksa ID. Tolak kode kosong, rujukan tanpa order dan bukti yang dipakai dua kali. Pertahankan data mentah.",
+      "output": "Tiga daftar dengan ID yang cocok",
+      "check": "S-08 dan S-09 tetap dipisah meski sama-sama milik Rintik.",
+      "fix": "Jika ada ID asing, cari order aslinya sebelum menambah baris bukti."
+    },
+    {
+      "title": "Pilih tindakan paling awal",
+      "purpose": "Persetujuan video belum membuktikan pelunasan.",
+      "tool": "Browser dan editor teks",
+      "input": "Tiga daftar dengan ID yang cocok",
+      "actions": [
+        "Baca tindakan S-09. Ubah kurang menjadi lengkap dan amati tindakan berpindah ke Tinjau versi. Ubah revisi ke setuju untuk melihat Cek pembayaran.",
+        "Coba referensi BK37 yang sudah dipakai S-10. Kembalikan tanda - setelah melihat penolakan."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat tabel keputusan dari bahan, persetujuan dan bukti pembayaran. Tandai kondisi bertentangan untuk tinjauan pemilik. Jangan menandai lunas dari teks chat.",
+      "output": "Daftar tindakan berdasarkan bahan, versi dan bukti",
+      "check": "Status setuju saja belum memindahkan order ke arsip.",
+      "fix": "Jika ada beberapa versi, simpan riwayat lama di luar panel dan masukkan satu versi terbaru."
+    },
+    {
+      "title": "Ekspor tampilan terpilih",
+      "purpose": "Daftar tindakan perlu menunjukkan penyebabnya.",
+      "tool": "Browser dan editor teks",
+      "input": "Daftar tindakan berdasarkan bahan, versi dan bukti",
+      "actions": [
+        "Ganti * dengan S-08 atau Rintik. Periksa jumlah yang ditemukan lalu unduh panel.html. Buka salinan HTML di tab baru.",
+        "Unduh semua-proyek.json di folder internal. Temukan S-10 di JSON meskipun tampilan hanya menunjukkan S-08."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Sediakan pencarian ID, satu alasan status per proyek dan akses baca ke baris sumber. Gunakan tabel berjudul dan beri label input. Buat tombol ekspor salinan tanpa menulis ke sumber.",
+      "output": "Laporan terpilih dan snapshot semua proyek",
+      "check": "Pada filter S-08, laporan satu proyek dan JSON tiga proyek.",
+      "fix": "Periksa setiap baris sebelum berbagi. Filter adalah alat pencarian dan tidak mengatur izin akses."
+    },
+    {
+      "title": "Pulihkan sesi kerja",
+      "purpose": "Perubahan yang keliru perlu bisa dibatalkan.",
+      "tool": "Browser dan editor teks",
+      "input": "Laporan terpilih dan snapshot semua proyek",
+      "actions": [
+        "Buka Simpan atau buka isian dan unduh isian-56.json. Di tab baru, pilih Buka isian JSON dan muat salinan tersebut.",
+        "Kembalikan filter ke * lalu cocokkan jumlah order, versi dan bukti pada semua-proyek.json. Tandai pemeriksaan manual sebelum mengarsipkan."
+      ],
+      "prompt": "Proyek saya {{PROYEK}}. Targetnya {{TARGET}}. Buat skenario otomatis untuk duplikasi invoice, bukti kosong, dua versi dan pemulihan salinan. Tampilkan selisih per ID sebelum dan sesudah. Jangan menulis ke layanan nyata.",
+      "output": "Panel yang bisa dilanjutkan setelah tab ditutup",
+      "check": "Urutan tindakan dan jumlah proyek pulih sesuai arsip.",
+      "fix": "Gunakan isian-56.json untuk pemulihan. semua-proyek.json khusus laporan."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Proyek masuk arsip terlalu awal",
+      "cause": "Status kreatif dipakai sebagai tanda bayar",
+      "fix": "Cocokkan bukti secara terpisah.",
+      "fallback": "Minta verifikasi manual pemilik."
+    },
+    {
+      "symptom": "Tagihan klien lain ikut muncul",
+      "cause": "Penggabungan memakai nama",
+      "fix": "Hubungkan tabel lewat ID proyek.",
+      "fallback": "Pisahkan ekspor satu proyek."
+    },
+    {
+      "symptom": "Salinan tidak lengkap",
+      "cause": "Ekspor hanya memuat tampilan terfilter",
+      "fix": "Simpan semua tabel dengan nomor versi sama.",
+      "fallback": "Pulihkan dari salinan mentah yang belum diubah."
+    }
+  ],
+  "delivery": [
+    "panel.html hanya menampilkan hasil pencarian. semua-proyek.json menyimpan seluruh proyek untuk pemeriksaan pemilik.",
+    "Urutan tindakan dan jumlah proyek pulih sesuai arsip.",
+    "Status berasal dari isian pemilik. Referensi pembayaran perlu dicocokkan sendiri dengan transaksi asli.",
+    "Arsipkan isian-56.json bersama versi kerja. Periksa data privat sebelum membagikan hasil yang ditujukan untuk orang lain."
+  ],
+  "advanced": [
+    "Tambahkan riwayat perubahan dengan pelaku dan waktu. Tes dua orang mengubah status dari versi awal yang sama."
+  ],
+  "sources": [
+    {
+      "title": "Formulir yang bisa diakses",
+      "url": "https://www.w3.org/WAI/tutorials/forms/"
+    },
+    {
+      "title": "Struktur tabel",
+      "url": "https://www.w3.org/WAI/tutorials/tables/"
+    },
+    {
+      "title": "Codex untuk proyek lokal",
+      "url": "https://developers.openai.com/codex/quickstart/"
+    }
+  ]
+}

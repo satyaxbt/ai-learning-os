@@ -1,0 +1,13 @@
+Buka index.html. Pertahankan hasil 48 detik. Bandingkan tampilan saat kolom waktu lama berisi tanda - dan saat berisi 60.
+
+Kartu sumber dan pertanyaan uji — Pembaca bisa menemukan siapa yang membuat klaim.
+
+Catatan uji beserta batasnya — Tanpa waktu lama, edisi menyatakan pembanding belum tersedia.
+
+Edisi HTML dengan sumber — Penurunan 20% mengacu pada durasi pengujian, tanpa janji hasil untuk semua perangkat.
+
+Dua versi edisi dan catatan koreksi — Edisi terbaru menunjukkan penurunan 10% dan menjelaskan apa yang diganti.
+
+edisi.html membedakan klaim penerbit dari hasil uji. log-koreksi.txt menyimpan revisi untuk arsip.
+
+Status bukti diisi penulis. Alat tidak memverifikasi situs sumber atau mengirim buletin.

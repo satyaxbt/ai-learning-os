@@ -1,0 +1,169 @@
+{
+  "id": 22,
+  "slug": "claude-code-dan-codex",
+  "title": "Bikin Claude Code dan Codex kerja bareng tanpa saling menimpa",
+  "description": "Pisahkan implementasi dan tes pencarian menu, lalu gabungkan hasil kedua agen jadi aplikasi terminal dengan laporan tes.",
+  "category": "automation",
+  "minutes": 40,
+  "related": [
+    23,
+    10,
+    13
+  ],
+  "tags": [
+    "Git",
+    "worktree",
+    "agen coding",
+    "pengujian"
+  ],
+  "difficulty": "Advanced",
+  "requiredTools": [
+    "Browser",
+    "Node.js"
+  ],
+  "optionalTools": [
+    "Git",
+    "Claude Code",
+    "Codex"
+  ],
+  "setup": 20,
+  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
+  "cost": "Rp0 untuk tes lokal. Sesi kedua agen bergantung akses dan kuota.",
+  "paid": true,
+  "subscriptions": "Perlu akses Claude Code dan Codex untuk jalur dua agen. Periksa tagihan tiap akun. Jangan aktifkan API otomatis.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": true,
+  "inputs": [
+    "Folder fitur dan uji dari paket, plus repositori latihan terpisah"
+  ],
+  "outputs": [
+    "MJS",
+    "TXT",
+    "HTML"
+  ],
+  "preview": "Simulasi filter di browser. Tiga tes Node terpisah tersedia dalam paket.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tiga tes Node lulus. Pencarian ES, soda dan teks kosong menghasilkan 2, 0 dan 3 menu. Penggabungan lokal diuji dengan contoh. Sesi Claude Code dan Codex terpisah perlu akses pengguna.",
+  "prerequisites": [
+    "Pasang Node.js 24. Pastikan node --version mencetak v24. Siapkan Git hanya jika ingin membuat dua worktree.",
+    "Ekstrak ZIP dan buka terminal di folder yang berisi gabung.mjs. Perintah penggabungan menjalankan kode JavaScript. Tinjau kedua berkas milik agen sebelum menjalankannya.",
+    "Untuk dua agen, gunakan repositori latihan bersih dengan minimal satu commit. Jangan berikan akses produksi, kunci API atau izin push."
+  ],
+  "paths": [
+    "Tanpa agen, lakukan tahap 1 dan langsung ke tahap 4 memakai folder fitur dan uji bawaan.",
+    "Untuk kerja paralel, lakukan keempat tahap. Repositori latihan dan folder ZIP harus terpisah."
+  ],
+  "variables": {
+    "FITUR": "cari menu tanpa membedakan kapital dan spasi luar",
+    "MENU": "Es kopi, Teh panas, Es jeruk"
+  },
+  "steps": [
+    {
+      "title": "Sepakati hasil pencarian",
+      "purpose": "Penulis tes butuh aturan yang bisa dihitung.",
+      "tool": "Browser",
+      "input": "index.html dan daftar.txt",
+      "actions": [
+        "Buka index.html. Ketik ES dengan spasi di kiri dan kanan. Coba soda, lalu kosongkan kotak. Klik Periksa tiga contoh.",
+        "Baca daftar.txt. Sepakati fungsi cari(items,q) yang mengembalikan menu dalam urutan awal, mengabaikan kapital dan spasi tepi kueri."
+      ],
+      "prompt": "Susun kontrak {{FITUR}} untuk daftar {{MENU}}. Sebutkan keluaran tepat untuk kueri ES dengan spasi, soda dan string kosong. Jangan tulis implementasi.",
+      "output": "Kontrak tiga kasus",
+      "check": "Urutan jumlah hasilnya 2, 0, 3.",
+      "fix": "Samakan dulu arti masukan kosong sebelum membagi tugas."
+    },
+    {
+      "title": "Siapkan dua worktree bila memakai agen",
+      "purpose": "Dua agen bisa menimpa berkas kalau berbagi satu direktori.",
+      "tool": "Git",
+      "input": "Kontrak tiga kasus",
+      "actions": [
+        "Dari repositori latihan, jalankan git status --short lalu git rev-parse HEAD. Hentikan jika ada perubahan atau cabang fitur-menu dan tes-menu sudah ada.",
+        "Jalankan dua perintah berikut dari repositori yang sama. Periksa git rev-parse HEAD di kedua worktree dan catat jalur lengkapnya."
+      ],
+      "prompt": "Periksa rencana dua worktree untuk {{FITUR}}. Kembalikan direktori, cabang, revisi dasar dan berkas yang boleh ditulis. Hentikan jika direktori sudah ada.",
+      "output": "Dua worktree dengan revisi sama",
+      "check": "Dua nilai HEAD cocok.",
+      "fix": "Jika nama bentrok, pilih nama baru. Jangan hapus cabang yang belum diperiksa.",
+      "command": "git worktree add -b fitur-menu ../fitur-menu HEAD\ngit worktree add -b tes-menu ../tes-menu HEAD"
+    },
+    {
+      "title": "Berikan batas yang berbeda",
+      "purpose": "Tes harus menguji kontrak tanpa menyalin logika fitur.",
+      "tool": "Claude Code dan Codex",
+      "input": "Dua worktree dengan revisi sama",
+      "actions": [
+        "Buka Claude Code di fitur-menu untuk membuat cari.mjs. Buka Codex di tes-menu untuk membuat cari.test.mjs dengan import {cari} from \"./cari.mjs\". Kirim kontrak dan prompt ke masing-masing dengan peran yang sesuai.",
+        "Di setiap worktree, jalankan git status --short. Periksa isi berkas. Salin hanya dua berkas yang disetujui ke folder baru kode-agen dan tes-agen di samping gabung.mjs."
+      ],
+      "prompt": "Tugas {{FITUR}} dengan daftar {{MENU}}. Claude Code hanya membuat cari.mjs berisi named export cari. Codex hanya membuat cari.test.mjs dengan node:test dan node:assert/strict, impor dari ./cari.mjs. Uji ketiga keluaran kontrak. Jangan instal paket, commit atau push. Laporkan daftar berkas.",
+      "output": "Dua berkas untuk ditinjau dari folder fitur dan uji atau kode-agen dan tes-agen",
+      "check": "Tiap folder hanya punya satu berkas baru.",
+      "fix": "Kalau penguji mengubah fitur, minta versi tes saja di folder baru."
+    },
+    {
+      "title": "Gabungkan di folder pemeriksaan",
+      "purpose": "Satu proses Node memastikan kontrak dan implementasi benar-benar cocok.",
+      "tool": "Node.js",
+      "input": "Dua berkas untuk ditinjau dari folder fitur dan uji atau kode-agen dan tes-agen",
+      "actions": [
+        "Dari folder ekstraksi, pakai perintah di bawah untuk contoh. Untuk hasil agen, ganti baris pertama dengan node gabung.mjs kode-agen tes-agen hasil lalu jalankan tiga kueri.",
+        "Skrip membuat folder baru dan menolak menimpa hasil lama. Untuk ulangan pakai node gabung.mjs fitur uji hasil-2 lalu gunakan jalur hasil-2/menu.mjs. Periksa tes.txt sebelum membagikan kode."
+      ],
+      "prompt": "Baca hasil tes {{FITUR}}. Jelaskan kasus gagal memakai masukan persisnya, usulkan perubahan di berkas pemiliknya dan minta uji ulang. Jangan menggabungkan cabang.",
+      "output": "Aplikasi menu dan tes.txt",
+      "check": "Tiga uji lulus. ES menghasilkan Es kopi dan Es jeruk. soda menampilkan Menu tidak ditemukan. Tanpa kueri tampil tiga menu.",
+      "fix": "Jika ES gagal, periksa apakah fungsi menormalkan kueri dan setiap nama, tanpa mengubah data asli.",
+      "command": "node gabung.mjs\nnode hasil/menu.mjs \" ES \"\nnode hasil/menu.mjs soda\nnode hasil/menu.mjs"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Modul tidak ditemukan",
+      "cause": "Salah satu nama berkas berbeda",
+      "fix": "Periksa keberadaan fitur/cari.mjs dan uji/cari.test.mjs. Pastikan tes mengimpor ./cari.mjs.",
+      "fallback": "Jalankan node gabung.mjs fitur uji hasil-2 dengan folder hasil baru."
+    },
+    {
+      "symptom": "Nama cabang sudah ada",
+      "cause": "Latihan pernah dijalankan",
+      "fix": "Ganti nama cabang dan lokasi worktree.",
+      "fallback": "Mulai di repositori latihan baru."
+    },
+    {
+      "symptom": "Tes nol kasus",
+      "cause": "Berkas hanya berisi fungsi tanpa test()",
+      "fix": "Minta tiga pemanggilan test().",
+      "fallback": "Bandingkan dengan uji/cari.test.mjs."
+    }
+  ],
+  "delivery": [
+    "Buka hasil/tes.txt dan periksa tiga tes lulus tanpa kegagalan. Ubah hasil/daftar.txt sesuai menu kedai, satu nama per baris. Folder hasil bisa dipindah utuh ke komputer lain yang punya Node.js."
+  ],
+  "advanced": [
+    "Tambahkan uji bahwa array asli tidak berubah. Tetapkan satu orang untuk menggabungkan berkas bersama dan meninjau perubahan daftar dependensi."
+  ],
+  "sources": [
+    {
+      "title": "Git worktree",
+      "url": "https://git-scm.com/docs/git-worktree"
+    },
+    {
+      "title": "Alur kerja Claude Code",
+      "url": "https://code.claude.com/docs/en/common-workflows"
+    },
+    {
+      "title": "Worktree di Codex",
+      "url": "https://developers.openai.com/codex/app/worktrees"
+    },
+    {
+      "title": "Pengujian Node.js",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/test.html"
+    },
+    {
+      "title": "Biaya Claude Code",
+      "url": "https://code.claude.com/docs/en/costs"
+    }
+  ]
+}

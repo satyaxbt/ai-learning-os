@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atur gerak kamera sinematik di video AI | NuraiLabs</title>
+<style>
+*{box-sizing:border-box}body{background:#101523;color:#faf6e8;font:16px system-ui;margin:0}main{max-width:1320px;margin:auto;padding:16px}h1{font-size:clamp(16px,2vw,24px);font-weight:550}canvas{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#080c1c}nav{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}button{font:inherit;padding:10px 16px;background:#f3f4f9;color:#151b41;border:0;border-radius:8px;cursor:pointer}input{min-width:80px;flex:1;accent-color:#e9ce6c;height:38px}output{font:14px monospace}
+button[aria-pressed=true]{background:#80dfbf}input,audio{max-width:100%}nav{justify-content:center}</style>
+<main>
+<h1>Atur gerak kamera sinematik di video AI</h1>
+<canvas id="art" width="1280" height="720" aria-label="Atur gerak kamera sinematik di video AI"></canvas>
+
+<nav id="pilihan"></nav>
+<nav><button id="mulai">Putar</button><button id="ulang">Ulang</button><input aria-label="Bingkai" id="geser" type="range" min=0 step=1><output id="waktu"></output><button id="simpan">Simpan PNG</button></nav>
+<nav><label><input type=checkbox id=sembunyi> Sembunyikan judul untuk gambar acuan</label></nav><p>Tiga simulasi proyeksi titik dengan objek datar. Ganti kamera tanpa mengubah detik pemutaran.</p></main>
+<script>
+"use strict";
+const DATA={
+  "detik": 6,
+  "pasar": "PASAR SORE"
+};
+const opsi=["Mendekat","Mengorbit","Mengikuti"];
+let mode=0,f=0,t=0,aktif=false,awal=0,raf,track=null;
+const $=id=>document.getElementById(id),kan=$("art"),c=kan.getContext("2d"),fps=24,jumlah=DATA.detik*fps;
+const TAU=Math.PI*2,cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,x)=>a+(b-a)*x;
+function E(t,a,b){const v=cl((t-a)/(b-a));return v*v*(3-2*v)}
+function at(x,y,s,fn,r=0){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);fn();c.restore()}
+function rect(x,y,w,h,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function oval(x,y,rx,ry,color,rot=0){c.beginPath();c.ellipse(x,y,rx,ry,rot,0,TAU);c.fillStyle=color;c.fill()}
+function line(x,y,u,v,width,color){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=width;c.strokeStyle=color;c.stroke()}
+function poly(points,color){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=color;c.fill()}
+function label(str,x,y,size,color,weight=700,align="left",face="Arial",limit=1180){
+ c.save();c.font=weight+" "+size+"px "+face;c.fillStyle=color;c.textAlign=align;
+ c.fillText(str,x,y,limit);c.restore()
+}
+function grad(y,z,...colors){const g=c.createLinearGradient(0,y,0,z);colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g}
+function mask(x,y,w,h,fn){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore()}
+function fade(alpha,fn){c.save();c.globalAlpha*=cl(alpha);fn();c.restore()}
+
+
+function txt(s,x,y,size,col,align="center",font="Arial",w=700,max=1180){c.font=w+" "+size+"px "+font;c.fillStyle=col;c.textAlign=align;c.fillText(s,x,y,max)}
+const ink="#172139",cream="#fff3d4",red="#f06444",mint="#80dfbf";
+let W,H;
+
+function paint(){
+ const p=E(t,0,6),a=mode===1?(p-.5)*1.25:0,X=mode===2?1.7*p:0,Z=mode===0?p*2:0;
+ function proy(x,z){let xx=x-X,zz=z-7,depth=7-Z+zz*Math.cos(a)+xx*Math.sin(a);return [640+945*(xx*Math.cos(a)-zz*Math.sin(a))/depth,305+951/depth,6/depth]}
+ rect(0,0,W,H,grad(0,720,"#111539","#663573","#fc7950"));oval(242,132,76,76,cream);
+ rect(0,387,W,H,"#211830");
+ for(let k=0;k<3;k++)for(let j=-4;j<=4;j++){
+  let [x,y,s]=proy(j*2.9+(k%2)*.6,18-k*4)
+  at(x,y,s,()=>{
+    rect(-210,-338,420,370,"#512942");rect(-180,-297,360,189,"#feba63");
+    poly([[-251,-303],[-146,-449],[134,-449],[251,-303]],j%2?"#bc4042":"#372c51");
+    for(let q=-2;q<=2;q++)oval(q*78,-242,27,44,"#ed5941");
+  })
+ }
+ const [x,y,s]=proy(1.7*p,7);
+ at(x,y,s,()=>{rect(-195,-21,390,105,red,8);rect(-167,-219,10,202,ink);rect(157,-219,10,202,ink);for(let j=-2;j<3;j++)oval(63*j,-49,30,26,"#fdd175");rect(-206,-268,412,73,cream,9);txt(DATA.pasar,0,-215,44,ink);for(let q of [-120,120]){oval(q,97,40,40,ink);oval(q,97,18,18,cream)}});
+ for(let j of [-3.3,3.3]){let [u,v,w]=proy(j,5);at(u,v,w,()=>{line(0,-470,0,72,21,ink);oval(0,-264,62,89,"#ef5f41");rect(-30,-199,60,16,ink)})}
+ if($("sembunyi").checked)return;
+ rect(48,38,351,67,ink,14);txt(opsi[mode],224,83,34,cream)
+}
+$("sembunyi").onchange=()=>{stop();frame(f)};
+function frame(n){
+ f=Math.max(0,Math.min(jumlah-1,Math.floor(n)));t=f/fps;
+ const vert=DATA.vertikal===true||(DATA.ganda&&mode===1);
+ W=vert?720:1280;H=vert?1280:720;
+ if(kan.width!==W||kan.height!==H){kan.width=W;kan.height=H}
+ c.save();c.clearRect(0,0,W,H);c.lineCap=c.lineJoin="round";paint();c.restore();
+ $("geser").value=f;$("waktu").textContent=t.toFixed(2)+" dtk · f"+f;
+}
+function pilih(i){mode=i;[...$("pilihan").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));frame(f)}
+function stop(){aktif=false;cancelAnimationFrame(raf);$("mulai").textContent="Putar";if(track)track.pause();if(typeof diam==="function")diam()}
+function tick(now){if(!aktif)return;let n=(track?track.currentTime:(now-awal)/1000)*fps;if(n>=jumlah||track?.ended){stop();frame(jumlah-1);return}frame(n);raf=requestAnimationFrame(tick)}
+$("mulai").onclick=()=>{if(aktif)return stop();if(f===jumlah-1)frame(0);if(track){track.currentTime=t;track.play().catch(()=>stop())}if(typeof bunyi==="function")bunyi();aktif=true;awal=performance.now()-t*1000;$("mulai").textContent="Jeda";raf=requestAnimationFrame(tick)};
+$("ulang").onclick=()=>{stop();frame(0)};
+$("geser").max=jumlah-1;$("geser").oninput=e=>{stop();frame(Number(e.target.value))};
+$("simpan").onclick=()=>{stop();const a=document.createElement("a");a.href=kan.toDataURL();a.download="bukti-"+f+".png";a.click()};
+opsi.forEach((label,i)=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>pilih(i);$("pilihan").append(b)});
+window.projectReady=(async()=>{if(typeof muat==="function")await muat();f=58;pilih(0);return jumlah})();
+window.gaya=pilih;window.renderFrame=n=>{frame(n);return kan.toDataURL().split(",")[1]};
+</script></html>

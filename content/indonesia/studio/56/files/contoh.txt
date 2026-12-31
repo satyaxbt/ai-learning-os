@@ -1,0 +1,13 @@
+Buka index.html. Cari S-08 pada tiga kotak pertama, lalu ganti filter * menjadi S-08.
+
+Tiga daftar dengan ID yang cocok — S-08 dan S-09 tetap dipisah meski sama-sama milik Rintik.
+
+Daftar tindakan berdasarkan bahan, versi dan bukti — Status setuju saja belum memindahkan order ke arsip.
+
+Laporan terpilih dan snapshot semua proyek — Pada filter S-08, laporan satu proyek dan JSON tiga proyek.
+
+Panel yang bisa dilanjutkan setelah tab ditutup — Urutan tindakan dan jumlah proyek pulih sesuai arsip.
+
+panel.html hanya menampilkan hasil pencarian. semua-proyek.json menyimpan seluruh proyek untuk pemeriksaan pemilik.
+
+Status berasal dari isian pemilik. Referensi pembayaran perlu dicocokkan sendiri dengan transaksi asli.

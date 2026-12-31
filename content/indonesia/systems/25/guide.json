@@ -1,0 +1,154 @@
+{
+  "id": 25,
+  "slug": "panduan-gaya-dari-postingan",
+  "title": "Bikin AI menulis seperti lo dari postingan lama",
+  "description": "Simpan satu post buat tes akhir. Pakai tiga post lain untuk menyusun panduan gaya dan menulis topik baru tanpa mengarang pengalaman.",
+  "category": "content",
+  "minutes": 30,
+  "related": [
+    24,
+    33,
+    43
+  ],
+  "tags": [
+    "gaya tulisan",
+    "postingan",
+    "penyuntingan"
+  ],
+  "difficulty": "Intermediate",
+  "requiredTools": [
+    "Browser"
+  ],
+  "optionalTools": [
+    "ChatGPT"
+  ],
+  "setup": 5,
+  "processing": "Contoh lokal langsung tampil. Waktu respons asisten bergantung pada akun.",
+  "cost": "Rp0 untuk latihan lokal di perangkat sendiri.",
+  "paid": false,
+  "subscriptions": "Contoh bisa dibuka tanpa akun. Prompt opsional memakai kuota akun lo sendiri. API terpisah dan tidak diperlukan.",
+  "hardware": "Laptop dengan browser modern dan ruang kosong 20 MB untuk salinan latihan.",
+  "coding": false,
+  "inputs": [
+    "Empat tulisan milik sendiri dan satu topik baru"
+  ],
+  "outputs": [
+    "TXT",
+    "HTML"
+  ],
+  "preview": "Perbandingan dua teks rekaan di editor lokal. Jumlah kata dan pertanyaan dipakai buat bahan diskusi.",
+  "status": "Partially tested",
+  "lastVerified": "2026-12-31",
+  "tested": "Tiga unduhan diperiksa dengan teks yang diubah. Tiga contoh awal sama-sama ditutup dengan pertanyaan. Pedoman menghitung ciri teks. Penilaian gaya dan kebenaran isi tetap di tangan penulis.",
+  "prerequisites": [
+    "Pilih empat post yang lo tulis sendiri di kanal yang sama. Hapus identitas orang lain dan bagian kutipan. Paket berisi arsip.txt untuk latihan tanpa akun sosial.",
+    "Ekstrak ZIP dan buka index.html. Siapkan satu fakta topik baru dan simpan post D di luar percakapan asisten.",
+    "Kalau memakai asisten, tempel prompt per tahap bersama bahan yang sudah lo periksa. Jangan kirim data pribadi, kredensial atau materi tanpa izin."
+  ],
+  "paths": [
+    "Gunakan editor lokal untuk membuat pedoman dari tiga contoh dan mengunduh draf pilihan.",
+    "Untuk bantuan AI, kirim isi pedoman.txt saja. Simpan tulisan D terpisah hingga draf selesai."
+  ],
+  "variables": {
+    "TOPIK": "jumlah klik dan pesanan",
+    "PEMBACA": "pemilik toko kecil"
+  },
+  "steps": [
+    {
+      "title": "Pisahkan tulisan uji",
+      "purpose": "Kalau model sudah melihat post pembanding, tesnya jadi terlalu mudah.",
+      "tool": "Editor teks",
+      "input": "Empat tulisan milik sendiri dan satu topik baru",
+      "actions": [
+        "Buka arsip.txt dan sisihkan D. Di bagian bawah index.html tempel tulisan A, B dan C tanpa label, masing-masing satu baris. Ganti seluruh isinya dengan tiga tulisan lo sendiri kalau sudah siap.",
+        "Isi Fakta topik baru. Hindari memasukkan angka, nama atau pengalaman yang belum terkonfirmasi."
+      ],
+      "prompt": "Baca tiga tulisan gue untuk {{PEMBACA}}. Tunjukkan pola pembuka, sapaan, panjang kalimat dan penutup beserta bukti pendek dari A, B atau C. Tandai pola yang cuma muncul sekali.",
+      "output": "Catatan gaya berbukti",
+      "check": "Setiap kebiasaan merujuk teks tertentu.",
+      "fix": "Buang aturan yang hanya berdasarkan tebakan tentang kepribadian."
+    },
+    {
+      "title": "Rumuskan aturan pendek",
+      "purpose": "Contoh konkret lebih mudah diterapkan daripada label seperti santai.",
+      "tool": "Browser",
+      "input": "Catatan gaya berbukti",
+      "actions": [
+        "Baca rentang kata, jumlah akhir berupa pertanyaan dan kata ganti yang berulang. Cek pola ini terhadap A sampai C.",
+        "Klik Unduh pedoman. Buka pedoman.txt dan tambahkan satu contoh struktur kalimat khas jika perlu. Hindari menyertakan kutipan asli."
+      ],
+      "prompt": "Buat panduan lima baris untuk menulis soal {{TOPIK}}. Pakai tiga aturan yang punya bukti, satu larangan dan satu tes baca keras. Jangan mengambil kejadian atau angka dari post lama.",
+      "output": "pedoman.txt dan fakta untuk topik baru",
+      "check": "Aturan bisa dipakai tanpa kutipan panjang.",
+      "fix": "Kalau panduannya cuma kata sifat, minta satu contoh perubahan kalimat."
+    },
+    {
+      "title": "Tulis draf dengan fakta terbatas",
+      "purpose": "Gaya bahasa tidak memberi izin membuat kisah pribadi.",
+      "tool": "ChatGPT atau editor",
+      "input": "pedoman.txt dan fakta untuk topik baru",
+      "actions": [
+        "Tempel isi pedoman.txt di sesi baru atau tulis dua draf sendiri. Mulai versi pertama dari kartu klik dan versi kedua dari pertanyaan pemilik toko.",
+        "Pastikan setiap versi hanya membahas kartu klik yang tampil lebih besar dari pesanan. Coret angka konversi atau peningkatan penjualan yang tidak ada di bahan."
+      ],
+      "prompt": "Tulis dua draf untuk {{PEMBACA}} tentang {{TOPIK}}. Satu-satunya fakta adalah kartu klik lebih menonjol daripada pesanan. Maksimal tiga kalimat per draf. Jangan mengaku menguji, menjual atau melihat hasil pribadi.",
+      "output": "Dua draf baru",
+      "check": "Setiap fakta berasal dari brief baru.",
+      "fix": "Jika muncul cerita klien atau persentase, hapus dan tulis ulang kalimatnya."
+    },
+    {
+      "title": "Bandingkan tanpa menyalin",
+      "purpose": "Penilaian terakhir perlu pembanding yang belum dipakai.",
+      "tool": "Browser",
+      "input": "Dua draf baru",
+      "actions": [
+        "Ganti Tulisan pembanding di kiri dengan D dan Draf baru di kanan dengan pilihan lo. Tidak perlu membuka kode.",
+        "Bandingkan jumlah kata, jeda kalimat dan pertanyaan. Baca keras, revisi satu kalimat lalu pilih Unduh perbandingan dan Unduh draf."
+      ],
+      "prompt": "Bandingkan draf {{TOPIK}} dengan tulisan uji yang baru dibuka. Tandai satu frasa kaku, satu potensi salinan dan satu fakta yang perlu dibuktikan. Usulkan edit minimal tanpa menjadikan dua teks identik.",
+      "output": "banding.txt serta draf.txt",
+      "check": "Topik berubah, tetapi ritme masih masuk akal saat dibaca keras.",
+      "fix": "Kalau hasil terasa meniru, ubah contoh dan urutan gagasan. Pertahankan hanya aturan yang berguna."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Semua post berakhir sama",
+      "cause": "Aturan penutup terlalu mutlak",
+      "fix": "Jadikan pertanyaan opsional.",
+      "fallback": "Uji penutup berupa observasi."
+    },
+    {
+      "symptom": "Hitungan meleset",
+      "cause": "Singkatan mengandung titik",
+      "fix": "Baca ulang batas kalimat manual.",
+      "fallback": "Pakai hitungan sebagai perkiraan."
+    },
+    {
+      "symptom": "Cerita palsu muncul",
+      "cause": "Contoh lama dipakai sebagai fakta baru",
+      "fix": "Pisahkan sumber gaya dan fakta.",
+      "fallback": "Tulis bagian pengalaman sendiri."
+    }
+  ],
+  "delivery": [
+    "Simpan banding.txt, panduan gaya dan draf pilihan. Jangan sertakan arsip pribadi ke paket yang dibagikan."
+  ],
+  "advanced": [
+    "Minta pembaca tepercaya menilai dua versi tanpa tahu mana yang dibuat dengan AI. Catat alasannya per kalimat, bukan hanya pilihan akhir."
+  ],
+  "sources": [
+    {
+      "title": "Arsip milik sendiri di X",
+      "url": "https://help.x.com/en/managing-your-account/how-to-download-your-x-archive"
+    },
+    {
+      "title": "Panduan prompt ChatGPT",
+      "url": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+    },
+    {
+      "title": "Memisahkan baris dengan JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split"
+    }
+  ]
+}
